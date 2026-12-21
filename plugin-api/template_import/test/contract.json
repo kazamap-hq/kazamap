@@ -1,0 +1,10 @@
+{
+    "scenarios": {
+        "template_import.facilities": {
+            "files": [
+                { "format": "csv", "columns": ["name", "category", "lat", "lon"] },
+                { "format": "csv", "columns": ["name", "address"] }
+            ]
+        }
+    }
+}

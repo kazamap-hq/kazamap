@@ -1,0 +1,511 @@
+{
+  "01 /healthz (no key)": {
+    "status": 200,
+    "json": {
+      "result": true,
+      "status": "ok"
+    }
+  },
+  "02 detail visibility (HTTP status)": {
+    "/healthz?detail=1, no key": 401,
+    "/healthz?detail=1with city-a key": 200,
+    "/healthz?detail=1with monitoring token": 200,
+    "/healthz?detail=1with admin key": 200,
+    "/status, no key": 401,
+    "/statuswith wrong key": 401,
+    "/statuswith admin key": 200
+  },
+  "03 detail shape (monitoring token)": {
+    "status": "ok",
+    "keys": [
+      "checked_at",
+      "control",
+      "problems",
+      "process",
+      "queues",
+      "redis",
+      "result",
+      "status",
+      "system",
+      "tasks",
+      "tenants"
+    ],
+    "process": {
+      "keys": [
+        "api_versions",
+        "mode",
+        "server_version",
+        "started_at",
+        "task",
+        "uptime_sec"
+      ],
+      "mode": "all",
+      "api_versions": [
+        "v0",
+        "v1"
+      ]
+    },
+    "redis": {
+      "ok": true
+    },
+    "tenants": {
+      "default": {
+        "ok": true,
+        "state": "ok",
+        "auth": "key",
+        "db_ok": true,
+        "version": "ok",
+        "main_pool": [
+          "idle",
+          "max",
+          "total",
+          "waiting"
+        ],
+        "in_flight": "number",
+        "jobs": [
+          "active",
+          "failed_for_version"
+        ]
+      },
+      "city-a": {
+        "ok": true,
+        "state": "ok",
+        "auth": "key",
+        "db_ok": true,
+        "version": "ok",
+        "main_pool": [
+          "idle",
+          "max",
+          "total",
+          "waiting"
+        ],
+        "in_flight": "number",
+        "jobs": [
+          "active",
+          "failed_for_version"
+        ]
+      },
+      "city-b": {
+        "ok": true,
+        "state": "ok",
+        "auth": "key",
+        "db_ok": true,
+        "version": "ok",
+        "main_pool": [
+          "idle",
+          "max",
+          "total",
+          "waiting"
+        ],
+        "in_flight": "number",
+        "jobs": [
+          "active",
+          "failed_for_version"
+        ]
+      },
+      "city-c": {
+        "ok": true,
+        "state": "ok",
+        "auth": "none",
+        "db_ok": true,
+        "version": "ok",
+        "main_pool": [
+          "idle",
+          "max",
+          "total",
+          "waiting"
+        ],
+        "in_flight": "number",
+        "jobs": [
+          "active",
+          "failed_for_version"
+        ]
+      }
+    },
+    "queues": {
+      "layer-build": "active,completed,delayed,failed,oldest_waiting_sec,paused,prioritized,stalled,waiting",
+      "tile-prefetch": "active,completed,delayed,failed,oldest_waiting_sec,paused,prioritized,stalled,waiting",
+      "pmtiles-export": "active,completed,delayed,failed,oldest_waiting_sec,paused,prioritized,stalled,waiting",
+      "tile-seed": "active,completed,delayed,failed,oldest_waiting_sec,paused,prioritized,stalled,waiting",
+      "basemap-build": "active,completed,delayed,failed,oldest_waiting_sec,paused,prioritized,stalled,waiting",
+      "periodic-tasks": "active,completed,delayed,failed,oldest_waiting_sec,paused,prioritized,stalled,waiting"
+    },
+    "problems": []
+  },
+  "03b top-level detail with a tenant key": {
+    "city-a key (/healthz?detail=1)": {
+      "status": 200,
+      "keys": [
+        "checked_at",
+        "process",
+        "redis",
+        "result",
+        "status",
+        "tenant"
+      ],
+      "tenant": "ok",
+      "auth": "key"
+    },
+    "city-b key (/status)": {
+      "status": 200,
+      "auth": "key",
+      "same shape as the tenant endpoint": true
+    },
+    "not exposed": []
+  },
+  "04 detail has no destination user, password, DB name or key": [],
+  "05 tenant endpoint": {
+    "city-a no key": 401,
+    "city-a own key": 200,
+    "city-a with city-b key": 401,
+    "city-a with admin key": 200,
+    "city-a with monitoring token": 200,
+    "city-b with city-a key": 401,
+    "city-c (auth: none) no key": 200,
+    "unknown tenant": 404,
+    "city-a content keys": [
+      "checked_at",
+      "process",
+      "redis",
+      "result",
+      "status",
+      "tenant"
+    ],
+    "city-a tenant": {
+      "state": "ok",
+      "auth": "key",
+      "process": [
+        "api_versions",
+        "mode",
+        "server_version"
+      ]
+    },
+    "not exposed in city-a content": []
+  },
+  "06 stop city-a's DB": {
+    "/healthz": {
+      "status": 200,
+      "json": {
+        "result": true,
+        "status": "degraded"
+      }
+    },
+    "detail": {
+      "status": "degraded",
+      "keys": [
+        "checked_at",
+        "control",
+        "problems",
+        "process",
+        "queues",
+        "redis",
+        "result",
+        "status",
+        "system",
+        "tasks",
+        "tenants"
+      ],
+      "process": {
+        "keys": [
+          "api_versions",
+          "mode",
+          "server_version",
+          "started_at",
+          "task",
+          "uptime_sec"
+        ],
+        "mode": "all",
+        "api_versions": [
+          "v0",
+          "v1"
+        ]
+      },
+      "redis": {
+        "ok": true
+      },
+      "tenants": {
+        "default": {
+          "ok": true,
+          "state": "ok",
+          "auth": "key",
+          "db_ok": true,
+          "version": "ok",
+          "main_pool": [
+            "idle",
+            "max",
+            "total",
+            "waiting"
+          ],
+          "in_flight": "number",
+          "jobs": [
+            "active",
+            "failed_for_version"
+          ]
+        },
+        "city-a": {
+          "ok": false,
+          "state": "db_unreachable",
+          "auth": "key",
+          "db_ok": false,
+          "db_error": "(code)",
+          "version": null,
+          "main_pool": [
+            "idle",
+            "max",
+            "total",
+            "waiting"
+          ],
+          "in_flight": "number",
+          "jobs": [
+            "active",
+            "failed_for_version"
+          ]
+        },
+        "city-b": {
+          "ok": true,
+          "state": "ok",
+          "auth": "key",
+          "db_ok": true,
+          "version": "ok",
+          "main_pool": [
+            "idle",
+            "max",
+            "total",
+            "waiting"
+          ],
+          "in_flight": "number",
+          "jobs": [
+            "active",
+            "failed_for_version"
+          ]
+        },
+        "city-c": {
+          "ok": true,
+          "state": "ok",
+          "auth": "none",
+          "db_ok": true,
+          "version": "ok",
+          "main_pool": [
+            "idle",
+            "max",
+            "total",
+            "waiting"
+          ],
+          "in_flight": "number",
+          "jobs": [
+            "active",
+            "failed_for_version"
+          ]
+        }
+      },
+      "queues": {
+        "layer-build": "active,completed,delayed,failed,oldest_waiting_sec,paused,prioritized,stalled,waiting",
+        "tile-prefetch": "active,completed,delayed,failed,oldest_waiting_sec,paused,prioritized,stalled,waiting",
+        "pmtiles-export": "active,completed,delayed,failed,oldest_waiting_sec,paused,prioritized,stalled,waiting",
+        "tile-seed": "active,completed,delayed,failed,oldest_waiting_sec,paused,prioritized,stalled,waiting",
+        "basemap-build": "active,completed,delayed,failed,oldest_waiting_sec,paused,prioritized,stalled,waiting",
+        "periodic-tasks": "active,completed,delayed,failed,oldest_waiting_sec,paused,prioritized,stalled,waiting"
+      },
+      "problems": [
+        "tenant \"city-a\": db_unreachable (<code>)"
+      ]
+    },
+    "city-a endpoint (own key)": {
+      "status": 200,
+      "state": "db_unreachable"
+    },
+    "city-b endpoint (own key)": {
+      "status": 200,
+      "state": "ok"
+    }
+  },
+  "07 CLI status (while stopped)": {
+    "code": 1,
+    "overall": "overall degraded",
+    "city-a row": "NG city-a (/v1/city-a/) auth=key, db_unreachable, DB unreachable (<code>)"
+  },
+  "08 ok after restoring": {
+    "status": 200,
+    "json": {
+      "result": true,
+      "status": "ok"
+    }
+  },
+  "09 CLI status --json": {
+    "code": 0,
+    "status": "ok",
+    "keys": [
+      "checked_at",
+      "control",
+      "problems",
+      "queues",
+      "redis",
+      "status",
+      "tasks",
+      "tenants"
+    ],
+    "process": null,
+    "redis": {
+      "ok": true
+    },
+    "tenants": {
+      "default": {
+        "ok": true,
+        "state": "ok",
+        "auth": "key",
+        "db_ok": true,
+        "version": "ok",
+        "main_pool": null,
+        "in_flight": "undefined",
+        "jobs": null
+      },
+      "city-a": {
+        "ok": true,
+        "state": "ok",
+        "auth": "key",
+        "db_ok": true,
+        "version": "ok",
+        "main_pool": null,
+        "in_flight": "undefined",
+        "jobs": null
+      },
+      "city-b": {
+        "ok": true,
+        "state": "ok",
+        "auth": "key",
+        "db_ok": true,
+        "version": "ok",
+        "main_pool": null,
+        "in_flight": "undefined",
+        "jobs": null
+      },
+      "city-c": {
+        "ok": true,
+        "state": "ok",
+        "auth": "none",
+        "db_ok": true,
+        "version": "ok",
+        "main_pool": null,
+        "in_flight": "undefined",
+        "jobs": null
+      }
+    },
+    "queues": {
+      "layer-build": "active,completed,delayed,failed,oldest_waiting_sec,paused,prioritized,stalled,waiting",
+      "tile-prefetch": "active,completed,delayed,failed,oldest_waiting_sec,paused,prioritized,stalled,waiting",
+      "pmtiles-export": "active,completed,delayed,failed,oldest_waiting_sec,paused,prioritized,stalled,waiting",
+      "tile-seed": "active,completed,delayed,failed,oldest_waiting_sec,paused,prioritized,stalled,waiting",
+      "basemap-build": "active,completed,delayed,failed,oldest_waiting_sec,paused,prioritized,stalled,waiting",
+      "periodic-tasks": "active,completed,delayed,failed,oldest_waiting_sec,paused,prioritized,stalled,waiting"
+    },
+    "problems": [],
+    "tasks": [
+      {
+        "keys": [
+          "api_versions",
+          "checked_at",
+          "control",
+          "mode",
+          "problems",
+          "server_version",
+          "started_at",
+          "status",
+          "system",
+          "task",
+          "tenants"
+        ],
+        "mode": "all",
+        "status": "ok",
+        "tenants": [
+          "city-a",
+          "city-b",
+          "city-c",
+          "default"
+        ]
+      }
+    ],
+    "not exposed": []
+  },
+  "10 CLI queue": {
+    "list (counts)": {
+      "code": 0,
+      "queues": [
+        "layer-build",
+        "tile-prefetch",
+        "pmtiles-export",
+        "tile-seed",
+        "basemap-build",
+        "periodic-tasks"
+      ],
+      "failure columns": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0"
+      ]
+    },
+    "list tile-seed --tenant ghost": {
+      "code": 0,
+      "lines": [
+        {
+          "state": "failed",
+          "tenant": "ghost",
+          "unknown_tenant": true
+        }
+      ]
+    },
+    "retry (without --yes, not a TTY)": {
+      "code": 1,
+      "hints --yes": true
+    },
+    "retry --yes": {
+      "code": 0,
+      "audit": true,
+      "rerun, fails again": 1
+    },
+    "retry for another tenant": {
+      "code": 0,
+      "none": true
+    },
+    "clean --failed --yes": {
+      "code": 0,
+      "audit": true,
+      "failed count afterwards": 0
+    },
+    "clean (nothing specified to remove)": 1,
+    "clean periodic-tasks --waiting --yes (the next run of a periodic task is not removed)": {
+      "code": 0,
+      "none": true,
+      "delayed count unchanged": true
+    },
+    "list unknown queue": 1
+  },
+  "11 CLI status after stopping tile-server": {
+    "code": 0,
+    "status": "ok",
+    "tasks": 0
+  },
+  "14 CLI queue clean --active": {
+    "made active (holds a lock)": true,
+    "not removed by --all": {
+      "code": 0,
+      "state": "active"
+    },
+    "--active --yes": {
+      "code": 0,
+      "audit": true,
+      "hints that processing does not stop": true,
+      "no job": true,
+      "no lock": true
+    }
+  },
+  "12 [STATUS] log (only when changed)": [
+    "[STATUS] ok (was -)",
+    "[STATUS] degraded (was ok): tenant \"city-a\": db_unreachable (<code>)",
+    "[STATUS] ok (was degraded)"
+  ],
+  "13 no password or key printed": []
+}

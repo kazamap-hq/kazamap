@@ -1,0 +1,21 @@
+{
+    "compilerOptions": {
+        "target": "es2025",
+        "module": "esnext",
+        "moduleResolution": "bundler",
+        "allowJs": true,
+        "checkJs": false,
+        "rootDir": "./",
+        "strict": true,
+        "strictNullChecks": true,
+        "useUnknownInCatchVariables": true,
+        "esModuleInterop": true,
+        "skipLibCheck": false,
+        "forceConsistentCasingInFileNames": true,
+        "types": ["node", "geojson"],
+        // The region pack contract (packs read only its types)
+        "paths": { "kazamap-plugin-api": ["../plugin-api/index.ts"] }
+    },
+    "include": ["**/*.ts"],
+    "exclude": ["node_modules", "dist"],
+}

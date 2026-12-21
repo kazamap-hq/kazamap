@@ -1,0 +1,919 @@
+{
+  "failures": [],
+  "index": {
+    "user": [
+      "getting-started",
+      "screen-tour",
+      "import",
+      "tables",
+      "date-formats",
+      "table-display-names",
+      "maps",
+      "layers",
+      "map-search",
+      "sharing",
+      "print-export",
+      "sql",
+      "ai-chat",
+      "personal-settings"
+    ],
+    "admin": [
+      "first-setup",
+      "system-settings",
+      "users",
+      "public-url",
+      "existing-db",
+      "auth-recovery",
+      "server-cli",
+      "config-secrets"
+    ],
+    "reference": [
+      "mcp",
+      "api-reference",
+      "import-scenarios",
+      "data",
+      "raster-tiles",
+      "fonts",
+      "private-tiles",
+      "front-waf",
+      "tile-server-multi-db",
+      "network",
+      "config-reference"
+    ]
+  },
+  "guides": [
+    {
+      "id": "getting-started",
+      "sections": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "table_codes": [],
+      "table_codes_missing": []
+    },
+    {
+      "id": "screen-tour",
+      "sections": [
+        "1",
+        "2",
+        "2.1",
+        "2.2",
+        "2.3",
+        "2.4",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "table_codes": [],
+      "table_codes_missing": []
+    },
+    {
+      "id": "import",
+      "sections": [
+        "1",
+        "2",
+        "3",
+        "3.1",
+        "3.2",
+        "3.3",
+        "4",
+        "5",
+        "5.1",
+        "5.2",
+        "5.3",
+        "5.4",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "table_codes": [],
+      "table_codes_missing": []
+    },
+    {
+      "id": "tables",
+      "sections": [
+        "1",
+        "2",
+        "2.1",
+        "2.2",
+        "3",
+        "3.1",
+        "3.2",
+        "3.3",
+        "3.4",
+        "4",
+        "4.1",
+        "4.2",
+        "4.3",
+        "5",
+        "5.1",
+        "5.2",
+        "6",
+        "7",
+        "8"
+      ],
+      "table_codes": [],
+      "table_codes_missing": []
+    },
+    {
+      "id": "date-formats",
+      "sections": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "table_codes": [],
+      "table_codes_missing": []
+    },
+    {
+      "id": "table-display-names",
+      "sections": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "table_codes": [],
+      "table_codes_missing": []
+    },
+    {
+      "id": "maps",
+      "sections": [
+        "1",
+        "2",
+        "2.1",
+        "2.2",
+        "2.3",
+        "3",
+        "4",
+        "4.1",
+        "4.2",
+        "4.3",
+        "5",
+        "5.1",
+        "5.2",
+        "5.3",
+        "5.4",
+        "6",
+        "6.1",
+        "6.2",
+        "7",
+        "7.1",
+        "7.2",
+        "7.3",
+        "7.4",
+        "8"
+      ],
+      "table_codes": [],
+      "table_codes_missing": []
+    },
+    {
+      "id": "layers",
+      "sections": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "4.1",
+        "4.2",
+        "4.3",
+        "5",
+        "6",
+        "7"
+      ],
+      "table_codes": [],
+      "table_codes_missing": []
+    },
+    {
+      "id": "map-search",
+      "sections": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "table_codes": [],
+      "table_codes_missing": []
+    },
+    {
+      "id": "sharing",
+      "sections": [
+        "1",
+        "2",
+        "3",
+        "3.1",
+        "3.2",
+        "4",
+        "5",
+        "5.1",
+        "5.2",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "table_codes": [],
+      "table_codes_missing": []
+    },
+    {
+      "id": "print-export",
+      "sections": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "4.1",
+        "4.2",
+        "4.3",
+        "4.4"
+      ],
+      "table_codes": [],
+      "table_codes_missing": []
+    },
+    {
+      "id": "sql",
+      "sections": [
+        "1",
+        "2",
+        "2.1",
+        "2.2",
+        "2.3",
+        "2.4",
+        "2.5",
+        "3",
+        "3.1",
+        "3.2",
+        "3.3",
+        "4",
+        "4.1",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "table_codes": [],
+      "table_codes_missing": []
+    },
+    {
+      "id": "ai-chat",
+      "sections": [
+        "1",
+        "2",
+        "3",
+        "3.1",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "table_codes": [],
+      "table_codes_missing": []
+    },
+    {
+      "id": "personal-settings",
+      "sections": [
+        "1",
+        "2",
+        "2.1",
+        "2.2",
+        "2.3",
+        "2.4",
+        "2.5",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "table_codes": [],
+      "table_codes_missing": []
+    },
+    {
+      "id": "first-setup",
+      "sections": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "4.1",
+        "5",
+        "5.1",
+        "5.2",
+        "6",
+        "6.1",
+        "6.2",
+        "7",
+        "8"
+      ],
+      "table_codes": [],
+      "table_codes_missing": []
+    },
+    {
+      "id": "system-settings",
+      "sections": [
+        "1",
+        "1.1",
+        "1.2",
+        "2",
+        "2.1",
+        "3",
+        "4",
+        "5",
+        "6",
+        "6.1",
+        "6.2",
+        "6.3",
+        "7",
+        "8",
+        "8.1",
+        "8.2",
+        "8.3",
+        "8.4",
+        "8.5",
+        "9",
+        "9.1",
+        "9.2",
+        "9.3",
+        "9.4",
+        "9.5",
+        "9.6",
+        "9.7",
+        "10",
+        "11"
+      ],
+      "table_codes": [],
+      "table_codes_missing": []
+    },
+    {
+      "id": "users",
+      "sections": [
+        "1",
+        "2",
+        "2.1",
+        "2.2",
+        "2.3",
+        "3",
+        "4",
+        "5",
+        "5.1",
+        "5.2",
+        "5.3",
+        "6",
+        "6.1",
+        "7",
+        "8"
+      ],
+      "table_codes": [],
+      "table_codes_missing": []
+    },
+    {
+      "id": "public-url",
+      "sections": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "table_codes": [],
+      "table_codes_missing": []
+    },
+    {
+      "id": "existing-db",
+      "sections": [
+        "1",
+        "2",
+        "3",
+        "3.1",
+        "3.2",
+        "3.3",
+        "3.4",
+        "3.5",
+        "4",
+        "5",
+        "5.1",
+        "5.2",
+        "5.3",
+        "6",
+        "7"
+      ],
+      "table_codes": [
+        "SU_PASSWORD_NOT_FOUND",
+        "connect_failed",
+        "SU_USER_IS_APP_USER",
+        "db_owner_role_cannot_set",
+        "db_schema_owner_mismatch",
+        "db_version_too_new",
+        "DB_CONNECT_ERROR",
+        "DB_USER_CANNOT_CREATE",
+        "TILE_SERVER_DB_USER_MISSING",
+        "DB_SU_CONNECT_ERROR",
+        "db_system_schema_public",
+        "db_system_schema_reserved",
+        "DB_SYSTEM_SCHEMA_CONFLICT",
+        "db_owner_role_needs_separate_user",
+        "db_owner_role_not_allowed",
+        "db_schema_owner_mismatch",
+        "db_owner_role_error",
+        "db_strict_roles_required",
+        "db_roles_need_strict",
+        "db_role_connect_error",
+        "TILE_SQL_MODE_MISMATCH",
+        "migrate_error"
+      ],
+      "table_codes_missing": []
+    },
+    {
+      "id": "auth-recovery",
+      "sections": [
+        "1",
+        "2",
+        "3",
+        "3.1",
+        "4",
+        "5"
+      ],
+      "table_codes": [],
+      "table_codes_missing": []
+    },
+    {
+      "id": "server-cli",
+      "sections": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "table_codes": [],
+      "table_codes_missing": []
+    },
+    {
+      "id": "config-secrets",
+      "sections": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "5.1",
+        "5.2",
+        "5.3",
+        "6",
+        "6.1",
+        "6.2",
+        "6.3"
+      ],
+      "table_codes": [],
+      "table_codes_missing": []
+    },
+    {
+      "id": "mcp",
+      "sections": [
+        "1",
+        "2",
+        "2.1",
+        "2.2",
+        "2.3",
+        "2.4",
+        "3",
+        "3.1",
+        "3.2",
+        "3.3",
+        "4",
+        "5",
+        "6",
+        "6.1",
+        "6.2",
+        "6.3"
+      ],
+      "table_codes": [],
+      "table_codes_missing": []
+    },
+    {
+      "id": "api-reference",
+      "sections": [
+        "1",
+        "2",
+        "2.1",
+        "2.2",
+        "2.3",
+        "3",
+        "4",
+        "4.1",
+        "4.2",
+        "5",
+        "5.1",
+        "6",
+        "7",
+        "7.1",
+        "8",
+        "8.1",
+        "9",
+        "9.1"
+      ],
+      "table_codes": [],
+      "table_codes_missing": []
+    },
+    {
+      "id": "import-scenarios",
+      "sections": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "table_codes": [],
+      "table_codes_missing": []
+    },
+    {
+      "id": "data",
+      "sections": [
+        "1",
+        "2",
+        "3"
+      ],
+      "table_codes": [],
+      "table_codes_missing": []
+    },
+    {
+      "id": "raster-tiles",
+      "sections": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "table_codes": [],
+      "table_codes_missing": []
+    },
+    {
+      "id": "fonts",
+      "sections": [
+        "1",
+        "2",
+        "3",
+        "3.1",
+        "3.2",
+        "4",
+        "5"
+      ],
+      "table_codes": [],
+      "table_codes_missing": []
+    },
+    {
+      "id": "private-tiles",
+      "sections": [
+        "1",
+        "2",
+        "2.1",
+        "2.2",
+        "2.3",
+        "2.4",
+        "3",
+        "4",
+        "4.1",
+        "4.2",
+        "4.3",
+        "5",
+        "6"
+      ],
+      "table_codes": [],
+      "table_codes_missing": []
+    },
+    {
+      "id": "front-waf",
+      "sections": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "4.1",
+        "4.2",
+        "4.3",
+        "4.4",
+        "5",
+        "6",
+        "7"
+      ],
+      "table_codes": [],
+      "table_codes_missing": []
+    },
+    {
+      "id": "tile-server-multi-db",
+      "sections": [
+        "1",
+        "2",
+        "2.1",
+        "2.2",
+        "2.3",
+        "3",
+        "3.1",
+        "3.2",
+        "3.3",
+        "4",
+        "4.1",
+        "4.2",
+        "4.3",
+        "4.4",
+        "5",
+        "6",
+        "6.1",
+        "6.2",
+        "6.3",
+        "6.4",
+        "6.5",
+        "6.6",
+        "7",
+        "7.1",
+        "7.2",
+        "7.3",
+        "7.4",
+        "7.5",
+        "7.6",
+        "8",
+        "9"
+      ],
+      "table_codes": [],
+      "table_codes_missing": []
+    },
+    {
+      "id": "network",
+      "sections": [
+        "1",
+        "2",
+        "2.1",
+        "2.2",
+        "2.3",
+        "2.4",
+        "2.5",
+        "3",
+        "3.1",
+        "3.2",
+        "3.3",
+        "3.4",
+        "3.5",
+        "3.6",
+        "3.7",
+        "3.8",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "table_codes": [],
+      "table_codes_missing": []
+    },
+    {
+      "id": "config-reference",
+      "sections": [
+        "1",
+        "1.1",
+        "1.2",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+      ],
+      "table_codes": [],
+      "table_codes_missing": []
+    }
+  ],
+  "refs": [
+    {
+      "code": "DB_CONNECT_ERROR",
+      "ref": "existing-db#7",
+      "found": true
+    },
+    {
+      "code": "DB_SU_CONNECT_ERROR",
+      "ref": "existing-db#7",
+      "found": true
+    },
+    {
+      "code": "DB_USER_CANNOT_CREATE",
+      "ref": "existing-db#7",
+      "found": true
+    },
+    {
+      "code": "db_system_schema_public",
+      "ref": "existing-db#7",
+      "found": true
+    },
+    {
+      "code": "db_system_schema_reserved",
+      "ref": "existing-db#7",
+      "found": true
+    },
+    {
+      "code": "DB_SYSTEM_SCHEMA_CONFLICT",
+      "ref": "existing-db#7",
+      "found": true
+    },
+    {
+      "code": "db_owner_role_needs_separate_user",
+      "ref": "existing-db#7",
+      "found": true
+    },
+    {
+      "code": "db_owner_role_not_allowed",
+      "ref": "existing-db#7",
+      "found": true
+    },
+    {
+      "code": "db_owner_role_error",
+      "ref": "existing-db#7",
+      "found": true
+    },
+    {
+      "code": "migrate_error",
+      "ref": "existing-db#7",
+      "found": true
+    },
+    {
+      "code": "TILE_SERVER_DB_USER_MISSING",
+      "ref": "existing-db#7",
+      "found": true
+    },
+    {
+      "code": "db_strict_roles_required",
+      "ref": "existing-db#7",
+      "found": true
+    },
+    {
+      "code": "db_roles_need_strict",
+      "ref": "existing-db#7",
+      "found": true
+    },
+    {
+      "code": "db_role_connect_error",
+      "ref": "existing-db#7",
+      "found": true
+    },
+    {
+      "code": "TILE_SQL_MODE_MISMATCH",
+      "ref": "existing-db#7",
+      "found": true
+    },
+    {
+      "code": "DB_USER_PASSWORD_REQUIRED",
+      "ref": "existing-db#3.2",
+      "found": true
+    },
+    {
+      "code": "DB_USER_PASSWORD_INVALID",
+      "ref": "existing-db#3.2",
+      "found": true
+    },
+    {
+      "code": "DB_VERSION_SU_USER_UPGRADE",
+      "ref": "existing-db#5.1",
+      "found": true
+    },
+    {
+      "code": "SU_PASSWORD_NOT_FOUND",
+      "ref": "existing-db#5.1",
+      "found": true
+    },
+    {
+      "code": "connect_failed",
+      "ref": "existing-db#5.1",
+      "found": true
+    },
+    {
+      "code": "SU_USER_IS_APP_USER",
+      "ref": "existing-db#5.1",
+      "found": true
+    },
+    {
+      "code": "db_owner_role_cannot_set",
+      "ref": "existing-db#5.1",
+      "found": true
+    },
+    {
+      "code": "db_version_too_new",
+      "ref": "existing-db#5.1",
+      "found": true
+    },
+    {
+      "code": "db_schema_owner_mismatch",
+      "ref": "existing-db#7",
+      "found": true
+    },
+    {
+      "code": "db_schema_owner_mismatch (upgrade)",
+      "ref": "existing-db#5.1",
+      "found": true
+    }
+  ],
+  "lookups": [
+    {
+      "code": "DB_CONNECT_ERROR",
+      "ref": "existing-db#7",
+      "response": {
+        "guide": "existing-db#7"
+      }
+    },
+    {
+      "code": "migrate_error:relation exists",
+      "ref": "existing-db#7",
+      "response": {
+        "guide": "existing-db#7"
+      }
+    },
+    {
+      "code": "DONE",
+      "ref": null,
+      "response": {}
+    },
+    {
+      "code": "",
+      "ref": null,
+      "response": {}
+    },
+    {
+      "code": null,
+      "ref": null,
+      "response": {}
+    }
+  ],
+  "messages": [
+    {
+      "message": "SU_USER_IS_APP_USER: kazamap_app は db.yaml の普段のユーザです",
+      "code": "SU_USER_IS_APP_USER",
+      "hint": "guide: existing-db#5.1 (docs/guide/existing-db.md §5.1; translations: guides/<locale>/existing-db.md in the language packs)",
+      "upgrade_hint": "guide: existing-db#5.1 (docs/guide/existing-db.md §5.1; translations: guides/<locale>/existing-db.md in the language packs)"
+    },
+    {
+      "message": "db_owner_role_cannot_set: kazamap_setup は kazamap_abc に SET ROLE できません",
+      "code": "db_owner_role_cannot_set",
+      "hint": "guide: existing-db#5.1 (docs/guide/existing-db.md §5.1; translations: guides/<locale>/existing-db.md in the language packs)",
+      "upgrade_hint": "guide: existing-db#5.1 (docs/guide/existing-db.md §5.1; translations: guides/<locale>/existing-db.md in the language packs)"
+    },
+    {
+      "message": "db_schema_owner_mismatch: スキーマ kazamap_abc の持ち主が db.yaml の system_role ではありません",
+      "code": "db_schema_owner_mismatch",
+      "hint": "guide: existing-db#7 (docs/guide/existing-db.md §7; translations: guides/<locale>/existing-db.md in the language packs)",
+      "upgrade_hint": "guide: existing-db#5.1 (docs/guide/existing-db.md §5.1; translations: guides/<locale>/existing-db.md in the language packs)"
+    },
+    {
+      "message": "{\"position\":\"DB_HELPER\",\"reason\":\"connect_failed\",\"message\":\"password authentication failed\"}",
+      "code": "connect_failed",
+      "hint": "guide: existing-db#5.1 (docs/guide/existing-db.md §5.1; translations: guides/<locale>/existing-db.md in the language packs)",
+      "upgrade_hint": "guide: existing-db#5.1 (docs/guide/existing-db.md §5.1; translations: guides/<locale>/existing-db.md in the language packs)"
+    },
+    {
+      "message": "{\"position\":\"DB_MIGRATE\",\"reason\":\"db_version_too_new\",\"dbVersion\":\"0.1.0\",\"apiVersion\":\"0.0.9\"}",
+      "code": "db_version_too_new",
+      "hint": "guide: existing-db#5.1 (docs/guide/existing-db.md §5.1; translations: guides/<locale>/existing-db.md in the language packs)",
+      "upgrade_hint": "guide: existing-db#5.1 (docs/guide/existing-db.md §5.1; translations: guides/<locale>/existing-db.md in the language packs)"
+    },
+    {
+      "message": "DB_CONFIG_FILE_NOT_FOUND",
+      "code": "DB_CONFIG_FILE_NOT_FOUND",
+      "hint": null,
+      "upgrade_hint": null
+    },
+    {
+      "message": "connect ECONNREFUSED 127.0.0.1:5432",
+      "code": null,
+      "hint": null,
+      "upgrade_hint": null
+    }
+  ]
+}

@@ -1,0 +1,323 @@
+{
+  "01 a settings-only PATCH is written after the synchronous PATCH": {
+    "create": 200,
+    "synchronous PATCH": 200,
+    "settings-only PATCH": 200,
+    "the setting is kept": false
+  },
+  "02 one PATCH does not erase the pg_role of another": {
+    "create": 200,
+    "PATCH that sets pg_role": [
+      200,
+      null
+    ],
+    "later PATCH": 200,
+    "both pg_role and style remain": {
+      "pg_role": "golden_tr_reader",
+      "style": {
+        "layers": [],
+        "sources": {},
+        "version": 8
+      }
+    }
+  },
+  "03 delete during a synchronous rebuild": {
+    "create": 200,
+    "refresh": 200,
+    "delete": 200,
+    "generation rows: no rows are left undeleted": {
+      "generations": 0,
+      "live_configs": 0
+    },
+    "GET /layers": null
+  },
+  "03b a job whose later generation finished first while waiting does not build": {
+    "create": [
+      200,
+      200,
+      200
+    ],
+    "PATCH that blocks the worker, asynchronous refresh": [
+      200,
+      200,
+      200
+    ],
+    "synchronous PATCH": [
+      200,
+      200
+    ],
+    "when the synchronous PATCH finished, the job was still waiting": true,
+    "generations (the later generation stays active; the waiting generation does not create a table)": [
+      {
+        "generation": 1,
+        "status": "stale",
+        "effective_strategy": "cache",
+        "has_table": true
+      },
+      {
+        "generation": 2,
+        "status": "stale",
+        "effective_strategy": "cache",
+        "has_table": false
+      },
+      {
+        "generation": 3,
+        "status": "active",
+        "effective_strategy": "cache",
+        "has_table": true
+      }
+    ],
+    "generations (a layer switched to direct stays direct)": [
+      {
+        "generation": 1,
+        "status": "stale",
+        "effective_strategy": "cache",
+        "has_table": true
+      },
+      {
+        "generation": 2,
+        "status": "stale",
+        "effective_strategy": "cache",
+        "has_table": false
+      },
+      {
+        "generation": 3,
+        "status": "active",
+        "effective_strategy": "direct",
+        "has_table": false
+      }
+    ],
+    "bumps are carried over (increase of cache_buster)": [
+      1,
+      1
+    ]
+  },
+  "03c a refresh after the later generation finished does not piggyback on the waiting earlier generation's job": {
+    "create": [
+      200,
+      200,
+      200
+    ],
+    "PATCH that blocks the worker, asynchronous refresh": [
+      200,
+      200,
+      200
+    ],
+    "synchronous PATCH": [
+      200,
+      200
+    ],
+    "asynchronous refresh after adding data": [
+      200,
+      200
+    ],
+    "generations right after the request (cache queues a new generation)": [
+      {
+        "generation": 1,
+        "status": "stale",
+        "effective_strategy": "cache",
+        "has_table": true
+      },
+      {
+        "generation": 2,
+        "status": "building",
+        "effective_strategy": "cache",
+        "has_table": false
+      },
+      {
+        "generation": 3,
+        "status": "active",
+        "effective_strategy": "cache",
+        "has_table": true
+      },
+      {
+        "generation": 4,
+        "status": "building",
+        "effective_strategy": "cache",
+        "has_table": false
+      }
+    ],
+    "generations right after the request (direct does not queue one)": [
+      {
+        "generation": 1,
+        "status": "stale",
+        "effective_strategy": "cache",
+        "has_table": true
+      },
+      {
+        "generation": 2,
+        "status": "building",
+        "effective_strategy": "cache",
+        "has_table": false
+      },
+      {
+        "generation": 3,
+        "status": "active",
+        "effective_strategy": "direct",
+        "has_table": false
+      }
+    ],
+    "generations (the new generation is active; the waiting generation does not create a table)": [
+      {
+        "generation": 1,
+        "status": "stale",
+        "effective_strategy": "cache",
+        "has_table": true
+      },
+      {
+        "generation": 2,
+        "status": "stale",
+        "effective_strategy": "cache",
+        "has_table": false
+      },
+      {
+        "generation": 3,
+        "status": "stale",
+        "effective_strategy": "cache",
+        "has_table": true
+      },
+      {
+        "generation": 4,
+        "status": "active",
+        "effective_strategy": "cache",
+        "has_table": true
+      }
+    ],
+    "row count of the cache table (the added rows are included = 6)": 6,
+    "generations (a layer switched to direct stays direct)": [
+      {
+        "generation": 1,
+        "status": "stale",
+        "effective_strategy": "cache",
+        "has_table": true
+      },
+      {
+        "generation": 2,
+        "status": "stale",
+        "effective_strategy": "cache",
+        "has_table": false
+      },
+      {
+        "generation": 3,
+        "status": "active",
+        "effective_strategy": "direct",
+        "has_table": false
+      }
+    ],
+    "increase of cache_buster": [
+      2,
+      2
+    ]
+  },
+  "03d a job that a refresh piggybacked on queues a new generation again even if the later generation finished first": {
+    "create": [
+      200,
+      200,
+      200
+    ],
+    "PATCH that blocks the worker, asynchronous refresh (twice each)": [
+      200,
+      200,
+      200,
+      200,
+      200
+    ],
+    "number of generations after piggybacking (the second is not queued = 2)": 2,
+    "synchronous PATCH": [
+      200,
+      200
+    ],
+    "generations (the waiting generation is not built; a new generation is queued again and becomes active)": [
+      {
+        "generation": 1,
+        "status": "stale",
+        "effective_strategy": "cache",
+        "has_table": true
+      },
+      {
+        "generation": 2,
+        "status": "stale",
+        "effective_strategy": "cache",
+        "has_table": false
+      },
+      {
+        "generation": 3,
+        "status": "stale",
+        "effective_strategy": "cache",
+        "has_table": true
+      },
+      {
+        "generation": 4,
+        "status": "active",
+        "effective_strategy": "cache",
+        "has_table": true
+      }
+    ],
+    "generations (a layer switched to direct is not queued again)": [
+      {
+        "generation": 1,
+        "status": "stale",
+        "effective_strategy": "cache",
+        "has_table": true
+      },
+      {
+        "generation": 2,
+        "status": "stale",
+        "effective_strategy": "cache",
+        "has_table": false
+      },
+      {
+        "generation": 3,
+        "status": "active",
+        "effective_strategy": "direct",
+        "has_table": false
+      }
+    ],
+    "increase of cache_buster": [
+      1,
+      1
+    ]
+  },
+  "03e when POST /layers with the same contents overlap, the later one returns 409 with the row of the earlier one": {
+    "earlier one": 200,
+    "later one": [
+      409,
+      "layer_id_already_exists"
+    ],
+    "the later row has the same layer_id as the earlier one": true,
+    "status of the later row": "active",
+    "one row in map_configs": 1
+  },
+  "03f a direct bump goes through even while the lock is held": {
+    "create (direct, cache)": [
+      200,
+      200
+    ],
+    "direct bump (synchronous, asynchronous)": [
+      200,
+      200
+    ],
+    "increase of cache_buster of the row after the direct bumps (2)": 2,
+    "no direct bump (still 409)": [
+      409,
+      "refresh_in_progress"
+    ],
+    "cache bump (it is a rebuild, so still 409 refresh_in_progress)": [
+      409,
+      "refresh_in_progress"
+    ],
+    "cache_buster of cache does not go up": 0
+  },
+  "04 a job that was running at the moment of the switch": {
+    "create": 200,
+    "asynchronous PATCH": 200,
+    "a job was running before the switch": true,
+    "PUT /setup (initialize)": 200,
+    "the queue is empty": 0,
+    "the row with the same id in the new DB is not rewritten": {
+      "same": true,
+      "status": "building",
+      "cache_table_name": null
+    }
+  }
+}

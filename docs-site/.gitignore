@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.astro/
+# Written by scripts/collect.mts from docs/guide and the packs' guides
+src/content/docs/
+# Copied by scripts/collect.mts from docs/guide/shots
+public/shots/
+# The screenshot stack's config, logs and browser profile (scripts/shots.mts)
+.shots/
+# Public data the screenshots import, downloaded once (scripts/shots/seed.mts)
+.shots-cache/
+# Written by scripts/collect.mts (the sidebar: index.yaml and the packs' own guides)
+src/sidebar.gen.json

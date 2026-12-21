@@ -1,0 +1,4220 @@
+{
+  "01 Plan validation": {
+    "plain append": {
+      "ok": true,
+      "target": {
+        "schema": "golden_s",
+        "create_schema": false,
+        "table": "t",
+        "if_exists": "append"
+      },
+      "key_columns": null
+    },
+    "append re-import without a key": {
+      "ok": true,
+      "target": {
+        "schema": "golden_s",
+        "create_schema": false,
+        "table": "t",
+        "if_exists": "replace"
+      },
+      "key_columns": null
+    },
+    "append re-import (with a key)": {
+      "ok": true,
+      "target": {
+        "schema": "golden_s",
+        "create_schema": false,
+        "table": "t",
+        "if_exists": "replace"
+      },
+      "key_columns": [
+        "code"
+      ]
+    },
+    "a new append table needs no key": {
+      "ok": true,
+      "target": {
+        "schema": "golden_s",
+        "create_schema": false,
+        "table": "t",
+        "if_exists": "error"
+      },
+      "key_columns": null
+    },
+    "key not in the imported columns / duplicated": {
+      "ok": false,
+      "issues": [
+        {
+          "path": [
+            "key_columns",
+            1
+          ],
+          "code": "custom",
+          "reason": "key_not_found",
+          "message": "not among the imported columns"
+        },
+        {
+          "path": [
+            "key_columns",
+            2
+          ],
+          "code": "custom",
+          "reason": "duplicate_column",
+          "message": "duplicate key column"
+        }
+      ]
+    },
+    "a key may be a lookups column": {
+      "ok": true,
+      "target": {
+        "schema": "golden_s",
+        "create_schema": false,
+        "table": "t",
+        "if_exists": "replace"
+      },
+      "key_columns": [
+        "kind_name"
+      ]
+    },
+    "key on plain": {
+      "ok": false,
+      "issues": [
+        {
+          "path": [
+            "key_columns"
+          ],
+          "code": "custom",
+          "reason": "not_applicable",
+          "message": "keys are only for append tables"
+        }
+      ]
+    },
+    "scenario append": {
+      "ok": false,
+      "issues": [
+        {
+          "path": [
+            "scenario",
+            "id"
+          ],
+          "code": "custom",
+          "reason": "plugin_required",
+          "message": "not in this build (needs a region pack)"
+        },
+        {
+          "path": [
+            "target",
+            "if_exists"
+          ],
+          "code": "custom",
+          "reason": "not_applicable",
+          "message": "a reference data scenario can only replace the table (plain)"
+        }
+      ]
+    }
+  },
+  "02 schedule body validation": {
+    "URL, replace": {
+      "ok": true,
+      "enabled": true,
+      "pattern": "0 3 * * *"
+    },
+    "auto-fetch of a pack scenario": {
+      "ok": true,
+      "enabled": true,
+      "pattern": "0 3 * * *"
+    },
+    "uploads cannot be scheduled": {
+      "ok": false,
+      "issues": [
+        {
+          "path": [
+            "source",
+            "type"
+          ]
+        }
+      ]
+    },
+    "if_exists is error": {
+      "ok": false,
+      "issues": [
+        {
+          "path": [
+            "target",
+            "if_exists"
+          ],
+          "reason": "not_schedulable"
+        }
+      ]
+    },
+    "create the schema": {
+      "ok": false,
+      "issues": [
+        {
+          "path": [
+            "target",
+            "create_schema"
+          ],
+          "reason": "not_schedulable"
+        }
+      ]
+    },
+    "plan is not accepted (scenario + source + target)": {
+      "ok": false,
+      "issues": [
+        {
+          "path": []
+        }
+      ]
+    },
+    "a scenario is given by either id or uid": {
+      "ok": false,
+      "issues": [
+        {
+          "path": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    "cron with * minutes (every minute)": {
+      "ok": false,
+      "issues": [
+        {
+          "path": [
+            "pattern"
+          ],
+          "reason": "invalid_schedule"
+        }
+      ]
+    },
+    "minutes as a range": {
+      "ok": false,
+      "issues": [
+        {
+          "path": [
+            "pattern"
+          ],
+          "reason": "invalid_schedule"
+        }
+      ]
+    },
+    "6 fields": {
+      "ok": false,
+      "issues": [
+        {
+          "path": [
+            "pattern"
+          ],
+          "reason": "invalid_schedule"
+        }
+      ]
+    },
+    "unknown time zone": {
+      "ok": false,
+      "issues": [
+        {
+          "path": [
+            "timezone"
+          ],
+          "reason": "invalid_schedule"
+        }
+      ]
+    },
+    "nothing to change": [
+      "invalid_request"
+    ],
+    "cron-parser check": {
+      "hourly": null,
+      "invalid month": "Constraint error, got value 13 expected range 1-12"
+    }
+  },
+  "03 plain replace (swap)": {
+    "1st run (new)": {
+      "status": "succeeded",
+      "table_uid": "<table:1>",
+      "row_count": 2
+    },
+    "2nd run (a column was added)": {
+      "status": "succeeded",
+      "table_uid": "<table:1>",
+      "row_count": 3,
+      "sync": {
+        "if_exists": "replace",
+        "method": "swap",
+        "inserted": 3,
+        "updated": null,
+        "deleted": 2,
+        "unchanged": null
+      }
+    },
+    "same uid": true,
+    "oid changes": true,
+    "privileges (READER's SELECT and column UPDATE)": {
+      "before": true,
+      "after": true,
+      "columnUpdate": true
+    },
+    "comments": {
+      "table": "Station",
+      "columns": [
+        "kz_uid:",
+        "code:",
+        "name:Station name",
+        "kind:"
+      ]
+    },
+    "index names": [
+      "stations_pkey"
+    ],
+    "contents": [
+      {
+        "kz_uid": "<row:1>",
+        "code": "A",
+        "name": "Alpha2",
+        "kind": "x"
+      },
+      {
+        "kz_uid": "<row:2>",
+        "code": "C",
+        "name": "Charlie",
+        "kind": "y"
+      },
+      {
+        "kz_uid": "<row:3>",
+        "code": "D",
+        "name": "Delta",
+        "kind": "z"
+      }
+    ],
+    "leftover kz_swap_": 0,
+    "tables_info version (latest)": [
+      {
+        "table_name": "stations",
+        "last_column": "kind",
+        "type": "kazamap"
+      }
+    ]
+  },
+  "04 with a dependent VIEW": {
+    "same columns (truncate)": {
+      "status": "succeeded",
+      "table_uid": "<table:1>",
+      "row_count": 2,
+      "sync": {
+        "if_exists": "replace",
+        "method": "truncate",
+        "inserted": 2,
+        "updated": null,
+        "deleted": null,
+        "unchanged": null
+      }
+    },
+    "oid does not change": true,
+    "readable through the VIEW": [
+      {
+        "code": "A",
+        "name": "Alpha"
+      },
+      {
+        "code": "B",
+        "name": "Bravo"
+      }
+    ],
+    "columns only in the table are kept (truncate; kind is NULL)": {
+      "status": "succeeded",
+      "table_uid": "<table:1>",
+      "row_count": 2,
+      "sync": {
+        "if_exists": "replace",
+        "method": "truncate",
+        "inserted": 2,
+        "updated": null,
+        "deleted": null,
+        "unchanged": null,
+        "kept_columns": [
+          "kind"
+        ]
+      }
+    },
+    "contents (kind is NULL)": [
+      {
+        "kz_uid": "<row:4>",
+        "code": "A",
+        "name": "Alpha",
+        "kind": null
+      },
+      {
+        "kz_uid": "<row:5>",
+        "code": "B",
+        "name": "Bravo",
+        "kind": null
+      }
+    ],
+    "readable through the VIEW (after the replace)": [
+      {
+        "code": "A",
+        "name": "Alpha"
+      },
+      {
+        "code": "B",
+        "name": "Bravo"
+      }
+    ],
+    "a kept column is NOT NULL -> fails": {
+      "import": {
+        "status": "failed",
+        "reason": "invalid_value",
+        "column": "kind"
+      },
+      "contents": [
+        {
+          "kz_uid": "<row:4>",
+          "code": "A",
+          "name": "Alpha",
+          "kind": "z"
+        },
+        {
+          "kz_uid": "<row:5>",
+          "code": "B",
+          "name": "Bravo",
+          "kind": "z"
+        }
+      ]
+    }
+  },
+  "04b things lost by recreating the table": {
+    "same columns (truncate)": {
+      "status": "succeeded",
+      "table_uid": "<table:1>",
+      "row_count": 2,
+      "sync": {
+        "if_exists": "replace",
+        "method": "truncate",
+        "inserted": 2,
+        "updated": null,
+        "deleted": null,
+        "unchanged": null
+      }
+    },
+    "oid does not change": true,
+    "RLS, policies and indexes are kept": {
+      "rls": true,
+      "policies": 1,
+      "idx": true
+    },
+    "columns only in the table are kept (truncate)": {
+      "status": "succeeded",
+      "table_uid": "<table:1>",
+      "row_count": 2,
+      "sync": {
+        "if_exists": "replace",
+        "method": "truncate",
+        "inserted": 2,
+        "updated": null,
+        "deleted": null,
+        "unchanged": null,
+        "kept_columns": [
+          "kind"
+        ]
+      }
+    }
+  },
+  "05 plain append and others": {
+    "append (insert)": {
+      "status": "succeeded",
+      "table_uid": "<table:1>",
+      "row_count": 1,
+      "sync": {
+        "if_exists": "append",
+        "method": "insert",
+        "inserted": 1,
+        "updated": null,
+        "deleted": null,
+        "unchanged": null
+      }
+    },
+    "contents after the append": [
+      {
+        "kz_uid": "<row:6>",
+        "code": "A",
+        "name": "Alpha",
+        "kind": null
+      },
+      {
+        "kz_uid": "<row:7>",
+        "code": "B",
+        "name": "Bravo",
+        "kind": null
+      },
+      {
+        "kz_uid": "<row:8>",
+        "code": "F",
+        "name": "Foxtrot",
+        "kind": "v"
+      }
+    ],
+    "append with fewer columns (matched by name)": {
+      "status": "succeeded",
+      "table_uid": "<table:1>",
+      "row_count": 2,
+      "sync": {
+        "if_exists": "append",
+        "method": "insert",
+        "inserted": 2,
+        "updated": null,
+        "deleted": null,
+        "unchanged": null
+      }
+    },
+    "contents after the append with fewer columns": [
+      {
+        "kz_uid": "<row:6>",
+        "code": "A",
+        "name": "Alpha",
+        "kind": null
+      },
+      {
+        "kz_uid": "<row:9>",
+        "code": "A",
+        "name": "Alpha",
+        "kind": null
+      },
+      {
+        "kz_uid": "<row:7>",
+        "code": "B",
+        "name": "Bravo",
+        "kind": null
+      },
+      {
+        "kz_uid": "<row:10>",
+        "code": "B",
+        "name": "Bravo",
+        "kind": null
+      },
+      {
+        "kz_uid": "<row:8>",
+        "code": "F",
+        "name": "Foxtrot",
+        "kind": "v"
+      }
+    ],
+    "append with more columns (not_replaceable)": {
+      "status": "failed",
+      "error": {
+        "reason": "not_replaceable",
+        "message": "columns not in the table: extra (the table has: code text, name text, kind text)"
+      },
+      "table_uid": null,
+      "row_count": null
+    },
+    "overwriting a user's table (rejected at intake)": {
+      "status": 409,
+      "reason": "not_imported"
+    },
+    "append Plan on plain": {
+      "status": 409,
+      "reason": "table_mode_mismatch"
+    }
+  },
+  "06 append table (versions)": {
+    "1st run (new)": {
+      "status": "succeeded",
+      "table_uid": "<table:2>",
+      "row_count": 3,
+      "live_uid": "<table:3>"
+    },
+    "2nd run (replace: S2 changed, S3 removed, S4 added)": {
+      "status": "succeeded",
+      "table_uid": "<table:2>",
+      "row_count": 3,
+      "sync": {
+        "if_exists": "replace",
+        "method": "versions",
+        "inserted": 1,
+        "updated": 1,
+        "unchanged": 1,
+        "deleted": 1,
+        "duplicates": 0
+      },
+      "live_uid": "<table:3>"
+    },
+    "_live (after the 2nd run)": [
+      {
+        "kz_id": "<uid>",
+        "kz_uid": "<row:11>",
+        "kz_created_at": "<time>",
+        "kz_updated_at": "<time>",
+        "kz_created_user_uid": "GOLD-TEST-USER-0001",
+        "code": "S1",
+        "name": "One",
+        "price": "100"
+      },
+      {
+        "kz_id": "<uid>",
+        "kz_uid": "<row:12>",
+        "kz_created_at": "<time>",
+        "kz_updated_at": "<time>",
+        "kz_created_user_uid": "GOLD-TEST-USER-0001",
+        "code": "S2",
+        "name": "Two!",
+        "price": "250"
+      },
+      {
+        "kz_id": "<uid>",
+        "kz_uid": "<row:13>",
+        "kz_created_at": "<time>",
+        "kz_updated_at": "<time>",
+        "kz_created_user_uid": "GOLD-TEST-USER-0001",
+        "code": "S4",
+        "name": "Four",
+        "price": "400"
+      }
+    ],
+    "3rd run (append: S1 changed, S5 added; removed rows stay as they are)": {
+      "status": "succeeded",
+      "table_uid": "<table:2>",
+      "row_count": 2,
+      "sync": {
+        "if_exists": "append",
+        "method": "versions",
+        "inserted": 1,
+        "updated": 1,
+        "unchanged": 0,
+        "deleted": 0,
+        "duplicates": 0
+      },
+      "live_uid": "<table:3>"
+    },
+    "_live (after the 3rd run)": [
+      {
+        "kz_id": "<uid>",
+        "kz_uid": "<row:11>",
+        "kz_created_at": "<time>",
+        "kz_updated_at": "<time>",
+        "kz_created_user_uid": "GOLD-TEST-USER-0001",
+        "code": "S1",
+        "name": "One",
+        "price": "101"
+      },
+      {
+        "kz_id": "<uid>",
+        "kz_uid": "<row:12>",
+        "kz_created_at": "<time>",
+        "kz_updated_at": "<time>",
+        "kz_created_user_uid": "GOLD-TEST-USER-0001",
+        "code": "S2",
+        "name": "Two!",
+        "price": "250"
+      },
+      {
+        "kz_id": "<uid>",
+        "kz_uid": "<row:13>",
+        "kz_created_at": "<time>",
+        "kz_updated_at": "<time>",
+        "kz_created_user_uid": "GOLD-TEST-USER-0001",
+        "code": "S4",
+        "name": "Four",
+        "price": "400"
+      },
+      {
+        "kz_id": "<uid>",
+        "kz_uid": "<row:14>",
+        "kz_created_at": "<time>",
+        "kz_updated_at": "<time>",
+        "kz_created_user_uid": "GOLD-TEST-USER-0001",
+        "code": "S5",
+        "name": "Five",
+        "price": "500"
+      }
+    ],
+    "base versions (per entity)": [
+      {
+        "kz_uid": "<row:11>",
+        "versions": 2,
+        "deleted": 0
+      },
+      {
+        "kz_uid": "<row:12>",
+        "versions": 2,
+        "deleted": 0
+      },
+      {
+        "kz_uid": "<row:15>",
+        "versions": 2,
+        "deleted": 1
+      },
+      {
+        "kz_uid": "<row:13>",
+        "versions": 1,
+        "deleted": 0
+      },
+      {
+        "kz_uid": "<row:14>",
+        "versions": 1,
+        "deleted": 0
+      }
+    ],
+    "S1's entity keeps the same uid": true,
+    "duplicate keys": {
+      "status": "failed",
+      "error": {
+        "reason": "invalid_key",
+        "message": "duplicate key: S1 (code)"
+      },
+      "table_uid": null,
+      "row_count": null
+    },
+    "empty key": {
+      "status": "failed",
+      "error": {
+        "reason": "invalid_key",
+        "message": "1 rows have an empty key (code)"
+      },
+      "table_uid": null,
+      "row_count": null
+    },
+    "key column does not exist": {
+      "status": "failed",
+      "error": {
+        "reason": "invalid_key",
+        "message": "key columns not found: zzz"
+      },
+      "table_uid": null,
+      "row_count": null
+    },
+    "a failure adds no version": 8,
+    "append with fewer columns (matched by name)": {
+      "append": {
+        "status": "succeeded",
+        "table_uid": "<table:4>",
+        "row_count": 2,
+        "sync": {
+          "if_exists": "append",
+          "method": "versions",
+          "inserted": 1,
+          "updated": 1,
+          "unchanged": 0,
+          "deleted": 0,
+          "duplicates": 0
+        },
+        "live_uid": "<table:5>"
+      },
+      "_live": [
+        {
+          "kz_id": "<uid>",
+          "kz_uid": "<row:16>",
+          "kz_created_at": "<time>",
+          "kz_updated_at": "<time>",
+          "kz_created_user_uid": "GOLD-TEST-USER-0001",
+          "code": "S1",
+          "name": "Uno",
+          "price": "100"
+        },
+        {
+          "kz_id": "<uid>",
+          "kz_uid": "<row:17>",
+          "kz_created_at": "<time>",
+          "kz_updated_at": "<time>",
+          "kz_created_user_uid": "GOLD-TEST-USER-0001",
+          "code": "S2",
+          "name": "Two",
+          "price": "200"
+        },
+        {
+          "kz_id": "<uid>",
+          "kz_uid": "<row:18>",
+          "kz_created_at": "<time>",
+          "kz_updated_at": "<time>",
+          "kz_created_user_uid": "GOLD-TEST-USER-0001",
+          "code": "S3",
+          "name": "Three",
+          "price": "300"
+        },
+        {
+          "kz_id": "<uid>",
+          "kz_uid": "<row:19>",
+          "kz_created_at": "<time>",
+          "kz_updated_at": "<time>",
+          "kz_created_user_uid": "GOLD-TEST-USER-0001",
+          "code": "S6",
+          "name": "Six",
+          "price": null
+        }
+      ],
+      "replace (not_replaceable)": {
+        "status": "failed",
+        "error": {
+          "reason": "not_replaceable",
+          "message": "columns differ: code text, name text, price bigint"
+        },
+        "table_uid": null,
+        "row_count": null
+      }
+    }
+  },
+  "06b duplicate keys in the current table": {
+    "replace (one of the duplicates is treated as removed)": {
+      "status": "succeeded",
+      "table_uid": "<table:6>",
+      "row_count": 2,
+      "sync": {
+        "if_exists": "replace",
+        "method": "versions",
+        "inserted": 0,
+        "updated": 1,
+        "unchanged": 1,
+        "deleted": 1,
+        "duplicates": 1
+      },
+      "live_uid": "<table:7>"
+    },
+    "append (duplicates are kept)": {
+      "status": "succeeded",
+      "table_uid": "<table:6>",
+      "row_count": 2,
+      "sync": {
+        "if_exists": "append",
+        "method": "versions",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 2,
+        "deleted": 0,
+        "duplicates": 1
+      },
+      "live_uid": "<table:7>"
+    },
+    "_live": [
+      {
+        "kz_id": "<uid>",
+        "kz_uid": "<row:20>",
+        "kz_created_at": "<time>",
+        "kz_updated_at": "<time>",
+        "kz_created_user_uid": "GOLD-TEST-USER-0001",
+        "code": "D1",
+        "name": "One"
+      },
+      {
+        "kz_id": "<uid>",
+        "kz_uid": "<row:21>",
+        "kz_created_at": "<time>",
+        "kz_updated_at": "<time>",
+        "kz_created_user_uid": null,
+        "code": "D1",
+        "name": "Dup"
+      },
+      {
+        "kz_id": "<uid>",
+        "kz_uid": "<row:22>",
+        "kz_created_at": "<time>",
+        "kz_updated_at": "<time>",
+        "kz_created_user_uid": "GOLD-TEST-USER-0001",
+        "code": "D2",
+        "name": "Two"
+      }
+    ]
+  },
+  "06c re-importing an exported file (kz_uid)": {
+    "validation: no key needed if columns has kz_uid": {
+      "ok": true,
+      "target": {
+        "schema": "golden_s",
+        "create_schema": false,
+        "table": "t",
+        "if_exists": "replace"
+      },
+      "key_columns": null
+    },
+    "validation: a key is needed if columns has no kz_uid (excluded)": {
+      "ok": false,
+      "issues": [
+        {
+          "path": [
+            "key_columns"
+          ],
+          "code": "custom",
+          "reason": "key_required",
+          "message": "a re-import into an append table needs key columns"
+        }
+      ]
+    },
+    "plain: new table": {
+      "status": "succeeded",
+      "table_uid": "<table:8>",
+      "row_count": 2
+    },
+    "plain: columns (kz_id and kz_created_at are not imported)": "kz_uid,code,name,lon,lat,geom",
+    "plain: rows (kz_uid comes from the file)": [
+      {
+        "kz_uid": "GOLD-EXPT-ROWS-000A",
+        "code": "A",
+        "name": "Alpha",
+        "lon": "139",
+        "lat": "35",
+        "has_geom": true
+      },
+      {
+        "kz_uid": "GOLD-EXPT-ROWS-000B",
+        "code": "B",
+        "name": "Bravo",
+        "lon": "140",
+        "lat": "36",
+        "has_geom": true
+      }
+    ],
+    "plain: append (upsert: B changed, C added)": {
+      "status": "succeeded",
+      "table_uid": "<table:8>",
+      "row_count": 3,
+      "sync": {
+        "if_exists": "append",
+        "method": "upsert",
+        "inserted": 1,
+        "updated": 1,
+        "unchanged": 1,
+        "deleted": null
+      }
+    },
+    "plain: rows after the append": [
+      {
+        "kz_uid": "GOLD-EXPT-ROWS-000A",
+        "code": "A",
+        "name": "Alpha",
+        "lon": "139",
+        "lat": "35",
+        "has_geom": true
+      },
+      {
+        "kz_uid": "GOLD-EXPT-ROWS-000B",
+        "code": "B",
+        "name": "Bravo!",
+        "lon": "141",
+        "lat": "36",
+        "has_geom": true
+      },
+      {
+        "kz_uid": "GOLD-EXPT-ROWS-000C",
+        "code": "C",
+        "name": "Charlie",
+        "lon": "142",
+        "lat": "37",
+        "has_geom": true
+      }
+    ],
+    "plain: the same file again (all identical)": {
+      "status": "succeeded",
+      "table_uid": "<table:8>",
+      "row_count": 3,
+      "sync": {
+        "if_exists": "append",
+        "method": "upsert",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 3,
+        "deleted": null
+      }
+    },
+    "plain: malformed or empty kz_uid": {
+      "status": "failed",
+      "error": {
+        "reason": "invalid_key",
+        "message": "2 rows have an empty or malformed kz_uid"
+      },
+      "table_uid": null,
+      "row_count": null
+    },
+    "plain: kz_uid duplicated in the file": {
+      "status": "failed",
+      "error": {
+        "reason": "invalid_key",
+        "message": "duplicate kz_uid: GOLD-EXPT-ROWS-000A"
+      },
+      "table_uid": null,
+      "row_count": null
+    },
+    "plain: append of a file without kz_uid (insert)": {
+      "status": "succeeded",
+      "table_uid": "<table:8>",
+      "row_count": 1,
+      "sync": {
+        "if_exists": "append",
+        "method": "insert",
+        "inserted": 1,
+        "updated": null,
+        "deleted": null,
+        "unchanged": null
+      }
+    },
+    "plain: append with a Plan that excludes kz_uid (insert)": {
+      "status": "succeeded",
+      "table_uid": "<table:8>",
+      "row_count": 3,
+      "sync": {
+        "if_exists": "append",
+        "method": "insert",
+        "inserted": 3,
+        "updated": null,
+        "deleted": null,
+        "unchanged": null
+      }
+    },
+    "plain: rows after the append with kz_uid excluded": [
+      {
+        "kz_uid": "GOLD-EXPT-ROWS-000A",
+        "code": "A",
+        "name": "Alpha",
+        "lon": "139",
+        "lat": "35",
+        "has_geom": true
+      },
+      {
+        "kz_uid": "<generated>",
+        "code": "A",
+        "name": "Alpha",
+        "lon": "139",
+        "lat": "35",
+        "has_geom": true
+      },
+      {
+        "kz_uid": "GOLD-EXPT-ROWS-000B",
+        "code": "B",
+        "name": "Bravo!",
+        "lon": "141",
+        "lat": "36",
+        "has_geom": true
+      },
+      {
+        "kz_uid": "<generated>",
+        "code": "B",
+        "name": "Bravo!",
+        "lon": "141",
+        "lat": "36",
+        "has_geom": true
+      },
+      {
+        "kz_uid": "GOLD-EXPT-ROWS-000C",
+        "code": "C",
+        "name": "Charlie",
+        "lon": "142",
+        "lat": "37",
+        "has_geom": true
+      },
+      {
+        "kz_uid": "<generated>",
+        "code": "C",
+        "name": "Charlie",
+        "lon": "142",
+        "lat": "37",
+        "has_geom": true
+      },
+      {
+        "kz_uid": "<generated>",
+        "code": "N",
+        "name": "November",
+        "lon": "144",
+        "lat": "39",
+        "has_geom": true
+      }
+    ],
+    "plain: replace (written in place)": {
+      "status": "succeeded",
+      "table_uid": "<table:8>",
+      "row_count": 2,
+      "sync": {
+        "if_exists": "replace",
+        "method": "upsert",
+        "inserted": 1,
+        "updated": 1,
+        "unchanged": 0,
+        "deleted": 6
+      }
+    },
+    "plain: rows after the replace": [
+      {
+        "kz_uid": "GOLD-EXPT-ROWS-000A",
+        "code": "A",
+        "name": "Alpha3",
+        "lon": "139",
+        "lat": "35",
+        "has_geom": true
+      },
+      {
+        "kz_uid": "GOLD-EXPT-ROWS-000D",
+        "code": "D",
+        "name": "Delta",
+        "lon": "143",
+        "lat": "38",
+        "has_geom": true
+      }
+    ],
+    "append: new table": {
+      "status": "succeeded",
+      "table_uid": "<table:9>",
+      "row_count": 2,
+      "live_uid": "<table:10>"
+    },
+    "append: replace (no key; B changed, C added)": {
+      "status": "succeeded",
+      "table_uid": "<table:9>",
+      "row_count": 3,
+      "sync": {
+        "if_exists": "replace",
+        "method": "versions",
+        "inserted": 1,
+        "updated": 1,
+        "unchanged": 1,
+        "deleted": 0,
+        "duplicates": 0
+      },
+      "live_uid": "<table:10>"
+    },
+    "append: _live": [
+      {
+        "kz_uid": "GOLD-EXPT-ROWS-000A",
+        "code": "A",
+        "name": "Alpha",
+        "has_geom": true
+      },
+      {
+        "kz_uid": "GOLD-EXPT-ROWS-000B",
+        "code": "B",
+        "name": "Bravo!",
+        "has_geom": true
+      },
+      {
+        "kz_uid": "GOLD-EXPT-ROWS-000C",
+        "code": "C",
+        "name": "Charlie",
+        "has_geom": true
+      }
+    ],
+    "append: replace (A changed, D added, B and C removed)": {
+      "status": "succeeded",
+      "table_uid": "<table:9>",
+      "row_count": 2,
+      "sync": {
+        "if_exists": "replace",
+        "method": "versions",
+        "inserted": 1,
+        "updated": 1,
+        "unchanged": 0,
+        "deleted": 2,
+        "duplicates": 0
+      },
+      "live_uid": "<table:10>"
+    },
+    "append: _live (2nd run)": [
+      {
+        "kz_uid": "GOLD-EXPT-ROWS-000A",
+        "code": "A",
+        "name": "Alpha3",
+        "has_geom": true
+      },
+      {
+        "kz_uid": "GOLD-EXPT-ROWS-000D",
+        "code": "D",
+        "name": "Delta",
+        "has_geom": true
+      }
+    ],
+    "append: append (removed B and C come back with the same kz_uid)": {
+      "status": "succeeded",
+      "table_uid": "<table:9>",
+      "row_count": 3,
+      "sync": {
+        "if_exists": "append",
+        "method": "versions",
+        "inserted": 2,
+        "updated": 1,
+        "unchanged": 0,
+        "deleted": 0,
+        "duplicates": 0
+      },
+      "live_uid": "<table:10>"
+    },
+    "append: _live (3rd run)": [
+      {
+        "kz_uid": "GOLD-EXPT-ROWS-000A",
+        "code": "A",
+        "name": "Alpha",
+        "has_geom": true
+      },
+      {
+        "kz_uid": "GOLD-EXPT-ROWS-000B",
+        "code": "B",
+        "name": "Bravo!",
+        "has_geom": true
+      },
+      {
+        "kz_uid": "GOLD-EXPT-ROWS-000C",
+        "code": "C",
+        "name": "Charlie",
+        "has_geom": true
+      },
+      {
+        "kz_uid": "GOLD-EXPT-ROWS-000D",
+        "code": "D",
+        "name": "Delta",
+        "has_geom": true
+      }
+    ],
+    "append: base versions (kz_id from the file is not used)": [
+      {
+        "kz_uid": "GOLD-EXPT-ROWS-000A",
+        "versions": 3,
+        "deleted": 0,
+        "ids_from_file": 0
+      },
+      {
+        "kz_uid": "GOLD-EXPT-ROWS-000B",
+        "versions": 4,
+        "deleted": 1,
+        "ids_from_file": 0
+      },
+      {
+        "kz_uid": "GOLD-EXPT-ROWS-000C",
+        "versions": 3,
+        "deleted": 1,
+        "ids_from_file": 0
+      },
+      {
+        "kz_uid": "GOLD-EXPT-ROWS-000D",
+        "versions": 1,
+        "deleted": 0,
+        "ids_from_file": 0
+      }
+    ],
+    "append: file with neither kz_uid nor key": {
+      "status": "failed",
+      "error": {
+        "reason": "invalid_key",
+        "message": "key columns are required (the source has no kz_uid column)"
+      },
+      "table_uid": null,
+      "row_count": null
+    }
+  },
+  "06d files with added or missing columns when re-importing kz_uid": {
+    "plain: append of a file with fewer columns in a different order": {
+      "status": "succeeded",
+      "table_uid": "<table:8>",
+      "row_count": 2,
+      "sync": {
+        "if_exists": "append",
+        "method": "upsert",
+        "inserted": 1,
+        "updated": 1,
+        "unchanged": 0,
+        "deleted": null
+      }
+    },
+    "plain: rows after the append (A's name is kept, E's name is NULL)": [
+      {
+        "kz_uid": "GOLD-EXPT-ROWS-000A",
+        "code": "A2",
+        "name": "Alpha3",
+        "lon": "139",
+        "lat": "35",
+        "has_geom": true
+      },
+      {
+        "kz_uid": "GOLD-EXPT-ROWS-000D",
+        "code": "D",
+        "name": "Delta",
+        "lon": "143",
+        "lat": "38",
+        "has_geom": true
+      },
+      {
+        "kz_uid": "GOLD-EXPT-ROWS-000E",
+        "code": "E",
+        "name": null,
+        "lon": "145",
+        "lat": "40",
+        "has_geom": true
+      }
+    ],
+    "plain: file with a column the table lacks (not_replaceable)": {
+      "status": "failed",
+      "error": {
+        "reason": "not_replaceable",
+        "message": "columns not in the table: memo (the table has: code text, name text, lon bigint, lat bigint, geom geometry(Point,4326))"
+      },
+      "table_uid": null,
+      "row_count": null
+    },
+    "plain: exclude that column from the imported columns": {
+      "status": "succeeded",
+      "table_uid": "<table:8>",
+      "row_count": 1,
+      "sync": {
+        "if_exists": "append",
+        "method": "upsert",
+        "inserted": 0,
+        "updated": 1,
+        "unchanged": 0,
+        "deleted": null
+      }
+    },
+    "plain: replace with a file with fewer columns (written in place; D is removed)": {
+      "status": "succeeded",
+      "table_uid": "<table:8>",
+      "row_count": 2,
+      "sync": {
+        "if_exists": "replace",
+        "method": "upsert",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 2,
+        "deleted": 1
+      }
+    },
+    "plain: rows after the replace": [
+      {
+        "kz_uid": "GOLD-EXPT-ROWS-000A",
+        "code": "A2",
+        "name": "Alpha4",
+        "lon": "139",
+        "lat": "35",
+        "has_geom": true
+      },
+      {
+        "kz_uid": "GOLD-EXPT-ROWS-000E",
+        "code": "E",
+        "name": null,
+        "lon": "145",
+        "lat": "40",
+        "has_geom": true
+      }
+    ],
+    "plain: the table is not recreated by the replace (same oid)": true,
+    "plain: NOT NULL column missing and there are new rows": {
+      "status": "failed",
+      "reason": "invalid_value"
+    },
+    "plain: rows after the failure (unchanged)": [
+      {
+        "kz_uid": "GOLD-EXPT-ROWS-000A",
+        "code": "A2",
+        "name": "Alpha4",
+        "lon": "139",
+        "lat": "35",
+        "has_geom": true
+      },
+      {
+        "kz_uid": "GOLD-EXPT-ROWS-000E",
+        "code": "E",
+        "name": "x",
+        "lon": "145",
+        "lat": "40",
+        "has_geom": true
+      }
+    ],
+    "plain: without the NOT NULL column, existing rows can still be written": {
+      "status": "succeeded",
+      "table_uid": "<table:8>",
+      "row_count": 1,
+      "sync": {
+        "if_exists": "append",
+        "method": "upsert",
+        "inserted": 0,
+        "updated": 1,
+        "unchanged": 0,
+        "deleted": null
+      }
+    },
+    "append: replace with a file with fewer columns": {
+      "status": "succeeded",
+      "table_uid": "<table:9>",
+      "row_count": 3,
+      "sync": {
+        "if_exists": "replace",
+        "method": "versions",
+        "inserted": 1,
+        "updated": 1,
+        "unchanged": 1,
+        "deleted": 2,
+        "duplicates": 0
+      },
+      "live_uid": "<table:10>"
+    },
+    "append: _live (A's name from the previous version, G's name is NULL)": [
+      {
+        "kz_uid": "GOLD-EXPT-ROWS-000A",
+        "code": "A9",
+        "name": "Alpha",
+        "has_geom": true
+      },
+      {
+        "kz_uid": "GOLD-EXPT-ROWS-000B",
+        "code": "B",
+        "name": "Bravo!",
+        "has_geom": true
+      },
+      {
+        "kz_uid": "GOLD-EXPT-ROWS-000G",
+        "code": "G",
+        "name": null,
+        "has_geom": true
+      }
+    ],
+    "append: deletion version (name is copied)": [
+      {
+        "kz_uid": "GOLD-EXPT-ROWS-000B",
+        "code": "B",
+        "name": "Bravo!"
+      },
+      {
+        "kz_uid": "GOLD-EXPT-ROWS-000C",
+        "code": "C",
+        "name": "Charlie"
+      },
+      {
+        "kz_uid": "GOLD-EXPT-ROWS-000D",
+        "code": "D",
+        "name": "Delta"
+      }
+    ],
+    "append: removed C comes back with a file without name": {
+      "status": "succeeded",
+      "table_uid": "<table:9>",
+      "row_count": 1,
+      "sync": {
+        "if_exists": "append",
+        "method": "versions",
+        "inserted": 1,
+        "updated": 0,
+        "unchanged": 0,
+        "deleted": 0,
+        "duplicates": 0
+      },
+      "live_uid": "<table:10>"
+    },
+    "append: _live (the returned C's name is from the deletion version)": [
+      {
+        "kz_uid": "GOLD-EXPT-ROWS-000A",
+        "code": "A9",
+        "name": "Alpha",
+        "has_geom": true
+      },
+      {
+        "kz_uid": "GOLD-EXPT-ROWS-000B",
+        "code": "B",
+        "name": "Bravo!",
+        "has_geom": true
+      },
+      {
+        "kz_uid": "GOLD-EXPT-ROWS-000C",
+        "code": "C",
+        "name": "Charlie",
+        "has_geom": true
+      },
+      {
+        "kz_uid": "GOLD-EXPT-ROWS-000G",
+        "code": "G",
+        "name": null,
+        "has_geom": true
+      }
+    ],
+    "append: file with a column the table lacks (not_replaceable)": {
+      "status": "failed",
+      "error": {
+        "reason": "not_replaceable",
+        "message": "columns not in the table: memo (the table has: code text, name text, lon bigint, lat bigint, geom geometry(Point,4326))"
+      },
+      "table_uid": null,
+      "row_count": null
+    }
+  },
+  "06e fitting the table's columns to the file (fit_columns)": {
+    "validation: cannot be used for a new table (if_exists: error)": {
+      "ok": false,
+      "issues": [
+        {
+          "path": [
+            "target",
+            "fit_columns"
+          ],
+          "code": "custom",
+          "reason": "not_applicable",
+          "message": "fitting columns to the file is only for a re-import into a plain table"
+        }
+      ]
+    },
+    "validation: cannot be used for a table that keeps history": {
+      "ok": false,
+      "issues": [
+        {
+          "path": [
+            "target",
+            "fit_columns"
+          ],
+          "code": "custom",
+          "reason": "not_applicable",
+          "message": "fitting columns to the file is only for a re-import into a plain table"
+        }
+      ]
+    },
+    "append: add a column the table lacks": {
+      "status": "succeeded",
+      "table_uid": "<table:8>",
+      "row_count": 1,
+      "sync": {
+        "if_exists": "append",
+        "method": "upsert",
+        "inserted": 0,
+        "updated": 1,
+        "unchanged": 0,
+        "deleted": null,
+        "added_columns": [
+          "memo"
+        ]
+      }
+    },
+    "columns after the append": "kz_uid character(19), code text, name text, lon bigint, lat bigint, geom geometry(Point,4326), memo text",
+    "rows after the append": [
+      {
+        "kz_uid": "GOLD-EXPT-ROWS-000A",
+        "code": "A2",
+        "name": "Alpha4",
+        "memo": "x"
+      },
+      {
+        "kz_uid": "GOLD-EXPT-ROWS-000E",
+        "code": "E",
+        "name": "x",
+        "memo": null
+      }
+    ],
+    "append does not recreate the table (same oid)": true,
+    "replace: recreate in the file's shape (swap)": {
+      "status": "succeeded",
+      "table_uid": "<table:8>",
+      "row_count": 2,
+      "sync": {
+        "if_exists": "replace",
+        "method": "swap",
+        "inserted": 2,
+        "updated": null,
+        "deleted": 2,
+        "unchanged": null
+      }
+    },
+    "columns after the replace": "kz_uid character(19), code text, lon bigint, lat bigint, note text, geom geometry(Point,4326)",
+    "rows after the replace": [
+      {
+        "kz_uid": "GOLD-EXPT-ROWS-000A",
+        "code": "A5",
+        "note": "n1",
+        "has_geom": true
+      },
+      {
+        "kz_uid": "GOLD-EXPT-ROWS-000H",
+        "code": "H",
+        "note": "n2",
+        "has_geom": true
+      }
+    ],
+    "replace recreates the table (same oid)": false,
+    "append without kz_uid: no fit_columns (not_replaceable)": {
+      "status": "failed",
+      "error": {
+        "reason": "not_replaceable",
+        "message": "columns not in the table: extra (the table has: code text, lon bigint, lat bigint, note text, geom geometry(Point,4326))"
+      },
+      "table_uid": null,
+      "row_count": null
+    },
+    "append without kz_uid: add a column the table lacks (insert)": {
+      "status": "succeeded",
+      "table_uid": "<table:8>",
+      "row_count": 1,
+      "sync": {
+        "if_exists": "append",
+        "method": "insert",
+        "inserted": 1,
+        "updated": null,
+        "deleted": null,
+        "unchanged": null,
+        "added_columns": [
+          "extra"
+        ]
+      }
+    },
+    "columns after the append without kz_uid": "kz_uid character(19), code text, lon bigint, lat bigint, note text, geom geometry(Point,4326), extra text",
+    "rows after the append without kz_uid": [
+      {
+        "code": "A5",
+        "note": "n1",
+        "extra": null,
+        "uid_from_file": true
+      },
+      {
+        "code": "H",
+        "note": "n2",
+        "extra": null,
+        "uid_from_file": true
+      },
+      {
+        "code": "I",
+        "note": null,
+        "extra": "e1",
+        "uid_from_file": false
+      }
+    ]
+  },
+  "07 direct edit of an append table's _live": {
+    "append_edit": {
+      "base_uid": "<table:2>",
+      "insert": true,
+      "columns": [
+        {
+          "name": "kz_id",
+          "insert": true
+        },
+        {
+          "name": "kz_uid",
+          "insert": true
+        },
+        {
+          "name": "kz_created_at",
+          "insert": true
+        },
+        {
+          "name": "kz_deleted_at",
+          "insert": true
+        },
+        {
+          "name": "kz_created_user_uid",
+          "insert": true
+        },
+        {
+          "name": "code",
+          "insert": true
+        },
+        {
+          "name": "name",
+          "insert": true
+        },
+        {
+          "name": "price",
+          "insert": true
+        }
+      ]
+    },
+    "key": {
+      "key_kind": "primary",
+      "key": 1
+    },
+    "save": {
+      "status": 200,
+      "inserted": 1,
+      "updated": 1,
+      "deleted": 1,
+      "inserted_keys": 1
+    },
+    "_live (refreshed)": [
+      {
+        "kz_id": "<uid>",
+        "kz_uid": "<row:11>",
+        "kz_created_at": "<time>",
+        "kz_updated_at": "<time>",
+        "kz_created_user_uid": "GOLD-TEST-USER-0001",
+        "code": "S1",
+        "name": "One!",
+        "price": "101"
+      },
+      {
+        "kz_id": "<uid>",
+        "kz_uid": "<row:12>",
+        "kz_created_at": "<time>",
+        "kz_updated_at": "<time>",
+        "kz_created_user_uid": "GOLD-TEST-USER-0001",
+        "code": "S2",
+        "name": "Two!",
+        "price": "250"
+      },
+      {
+        "kz_id": "<uid>",
+        "kz_uid": "<row:14>",
+        "kz_created_at": "<time>",
+        "kz_updated_at": "<time>",
+        "kz_created_user_uid": "GOLD-TEST-USER-0001",
+        "code": "S5",
+        "name": "Five",
+        "price": "500"
+      },
+      {
+        "kz_id": "<uid>",
+        "kz_uid": "<row:23>",
+        "kz_created_at": "<time>",
+        "kz_updated_at": "<time>",
+        "kz_created_user_uid": "GOLD-TEST-USER-0001",
+        "code": "S9",
+        "name": "Nine",
+        "price": "900"
+      }
+    ],
+    "number of base versions": 11,
+    "an update with a stale value conflicts": {
+      "status": 409,
+      "reason": "conflict",
+      "conflicts": [
+        {
+          "op": "update",
+          "current": "<row>"
+        }
+      ]
+    },
+    "kz_ columns cannot be written": {
+      "status": 400,
+      "reason": "not_editable_column"
+    },
+    "a plain MVIEW cannot be written": {
+      "append_edit": null,
+      "save": {
+        "status": 400,
+        "reason": "not_writable"
+      }
+    }
+  },
+  "08r run ledger": {
+    "how a run's status is decided (ScheduleRunStatusOf)": {
+      "only successes": "succeeded",
+      "one failure": "failed",
+      "all canceled": "canceled",
+      "success and canceled": "succeeded",
+      "no imports": "succeeded"
+    },
+    "a canceled run is not finished -> next run": {
+      "started": "started",
+      "previous": {
+        "status": "canceled",
+        "finished": true
+      },
+      "failures": {
+        "before": 0,
+        "after": 0
+      },
+      "sent": 0
+    },
+    "a run with an import in progress": {
+      "finish": null,
+      "run_schedule": "running"
+    },
+    "finishing the same run concurrently": {
+      "finished": [
+        "failed",
+        null
+      ],
+      "versions": 2,
+      "settle_after": []
+    },
+    "cleanup finishes it (two failures in a row stop the schedule)": {
+      "settled": [
+        "<run:6>"
+      ],
+      "run": {
+        "status": "failed",
+        "finished": true
+      },
+      "failures": 2,
+      "disabled_reason": "failures"
+    },
+    "notification (one per run)": [
+      {
+        "channel": "email",
+        "from": "kazamap <noreply@example.jp>",
+        "to": [
+          "admin@example.jp",
+          "writer@example.jp"
+        ],
+        "subject": "[kazamap] Scheduled import failed: golden_s.cities",
+        "text": "Table: golden_s.cities\nSource: URL (<base>)\nReason: fetch_failed\nConsecutive failures: 2 (stops at 2)\nImport: <uid>"
+      },
+      {
+        "channel": "slack",
+        "authorization": null,
+        "body": {
+          "text": "*Scheduled import failed: golden_s.cities*\nTable: golden_s.cities\nSource: URL (<base>)\nReason: fetch_failed\nConsecutive failures: 2 (stops at 2)\nImport: <uid>"
+        }
+      },
+      {
+        "channel": "slack_bot",
+        "authorization": "<set>",
+        "body": {
+          "channel": "C0GOLDEN",
+          "text": "*Scheduled import failed: golden_s.cities*\nTable: golden_s.cities\nSource: URL (<base>)\nReason: fetch_failed\nConsecutive failures: 2 (stops at 2)\nImport: <uid>"
+        }
+      },
+      {
+        "channel": "json",
+        "authorization": "<set>",
+        "body": {
+          "event": "import_schedule_failed",
+          "title": "Scheduled import failed: golden_s.cities",
+          "text": "Table: golden_s.cities\nSource: URL (<base>)\nReason: fetch_failed\nConsecutive failures: 2 (stops at 2)\nImport: <uid>",
+          "data": {
+            "schedule_uid": "<uid>",
+            "run_id": "<uid>",
+            "import_id": "<uid>",
+            "table": "golden_s.cities",
+            "source": "URL (<base>)",
+            "status": "failed",
+            "error": "fetch_failed"
+          }
+        }
+      },
+      {
+        "channel": "email",
+        "from": "kazamap <noreply@example.jp>",
+        "to": [
+          "admin@example.jp",
+          "writer@example.jp"
+        ],
+        "subject": "[kazamap] Scheduled import stopped: golden_s.cities",
+        "text": "Table: golden_s.cities\nSource: URL (<base>)\nStopped after 2 consecutive failures. Fix the problem and resume it from the screen.\nLast reason: fetch_failed"
+      },
+      {
+        "channel": "slack",
+        "authorization": null,
+        "body": {
+          "text": "*Scheduled import stopped: golden_s.cities*\nTable: golden_s.cities\nSource: URL (<base>)\nStopped after 2 consecutive failures. Fix the problem and resume it from the screen.\nLast reason: fetch_failed"
+        }
+      },
+      {
+        "channel": "slack_bot",
+        "authorization": "<set>",
+        "body": {
+          "channel": "C0GOLDEN",
+          "text": "*Scheduled import stopped: golden_s.cities*\nTable: golden_s.cities\nSource: URL (<base>)\nStopped after 2 consecutive failures. Fix the problem and resume it from the screen.\nLast reason: fetch_failed"
+        }
+      },
+      {
+        "channel": "json",
+        "authorization": "<set>",
+        "body": {
+          "event": "import_schedule_disabled",
+          "title": "Scheduled import stopped: golden_s.cities",
+          "text": "Table: golden_s.cities\nSource: URL (<base>)\nStopped after 2 consecutive failures. Fix the problem and resume it from the screen.\nLast reason: fetch_failed",
+          "data": {
+            "schedule_uid": "<uid>",
+            "run_id": "<uid>",
+            "import_id": "<uid>",
+            "table": "golden_s.cities",
+            "source": "URL (<base>)",
+            "status": "failed",
+            "error": "fetch_failed"
+          }
+        }
+      }
+    ],
+    "the end of a run does not read _live": {
+      "wait": {
+        "relation": "advisory",
+        "mode": "ExclusiveLock"
+      },
+      "status": "succeeded"
+    },
+    "queueing the next run reads the last run from the base table": {
+      "wait": {
+        "relation": "import_schedule_runs",
+        "mode": "AccessShareLock"
+      },
+      "started": "started"
+    }
+  },
+  "08 schedules": {
+    "registration": {
+      "status": 201,
+      "schedule": {
+        "uid": "<schedule:1>",
+        "scenario": {
+          "uid": "<scenario:1>"
+        },
+        "scenario_title": "scheduled run of cities",
+        "source": {
+          "type": "url",
+          "url": "<base>/city.csv",
+          "service": "file"
+        },
+        "target": {
+          "schema": "golden_s",
+          "create_schema": false,
+          "table": "cities",
+          "if_exists": "replace"
+        },
+        "targets": null,
+        "target_tables": [
+          "cities"
+        ],
+        "pattern": "0 3 * * *",
+        "timezone": "Asia/Tokyo",
+        "enabled": true,
+        "disabled_reason": null,
+        "target_schema": "golden_s",
+        "target_table": "cities",
+        "source_name": "<base>/city.csv",
+        "table_uid": null,
+        "created_user_uid": "GOLD-TEST-USER-0001",
+        "next_run_at": "<time>",
+        "last_run": null,
+        "consecutive_failures": 0
+      }
+    },
+    "BullMQ job scheduler": [
+      {
+        "schedule": "<schedule:1>",
+        "next": true
+      }
+    ],
+    "not visible to other users": {
+      "status": 404
+    },
+    "visible to admin": true,
+    "list (own)": 1,
+    "list (another user)": 0,
+    "list (admin sees all)": 1,
+    "list (admin, ?mine=1)": 0,
+    "list (own, ?mine=1)": 1,
+    "an unparsable cron is rejected": {
+      "status": 400,
+      "reason": "invalid_schedule",
+      "message": "Constraint error, got value 13 expected range 1-12"
+    },
+    "1st run (run now)": {
+      "status": "succeeded",
+      "error": null,
+      "schedule_uid": "<schedule:1>",
+      "sync": null,
+      "run": "<run:1>",
+      "same_run": true
+    },
+    "2nd run (fails)": {
+      "status": "failed",
+      "error": "fetch_failed",
+      "schedule_uid": "<schedule:1>",
+      "sync": null,
+      "run": "<run:2>",
+      "same_run": true
+    },
+    "notification (failed)": [
+      {
+        "channel": "email",
+        "from": "kazamap <noreply@example.jp>",
+        "to": [
+          "admin@example.jp",
+          "writer@example.jp"
+        ],
+        "subject": "[kazamap] Scheduled import failed: golden_s.cities",
+        "text": "Table: golden_s.cities\nSource: URL (<base>)\nReason: fetch_failed: HTTP 500 <base>\nConsecutive failures: 1 (stops at 2)\nImport: <uid>"
+      },
+      {
+        "channel": "slack",
+        "authorization": null,
+        "body": {
+          "text": "*Scheduled import failed: golden_s.cities*\nTable: golden_s.cities\nSource: URL (<base>)\nReason: fetch_failed: HTTP 500 <base>\nConsecutive failures: 1 (stops at 2)\nImport: <uid>"
+        }
+      },
+      {
+        "channel": "slack_bot",
+        "authorization": "<set>",
+        "body": {
+          "channel": "C0GOLDEN",
+          "text": "*Scheduled import failed: golden_s.cities*\nTable: golden_s.cities\nSource: URL (<base>)\nReason: fetch_failed: HTTP 500 <base>\nConsecutive failures: 1 (stops at 2)\nImport: <uid>"
+        }
+      },
+      {
+        "channel": "json",
+        "authorization": "<set>",
+        "body": {
+          "event": "import_schedule_failed",
+          "title": "Scheduled import failed: golden_s.cities",
+          "text": "Table: golden_s.cities\nSource: URL (<base>)\nReason: fetch_failed: HTTP 500 <base>\nConsecutive failures: 1 (stops at 2)\nImport: <uid>",
+          "data": {
+            "schedule_uid": "<uid>",
+            "run_id": "<uid>",
+            "import_id": "<uid>",
+            "table": "golden_s.cities",
+            "source": "URL (<base>)",
+            "status": "failed",
+            "error": "fetch_failed"
+          }
+        }
+      }
+    ],
+    "3rd run (fails -> stops)": {
+      "status": "failed",
+      "error": "fetch_failed",
+      "schedule_uid": "<schedule:1>",
+      "sync": null,
+      "run": "<run:3>",
+      "same_run": true
+    },
+    "notification (failed, stopped)": [
+      {
+        "channel": "email",
+        "from": "kazamap <noreply@example.jp>",
+        "to": [
+          "admin@example.jp",
+          "writer@example.jp"
+        ],
+        "subject": "[kazamap] Scheduled import failed: golden_s.cities",
+        "text": "Table: golden_s.cities\nSource: URL (<base>)\nReason: fetch_failed: HTTP 500 <base>\nConsecutive failures: 2 (stops at 2)\nImport: <uid>"
+      },
+      {
+        "channel": "slack",
+        "authorization": null,
+        "body": {
+          "text": "*Scheduled import failed: golden_s.cities*\nTable: golden_s.cities\nSource: URL (<base>)\nReason: fetch_failed: HTTP 500 <base>\nConsecutive failures: 2 (stops at 2)\nImport: <uid>"
+        }
+      },
+      {
+        "channel": "slack_bot",
+        "authorization": "<set>",
+        "body": {
+          "channel": "C0GOLDEN",
+          "text": "*Scheduled import failed: golden_s.cities*\nTable: golden_s.cities\nSource: URL (<base>)\nReason: fetch_failed: HTTP 500 <base>\nConsecutive failures: 2 (stops at 2)\nImport: <uid>"
+        }
+      },
+      {
+        "channel": "json",
+        "authorization": "<set>",
+        "body": {
+          "event": "import_schedule_failed",
+          "title": "Scheduled import failed: golden_s.cities",
+          "text": "Table: golden_s.cities\nSource: URL (<base>)\nReason: fetch_failed: HTTP 500 <base>\nConsecutive failures: 2 (stops at 2)\nImport: <uid>",
+          "data": {
+            "schedule_uid": "<uid>",
+            "run_id": "<uid>",
+            "import_id": "<uid>",
+            "table": "golden_s.cities",
+            "source": "URL (<base>)",
+            "status": "failed",
+            "error": "fetch_failed"
+          }
+        }
+      },
+      {
+        "channel": "email",
+        "from": "kazamap <noreply@example.jp>",
+        "to": [
+          "admin@example.jp",
+          "writer@example.jp"
+        ],
+        "subject": "[kazamap] Scheduled import stopped: golden_s.cities",
+        "text": "Table: golden_s.cities\nSource: URL (<base>)\nStopped after 2 consecutive failures. Fix the problem and resume it from the screen.\nLast reason: fetch_failed: HTTP 500 <base>"
+      },
+      {
+        "channel": "slack",
+        "authorization": null,
+        "body": {
+          "text": "*Scheduled import stopped: golden_s.cities*\nTable: golden_s.cities\nSource: URL (<base>)\nStopped after 2 consecutive failures. Fix the problem and resume it from the screen.\nLast reason: fetch_failed: HTTP 500 <base>"
+        }
+      },
+      {
+        "channel": "slack_bot",
+        "authorization": "<set>",
+        "body": {
+          "channel": "C0GOLDEN",
+          "text": "*Scheduled import stopped: golden_s.cities*\nTable: golden_s.cities\nSource: URL (<base>)\nStopped after 2 consecutive failures. Fix the problem and resume it from the screen.\nLast reason: fetch_failed: HTTP 500 <base>"
+        }
+      },
+      {
+        "channel": "json",
+        "authorization": "<set>",
+        "body": {
+          "event": "import_schedule_disabled",
+          "title": "Scheduled import stopped: golden_s.cities",
+          "text": "Table: golden_s.cities\nSource: URL (<base>)\nStopped after 2 consecutive failures. Fix the problem and resume it from the screen.\nLast reason: fetch_failed: HTTP 500 <base>",
+          "data": {
+            "schedule_uid": "<uid>",
+            "run_id": "<uid>",
+            "import_id": "<uid>",
+            "table": "golden_s.cities",
+            "source": "URL (<base>)",
+            "status": "failed",
+            "error": "fetch_failed"
+          }
+        }
+      }
+    ],
+    "stopped schedule": {
+      "uid": "<schedule:1>",
+      "scenario": {
+        "uid": "<scenario:1>"
+      },
+      "scenario_title": "scheduled run of cities",
+      "source": {
+        "type": "url",
+        "url": "<base>/city.csv",
+        "service": "file"
+      },
+      "target": {
+        "schema": "golden_s",
+        "create_schema": false,
+        "table": "cities",
+        "if_exists": "replace"
+      },
+      "targets": null,
+      "target_tables": [
+        "cities"
+      ],
+      "pattern": "0 3 * * *",
+      "timezone": "Asia/Tokyo",
+      "enabled": false,
+      "disabled_reason": "failures",
+      "target_schema": "golden_s",
+      "target_table": "cities",
+      "source_name": "<base>/city.csv",
+      "table_uid": "<table:11>",
+      "created_user_uid": "GOLD-TEST-USER-0001",
+      "next_run_at": null,
+      "last_run": {
+        "run_id": "<run>",
+        "import_id": "<import>",
+        "status": "failed",
+        "error": {
+          "reason": "fetch_failed",
+          "message": "HTTP 500 <base>"
+        },
+        "stage": "importing",
+        "progress": null,
+        "imports": {
+          "total": 1,
+          "finished": 1,
+          "failed": 1
+        },
+        "started_at": true,
+        "finished_at": true
+      },
+      "consecutive_failures": 2
+    },
+    "removed from BullMQ": [],
+    "run now works even when stopped (still broken)": {
+      "status": "failed",
+      "error": "fetch_failed",
+      "schedule_uid": "<schedule:1>",
+      "sync": null,
+      "run": "<run:4>",
+      "same_run": true
+    },
+    "resume (the time is changed too)": {
+      "uid": "<schedule:1>",
+      "scenario": {
+        "uid": "<scenario:1>"
+      },
+      "scenario_title": "scheduled run of cities",
+      "source": {
+        "type": "url",
+        "url": "<base>/city.csv",
+        "service": "file"
+      },
+      "target": {
+        "schema": "golden_s",
+        "create_schema": false,
+        "table": "cities",
+        "if_exists": "replace"
+      },
+      "targets": null,
+      "target_tables": [
+        "cities"
+      ],
+      "pattern": "30 4 * * 1",
+      "timezone": "Asia/Tokyo",
+      "enabled": true,
+      "disabled_reason": null,
+      "target_schema": "golden_s",
+      "target_table": "cities",
+      "source_name": "<base>/city.csv",
+      "table_uid": "<table:11>",
+      "created_user_uid": "GOLD-TEST-USER-0001",
+      "next_run_at": "<time>",
+      "last_run": {
+        "run_id": "<run>",
+        "import_id": "<import>",
+        "status": "failed",
+        "error": {
+          "reason": "fetch_failed",
+          "message": "HTTP 500 <base>"
+        },
+        "stage": "importing",
+        "progress": null,
+        "imports": {
+          "total": 1,
+          "finished": 1,
+          "failed": 1
+        },
+        "started_at": true,
+        "finished_at": true
+      },
+      "consecutive_failures": 3
+    },
+    "back in BullMQ": [
+      {
+        "schedule": "<schedule:1>",
+        "next": true
+      }
+    ],
+    "4th run (succeeds)": {
+      "status": "succeeded",
+      "error": null,
+      "schedule_uid": "<schedule:1>",
+      "sync": {
+        "if_exists": "replace",
+        "method": "swap",
+        "inserted": 3,
+        "updated": null,
+        "deleted": 2,
+        "unchanged": null
+      },
+      "run": "<run:5>",
+      "same_run": true
+    },
+    "notification (recovered)": [
+      {
+        "channel": "email",
+        "from": "kazamap <noreply@example.jp>",
+        "to": [
+          "admin@example.jp",
+          "writer@example.jp"
+        ],
+        "subject": "[kazamap] Scheduled import recovered: golden_s.cities",
+        "text": "Table: golden_s.cities\nSource: URL (<base>)\nImport: <uid>"
+      },
+      {
+        "channel": "slack",
+        "authorization": null,
+        "body": {
+          "text": "*Scheduled import recovered: golden_s.cities*\nTable: golden_s.cities\nSource: URL (<base>)\nImport: <uid>"
+        }
+      },
+      {
+        "channel": "slack_bot",
+        "authorization": "<set>",
+        "body": {
+          "channel": "C0GOLDEN",
+          "text": "*Scheduled import recovered: golden_s.cities*\nTable: golden_s.cities\nSource: URL (<base>)\nImport: <uid>"
+        }
+      },
+      {
+        "channel": "json",
+        "authorization": "<set>",
+        "body": {
+          "event": "import_schedule_recovered",
+          "title": "Scheduled import recovered: golden_s.cities",
+          "text": "Table: golden_s.cities\nSource: URL (<base>)\nImport: <uid>",
+          "data": {
+            "schedule_uid": "<uid>",
+            "run_id": "<uid>",
+            "import_id": "<uid>",
+            "table": "golden_s.cities",
+            "source": "URL (<base>)",
+            "status": "succeeded",
+            "error": null
+          }
+        }
+      }
+    ],
+    "history (per schedule)": [
+      {
+        "status": "succeeded",
+        "error": null,
+        "schedule_uid": "<schedule:1>"
+      },
+      {
+        "status": "failed",
+        "error": "fetch_failed",
+        "schedule_uid": "<schedule:1>"
+      },
+      {
+        "status": "failed",
+        "error": "fetch_failed",
+        "schedule_uid": "<schedule:1>"
+      },
+      {
+        "status": "failed",
+        "error": "fetch_failed",
+        "schedule_uid": "<schedule:1>"
+      },
+      {
+        "status": "succeeded",
+        "error": null,
+        "schedule_uid": "<schedule:1>"
+      }
+    ],
+    "history (per table)": 5,
+    "schedules of the table": [
+      {
+        "uid": "<schedule:1>",
+        "scenario": {
+          "uid": "<scenario:1>"
+        },
+        "scenario_title": "scheduled run of cities",
+        "source": {
+          "type": "url",
+          "url": "<base>/city.csv",
+          "service": "file"
+        },
+        "target": {
+          "schema": "golden_s",
+          "create_schema": false,
+          "table": "cities",
+          "if_exists": "replace"
+        },
+        "targets": null,
+        "target_tables": [
+          "cities"
+        ],
+        "pattern": "30 4 * * 1",
+        "timezone": "Asia/Tokyo",
+        "enabled": true,
+        "disabled_reason": null,
+        "target_schema": "golden_s",
+        "target_table": "cities",
+        "source_name": "<base>/city.csv",
+        "table_uid": "<table:11>",
+        "created_user_uid": "GOLD-TEST-USER-0001",
+        "next_run_at": "<time>",
+        "last_run": {
+          "run_id": "<run>",
+          "import_id": "<import>",
+          "status": "succeeded",
+          "error": null,
+          "stage": "importing",
+          "progress": null,
+          "imports": {
+            "total": 1,
+            "finished": 1,
+            "failed": 0
+          },
+          "started_at": true,
+          "finished_at": true
+        },
+        "consecutive_failures": 0
+      }
+    ],
+    "run list": [
+      {
+        "run": "<run:5>",
+        "schedule": "<schedule:1>",
+        "manual": true,
+        "status": "succeeded",
+        "stage": "importing",
+        "error": null,
+        "started_at": true,
+        "finished_at": true,
+        "imports": [
+          {
+            "status": "succeeded",
+            "table": "golden_s.cities",
+            "table_uid": "<table:11>",
+            "error": null,
+            "row_count": 3
+          }
+        ]
+      },
+      {
+        "run": "<run:4>",
+        "schedule": "<schedule:1>",
+        "manual": true,
+        "status": "failed",
+        "stage": "importing",
+        "error": null,
+        "started_at": true,
+        "finished_at": true,
+        "imports": [
+          {
+            "status": "failed",
+            "table": "golden_s.cities",
+            "table_uid": null,
+            "error": "fetch_failed",
+            "row_count": null
+          }
+        ]
+      },
+      {
+        "run": "<run:3>",
+        "schedule": "<schedule:1>",
+        "manual": true,
+        "status": "failed",
+        "stage": "importing",
+        "error": null,
+        "started_at": true,
+        "finished_at": true,
+        "imports": [
+          {
+            "status": "failed",
+            "table": "golden_s.cities",
+            "table_uid": null,
+            "error": "fetch_failed",
+            "row_count": null
+          }
+        ]
+      },
+      {
+        "run": "<run:2>",
+        "schedule": "<schedule:1>",
+        "manual": true,
+        "status": "failed",
+        "stage": "importing",
+        "error": null,
+        "started_at": true,
+        "finished_at": true,
+        "imports": [
+          {
+            "status": "failed",
+            "table": "golden_s.cities",
+            "table_uid": null,
+            "error": "fetch_failed",
+            "row_count": null
+          }
+        ]
+      },
+      {
+        "run": "<run:1>",
+        "schedule": "<schedule:1>",
+        "manual": true,
+        "status": "succeeded",
+        "stage": "importing",
+        "error": null,
+        "started_at": true,
+        "finished_at": true,
+        "imports": [
+          {
+            "status": "succeeded",
+            "table": "golden_s.cities",
+            "table_uid": "<table:11>",
+            "error": null,
+            "row_count": 2
+          }
+        ]
+      }
+    ],
+    "one run (the first)": {
+      "run": "<run:1>",
+      "schedule": "<schedule:1>",
+      "manual": true,
+      "status": "succeeded",
+      "stage": "importing",
+      "error": null,
+      "started_at": true,
+      "finished_at": true,
+      "imports": [
+        {
+          "status": "succeeded",
+          "table": "golden_s.cities",
+          "table_uid": "<table:11>",
+          "error": null,
+          "row_count": 2
+        }
+      ]
+    },
+    "run list (?limit=2)": [
+      "<run:5>",
+      "<run:4>"
+    ],
+    "runs (not visible to another user)": {
+      "list": 404,
+      "one": 404
+    },
+    "runs (visible to admin)": {
+      "list": 5,
+      "one": 200
+    },
+    "runs (missing run, not a uid)": [
+      404,
+      404
+    ],
+    "sync job (twice in a row)": {
+      "first": true,
+      "second": "running"
+    },
+    "sync job (twice at the same time)": [
+      "running",
+      "started"
+    ],
+    "the registering user was removed": "owner_missing",
+    "stop reason": "owner_missing",
+    "the role can no longer use URL import": "owner_missing",
+    "stop reason (URL import)": "owner_missing",
+    "another user cannot delete": 404,
+    "deletion": 200,
+    "after the deletion": {
+      "get": {
+        "status": 404
+      },
+      "jobs": []
+    }
+  },
+  "08b scenario schedules": {
+    "registration (scenario name, source, target)": {
+      "status": 201,
+      "scenario": {
+        "uid": "<scenario:2>"
+      },
+      "scenario_title": "scheduled run of towns",
+      "source": {
+        "type": "url",
+        "url": "<base>/town.csv",
+        "service": "file"
+      },
+      "target": {
+        "schema": "golden_s",
+        "create_schema": false,
+        "table": "towns",
+        "if_exists": "replace"
+      },
+      "source_name": "<base>/town.csv"
+    },
+    "missing scenario": {
+      "status": 404,
+      "reason": "scenario_not_found",
+      "detail": [
+        {
+          "path": [
+            "scenario",
+            "uid"
+          ],
+          "code": "custom",
+          "reason": "scenario_not_found",
+          "message": "no such scenario"
+        }
+      ]
+    },
+    "scenario of a pack that is not installed": {
+      "status": 404,
+      "reason": "scenario_not_found",
+      "detail": [
+        {
+          "path": [
+            "scenario",
+            "id"
+          ],
+          "code": "custom",
+          "reason": "scenario_not_found",
+          "message": "no such scenario"
+        }
+      ]
+    },
+    "a user's scenario cannot be used for auto-fetch": {
+      "status": 400,
+      "reason": "invalid_plan",
+      "detail": [
+        {
+          "path": [
+            "source",
+            "type"
+          ],
+          "code": "custom",
+          "reason": "not_applicable",
+          "message": "a saved scenario is used with a URL"
+        }
+      ]
+    },
+    "1st run": {
+      "status": "succeeded",
+      "error": null
+    },
+    "columns": [
+      "kz_uid",
+      "code",
+      "name"
+    ],
+    "list before the overwrite (from admin: the owners' schedules show)": [
+      {
+        "owner_name": "writer",
+        "target_schema": "golden_s",
+        "target_table": "towns"
+      }
+    ],
+    "list before the overwrite (the editor's own schedules do not show)": [],
+    "list before the overwrite (403 for someone who cannot edit)": {
+      "status": 403,
+      "reason": "permission_denied"
+    },
+    "admin edits the scenario": 200,
+    "2nd run (with the edited scenario)": {
+      "status": "succeeded",
+      "error": null
+    },
+    "columns (after the edit)": [
+      "kz_uid",
+      "code",
+      "name",
+      "town_name"
+    ],
+    "admin changes it to a target the owner cannot write": {
+      "status": 403,
+      "reason": "forbidden_schema"
+    },
+    "admin stops it (the Plan is not looked at)": 200,
+    "admin resumes it": 200,
+    "number of schedules in the scenario list": [
+      1
+    ],
+    "delete the scenario": {
+      "status": 200,
+      "stopped_schedules": 1
+    },
+    "notification (the scenario was deleted)": [
+      {
+        "channel": "email",
+        "from": "kazamap <noreply@example.jp>",
+        "to": [
+          "admin@example.jp",
+          "writer@example.jp"
+        ],
+        "subject": "[kazamap] Scheduled import stopped: golden_s.towns",
+        "text": "Table: golden_s.towns\nSource: URL (<base>)\nStopped because the scenario \"scheduled run of towns\" it used was deleted. Create the schedule again, or choose another scenario through the API, to resume."
+      },
+      {
+        "channel": "slack",
+        "authorization": null,
+        "body": {
+          "text": "*Scheduled import stopped: golden_s.towns*\nTable: golden_s.towns\nSource: URL (<base>)\nStopped because the scenario \"scheduled run of towns\" it used was deleted. Create the schedule again, or choose another scenario through the API, to resume."
+        }
+      },
+      {
+        "channel": "slack_bot",
+        "authorization": "<set>",
+        "body": {
+          "channel": "C0GOLDEN",
+          "text": "*Scheduled import stopped: golden_s.towns*\nTable: golden_s.towns\nSource: URL (<base>)\nStopped because the scenario \"scheduled run of towns\" it used was deleted. Create the schedule again, or choose another scenario through the API, to resume."
+        }
+      },
+      {
+        "channel": "json",
+        "authorization": "<set>",
+        "body": {
+          "event": "import_schedule_disabled",
+          "title": "Scheduled import stopped: golden_s.towns",
+          "text": "Table: golden_s.towns\nSource: URL (<base>)\nStopped because the scenario \"scheduled run of towns\" it used was deleted. Create the schedule again, or choose another scenario through the API, to resume.",
+          "data": {
+            "schedule_uid": "<uid>",
+            "table": "golden_s.towns",
+            "source": "URL (<base>)",
+            "status": "disabled",
+            "error": "scenario_deleted"
+          }
+        }
+      }
+    ],
+    "stopped schedule": {
+      "enabled": false,
+      "disabled_reason": "scenario_deleted",
+      "scenario": {
+        "uid": "<scenario:2>"
+      },
+      "scenario_title": null,
+      "next_run_at": null
+    },
+    "removed from BullMQ": [],
+    "cannot resume with the same scenario": {
+      "status": 404,
+      "reason": "scenario_not_found",
+      "detail": [
+        {
+          "path": [
+            "scenario",
+            "uid"
+          ],
+          "code": "custom",
+          "reason": "scenario_not_found",
+          "message": "no such scenario"
+        }
+      ]
+    },
+    "cannot run now either": {
+      "status": 409,
+      "reason": "scenario_not_found",
+      "message": "scenario_not_found"
+    },
+    "resume with another scenario": {
+      "status": 200,
+      "enabled": true,
+      "disabled_reason": null,
+      "scenario": {
+        "uid": "<scenario:3>"
+      },
+      "scenario_title": "scheduled run of towns"
+    },
+    "3rd run (with another scenario)": {
+      "status": "succeeded",
+      "error": null
+    },
+    "columns (another scenario)": [
+      "kz_uid",
+      "code",
+      "name",
+      "town_name"
+    ],
+    "the scenario is missing at run time": "scenario_not_found",
+    "stop reason (at run time)": "scenario_deleted"
+  },
+  "09 notifications": {
+    "test send": [
+      {
+        "channel": "email",
+        "ok": true
+      },
+      {
+        "channel": "slack",
+        "ok": true
+      },
+      {
+        "channel": "slack_bot",
+        "ok": true
+      },
+      {
+        "channel": "json",
+        "ok": true
+      }
+    ],
+    "sent": [
+      {
+        "channel": "email",
+        "from": "kazamap <noreply@example.jp>",
+        "to": [
+          "admin@example.jp"
+        ],
+        "subject": "[kazamap] Test notification",
+        "text": "This is a test to check kazamap's notification settings (sent by <uid>)."
+      },
+      {
+        "channel": "slack",
+        "authorization": null,
+        "body": {
+          "text": "*Test notification*\nThis is a test to check kazamap's notification settings (sent by <uid>)."
+        }
+      },
+      {
+        "channel": "slack_bot",
+        "authorization": "<set>",
+        "body": {
+          "channel": "C0GOLDEN",
+          "text": "*Test notification*\nThis is a test to check kazamap's notification settings (sent by <uid>)."
+        }
+      },
+      {
+        "channel": "json",
+        "authorization": "<set>",
+        "body": {
+          "event": "import_schedule_failed",
+          "title": "Test notification",
+          "text": "This is a test to check kazamap's notification settings (sent by <uid>).",
+          "data": {
+            "test": true
+          }
+        }
+      }
+    ],
+    "test sending is admin only": {
+      "role": "admin",
+      "denyApiKey": true
+    },
+    "settings (no credentials)": {
+      "email": true,
+      "webhooks": [
+        "slack",
+        "slack_bot",
+        "json"
+      ]
+    },
+    "credentials are masked in the POST /setup response": {
+      "mail": {
+        "host": "smtp.example.jp",
+        "pass": {
+          "$secret": "mail.pass"
+        },
+        "from": "a@b"
+      },
+      "notify": {
+        "email": {
+          "to": [
+            "admin@example.jp"
+          ]
+        },
+        "webhooks": [
+          {
+            "type": "slack",
+            "url": {
+              "$secret": "notify.webhooks.0.url"
+            }
+          },
+          {
+            "type": "slack_bot",
+            "token": {
+              "$secret": "notify.webhooks.1.token"
+            },
+            "channel": "C1"
+          },
+          {
+            "type": "json",
+            "url": {
+              "$secret": "notify.webhooks.2.url"
+            },
+            "headers": {
+              "$secret": "notify.webhooks.2.headers"
+            }
+          }
+        ]
+      }
+    },
+    "the message of a failed send does not show credentials": [
+      {
+        "channel": "email",
+        "ok": false,
+        "message": "auth failed for kazamap / ***"
+      },
+      {
+        "channel": "slack",
+        "ok": false,
+        "message": "connect failed *** ***"
+      },
+      {
+        "channel": "slack_bot",
+        "ok": false,
+        "message": "connect failed *** ***"
+      },
+      {
+        "channel": "json",
+        "ok": false,
+        "message": "connect failed *** ***"
+      }
+    ]
+  },
+  "10 intake for external tables": {
+    "Plan validation": {
+      "conflict_key (append)": {
+        "ok": true,
+        "target": {
+          "schema": "golden_s",
+          "create_schema": false,
+          "table": "ext_t",
+          "if_exists": "append",
+          "conflict_key": [
+            "id"
+          ]
+        },
+        "key_columns": null
+      },
+      "if_exists is error": {
+        "ok": false,
+        "issues": [
+          {
+            "path": [
+              "target",
+              "conflict_key"
+            ],
+            "code": "custom",
+            "reason": "not_applicable",
+            "message": "updating by key is only for a re-import into a plain table"
+          }
+        ]
+      },
+      "append table": {
+        "ok": false,
+        "issues": [
+          {
+            "path": [
+              "target",
+              "conflict_key"
+            ],
+            "code": "custom",
+            "reason": "not_applicable",
+            "message": "updating by key is only for a re-import into a plain table"
+          }
+        ]
+      },
+      "together with fit_columns": {
+        "ok": false,
+        "issues": [
+          {
+            "path": [
+              "target",
+              "fit_columns"
+            ],
+            "code": "custom",
+            "reason": "not_applicable",
+            "message": "the columns of a table updated by key cannot change"
+          }
+        ]
+      },
+      "duplicated / not in the imported columns": {
+        "ok": false,
+        "issues": [
+          {
+            "path": [
+              "target",
+              "conflict_key",
+              1
+            ],
+            "code": "custom",
+            "reason": "key_not_found",
+            "message": "not among the imported columns"
+          },
+          {
+            "path": [
+              "target",
+              "conflict_key",
+              2
+            ],
+            "code": "custom",
+            "reason": "duplicate_column",
+            "message": "duplicate key column"
+          }
+        ]
+      },
+      "a file's kz_uid can be a key as the src_kz_uid column": {
+        "ok": true,
+        "target": {
+          "schema": "golden_s",
+          "create_schema": false,
+          "table": "ext_t",
+          "if_exists": "append",
+          "conflict_key": [
+            "src_kz_uid"
+          ]
+        },
+        "key_columns": null
+      }
+    },
+    "key candidates (conflict_keys of GET /tables/:uid)": {
+      "ext_t": [
+        [
+          "id"
+        ],
+        [
+          "code"
+        ],
+        [
+          "a",
+          "b"
+        ],
+        [
+          "b",
+          "id"
+        ]
+      ],
+      "ext_p": [
+        [
+          "id",
+          "d"
+        ]
+      ],
+      "ext_v": null,
+      "ext_nokey": null,
+      "ext_u": [
+        [
+          "id"
+        ]
+      ]
+    },
+    "intake verdicts (CheckImportTarget)": {
+      "append (no key)": "ok",
+      "update by key (primary key)": "ok",
+      "update by key (NOT NULL UNIQUE)": "ok",
+      "update by key (UNIQUE allowing NULL, different order)": "ok",
+      "update by key (INCLUDE columns are not part of the key)": "ok",
+      "a partial index cannot be a key": {
+        "reason": "conflict_key_not_unique",
+        "statusCode": 409
+      },
+      "a deferrable constraint cannot be a key": {
+        "reason": "conflict_key_not_unique",
+        "statusCode": 409
+      },
+      "a column without an index": {
+        "reason": "conflict_key_not_unique",
+        "statusCode": 409
+      },
+      "only part of a key": {
+        "reason": "conflict_key_not_unique",
+        "statusCode": 409
+      },
+      "update by key + delete (replace)": "ok",
+      "replace without a key (recreate)": {
+        "reason": "not_imported",
+        "statusCode": 409
+      },
+      "fit_columns (ADD COLUMN)": {
+        "reason": "not_imported",
+        "statusCode": 409
+      },
+      "append table (kz_ columns)": {
+        "reason": "not_imported",
+        "statusCode": 409
+      },
+      "append to a partitioned table": "ok",
+      "update by key on a partitioned table": "ok",
+      "view": {
+        "reason": "not_imported",
+        "statusCode": 409
+      },
+      "append to a table without a key": "ok",
+      "update by key on a table without a key": {
+        "reason": "conflict_key_not_unique",
+        "statusCode": 409
+      },
+      "table in a schema where CREATE is not allowed": "ok",
+      "new table in a schema where CREATE is not allowed": {
+        "reason": "forbidden_schema",
+        "statusCode": 403
+      },
+      "conflict_key on a new table": {
+        "reason": "conflict_key_no_table",
+        "statusCode": 409
+      },
+      "conflict_key on a kazamap table": {
+        "reason": "conflict_key_kazamap_table",
+        "statusCode": 409
+      },
+      "append to a kazamap table (as before)": "ok"
+    },
+    "POST /imports intake": {
+      "replace without a key": {
+        "status": 409,
+        "reason": "not_imported"
+      },
+      "fit_columns": {
+        "status": 409,
+        "reason": "not_imported"
+      },
+      "view": {
+        "status": 409,
+        "reason": "not_imported"
+      },
+      "split by the world mesh": {
+        "status": 409,
+        "reason": "not_imported"
+      }
+    },
+    "tables_info stays external": [
+      {
+        "table_name": "ext_nokey",
+        "type": "external",
+        "table_type": "table"
+      },
+      {
+        "table_name": "ext_p",
+        "type": "external",
+        "table_type": "partitioned"
+      },
+      {
+        "table_name": "ext_t",
+        "type": "external",
+        "table_type": "table"
+      },
+      {
+        "table_name": "ext_v",
+        "type": "external",
+        "table_type": "view"
+      },
+      {
+        "table_name": "ext_u",
+        "type": "external",
+        "table_type": "table"
+      }
+    ]
+  },
+  "11 writing to external tables": {
+    "append (no key)": {
+      "status": "succeeded",
+      "table_uid": "<table:13>",
+      "row_count": 2,
+      "sync": {
+        "if_exists": "append",
+        "method": "insert",
+        "inserted": 2,
+        "updated": null,
+        "unchanged": null,
+        "deleted": null
+      }
+    },
+    "after the append (defaults, sequences, INSERT triggers)": [
+      {
+        "id": 1,
+        "code": "a",
+        "name": "Alpha",
+        "note": "by trigger",
+        "seq": "1",
+        "upd": 0
+      },
+      {
+        "id": 2,
+        "code": "b",
+        "name": "Beta",
+        "note": "by trigger",
+        "seq": "2",
+        "upd": 0
+      }
+    ],
+    "append the same keys again (fails on the PG primary key)": {
+      "status": "failed",
+      "error": {
+        "reason": "invalid_value",
+        "message": "duplicate key value violates unique constraint \"ext_w_pkey\" (COPY ext_w, line 1: \"1\ta\tAlpha\")",
+        "sqlstate": "23505"
+      },
+      "table_uid": null,
+      "row_count": null
+    },
+    "update by key (append)": {
+      "status": "succeeded",
+      "table_uid": "<table:13>",
+      "row_count": 3,
+      "sync": {
+        "if_exists": "append",
+        "method": "conflict",
+        "inserted": 1,
+        "updated": 1,
+        "unchanged": 1,
+        "deleted": null,
+        "conflict_key": [
+          "id"
+        ]
+      }
+    },
+    "after the update by key (rows with the same values do not fire UPDATE triggers)": [
+      {
+        "id": 1,
+        "code": "a",
+        "name": "ALPHA",
+        "note": "by trigger",
+        "seq": "1",
+        "upd": 1
+      },
+      {
+        "id": 2,
+        "code": "b",
+        "name": "Beta",
+        "note": "by trigger",
+        "seq": "2",
+        "upd": 0
+      },
+      {
+        "id": 3,
+        "code": "c",
+        "name": "Gamma",
+        "note": "by trigger",
+        "seq": "5",
+        "upd": 0
+      }
+    ],
+    "update by key + delete (replace; column order is ignored)": {
+      "status": "succeeded",
+      "table_uid": "<table:13>",
+      "row_count": 2,
+      "sync": {
+        "if_exists": "replace",
+        "method": "conflict",
+        "inserted": 0,
+        "updated": 1,
+        "unchanged": 1,
+        "deleted": 1,
+        "conflict_key": [
+          "id"
+        ]
+      }
+    },
+    "after the deletion": [
+      {
+        "id": 1,
+        "code": "a",
+        "name": "ALPHA",
+        "note": "by trigger",
+        "seq": "1",
+        "upd": 1
+      },
+      {
+        "id": 3,
+        "code": "c",
+        "name": "Gamma2",
+        "note": "by trigger",
+        "seq": "5",
+        "upd": 1
+      }
+    ],
+    "empty key": {
+      "status": "failed",
+      "error": {
+        "reason": "invalid_key",
+        "message": "1 rows have an empty key (id)"
+      },
+      "table_uid": null,
+      "row_count": null
+    },
+    "duplicate keys": {
+      "status": "failed",
+      "error": {
+        "reason": "invalid_key",
+        "message": "duplicate key: 7 (id)"
+      },
+      "table_uid": null,
+      "row_count": null
+    },
+    "column only in the file": {
+      "status": "failed",
+      "error": {
+        "reason": "not_replaceable",
+        "message": "columns not in the table: extra (the table has: id integer, code text, name text, note text, seq bigint, upd integer)"
+      },
+      "table_uid": null,
+      "row_count": null
+    },
+    "NOT NULL column missing": {
+      "status": "failed",
+      "error": {
+        "reason": "invalid_value",
+        "message": "null value in column \"code\" of relation \"ext_w\" violates not-null constraint (COPY ext_w, line 1: \"9\tNine\")",
+        "sqlstate": "23502"
+      },
+      "table_uid": null,
+      "row_count": null
+    },
+    "the file's kz_uid is the src_kz_uid column (not in the table)": {
+      "status": "failed",
+      "error": {
+        "reason": "not_replaceable",
+        "message": "columns not in the table: src_kz_uid (the table has: id integer, code text, name text, note text, seq bigint, upd integer)"
+      },
+      "table_uid": null,
+      "row_count": null
+    },
+    "replace without a key (not recreated)": {
+      "status": 409,
+      "reason": "not_imported"
+    },
+    "definition unchanged (oid, columns, privileges, indexes, constraints, triggers)": "same",
+    "final contents": [
+      {
+        "id": 1,
+        "code": "a",
+        "name": "ALPHA",
+        "note": "by trigger",
+        "seq": "1",
+        "upd": 1
+      },
+      {
+        "id": 3,
+        "code": "c",
+        "name": "Gamma2",
+        "note": "by trigger",
+        "seq": "5",
+        "upd": 1
+      }
+    ],
+    "cannot wait for the row lock": {
+      "status": "failed",
+      "error": {
+        "reason": "locked",
+        "message": "canceling statement due to lock timeout",
+        "sqlstate": "55P03"
+      },
+      "table_uid": null,
+      "row_count": null
+    },
+    "RLS (passes WITH CHECK)": {
+      "status": "succeeded",
+      "table_uid": "<table:14>",
+      "row_count": 1,
+      "sync": {
+        "if_exists": "append",
+        "method": "insert",
+        "inserted": 1,
+        "updated": null,
+        "unchanged": null,
+        "deleted": null
+      }
+    },
+    "RLS (hits WITH CHECK)": {
+      "status": "failed",
+      "error": {
+        "reason": "permission_denied",
+        "message": "new row violates row-level security policy for table \"ext_r\"",
+        "sqlstate": "42501"
+      },
+      "table_uid": null,
+      "row_count": null
+    },
+    "update by key on a table without UPDATE privilege": {
+      "status": "failed",
+      "error": {
+        "reason": "permission_denied",
+        "message": "permission denied for table ext_r",
+        "sqlstate": "42501"
+      },
+      "table_uid": null,
+      "row_count": null
+    },
+    "RLS contents": [
+      {
+        "id": 1,
+        "v": "ok"
+      }
+    ],
+    "append converting to geometry(Point, 3857)": {
+      "status": "succeeded",
+      "table_uid": "<table:15>",
+      "row_count": 1,
+      "sync": {
+        "if_exists": "append",
+        "method": "conflict",
+        "inserted": 1,
+        "updated": 0,
+        "unchanged": 0,
+        "deleted": null,
+        "conflict_key": [
+          "id"
+        ]
+      }
+    },
+    "append to geography(Point, 4326)": {
+      "status": "succeeded",
+      "table_uid": "<table:16>",
+      "row_count": 1,
+      "sync": {
+        "if_exists": "append",
+        "method": "conflict",
+        "inserted": 1,
+        "updated": 0,
+        "unchanged": 0,
+        "deleted": null,
+        "conflict_key": [
+          "id"
+        ]
+      }
+    },
+    "the same shape again (unchanged)": {
+      "status": "succeeded",
+      "table_uid": "<table:15>",
+      "row_count": 1,
+      "sync": {
+        "if_exists": "append",
+        "method": "conflict",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 1,
+        "deleted": null,
+        "conflict_key": [
+          "id"
+        ]
+      }
+    },
+    "geometry contents": {
+      "ext_g": [
+        {
+          "id": 1,
+          "srid": 3857,
+          "x": "15558802.4",
+          "y": "4256843.2"
+        }
+      ],
+      "ext_geog": [
+        {
+          "id": 1,
+          "g": "POINT(139.7671 35.6812)"
+        }
+      ]
+    },
+    "file without geometry (the table's geometry column is not written)": {
+      "status": "succeeded",
+      "table_uid": "<table:15>",
+      "row_count": 1,
+      "sync": {
+        "if_exists": "append",
+        "method": "insert",
+        "inserted": 1,
+        "updated": null,
+        "unchanged": null,
+        "deleted": null,
+        "missing_geometry_columns": [
+          "g"
+        ]
+      }
+    },
+    "writing a shape into a non-geometry column": {
+      "status": "failed",
+      "error": {
+        "reason": "not_replaceable",
+        "message": "name is not a geometry or geography column (text)"
+      },
+      "table_uid": null,
+      "row_count": null
+    },
+    "update by key on a partitioned table": {
+      "status": "succeeded",
+      "table_uid": "<table:17>",
+      "row_count": 1,
+      "sync": {
+        "if_exists": "append",
+        "method": "conflict",
+        "inserted": 1,
+        "updated": 0,
+        "unchanged": 0,
+        "deleted": null,
+        "conflict_key": [
+          "id",
+          "d"
+        ]
+      }
+    },
+    "row that fits no partition": {
+      "status": "failed",
+      "error": {
+        "reason": "invalid_value",
+        "message": "no partition of relation \"ext_p\" found for row (COPY ext_p, line 1: \"2\t2025-05-01\tb\")",
+        "sqlstate": "23514"
+      },
+      "table_uid": null,
+      "row_count": null
+    },
+    "writing to a GENERATED ALWAYS column": {
+      "status": "failed",
+      "error": {
+        "reason": "invalid_value",
+        "message": "cannot insert a non-DEFAULT value into column \"id\"",
+        "sqlstate": "428C9"
+      },
+      "table_uid": null,
+      "row_count": null
+    },
+    "not writing the GENERATED ALWAYS column": {
+      "status": "succeeded",
+      "table_uid": "<table:18>",
+      "row_count": 1,
+      "sync": {
+        "if_exists": "append",
+        "method": "insert",
+        "inserted": 1,
+        "updated": null,
+        "unchanged": null,
+        "deleted": null
+      }
+    },
+    "columns that cannot be written (generated_columns)": {
+      "ext_gen": [
+        "id"
+      ],
+      "ext_gen2": [
+        "w"
+      ],
+      "ext_w": null
+    },
+    "BEFORE INSERT triggers (before_insert_trigger)": {
+      "ext_w": true,
+      "ext_gen2": false
+    },
+    "direct COPY (rows skipped by a trigger are not counted)": {
+      "status": "succeeded",
+      "table_uid": "<table:19>",
+      "row_count": 3,
+      "sync": {
+        "if_exists": "append",
+        "method": "insert",
+        "inserted": 2,
+        "updated": null,
+        "unchanged": null,
+        "deleted": null
+      }
+    },
+    "after the direct COPY": [
+      {
+        "id": 1,
+        "code": "a"
+      },
+      {
+        "id": 3,
+        "code": "c"
+      }
+    ],
+    "direct COPY (a 4326 shape into geometry(Point, 4326))": {
+      "status": "succeeded",
+      "table_uid": "<table:20>",
+      "row_count": 1,
+      "sync": {
+        "if_exists": "append",
+        "method": "insert",
+        "inserted": 1,
+        "updated": null,
+        "unchanged": null,
+        "deleted": null
+      }
+    },
+    "shape after the direct COPY": [
+      {
+        "id": 1,
+        "srid": 4326,
+        "g": "POINT(139.7671 35.6812)"
+      }
+    ],
+    "update by key + delete on an inheritance parent (child rows are not deleted)": {
+      "status": "succeeded",
+      "table_uid": "<table:21>",
+      "row_count": 1,
+      "sync": {
+        "if_exists": "replace",
+        "method": "conflict",
+        "inserted": 0,
+        "updated": 1,
+        "unchanged": 0,
+        "deleted": 1,
+        "conflict_key": [
+          "id"
+        ]
+      }
+    },
+    "contents of the inheritance parent and child": {
+      "par": [
+        {
+          "id": 1,
+          "v": "P1"
+        }
+      ],
+      "chd": [
+        {
+          "id": 50,
+          "v": "child"
+        }
+      ]
+    },
+    "update by key + delete with a geometry key (1st run)": {
+      "status": "succeeded",
+      "table_uid": "<table:22>",
+      "row_count": 1,
+      "sync": {
+        "if_exists": "replace",
+        "method": "conflict",
+        "inserted": 1,
+        "updated": 0,
+        "unchanged": 0,
+        "deleted": 0,
+        "conflict_key": [
+          "g"
+        ]
+      }
+    },
+    "update by key + delete with a geometry key (2nd run deletes nothing)": {
+      "status": "succeeded",
+      "table_uid": "<table:22>",
+      "row_count": 1,
+      "sync": {
+        "if_exists": "replace",
+        "method": "conflict",
+        "inserted": 0,
+        "updated": 0,
+        "unchanged": 1,
+        "deleted": 0,
+        "conflict_key": [
+          "g"
+        ]
+      }
+    },
+    "append to a table with an INSERT rule (no direct COPY; the rule fires)": {
+      "status": "succeeded",
+      "table_uid": "<table:23>",
+      "row_count": 1,
+      "sync": {
+        "if_exists": "append",
+        "method": "insert",
+        "inserted": 1,
+        "updated": null,
+        "unchanged": null,
+        "deleted": null
+      }
+    },
+    "rule log": [
+      {
+        "id": 1,
+        "v": "a"
+      }
+    ],
+    "update by key on a table with an INSERT rule": {
+      "status": "failed",
+      "error": {
+        "reason": "not_imported",
+        "message": "ON CONFLICT cannot be used on a table with INSERT or UPDATE rules"
+      },
+      "table_uid": null,
+      "row_count": null
+    },
+    "the key column is not in the file": {
+      "status": "failed",
+      "error": {
+        "reason": "invalid_key",
+        "message": "key columns not in the file: id"
+      },
+      "table_uid": null,
+      "row_count": null
+    },
+    "tables_info stays external": [
+      {
+        "table_name": "ext_g",
+        "type": "external",
+        "table_type": "table"
+      },
+      {
+        "table_name": "ext_gen",
+        "type": "external",
+        "table_type": "table"
+      },
+      {
+        "table_name": "ext_geog",
+        "type": "external",
+        "table_type": "table"
+      },
+      {
+        "table_name": "ext_p",
+        "type": "external",
+        "table_type": "partitioned"
+      },
+      {
+        "table_name": "ext_r",
+        "type": "external",
+        "table_type": "table"
+      },
+      {
+        "table_name": "ext_w",
+        "type": "external",
+        "table_type": "table"
+      }
+    ],
+    "table_uid of the import record is the external table's uid": "<table:13>"
+  },
+  "12 schedules to external tables": {
+    "update by key": {
+      "registered": 201,
+      "first": {
+        "status": "succeeded",
+        "error": null,
+        "sync": {
+          "if_exists": "append",
+          "method": "conflict",
+          "inserted": 2,
+          "updated": 0,
+          "unchanged": 0,
+          "deleted": null,
+          "conflict_key": [
+            "id"
+          ]
+        }
+      },
+      "second": {
+        "status": "succeeded",
+        "error": null,
+        "sync": {
+          "if_exists": "append",
+          "method": "conflict",
+          "inserted": 1,
+          "updated": 1,
+          "unchanged": 1,
+          "deleted": null,
+          "conflict_key": [
+            "id"
+          ]
+        }
+      },
+      "table_uid": "<table:24>"
+    },
+    "contents after the update by key": [
+      {
+        "id": 1,
+        "v": "a"
+      },
+      {
+        "id": 2,
+        "v": "B"
+      },
+      {
+        "id": 3,
+        "v": "c"
+      }
+    ],
+    "append without a key": {
+      "registered": 201,
+      "first": {
+        "status": "succeeded",
+        "error": null,
+        "sync": {
+          "if_exists": "append",
+          "method": "insert",
+          "inserted": 2,
+          "updated": null,
+          "unchanged": null,
+          "deleted": null
+        }
+      },
+      "second": {
+        "status": "succeeded",
+        "error": null,
+        "sync": {
+          "if_exists": "append",
+          "method": "insert",
+          "inserted": 3,
+          "updated": null,
+          "unchanged": null,
+          "deleted": null
+        }
+      },
+      "table_uid": "<table:25>"
+    },
+    "contents after the append without a key (duplicates)": [
+      {
+        "id": 1,
+        "v": "a"
+      },
+      {
+        "id": 1,
+        "v": "a"
+      },
+      {
+        "id": 2,
+        "v": "b"
+      },
+      {
+        "id": 2,
+        "v": "B"
+      },
+      {
+        "id": 3,
+        "v": "c"
+      }
+    ],
+    "the table_uid opened on My Page is the external table's uid": {
+      "ext_s": "<table:24>",
+      "ext_s2": "<table:25>"
+    },
+    "replace without a key cannot be registered": {
+      "status": 409,
+      "reason": "not_imported"
+    }
+  },
+  "13 recreating a kazamap table": {
+    "imported (kazamap)": {
+      "import": {
+        "status": "succeeded",
+        "table_uid": "<table:26>",
+        "row_count": 1
+      },
+      "info": [
+        {
+          "type": "kazamap",
+          "table_type": "table",
+          "rows": 1
+        }
+      ]
+    },
+    "same uid after the replace (swap)": {
+      "import": {
+        "status": "succeeded",
+        "table_uid": "<table:26>",
+        "row_count": 1,
+        "sync": {
+          "if_exists": "replace",
+          "method": "swap",
+          "inserted": 1,
+          "updated": null,
+          "deleted": 1,
+          "unchanged": null
+        }
+      },
+      "same_uid": true,
+      "info": [
+        {
+          "type": "kazamap",
+          "table_type": "table",
+          "rows": 1
+        }
+      ]
+    },
+    "recreated (no kz_ columns)": {
+      "same_uid": false,
+      "info": [
+        {
+          "type": "external",
+          "table_type": "table",
+          "rows": 1
+        }
+      ]
+    },
+    "replace into the recreated table is not_imported": {
+      "status": 409,
+      "reason": "not_imported"
+    }
+  },
+  "14 whole-run schedules": {
+    "registration checks": {
+      "both target and targets -> 400": {
+        "status": 400,
+        "reason": "invalid_request",
+        "detail": [
+          {
+            "path": [
+              "target"
+            ],
+            "code": "custom",
+            "reason": "invalid_request",
+            "message": "either target (one table) or targets (a whole scenario)"
+          }
+        ]
+      },
+      "the same table twice -> 400": {
+        "status": 400,
+        "reason": "invalid_request",
+        "detail": [
+          {
+            "path": [
+              "targets",
+              "tables",
+              1,
+              "table"
+            ],
+            "code": "custom",
+            "reason": "duplicate_table",
+            "message": "the same table appears twice"
+          }
+        ]
+      },
+      "targets on a 1-table scenario -> invalid_plan": {
+        "status": 400,
+        "reason": "invalid_plan",
+        "detail": [
+          {
+            "path": [
+              "scenario",
+              "uid"
+            ],
+            "code": "custom",
+            "reason": "not_applicable",
+            "message": "a scenario of one table cannot be used for a schedule of a whole zip (use target)"
+          }
+        ]
+      },
+      "target on a whole scenario -> invalid_plan": {
+        "status": 400,
+        "reason": "invalid_plan",
+        "detail": [
+          {
+            "path": [
+              "scenario",
+              "uid"
+            ],
+            "code": "custom",
+            "reason": "not_applicable",
+            "message": "a scenario for a whole zip (tables) cannot be used for a schedule of one table"
+          }
+        ]
+      },
+      "spreadsheet URL -> invalid_plan": {
+        "status": 400,
+        "reason": "invalid_plan",
+        "detail": [
+          {
+            "path": [
+              "source"
+            ],
+            "code": "custom",
+            "reason": "not_applicable",
+            "message": "a schedule of a whole zip fetches a file from a URL (file / ckan)"
+          }
+        ]
+      },
+      "missing schema -> schema_not_found": {
+        "status": 400,
+        "reason": "schema_not_found"
+      }
+    },
+    "registration": {
+      "status": 201,
+      "schedule": {
+        "target": null,
+        "targets": {
+          "schema": "golden_s",
+          "if_exists": "replace",
+          "tables": [
+            {
+              "series": "shops_2024",
+              "table": "w_shops_2024"
+            },
+            {
+              "series": "other",
+              "table": "w_other"
+            }
+          ]
+        },
+        "target_schema": "golden_s",
+        "target_table": null,
+        "target_tables": [
+          "w_shops_2024",
+          "w_other"
+        ],
+        "scenario_title": "Shops zip (whole)"
+      }
+    },
+    "run-now response (import_id is null for a whole run)": {
+      "status": 202,
+      "import_id": null,
+      "run_id": "<run:7>"
+    },
+    "1st run (run)": {
+      "status": "succeeded",
+      "stage": "importing",
+      "error": null,
+      "manual": true,
+      "progress": null,
+      "summary": {
+        "files": 5,
+        "tables": [
+          {
+            "series": "shops_2024",
+            "table": "w_shops_2024",
+            "files": [
+              "shops_2024_01.csv",
+              "shops_2024_02.csv"
+            ],
+            "scenario_table": 0,
+            "created": false,
+            "import_id": "<import:1>"
+          },
+          {
+            "series": "shops_2025",
+            "table": "shops_2025_2",
+            "files": [
+              "shops_2025_01.csv"
+            ],
+            "scenario_table": 0,
+            "created": true,
+            "import_id": "<import:2>"
+          },
+          {
+            "series": "other",
+            "table": "w_other",
+            "files": [
+              "other.csv"
+            ],
+            "scenario_table": 1,
+            "created": false,
+            "import_id": "<import:3>"
+          }
+        ],
+        "unmatched": [
+          {
+            "series": "misc",
+            "files": [
+              "misc.csv"
+            ],
+            "reason": "no_scenario_table"
+          }
+        ],
+        "excluded": []
+      },
+      "imports": [
+        {
+          "import_id": "<import:1>",
+          "status": "succeeded",
+          "error": null,
+          "target": "golden_s.w_shops_2024",
+          "row_count": 3
+        },
+        {
+          "import_id": "<import:2>",
+          "status": "succeeded",
+          "error": null,
+          "target": "golden_s.shops_2025_2",
+          "row_count": 1
+        },
+        {
+          "import_id": "<import:3>",
+          "status": "succeeded",
+          "error": null,
+          "target": "golden_s.w_other",
+          "row_count": 1
+        }
+      ]
+    },
+    "Plans of the 1st run's imports (import the uploaded file and use the fetched file)": [
+      {
+        "source": {
+          "type": "upload",
+          "filename": "shops.zip",
+          "entries": [
+            "shops_2024_01.csv",
+            "shops_2024_02.csv"
+          ]
+        },
+        "target": {
+          "schema": "golden_s",
+          "create_schema": false,
+          "table": "w_shops_2024",
+          "if_exists": "replace"
+        },
+        "user_scenario": "<set>",
+        "source_name": "<base>/shops.zip"
+      },
+      {
+        "source": {
+          "type": "upload",
+          "filename": "shops.zip",
+          "entry": "shops_2025_01.csv"
+        },
+        "target": {
+          "schema": "golden_s",
+          "create_schema": false,
+          "table": "shops_2025_2",
+          "if_exists": "error"
+        },
+        "user_scenario": "<set>",
+        "source_name": "<base>/shops.zip"
+      },
+      {
+        "source": {
+          "type": "upload",
+          "filename": "shops.zip",
+          "entry": "other.csv"
+        },
+        "target": {
+          "schema": "golden_s",
+          "create_schema": false,
+          "table": "w_other",
+          "if_exists": "replace"
+        },
+        "user_scenario": "<set>",
+        "source_name": "<base>/shops.zip"
+      }
+    ],
+    "table contents after the 1st run": {
+      "w_shops_2024": [
+        {
+          "code": "1",
+          "name": "a"
+        },
+        {
+          "code": "2",
+          "name": "b"
+        },
+        {
+          "code": "3",
+          "name": "c"
+        }
+      ],
+      "shops_2025_2": [
+        {
+          "code": "4",
+          "name": "d"
+        }
+      ],
+      "w_other": [
+        {
+          "id": "1",
+          "label": "x"
+        }
+      ],
+      "shops_2025 (another table) is left alone": []
+    },
+    "a new series was added to the target table": {
+      "target": null,
+      "targets": {
+        "schema": "golden_s",
+        "if_exists": "replace",
+        "tables": [
+          {
+            "series": "shops_2024",
+            "table": "w_shops_2024"
+          },
+          {
+            "series": "other",
+            "table": "w_other"
+          },
+          {
+            "series": "shops_2025",
+            "table": "shops_2025_2"
+          }
+        ]
+      },
+      "target_schema": "golden_s",
+      "target_table": null,
+      "target_tables": [
+        "w_shops_2024",
+        "w_other",
+        "shops_2025_2"
+      ],
+      "scenario_title": "Shops zip (whole)"
+    },
+    "1st run notification (the routing changed)": [
+      {
+        "channel": "json",
+        "authorization": "<set>",
+        "body": {
+          "event": "import_schedule_changed",
+          "title": "Scheduled import routing changed: golden_s (whole: 3 tables)",
+          "text": "Destination: golden_s (whole: 3 tables)\nSource: URL (<base>)\nNew table: golden_s.shops_2025_2 (shops_2025_01.csv)\nSkipped files: misc.csv (no table of the scenario matches)\nRun: <uid>",
+          "data": {
+            "schedule_uid": "<uid>",
+            "run_id": "<uid>",
+            "import_id": null,
+            "table": "golden_s (whole: 3 tables)",
+            "source": "URL (<base>)",
+            "status": "succeeded",
+            "error": null
+          }
+        }
+      }
+    ],
+    "the whole-run schedule can be found from the info tab (?table=)": [
+      true
+    ],
+    "2nd run of the same zip (no new tables, no change notification)": {
+      "status": "succeeded",
+      "tables": [
+        "w_shops_2024",
+        "shops_2025_2",
+        "w_other"
+      ],
+      "notified": []
+    },
+    "2nd run (run; nothing matches)": {
+      "status": "failed",
+      "stage": "grouping",
+      "error": {
+        "reason": "no_tables_matched"
+      },
+      "manual": true,
+      "progress": null,
+      "summary": {
+        "files": 1,
+        "tables": [],
+        "unmatched": [
+          {
+            "series": "misc",
+            "files": [
+              "misc.csv"
+            ],
+            "reason": "no_scenario_table"
+          }
+        ],
+        "excluded": []
+      },
+      "imports": []
+    },
+    "2nd run notification (failed)": [
+      {
+        "channel": "json",
+        "authorization": "<set>",
+        "body": {
+          "event": "import_schedule_failed",
+          "title": "Scheduled import failed: golden_s (whole: 3 tables)",
+          "text": "Destination: golden_s (whole: 3 tables)\nSource: URL (<base>)\nReason: no_tables_matched\nSkipped files: misc.csv (no table of the scenario matches)\nConsecutive failures: 1 (stops at 2)\nRun: <uid>",
+          "data": {
+            "schedule_uid": "<uid>",
+            "run_id": "<uid>",
+            "import_id": null,
+            "table": "golden_s (whole: 3 tables)",
+            "source": "URL (<base>)",
+            "status": "failed",
+            "error": "no_tables_matched"
+          }
+        }
+      }
+    ],
+    "3rd run (run; not a zip)": {
+      "status": "failed",
+      "stage": "downloading",
+      "error": {
+        "reason": "unsupported_format",
+        "message": "a schedule of a whole zip expects a zip"
+      },
+      "manual": true,
+      "progress": null,
+      "summary": null,
+      "imports": []
+    },
+    "stops after consecutive failures": {
+      "enabled": false,
+      "disabled_reason": "failures",
+      "consecutive_failures": 2
+    },
+    "a run without a job fails by cleanup after 10 minutes": {
+      "early": false,
+      "late": true,
+      "run": {
+        "status": "failed",
+        "stage": "downloading",
+        "error": {
+          "reason": "internal_error",
+          "message": "lost"
+        }
+      }
+    },
+    "the job of a re-picked run fails (interrupted)": {
+      "status": "failed",
+      "stage": "downloading",
+      "error": {
+        "reason": "internal_error",
+        "message": "interrupted"
+      }
+    },
+    "a run already queued does not fail when re-picked": {
+      "fail": false,
+      "run": {
+        "status": "running",
+        "stage": "importing",
+        "error": null
+      }
+    },
+    "grouping and matching (GroupWholeRun)": {
+      "tables": [
+        {
+          "series": "2024",
+          "files": [
+            "2024.csv"
+          ],
+          "scenarioTable": 0,
+          "table": "t_2024",
+          "created": true
+        },
+        {
+          "series": "2025",
+          "files": [
+            "dir/2025.csv"
+          ],
+          "scenarioTable": 0,
+          "table": "t_2025",
+          "created": true
+        },
+        {
+          "series": "abc",
+          "files": [
+            "abc.csv"
+          ],
+          "scenarioTable": 0,
+          "table": "w_taken",
+          "created": false
+        },
+        {
+          "series": "w_taken",
+          "files": [
+            "w_taken.csv"
+          ],
+          "scenarioTable": 0,
+          "table": "w_taken_2",
+          "created": true
+        }
+      ],
+      "unmatched": [],
+      "excluded": []
+    },
+    "unnamed groups are matched to null rows in order": {
+      "two": [
+        "u_first",
+        "u_second"
+      ],
+      "one": [
+        "u_first",
+        "codes(new)"
+      ],
+      "two null rows are allowed": true
+    }
+  }
+}

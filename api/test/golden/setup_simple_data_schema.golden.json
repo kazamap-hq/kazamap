@@ -1,0 +1,171 @@
+{
+  "01 WillGrantSimpleDataSchema": [
+    {
+      "label": "bundled, split, simple -> true",
+      "result": true
+    },
+    {
+      "label": "bundled, even with grant_data_schema: false -> true (always for bundled)",
+      "result": true
+    },
+    {
+      "label": "bundled, not split -> false",
+      "result": false
+    },
+    {
+      "label": "bundled, strict (create_roles) -> false",
+      "result": false
+    },
+    {
+      "label": "existing, split, simple -> true (on by default)",
+      "result": true
+    },
+    {
+      "label": "existing, grant_data_schema: true -> true",
+      "result": true
+    },
+    {
+      "label": "existing, grant_data_schema: false -> false",
+      "result": false
+    },
+    {
+      "label": "existing, strict (roles) -> false",
+      "result": false
+    },
+    {
+      "label": "existing, not split -> false",
+      "result": false
+    },
+    {
+      "label": "no su_user -> false",
+      "result": false
+    }
+  ],
+  "02 SimpleDataSchemaSql": {
+    "plain": [
+      "CREATE SCHEMA IF NOT EXISTS \"data\" AUTHORIZATION \"kazamap\"",
+      "GRANT USAGE, CREATE ON SCHEMA \"data\" TO \"kazamap_app\""
+    ],
+    "name containing a quote": [
+      "CREATE SCHEMA IF NOT EXISTS \"data\" AUTHORIZATION \"Admin\"",
+      "GRANT USAGE, CREATE ON SCHEMA \"data\" TO \"app\"\"user\""
+    ]
+  },
+  "03 app.import of BuildSetupConfigs": {
+    "bundled, split, simple -> data": {
+      "default_schema": "data"
+    },
+    "bundled, not split -> not written": null,
+    "existing, split, simple -> data": {
+      "default_schema": "data"
+    },
+    "existing, grant_data_schema: false -> not written": null,
+    "bundled, strict (create_roles) -> data (as in strict setup)": {
+      "default_schema": "data"
+    },
+    "an existing import.default_schema is kept": {
+      "default_schema": "mine"
+    },
+    "other keys of import are kept": {
+      "max_rows": 10,
+      "default_schema": "data"
+    }
+  },
+  "04 before preparation": {
+    "the app user creates a table (also not allowed in public on PG15 and later)": {
+      "data": "schema 'data' does not exist",
+      "public": "permission denied for schema public"
+    }
+  },
+  "05 PrepareSimpleDataSchema (existing DB, first time)": {
+    "result": true,
+    "data_owner_is_admin": true,
+    "privileges": [
+      {
+        "role": "golden_sds_app",
+        "data_usage": true,
+        "data_create": true
+      },
+      {
+        "role": "golden_sds_other",
+        "data_usage": false,
+        "data_create": false
+      }
+    ],
+    "default_acl": 0,
+    "the app user creates a table": {
+      "data": "created",
+      "public": "permission denied for schema public"
+    }
+  },
+  "06 retry (existing DB)": {
+    "result": true,
+    "same shape": true
+  },
+  "07 other roles have privileges": {
+    "existing DB -> kept": {
+      "result": true,
+      "data_owner_is_admin": true,
+      "privileges": [
+        {
+          "role": "golden_sds_app",
+          "data_usage": true,
+          "data_create": true
+        },
+        {
+          "role": "golden_sds_other",
+          "data_usage": true,
+          "data_create": true
+        }
+      ],
+      "default_acl": 1
+    },
+    "bundled DB -> revoked and granted only to the app user again": {
+      "result": true,
+      "data_owner_is_admin": true,
+      "privileges": [
+        {
+          "role": "golden_sds_app",
+          "data_usage": true,
+          "data_create": true
+        },
+        {
+          "role": "golden_sds_other",
+          "data_usage": false,
+          "data_create": false
+        }
+      ],
+      "default_acl": 0
+    }
+  },
+  "08 owner of data is not the admin user -> db_data_schema_owner_mismatch": {
+    "existing DB": "db_data_schema_owner_mismatch",
+    "bundled DB": "db_data_schema_owner_mismatch"
+  },
+  "09 switch to strict": {
+    "SchemasGrantedTo": [
+      "data"
+    ],
+    "StrictSwitchSql (without roles or data)": [
+      "REVOKE ALL ON SCHEMA \"data\" FROM \"golden_sds_app\""
+    ],
+    "after running": {
+      "data_owner_is_admin": true,
+      "privileges": [
+        {
+          "role": "golden_sds_app",
+          "data_usage": false,
+          "data_create": false
+        },
+        {
+          "role": "golden_sds_other",
+          "data_usage": false,
+          "data_create": false
+        }
+      ],
+      "default_acl": 0
+    },
+    "SchemasGrantedTo after running": []
+  },
+  "10 logs (code locations only)": []
+}

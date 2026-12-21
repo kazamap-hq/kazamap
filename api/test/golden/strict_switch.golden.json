@@ -1,0 +1,1270 @@
+{
+  "01 malformed input": {
+    "no body": {
+      "status": "invalid_parameter"
+    },
+    "unknown key": {
+      "status": "invalid_parameter"
+    },
+    "wrong value in schema_access": {
+      "status": "invalid_parameter"
+    },
+    "malformed self": {
+      "status": "invalid_parameter"
+    },
+    "roles written for the bundled DB": {
+      "status": "invalid_parameter",
+      "db_kind": "builtin_unseparated",
+      "encryption": {
+        "enabled": false
+      },
+      "tile_server": {
+        "available": true,
+        "current": {
+          "host": "<host>",
+          "port": "<port>",
+          "database": "golden_ss_db",
+          "user": "<su>"
+        },
+        "same_db": true
+      }
+    },
+    "su_password without splitting": {
+      "status": "invalid_parameter",
+      "db_kind": "builtin_unseparated",
+      "encryption": {
+        "enabled": false
+      },
+      "tile_server": {
+        "available": true,
+        "current": {
+          "host": "<host>",
+          "port": "<port>",
+          "database": "golden_ss_db",
+          "user": "<su>"
+        },
+        "same_db": true
+      }
+    }
+  },
+  "02 own roles and other roles": {
+    "no self -> STRICT_SWITCH_SELF_ROLES_REQUIRED": {
+      "status": "STRICT_SWITCH_SELF_ROLES_REQUIRED",
+      "db_kind": "builtin_unseparated",
+      "encryption": {
+        "enabled": false
+      },
+      "tile_server": {
+        "available": true,
+        "current": {
+          "host": "<host>",
+          "port": "<port>",
+          "database": "golden_ss_db",
+          "user": "<su>"
+        },
+        "same_db": true
+      }
+    },
+    "empty self -> STRICT_SWITCH_SELF_ROLES_REQUIRED": {
+      "status": "STRICT_SWITCH_SELF_ROLES_REQUIRED",
+      "db_kind": "builtin_unseparated",
+      "encryption": {
+        "enabled": false
+      },
+      "tile_server": {
+        "available": true,
+        "current": {
+          "host": "<host>",
+          "port": "<port>",
+          "database": "golden_ss_db",
+          "user": "<su>"
+        },
+        "same_db": true
+      }
+    },
+    "unknown role in self": {
+      "status": "invalid_parameter",
+      "db_kind": "builtin_unseparated",
+      "encryption": {
+        "enabled": false
+      },
+      "tile_server": {
+        "available": true,
+        "current": {
+          "host": "<host>",
+          "port": "<port>",
+          "database": "golden_ss_db",
+          "user": "<su>"
+        },
+        "same_db": true
+      }
+    },
+    "the default is not among the usable roles": {
+      "status": "invalid_parameter",
+      "db_kind": "builtin_unseparated",
+      "encryption": {
+        "enabled": false
+      },
+      "tile_server": {
+        "available": true,
+        "current": {
+          "host": "<host>",
+          "port": "<port>",
+          "database": "golden_ss_db",
+          "user": "<su>"
+        },
+        "same_db": true
+      }
+    },
+    "others_pg_role is an unknown role": {
+      "status": "invalid_parameter",
+      "db_kind": "builtin_unseparated",
+      "encryption": {
+        "enabled": false
+      },
+      "tile_server": {
+        "available": true,
+        "current": {
+          "host": "<host>",
+          "port": "<port>",
+          "database": "golden_ss_db",
+          "user": "<su>"
+        },
+        "same_db": true
+      }
+    },
+    "resave_role is an unknown role": {
+      "status": "invalid_parameter",
+      "db_kind": "builtin_unseparated",
+      "encryption": {
+        "enabled": false
+      },
+      "tile_server": {
+        "available": true,
+        "current": {
+          "host": "<host>",
+          "port": "<port>",
+          "database": "golden_ss_db",
+          "user": "<su>"
+        },
+        "same_db": true
+      }
+    },
+    "no create_roles -> STRICT_SWITCH_ROLES_REQUIRED": {
+      "status": "STRICT_SWITCH_ROLES_REQUIRED",
+      "db_kind": "builtin_unseparated",
+      "encryption": {
+        "enabled": false
+      },
+      "tile_server": {
+        "available": true,
+        "current": {
+          "host": "<host>",
+          "port": "<port>",
+          "database": "golden_ss_db",
+          "user": "<su>"
+        },
+        "same_db": true
+      }
+    },
+    "a create_roles name overlaps the owner role": {
+      "status": "db_create_roles_name_conflict",
+      "db_kind": "builtin_unseparated",
+      "encryption": {
+        "enabled": false
+      },
+      "tile_server": {
+        "available": true,
+        "current": {
+          "host": "<host>",
+          "port": "<port>",
+          "database": "golden_ss_db",
+          "user": "<su>"
+        },
+        "same_db": true
+      }
+    },
+    "a create_roles name overlaps the tile-server schema": {
+      "status": "db_create_roles_name_conflict",
+      "db_kind": "builtin_unseparated",
+      "encryption": {
+        "enabled": false
+      },
+      "tile_server": {
+        "available": true,
+        "current": {
+          "host": "<host>",
+          "port": "<port>",
+          "database": "golden_ss_db",
+          "user": "<su>"
+        },
+        "same_db": true
+      }
+    }
+  },
+  "03 bundled, not split (passes)": {
+    "status": true,
+    "db_kind": "builtin_unseparated",
+    "encryption": {
+      "enabled": false
+    },
+    "tile_server": {
+      "available": true,
+      "current": {
+        "host": "<host>",
+        "port": "<port>",
+        "database": "golden_ss_db",
+        "user": "<su>"
+      },
+      "same_db": true
+    },
+    "users_without_role": [
+      {
+        "uid": "GOLD-STSW-USER-0002",
+        "display_name": "No role",
+        "email": null,
+        "role": "user"
+      }
+    ],
+    "layers_without_role": 4,
+    "schedules_without_role": 2,
+    "layers_resavable": 2,
+    "schedules_resavable": 1,
+    "separate": {
+      "app_user": "golden_ss_kazamap_app",
+      "owner_role": "golden_ss_kz",
+      "tile_owner_role": "golden_ss_kz_tile"
+    },
+    "data_schemas": [
+      {
+        "name": "golden_ss_data",
+        "tables": 1,
+        "owned": 6,
+        "default_target": false
+      },
+      {
+        "name": "public",
+        "tables": 3,
+        "owned": 3,
+        "default_target": true
+      }
+    ],
+    "data_owner": "golden_ss_editor",
+    "sql": [
+      "CREATE ROLE \"golden_ss_kazamap_app\" LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS PASSWORD '<password>'",
+      "CREATE ROLE \"golden_ss_kz\" NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS",
+      "GRANT \"golden_ss_kz\" TO \"golden_ss_kazamap_app\"",
+      "ALTER SCHEMA \"golden_ss_kz\" OWNER TO \"golden_ss_kz\"",
+      "CREATE ROLE \"golden_ss_kz_tile\" NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS",
+      "GRANT \"golden_ss_kz_tile\" TO \"golden_ss_kazamap_app\"",
+      "ALTER SCHEMA \"golden_ss_tile\" OWNER TO \"golden_ss_kz_tile\"",
+      "ALTER SCHEMA \"golden_ss_tile_cache\" OWNER TO \"golden_ss_kz_tile\"",
+      "ALTER TABLE \"golden_ss_kz\".\"ai_drafts\" OWNER TO \"golden_ss_kz\"",
+      "ALTER TABLE \"golden_ss_kz\".\"ai_user_keys\" OWNER TO \"golden_ss_kz\"",
+      "ALTER TABLE \"golden_ss_kz\".\"config_changes\" OWNER TO \"golden_ss_kz\"",
+      "ALTER TABLE \"golden_ss_kz\".\"db_versions\" OWNER TO \"golden_ss_kz\"",
+      "ALTER TABLE \"golden_ss_kz\".\"error_report_sends\" OWNER TO \"golden_ss_kz\"",
+      "ALTER TABLE \"golden_ss_kz\".\"error_reports\" OWNER TO \"golden_ss_kz\"",
+      "ALTER TABLE \"golden_ss_kz\".\"exports\" OWNER TO \"golden_ss_kz\"",
+      "ALTER MATERIALIZED VIEW \"golden_ss_kz\".\"exports_live\" OWNER TO \"golden_ss_kz\"",
+      "ALTER TABLE \"golden_ss_kz\".\"first_admin_claims\" OWNER TO \"golden_ss_kz\"",
+      "ALTER TABLE \"golden_ss_kz\".\"generated_basemaps\" OWNER TO \"golden_ss_kz\"",
+      "ALTER TABLE \"golden_ss_kz\".\"geocode_place_versions\" OWNER TO \"golden_ss_kz\"",
+      "ALTER TABLE \"golden_ss_kz\".\"geocode_places\" OWNER TO \"golden_ss_kz\"",
+      "ALTER TABLE \"golden_ss_kz\".\"images\" OWNER TO \"golden_ss_kz\"",
+      "ALTER TABLE \"golden_ss_kz\".\"import_scenarios\" OWNER TO \"golden_ss_kz\"",
+      "ALTER MATERIALIZED VIEW \"golden_ss_kz\".\"import_scenarios_live\" OWNER TO \"golden_ss_kz\"",
+      "ALTER TABLE \"golden_ss_kz\".\"import_schedule_runs\" OWNER TO \"golden_ss_kz\"",
+      "ALTER MATERIALIZED VIEW \"golden_ss_kz\".\"import_schedule_runs_live\" OWNER TO \"golden_ss_kz\"",
+      "ALTER TABLE \"golden_ss_kz\".\"import_schedules\" OWNER TO \"golden_ss_kz\"",
+      "ALTER MATERIALIZED VIEW \"golden_ss_kz\".\"import_schedules_live\" OWNER TO \"golden_ss_kz\"",
+      "ALTER TABLE \"golden_ss_kz\".\"imports\" OWNER TO \"golden_ss_kz\"",
+      "ALTER MATERIALIZED VIEW \"golden_ss_kz\".\"imports_live\" OWNER TO \"golden_ss_kz\"",
+      "ALTER TABLE \"golden_ss_kz\".\"install_secrets\" OWNER TO \"golden_ss_kz\"",
+      "ALTER TABLE \"golden_ss_kz\".\"layer_seeds\" OWNER TO \"golden_ss_kz\"",
+      "ALTER TABLE \"golden_ss_kz\".\"local_admins\" OWNER TO \"golden_ss_kz\"",
+      "ALTER MATERIALIZED VIEW \"golden_ss_kz\".\"local_admins_live\" OWNER TO \"golden_ss_kz\"",
+      "ALTER TABLE \"golden_ss_kz\".\"map_layers\" OWNER TO \"golden_ss_kz\"",
+      "ALTER MATERIALIZED VIEW \"golden_ss_kz\".\"map_layers_live\" OWNER TO \"golden_ss_kz\"",
+      "ALTER TABLE \"golden_ss_kz\".\"maps\" OWNER TO \"golden_ss_kz\"",
+      "ALTER MATERIALIZED VIEW \"golden_ss_kz\".\"maps_live\" OWNER TO \"golden_ss_kz\"",
+      "ALTER TABLE \"golden_ss_kz\".\"mcp_oauth_assertions\" OWNER TO \"golden_ss_kz\"",
+      "ALTER TABLE \"golden_ss_kz\".\"mcp_oauth_clients\" OWNER TO \"golden_ss_kz\"",
+      "ALTER TABLE \"golden_ss_kz\".\"mcp_oauth_grants\" OWNER TO \"golden_ss_kz\"",
+      "ALTER TABLE \"golden_ss_kz\".\"mcp_oauth_requests\" OWNER TO \"golden_ss_kz\"",
+      "ALTER TABLE \"golden_ss_kz\".\"mcp_oauth_tokens\" OWNER TO \"golden_ss_kz\"",
+      "ALTER TABLE \"golden_ss_kz\".\"rasters\" OWNER TO \"golden_ss_kz\"",
+      "ALTER MATERIALIZED VIEW \"golden_ss_kz\".\"rasters_live\" OWNER TO \"golden_ss_kz\"",
+      "ALTER TABLE \"golden_ss_kz\".\"region_master_detail_versions\" OWNER TO \"golden_ss_kz\"",
+      "ALTER TABLE \"golden_ss_kz\".\"region_master_details\" OWNER TO \"golden_ss_kz\"",
+      "ALTER TABLE \"golden_ss_kz\".\"region_master_versions\" OWNER TO \"golden_ss_kz\"",
+      "ALTER TABLE \"golden_ss_kz\".\"region_masters\" OWNER TO \"golden_ss_kz\"",
+      "ALTER TABLE \"golden_ss_kz\".\"row_reverts\" OWNER TO \"golden_ss_kz\"",
+      "ALTER TABLE \"golden_ss_kz\".\"shares\" OWNER TO \"golden_ss_kz\"",
+      "ALTER MATERIALIZED VIEW \"golden_ss_kz\".\"shares_live\" OWNER TO \"golden_ss_kz\"",
+      "ALTER TABLE \"golden_ss_kz\".\"system_job_clears\" OWNER TO \"golden_ss_kz\"",
+      "ALTER TABLE \"golden_ss_kz\".\"tables_info\" OWNER TO \"golden_ss_kz\"",
+      "ALTER MATERIALIZED VIEW \"golden_ss_kz\".\"tables_info_live\" OWNER TO \"golden_ss_kz\"",
+      "ALTER VIEW \"golden_ss_kz\".\"tags_view\" OWNER TO \"golden_ss_kz\"",
+      "ALTER TABLE \"golden_ss_kz\".\"user_api_keys\" OWNER TO \"golden_ss_kz\"",
+      "ALTER MATERIALIZED VIEW \"golden_ss_kz\".\"user_api_keys_live\" OWNER TO \"golden_ss_kz\"",
+      "ALTER TABLE \"golden_ss_kz\".\"users\" OWNER TO \"golden_ss_kz\"",
+      "ALTER MATERIALIZED VIEW \"golden_ss_kz\".\"users_live\" OWNER TO \"golden_ss_kz\"",
+      "ALTER ROUTINE \"golden_ss_kz\".\"gen_uid\"() OWNER TO \"golden_ss_kz\"",
+      "ALTER ROUTINE \"golden_ss_kz\".\"refresh_mview\"() OWNER TO \"golden_ss_kz\"",
+      "ALTER TABLE \"golden_ss_tile\".\"layers\" OWNER TO \"golden_ss_kz_tile\"",
+      "DROP TABLE IF EXISTS \"golden_ss_tile_cache\".\"c_abc\"",
+      "CREATE ROLE \"golden_ss_viewer\" NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS",
+      "CREATE ROLE \"golden_ss_viewer_login\" LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS IN ROLE \"golden_ss_viewer\" PASSWORD '<password>'",
+      "CREATE ROLE \"golden_ss_editor\" NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS",
+      "CREATE ROLE \"golden_ss_editor_login\" LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS IN ROLE \"golden_ss_editor\" PASSWORD '<password>'",
+      "GRANT \"golden_ss_viewer\" TO \"golden_ss_kazamap_app\" WITH INHERIT FALSE, SET TRUE",
+      "GRANT \"golden_ss_editor\" TO \"golden_ss_kazamap_app\" WITH INHERIT FALSE, SET TRUE",
+      "ALTER SEQUENCE \"golden_ss_data\".\"free_seq\" OWNER TO \"golden_ss_editor\"",
+      "ALTER TYPE \"golden_ss_data\".\"pair\" OWNER TO \"golden_ss_editor\"",
+      "ALTER TABLE \"golden_ss_data\".\"towns\" OWNER TO \"golden_ss_editor\"",
+      "ALTER ROUTINE \"golden_ss_data\".\"twice\"(x integer) OWNER TO \"golden_ss_editor\"",
+      "ALTER TYPE \"golden_ss_data\".\"mood\" OWNER TO \"golden_ss_editor\"",
+      "ALTER DOMAIN \"golden_ss_data\".\"posint\" OWNER TO \"golden_ss_editor\"",
+      "ALTER TABLE \"public\".\"golden_points\" OWNER TO \"golden_ss_editor\"",
+      "ALTER MATERIALIZED VIEW \"public\".\"golden_points_mv\" OWNER TO \"golden_ss_editor\"",
+      "ALTER VIEW \"public\".\"golden_points_v\" OWNER TO \"golden_ss_editor\"",
+      "GRANT USAGE ON SCHEMA \"golden_ss_data\" TO \"golden_ss_viewer\"",
+      "GRANT USAGE, CREATE ON SCHEMA \"golden_ss_data\" TO \"golden_ss_editor\"",
+      "GRANT SELECT ON TABLE \"golden_ss_data\".\"towns\" TO \"golden_ss_viewer\"",
+      "ALTER DEFAULT PRIVILEGES FOR ROLE \"golden_ss_editor\" IN SCHEMA \"golden_ss_data\" GRANT SELECT ON TABLES TO \"golden_ss_viewer\"",
+      "GRANT USAGE ON SCHEMA \"public\" TO \"golden_ss_viewer\"",
+      "GRANT USAGE, CREATE ON SCHEMA \"public\" TO \"golden_ss_editor\"",
+      "GRANT SELECT ON TABLE \"public\".\"golden_points\", \"public\".\"golden_points_mv\", \"public\".\"golden_points_v\" TO \"golden_ss_viewer\"",
+      "ALTER DEFAULT PRIVILEGES FOR ROLE \"golden_ss_editor\" IN SCHEMA \"public\" GRANT SELECT ON TABLES TO \"golden_ss_viewer\"",
+      "GRANT USAGE, CREATE ON SCHEMA \"golden_ss_tile_cache\" TO \"golden_ss_viewer\", \"golden_ss_editor\""
+    ],
+    "warnings": [
+      "STRICT_SWITCH_PUBLIC_LINK"
+    ]
+  },
+  "03b expected to be recordable": {
+    "others_pg_role is viewer (only the user's own)": {
+      "status": true,
+      "layers_without_role": 4,
+      "layers_resavable": 2,
+      "schedules_without_role": 2,
+      "schedules_resavable": 1
+    },
+    "others_pg_role is editor (also those of people without a role)": {
+      "status": true,
+      "layers_without_role": 4,
+      "layers_resavable": 3,
+      "schedules_without_role": 2,
+      "schedules_resavable": 2
+    },
+    "no others_pg_role": {
+      "status": true,
+      "layers_without_role": 4,
+      "layers_resavable": 2,
+      "schedules_without_role": 2,
+      "schedules_resavable": 1
+    }
+  },
+  "03c the app user's name already exists": {
+    "the original name exists -> _2": "<P>kazamap_app_2",
+    "a role name that _2 would create -> _3": "<P>kazamap_app_3"
+  },
+  "04 a schema the data owner cannot write -> STRICT_SWITCH_OWNER_NOT_WRITER": {
+    "resave_role is read-only": {
+      "status": "STRICT_SWITCH_OWNER_NOT_WRITER",
+      "db_kind": "builtin_unseparated",
+      "encryption": {
+        "enabled": false
+      },
+      "tile_server": {
+        "available": true,
+        "current": {
+          "host": "<host>",
+          "port": "<port>",
+          "database": "golden_ss_db",
+          "user": "<su>"
+        },
+        "same_db": true
+      },
+      "users_without_role": [
+        {
+          "uid": "GOLD-STSW-USER-0002",
+          "display_name": "No role",
+          "email": null,
+          "role": "user"
+        }
+      ],
+      "layers_without_role": 4,
+      "schedules_without_role": 2,
+      "layers_resavable": 2,
+      "schedules_resavable": 1,
+      "data_owner": "golden_ss_viewer"
+    },
+    "schema_access makes the data schema read-only": {
+      "status": "STRICT_SWITCH_OWNER_NOT_WRITER",
+      "db_kind": "builtin_unseparated",
+      "encryption": {
+        "enabled": false
+      },
+      "tile_server": {
+        "available": true,
+        "current": {
+          "host": "<host>",
+          "port": "<port>",
+          "database": "golden_ss_db",
+          "user": "<su>"
+        },
+        "same_db": true
+      },
+      "users_without_role": [
+        {
+          "uid": "GOLD-STSW-USER-0002",
+          "display_name": "No role",
+          "email": null,
+          "role": "user"
+        }
+      ],
+      "layers_without_role": 4,
+      "schedules_without_role": 2,
+      "layers_resavable": 2,
+      "schedules_resavable": 1,
+      "data_owner": "golden_ss_editor"
+    },
+    "an empty schema (the default import destination) passes even when read-only": true,
+    "unknown schema in schema_access": {
+      "status": "invalid_parameter",
+      "db_kind": "builtin_unseparated",
+      "encryption": {
+        "enabled": false
+      },
+      "tile_server": {
+        "available": true,
+        "current": {
+          "host": "<host>",
+          "port": "<port>",
+          "database": "golden_ss_db",
+          "user": "<su>"
+        },
+        "same_db": true
+      }
+    },
+    "unknown role in schema_access": {
+      "status": "invalid_parameter",
+      "db_kind": "builtin_unseparated",
+      "encryption": {
+        "enabled": false
+      },
+      "tile_server": {
+        "available": true,
+        "current": {
+          "host": "<host>",
+          "port": "<port>",
+          "database": "golden_ss_db",
+          "user": "<su>"
+        },
+        "same_db": true
+      }
+    }
+  },
+  "05 privileges per schema (no viewer on data, importer also writes public)": [
+    "CREATE ROLE \"golden_ss_kazamap_app\" LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS PASSWORD '<password>'",
+    "CREATE ROLE \"golden_ss_kz\" NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS",
+    "GRANT \"golden_ss_kz\" TO \"golden_ss_kazamap_app\"",
+    "CREATE ROLE \"golden_ss_kz_tile\" NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS",
+    "GRANT \"golden_ss_kz_tile\" TO \"golden_ss_kazamap_app\"",
+    "DROP TABLE IF EXISTS \"golden_ss_tile_cache\".\"c_abc\"",
+    "CREATE ROLE \"golden_ss_viewer\" NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS",
+    "CREATE ROLE \"golden_ss_viewer_login\" LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS IN ROLE \"golden_ss_viewer\" PASSWORD '<password>'",
+    "CREATE ROLE \"golden_ss_editor\" NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS",
+    "CREATE ROLE \"golden_ss_editor_login\" LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS IN ROLE \"golden_ss_editor\" PASSWORD '<password>'",
+    "CREATE ROLE \"golden_ss_importer\" NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS",
+    "CREATE ROLE \"golden_ss_importer_login\" LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS IN ROLE \"golden_ss_importer\" PASSWORD '<password>'",
+    "GRANT \"golden_ss_viewer\" TO \"golden_ss_kazamap_app\" WITH INHERIT FALSE, SET TRUE",
+    "GRANT \"golden_ss_editor\" TO \"golden_ss_kazamap_app\" WITH INHERIT FALSE, SET TRUE",
+    "GRANT \"golden_ss_importer\" TO \"golden_ss_kazamap_app\" WITH INHERIT FALSE, SET TRUE",
+    "GRANT USAGE, CREATE ON SCHEMA \"golden_ss_data\" TO \"golden_ss_editor\", \"golden_ss_importer\"",
+    "GRANT SELECT, INSERT, UPDATE, DELETE, MAINTAIN ON TABLE \"golden_ss_data\".\"towns\" TO \"golden_ss_importer\"",
+    "GRANT USAGE, SELECT, UPDATE ON SEQUENCE \"golden_ss_data\".\"free_seq\", \"golden_ss_data\".\"towns_id_seq\" TO \"golden_ss_importer\"",
+    "ALTER DEFAULT PRIVILEGES FOR ROLE \"golden_ss_editor\" IN SCHEMA \"golden_ss_data\" GRANT SELECT, INSERT, UPDATE, DELETE, MAINTAIN ON TABLES TO \"golden_ss_importer\"",
+    "ALTER DEFAULT PRIVILEGES FOR ROLE \"golden_ss_editor\" IN SCHEMA \"golden_ss_data\" GRANT USAGE, SELECT, UPDATE ON SEQUENCES TO \"golden_ss_importer\"",
+    "ALTER DEFAULT PRIVILEGES FOR ROLE \"golden_ss_importer\" IN SCHEMA \"golden_ss_data\" GRANT SELECT, INSERT, UPDATE, DELETE, MAINTAIN ON TABLES TO \"golden_ss_editor\"",
+    "ALTER DEFAULT PRIVILEGES FOR ROLE \"golden_ss_importer\" IN SCHEMA \"golden_ss_data\" GRANT USAGE, SELECT, UPDATE ON SEQUENCES TO \"golden_ss_editor\"",
+    "GRANT USAGE ON SCHEMA \"public\" TO \"golden_ss_viewer\"",
+    "GRANT USAGE, CREATE ON SCHEMA \"public\" TO \"golden_ss_editor\", \"golden_ss_importer\"",
+    "GRANT SELECT ON TABLE \"public\".\"golden_points\", \"public\".\"golden_points_mv\", \"public\".\"golden_points_v\" TO \"golden_ss_viewer\"",
+    "GRANT SELECT, INSERT, UPDATE, DELETE, MAINTAIN ON TABLE \"public\".\"golden_points\", \"public\".\"golden_points_mv\", \"public\".\"golden_points_v\" TO \"golden_ss_importer\"",
+    "GRANT USAGE, SELECT, UPDATE ON SEQUENCE \"public\".\"golden_points_id_seq\" TO \"golden_ss_importer\"",
+    "ALTER DEFAULT PRIVILEGES FOR ROLE \"golden_ss_editor\" IN SCHEMA \"public\" GRANT SELECT ON TABLES TO \"golden_ss_viewer\"",
+    "ALTER DEFAULT PRIVILEGES FOR ROLE \"golden_ss_editor\" IN SCHEMA \"public\" GRANT SELECT, INSERT, UPDATE, DELETE, MAINTAIN ON TABLES TO \"golden_ss_importer\"",
+    "ALTER DEFAULT PRIVILEGES FOR ROLE \"golden_ss_editor\" IN SCHEMA \"public\" GRANT USAGE, SELECT, UPDATE ON SEQUENCES TO \"golden_ss_importer\"",
+    "ALTER DEFAULT PRIVILEGES FOR ROLE \"golden_ss_importer\" IN SCHEMA \"public\" GRANT SELECT ON TABLES TO \"golden_ss_viewer\"",
+    "ALTER DEFAULT PRIVILEGES FOR ROLE \"golden_ss_importer\" IN SCHEMA \"public\" GRANT SELECT, INSERT, UPDATE, DELETE, MAINTAIN ON TABLES TO \"golden_ss_editor\"",
+    "ALTER DEFAULT PRIVILEGES FOR ROLE \"golden_ss_importer\" IN SCHEMA \"public\" GRANT USAGE, SELECT, UPDATE ON SEQUENCES TO \"golden_ss_editor\"",
+    "GRANT USAGE, CREATE ON SCHEMA \"golden_ss_tile_cache\" TO \"golden_ss_viewer\", \"golden_ss_editor\", \"golden_ss_importer\""
+  ],
+  "06 service endpoint (default name kazamap_app)": {
+    "status": true,
+    "the app user is kazamap_app_<n>": true
+  },
+  "07 after running": {
+    "owners": [
+      {
+        "name": "golden_ss_data.free_seq",
+        "kind": "S",
+        "owner": "golden_ss_editor"
+      },
+      {
+        "name": "golden_ss_data.pair",
+        "kind": "c",
+        "owner": "golden_ss_editor"
+      },
+      {
+        "name": "golden_ss_data.towns",
+        "kind": "r",
+        "owner": "golden_ss_editor"
+      },
+      {
+        "name": "golden_ss_data.towns_id_seq",
+        "kind": "S",
+        "owner": "golden_ss_editor"
+      },
+      {
+        "name": "golden_ss_tile.layers",
+        "kind": "r",
+        "owner": "golden_ss_kz_tile"
+      },
+      {
+        "name": "public.geography_columns",
+        "kind": "v",
+        "owner": "<su>"
+      },
+      {
+        "name": "public.geometry_columns",
+        "kind": "v",
+        "owner": "<su>"
+      },
+      {
+        "name": "public.geometry_dump",
+        "kind": "c",
+        "owner": "<su>"
+      },
+      {
+        "name": "public.golden_not_mine",
+        "kind": "r",
+        "owner": "golden_ss_other"
+      },
+      {
+        "name": "public.golden_points",
+        "kind": "r",
+        "owner": "golden_ss_editor"
+      },
+      {
+        "name": "public.golden_points_id_seq",
+        "kind": "S",
+        "owner": "golden_ss_editor"
+      },
+      {
+        "name": "public.golden_points_mv",
+        "kind": "m",
+        "owner": "golden_ss_editor"
+      },
+      {
+        "name": "public.golden_points_v",
+        "kind": "v",
+        "owner": "golden_ss_editor"
+      },
+      {
+        "name": "public.valid_detail",
+        "kind": "c",
+        "owner": "<su>"
+      }
+    ],
+    "system": [
+      {
+        "owner": "golden_ss_kz",
+        "n": 181
+      }
+    ],
+    "schemas": [
+      {
+        "name": "golden_ss_data",
+        "owner": "<su>",
+        "acl": "{<su>=UC/<su>,golden_ss_viewer=U/<su>,golden_ss_editor=UC/<su>,golden_ss_importer=UC/<su>}"
+      },
+      {
+        "name": "golden_ss_kz",
+        "owner": "golden_ss_kz",
+        "acl": null
+      },
+      {
+        "name": "golden_ss_tile",
+        "owner": "golden_ss_kz_tile",
+        "acl": null
+      },
+      {
+        "name": "golden_ss_tile_cache",
+        "owner": "golden_ss_kz_tile",
+        "acl": "{golden_ss_kz_tile=UC/golden_ss_kz_tile,golden_ss_viewer=UC/golden_ss_kz_tile,golden_ss_editor=UC/golden_ss_kz_tile,golden_ss_importer=UC/golden_ss_kz_tile}"
+      },
+      {
+        "name": "public",
+        "owner": "pg_database_owner",
+        "acl": "{pg_database_owner=UC/pg_database_owner,=U/pg_database_owner,golden_ss_viewer=U/pg_database_owner,golden_ss_editor=UC/pg_database_owner,golden_ss_importer=UC/pg_database_owner}"
+      }
+    ],
+    "others": [
+      {
+        "name": "golden_ss_data.mood",
+        "owner": "golden_ss_editor"
+      },
+      {
+        "name": "golden_ss_data.posint",
+        "owner": "golden_ss_editor"
+      },
+      {
+        "name": "golden_ss_data.twice",
+        "owner": "golden_ss_editor"
+      },
+      {
+        "name": "public.spatial_ref_sys",
+        "owner": "<su>"
+      }
+    ],
+    "acl": [
+      {
+        "name": "golden_ss_data.free_seq",
+        "acl": "{golden_ss_editor=rwU/golden_ss_editor,golden_ss_importer=rwU/golden_ss_editor}"
+      },
+      {
+        "name": "golden_ss_data.towns",
+        "acl": "{golden_ss_editor=arwdDxtm/golden_ss_editor,golden_ss_viewer=r/golden_ss_editor,golden_ss_importer=arwdm/golden_ss_editor}"
+      },
+      {
+        "name": "golden_ss_data.towns_id_seq",
+        "acl": "{golden_ss_editor=rwU/golden_ss_editor,golden_ss_importer=rwU/golden_ss_editor}"
+      },
+      {
+        "name": "public.geography_columns",
+        "acl": "{<su>=arwdDxtm/<su>,=r/<su>}"
+      },
+      {
+        "name": "public.geometry_columns",
+        "acl": "{<su>=arwdDxtm/<su>,=r/<su>}"
+      },
+      {
+        "name": "public.golden_not_mine",
+        "acl": null
+      },
+      {
+        "name": "public.golden_points",
+        "acl": "{golden_ss_editor=arwdDxtm/golden_ss_editor,golden_ss_viewer=r/golden_ss_editor,golden_ss_importer=arwdm/golden_ss_editor}"
+      },
+      {
+        "name": "public.golden_points_id_seq",
+        "acl": "{golden_ss_editor=rwU/golden_ss_editor,golden_ss_importer=rwU/golden_ss_editor}"
+      },
+      {
+        "name": "public.golden_points_mv",
+        "acl": "{golden_ss_editor=arwdDxtm/golden_ss_editor,golden_ss_viewer=r/golden_ss_editor,golden_ss_importer=arwdm/golden_ss_editor}"
+      },
+      {
+        "name": "public.golden_points_v",
+        "acl": "{golden_ss_editor=arwdDxtm/golden_ss_editor,golden_ss_viewer=r/golden_ss_editor,golden_ss_importer=arwdm/golden_ss_editor}"
+      },
+      {
+        "name": "public.spatial_ref_sys",
+        "acl": "{<su>=arwdDxtm/<su>,=r/<su>}"
+      }
+    ],
+    "defaults": [
+      {
+        "for_role": "golden_ss_editor",
+        "schema": "golden_ss_data",
+        "type": "r",
+        "acl": "{golden_ss_viewer=r/golden_ss_editor,golden_ss_importer=arwdm/golden_ss_editor}"
+      },
+      {
+        "for_role": "golden_ss_editor",
+        "schema": "golden_ss_data",
+        "type": "S",
+        "acl": "{golden_ss_importer=rwU/golden_ss_editor}"
+      },
+      {
+        "for_role": "golden_ss_editor",
+        "schema": "public",
+        "type": "r",
+        "acl": "{golden_ss_viewer=r/golden_ss_editor,golden_ss_importer=arwdm/golden_ss_editor}"
+      },
+      {
+        "for_role": "golden_ss_editor",
+        "schema": "public",
+        "type": "S",
+        "acl": "{golden_ss_importer=rwU/golden_ss_editor}"
+      },
+      {
+        "for_role": "golden_ss_importer",
+        "schema": "golden_ss_data",
+        "type": "r",
+        "acl": "{golden_ss_viewer=r/golden_ss_importer,golden_ss_editor=arwdm/golden_ss_importer}"
+      },
+      {
+        "for_role": "golden_ss_importer",
+        "schema": "golden_ss_data",
+        "type": "S",
+        "acl": "{golden_ss_editor=rwU/golden_ss_importer}"
+      },
+      {
+        "for_role": "golden_ss_importer",
+        "schema": "public",
+        "type": "r",
+        "acl": "{golden_ss_viewer=r/golden_ss_importer,golden_ss_editor=arwdm/golden_ss_importer}"
+      },
+      {
+        "for_role": "golden_ss_importer",
+        "schema": "public",
+        "type": "S",
+        "acl": "{golden_ss_editor=rwU/golden_ss_importer}"
+      }
+    ],
+    "members": [
+      {
+        "role": "golden_ss_editor",
+        "member": "golden_ss_editor_login",
+        "inherit_option": true,
+        "set_option": true
+      },
+      {
+        "role": "golden_ss_editor",
+        "member": "golden_ss_kazamap_app",
+        "inherit_option": false,
+        "set_option": true
+      },
+      {
+        "role": "golden_ss_ext",
+        "member": "golden_ss_ext_login",
+        "inherit_option": true,
+        "set_option": true
+      },
+      {
+        "role": "golden_ss_importer",
+        "member": "golden_ss_importer_login",
+        "inherit_option": true,
+        "set_option": true
+      },
+      {
+        "role": "golden_ss_importer",
+        "member": "golden_ss_kazamap_app",
+        "inherit_option": false,
+        "set_option": true
+      },
+      {
+        "role": "golden_ss_kz",
+        "member": "golden_ss_kazamap_app",
+        "inherit_option": true,
+        "set_option": true
+      },
+      {
+        "role": "golden_ss_kz_tile",
+        "member": "golden_ss_kazamap_app",
+        "inherit_option": true,
+        "set_option": true
+      },
+      {
+        "role": "golden_ss_viewer",
+        "member": "golden_ss_kazamap_app",
+        "inherit_option": false,
+        "set_option": true
+      },
+      {
+        "role": "golden_ss_viewer",
+        "member": "golden_ss_viewer_login",
+        "inherit_option": true,
+        "set_option": true
+      }
+    ],
+    "attrs": [
+      {
+        "name": "golden_ss_editor",
+        "login": false,
+        "privileged": false
+      },
+      {
+        "name": "golden_ss_editor_login",
+        "login": true,
+        "privileged": false
+      },
+      {
+        "name": "golden_ss_ext",
+        "login": false,
+        "privileged": false
+      },
+      {
+        "name": "golden_ss_ext_login",
+        "login": true,
+        "privileged": false
+      },
+      {
+        "name": "golden_ss_importer",
+        "login": false,
+        "privileged": false
+      },
+      {
+        "name": "golden_ss_importer_login",
+        "login": true,
+        "privileged": false
+      },
+      {
+        "name": "golden_ss_kazamap_app",
+        "login": true,
+        "privileged": false
+      },
+      {
+        "name": "golden_ss_kz",
+        "login": false,
+        "privileged": false
+      },
+      {
+        "name": "golden_ss_kz_tile",
+        "login": false,
+        "privileged": false
+      },
+      {
+        "name": "golden_ss_other",
+        "login": false,
+        "privileged": false
+      },
+      {
+        "name": "golden_ss_viewer",
+        "login": false,
+        "privileged": false
+      },
+      {
+        "name": "golden_ss_viewer_login",
+        "login": true,
+        "privileged": false
+      }
+    ],
+    "behaviour": [
+      {
+        "sql": "SET ROLE golden_ss_kazamap_app",
+        "ok": true,
+        "rows": []
+      },
+      {
+        "sql": "SELECT count(*)::int AS n FROM golden_ss_kz.users_live",
+        "ok": true,
+        "rows": [
+          {
+            "n": 5
+          }
+        ]
+      },
+      {
+        "sql": "REFRESH MATERIALIZED VIEW golden_ss_kz.users_live",
+        "ok": true,
+        "rows": []
+      },
+      {
+        "sql": "SET ROLE golden_ss_editor",
+        "ok": true,
+        "rows": []
+      },
+      {
+        "sql": "INSERT INTO public.golden_points (name) VALUES ('x') RETURNING id",
+        "ok": true,
+        "rows": [
+          {
+            "id": 1
+          }
+        ]
+      },
+      {
+        "sql": "REFRESH MATERIALIZED VIEW public.golden_points_mv",
+        "ok": true,
+        "rows": []
+      },
+      {
+        "sql": "CREATE TABLE golden_ss_data.made_by_editor (id serial)",
+        "ok": true,
+        "rows": []
+      },
+      {
+        "sql": "SET ROLE golden_ss_importer",
+        "ok": true,
+        "rows": []
+      },
+      {
+        "sql": "INSERT INTO public.golden_points (name) VALUES ('z') RETURNING id",
+        "ok": true,
+        "rows": [
+          {
+            "id": 2
+          }
+        ]
+      },
+      {
+        "sql": "REFRESH MATERIALIZED VIEW public.golden_points_mv",
+        "ok": true,
+        "rows": []
+      },
+      {
+        "sql": "INSERT INTO golden_ss_data.made_by_editor DEFAULT VALUES RETURNING id",
+        "ok": true,
+        "rows": [
+          {
+            "id": 1
+          }
+        ]
+      },
+      {
+        "sql": "SET ROLE golden_ss_viewer",
+        "ok": true,
+        "rows": []
+      },
+      {
+        "sql": "SELECT count(*)::int AS n FROM public.golden_points_v",
+        "ok": true,
+        "rows": [
+          {
+            "n": 2
+          }
+        ]
+      },
+      {
+        "sql": "SELECT count(*)::int AS n FROM golden_ss_data.made_by_editor",
+        "ok": true,
+        "rows": [
+          {
+            "n": 1
+          }
+        ]
+      },
+      {
+        "sql": "INSERT INTO public.golden_points (name) VALUES ('y')",
+        "ok": false,
+        "error": "permission denied for table golden_points"
+      },
+      {
+        "sql": "SELECT count(*)::int AS n FROM golden_ss_kz.users_live",
+        "ok": false,
+        "error": "permission denied for schema golden_ss_kz"
+      },
+      {
+        "sql": "RESET ROLE",
+        "ok": true,
+        "rows": []
+      }
+    ]
+  },
+  "08 tile-server is unreachable -> STRICT_SWITCH_TILE_SERVER_UNREACHABLE": {
+    "status": "STRICT_SWITCH_TILE_SERVER_UNREACHABLE",
+    "db_kind": "builtin_unseparated",
+    "encryption": {
+      "enabled": false
+    },
+    "tile_server": {
+      "available": true,
+      "current": null,
+      "same_db": false
+    }
+  },
+  "09 bundled, tile-server on another DB -> STRICT_SWITCH_TILE_OTHER_DB": {
+    "status": "STRICT_SWITCH_TILE_OTHER_DB",
+    "db_kind": "builtin_unseparated",
+    "encryption": {
+      "enabled": false
+    },
+    "tile_server": {
+      "available": true,
+      "current": {
+        "host": "<host>",
+        "port": "<port>",
+        "database": "golden_ss_elsewhere",
+        "user": "<su>"
+      },
+      "same_db": false
+    }
+  },
+  "10 cannot create the key -> STRICT_SWITCH_CONFIG_KEY": {
+    "status": "STRICT_SWITCH_CONFIG_KEY"
+  },
+  "11 already strict -> STRICT_SWITCH_ALREADY_STRICT": {
+    "status": "STRICT_SWITCH_ALREADY_STRICT"
+  },
+  "12 bundled and split": {
+    "tile-server connects as the admin user -> STRICT_SWITCH_TILE_SUPERUSER": {
+      "status": "STRICT_SWITCH_TILE_SUPERUSER",
+      "db_kind": "builtin_separated",
+      "encryption": {
+        "enabled": false
+      },
+      "tile_server": {
+        "available": true,
+        "current": {
+          "host": "<host>",
+          "port": "<port>",
+          "database": "golden_ss_db",
+          "user": "<su>"
+        },
+        "same_db": true
+      },
+      "su_required": true,
+      "users_without_role": [
+        {
+          "uid": "GOLD-STSW-USER-0002",
+          "display_name": "No role",
+          "email": null,
+          "role": "user"
+        }
+      ],
+      "layers_without_role": 4,
+      "schedules_without_role": 2,
+      "layers_resavable": 2,
+      "schedules_resavable": 1
+    },
+    "no su_password -> STRICT_SWITCH_SU_REQUIRED": {
+      "status": "STRICT_SWITCH_SU_REQUIRED",
+      "db_kind": "builtin_separated",
+      "encryption": {
+        "enabled": false
+      },
+      "tile_server": {
+        "available": true,
+        "current": {
+          "host": "<host>",
+          "port": "<port>",
+          "database": "golden_ss_db",
+          "user": "golden_ss_app"
+        },
+        "same_db": true
+      },
+      "su_required": true,
+      "users_without_role": [
+        {
+          "uid": "GOLD-STSW-USER-0002",
+          "display_name": "No role",
+          "email": null,
+          "role": "user"
+        }
+      ],
+      "layers_without_role": 4,
+      "schedules_without_role": 2,
+      "layers_resavable": 2,
+      "schedules_resavable": 1
+    },
+    "wrong su_password -> DB_SU_CONNECT_ERROR": {
+      "status": "DB_SU_CONNECT_ERROR",
+      "db_kind": "builtin_separated",
+      "encryption": {
+        "enabled": false
+      },
+      "tile_server": {
+        "available": true,
+        "current": {
+          "host": "<host>",
+          "port": "<port>",
+          "database": "golden_ss_db",
+          "user": "golden_ss_app"
+        },
+        "same_db": true
+      },
+      "su_required": true,
+      "users_without_role": [
+        {
+          "uid": "GOLD-STSW-USER-0002",
+          "display_name": "No role",
+          "email": null,
+          "role": "user"
+        }
+      ],
+      "layers_without_role": 4,
+      "schedules_without_role": 2,
+      "layers_resavable": 2,
+      "schedules_resavable": 1
+    },
+    "passes": {
+      "status": true,
+      "db_kind": "builtin_separated",
+      "encryption": {
+        "enabled": false
+      },
+      "tile_server": {
+        "available": true,
+        "current": {
+          "host": "<host>",
+          "port": "<port>",
+          "database": "golden_ss_db",
+          "user": "golden_ss_app"
+        },
+        "same_db": true
+      },
+      "su_required": true,
+      "users_without_role": [
+        {
+          "uid": "GOLD-STSW-USER-0002",
+          "display_name": "No role",
+          "email": null,
+          "role": "user"
+        }
+      ],
+      "layers_without_role": 4,
+      "schedules_without_role": 2,
+      "layers_resavable": 2,
+      "schedules_resavable": 1,
+      "data_schemas": [
+        {
+          "name": "golden_ss_data",
+          "tables": 1,
+          "owned": 1,
+          "default_target": false
+        },
+        {
+          "name": "public",
+          "tables": 0,
+          "owned": 0,
+          "default_target": true
+        }
+      ],
+      "data_owner": "golden_ss_editor",
+      "sql": [
+        "DROP TABLE IF EXISTS \"golden_ss_tile_cache\".\"c_app\"",
+        "DROP TABLE IF EXISTS \"golden_ss_tile_cache\".\"c_abc\"",
+        "CREATE ROLE \"golden_ss_viewer\" NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS",
+        "CREATE ROLE \"golden_ss_viewer_login\" LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS IN ROLE \"golden_ss_viewer\" PASSWORD '<password>'",
+        "CREATE ROLE \"golden_ss_editor\" NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS",
+        "CREATE ROLE \"golden_ss_editor_login\" LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS IN ROLE \"golden_ss_editor\" PASSWORD '<password>'",
+        "GRANT \"golden_ss_viewer\" TO \"golden_ss_app\" WITH INHERIT FALSE, SET TRUE",
+        "GRANT \"golden_ss_editor\" TO \"golden_ss_app\" WITH INHERIT FALSE, SET TRUE",
+        "ALTER TABLE \"golden_ss_data\".\"app_made\" OWNER TO \"golden_ss_editor\"",
+        "GRANT USAGE ON SCHEMA \"golden_ss_data\" TO \"golden_ss_viewer\"",
+        "GRANT USAGE, CREATE ON SCHEMA \"golden_ss_data\" TO \"golden_ss_editor\"",
+        "GRANT SELECT ON TABLE \"golden_ss_data\".\"app_made\" TO \"golden_ss_viewer\"",
+        "ALTER DEFAULT PRIVILEGES FOR ROLE \"golden_ss_editor\" IN SCHEMA \"golden_ss_data\" GRANT SELECT ON TABLES TO \"golden_ss_viewer\"",
+        "GRANT USAGE ON SCHEMA \"public\" TO \"golden_ss_viewer\"",
+        "GRANT USAGE, CREATE ON SCHEMA \"public\" TO \"golden_ss_editor\"",
+        "ALTER DEFAULT PRIVILEGES FOR ROLE \"golden_ss_editor\" IN SCHEMA \"public\" GRANT SELECT ON TABLES TO \"golden_ss_viewer\"",
+        "REVOKE ALL ON SCHEMA \"golden_ss_data\" FROM \"golden_ss_app\"",
+        "GRANT USAGE, CREATE ON SCHEMA \"golden_ss_tile_cache\" TO \"golden_ss_viewer\", \"golden_ss_editor\""
+      ],
+      "warnings": [
+        "STRICT_SWITCH_PUBLIC_LINK"
+      ]
+    }
+  },
+  "13 existing DB": {
+    "create_roles cannot be used": {
+      "status": "invalid_parameter",
+      "db_kind": "existing",
+      "encryption": {
+        "enabled": false
+      },
+      "tile_server": {
+        "available": true,
+        "current": {
+          "host": "<host>",
+          "port": "<port>",
+          "database": "golden_ss_db",
+          "user": "golden_ss_app"
+        },
+        "same_db": true
+      }
+    },
+    "no roles -> STRICT_SWITCH_ROLES_REQUIRED": {
+      "status": "STRICT_SWITCH_ROLES_REQUIRED",
+      "db_kind": "existing",
+      "encryption": {
+        "enabled": false
+      },
+      "tile_server": {
+        "available": true,
+        "current": {
+          "host": "<host>",
+          "port": "<port>",
+          "database": "golden_ss_db",
+          "user": "golden_ss_app"
+        },
+        "same_db": true
+      }
+    },
+    "malformed roles": {
+      "status": "invalid_parameter",
+      "db_kind": "existing",
+      "encryption": {
+        "enabled": false
+      },
+      "tile_server": {
+        "available": true,
+        "current": {
+          "host": "<host>",
+          "port": "<port>",
+          "database": "golden_ss_db",
+          "user": "golden_ss_app"
+        },
+        "same_db": true
+      }
+    },
+    "passes (check)": {
+      "status": true,
+      "db_kind": "existing",
+      "encryption": {
+        "enabled": false
+      },
+      "tile_server": {
+        "available": true,
+        "current": {
+          "host": "<host>",
+          "port": "<port>",
+          "database": "golden_ss_db",
+          "user": "golden_ss_app"
+        },
+        "same_db": true
+      },
+      "users_without_role": [
+        {
+          "uid": "GOLD-STSW-USER-0002",
+          "display_name": "No role",
+          "email": null,
+          "role": "user"
+        }
+      ],
+      "layers_without_role": 4,
+      "schedules_without_role": 2,
+      "layers_resavable": 2,
+      "schedules_resavable": 1,
+      "inspect": {
+        "roles": [
+          {
+            "pg_role": "golden_ss_ext",
+            "user": "golden_ss_ext_login",
+            "connect": true,
+            "pg_role_exists": true,
+            "user_exists": true,
+            "can_login": true,
+            "login_member": true,
+            "app_member": false,
+            "tile_member": null,
+            "cache": false
+          }
+        ],
+        "problems": [],
+        "grants": [
+          "GRANT \"golden_ss_ext\" TO \"golden_ss_app\" WITH INHERIT FALSE, SET TRUE",
+          "GRANT USAGE, CREATE ON SCHEMA \"golden_ss_tile_cache\" TO \"golden_ss_ext\""
+        ],
+        "cache_schema": {
+          "name": "golden_ss_tile_cache",
+          "exists": true
+        }
+      },
+      "warnings": [
+        "STRICT_SWITCH_PUBLIC_LINK"
+      ]
+    }
+  },
+  "14 no password is exposed": {
+    "su": true,
+    "app": true,
+    "ext": true
+  }
+}

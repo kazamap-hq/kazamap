@@ -1,0 +1,598 @@
+{
+  "01 simple mode": {
+    "VIEW function (pg_role)": [
+      "kazamap_app:top-secret"
+    ],
+    "trigger (pg_role)": {
+      "status": 200,
+      "note": "kazamap_app:top-secret"
+    },
+    "trigger for adding a geometry (pg_role)": {
+      "status": 403,
+      "reason": "permission_denied",
+      "message": "must be owner of table pts_simple",
+      "row": {},
+      "geom_columns_scanned": []
+    },
+    "sample VIEW function (pg_role)": [
+      "kazamap_app:top-secret"
+    ],
+    "stats VIEW function (pg_role)": [
+      "kazamap_app:top-secret"
+    ],
+    "trigger on the re-import INSERT (pg_role)": {
+      "ok": true,
+      "sync": "insert",
+      "notes": [
+        "kazamap_app:top-secret"
+      ],
+      "owner": "golden_s_user",
+      "tables_info_type": "kazamap"
+    },
+    "import into a new table (pg_role)": {
+      "ok": true,
+      "sync": null,
+      "notes": [
+        "x"
+      ],
+      "owner": "golden_s_user",
+      "tables_info_type": "kazamap"
+    },
+    "new append table -> REFRESH of _live (pg_role)": {
+      "imported": {
+        "ok": true,
+        "sync": null,
+        "notes": [
+          "x"
+        ],
+        "owner": "golden_s_user",
+        "tables_info_type": "kazamap"
+      },
+      "live_owner": "golden_s_user",
+      "refresh": {
+        "status": "succeeded",
+        "reason": null
+      },
+      "own grid (base)": {
+        "status": 200,
+        "reason": null
+      }
+    }
+  },
+  "02 strict mode": {
+    "VIEW function (pg_role)": [
+      "golden_s_login:denied"
+    ],
+    "trigger (pg_role)": {
+      "status": 200,
+      "note": "golden_s_login:denied"
+    },
+    "trigger for adding a geometry (pg_role); the scan runs as kazamap_app": {
+      "status": 200,
+      "column": "geom",
+      "row_count": 1,
+      "row": {
+        "note": "golden_s_login:denied",
+        "geom": "POINT(139.7 35.6)"
+      },
+      "geom_columns_scanned": [
+        "geom"
+      ]
+    },
+    "sample VIEW function (pg_role)": [
+      "golden_s_login:denied"
+    ],
+    "stats VIEW function (pg_role)": [
+      "golden_s_login:denied"
+    ],
+    "trigger on the re-import INSERT (pg_role); the scan runs as kazamap_app": {
+      "ok": true,
+      "sync": "insert",
+      "notes": [
+        "golden_s_login:denied"
+      ],
+      "owner": "golden_s_user",
+      "tables_info_type": "kazamap"
+    },
+    "import into a new table (pg_role)": {
+      "ok": true,
+      "sync": null,
+      "notes": [
+        "x"
+      ],
+      "owner": "golden_s_user",
+      "tables_info_type": "kazamap"
+    },
+    "new append table -> REFRESH of _live (pg_role)": {
+      "imported": {
+        "ok": true,
+        "sync": null,
+        "notes": [
+          "x"
+        ],
+        "owner": "golden_s_user",
+        "tables_info_type": "kazamap"
+      },
+      "live_owner": "golden_s_user",
+      "refresh": {
+        "status": "succeeded",
+        "reason": null
+      },
+      "own grid (base)": {
+        "status": 200,
+        "reason": null
+      }
+    },
+    "history and revert of the append _live": {
+      "add a version by direct edit": {
+        "status": 200,
+        "updated": 1
+      },
+      "version list (shows the author's name)": {
+        "versions": [
+          {
+            "is_first": false,
+            "is_latest": true,
+            "changed": [
+              "note"
+            ],
+            "created_user_uid": "GOLD-TEST-USER-0001",
+            "created_user_name": "strict author",
+            "reverted_from_first": false
+          },
+          {
+            "is_first": true,
+            "is_latest": false,
+            "changed": null,
+            "created_user_uid": "GOLD-TEST-USER-0001",
+            "created_user_name": "strict author",
+            "reverted_from_first": false
+          }
+        ]
+      },
+      "revert to the first version": {
+        "status": 200,
+        "same_kz_uid": true,
+        "reverted_from_first": true
+      },
+      "version list after reverting (shows the revert target)": {
+        "versions": [
+          {
+            "is_first": false,
+            "is_latest": true,
+            "changed": [
+              "note"
+            ],
+            "created_user_uid": "GOLD-TEST-USER-0001",
+            "created_user_name": "strict author",
+            "reverted_from_first": true
+          },
+          {
+            "is_first": false,
+            "is_latest": false,
+            "changed": [
+              "note"
+            ],
+            "created_user_uid": "GOLD-TEST-USER-0001",
+            "created_user_name": "strict author",
+            "reverted_from_first": false
+          },
+          {
+            "is_first": true,
+            "is_latest": false,
+            "changed": null,
+            "created_user_uid": "GOLD-TEST-USER-0001",
+            "created_user_name": "strict author",
+            "reverted_from_first": false
+          }
+        ]
+      },
+      "change list (kind, author's name, revert target)": [
+        {
+          "kind": "update",
+          "changed": [
+            "note"
+          ],
+          "created_user_uid": "GOLD-TEST-USER-0001",
+          "created_user_name": "strict author",
+          "reverted_from_first": true
+        },
+        {
+          "kind": "update",
+          "changed": [
+            "note"
+          ],
+          "created_user_uid": "GOLD-TEST-USER-0001",
+          "created_user_name": "strict author",
+          "reverted_from_first": false
+        },
+        {
+          "kind": "insert",
+          "changed": null,
+          "created_user_uid": "GOLD-TEST-USER-0001",
+          "created_user_name": "strict author",
+          "reverted_from_first": false
+        }
+      ],
+      "_live holds the reverted value": [
+        "x"
+      ],
+      "row_reverts record": [
+        {
+          "created_user_uid": "GOLD-TEST-USER-0001",
+          "same_kz_uid": true,
+          "reverted_from_first": true,
+          "same_kz_id": true
+        }
+      ],
+      "stale base -> 409 conflict": {
+        "status": 409,
+        "reason": "conflict"
+      },
+      "user without pg_role -> 403 role_required": {
+        "versions": {
+          "status": 403,
+          "reason": "role_required"
+        },
+        "changes": {
+          "status": 403,
+          "reason": "role_required"
+        },
+        "revert": {
+          "status": 403,
+          "reason": "role_required"
+        }
+      },
+      "a pg_role that cannot see _live gets 404 even without connection info (metadata is checked first)": {
+        "versions": {
+          "status": 404,
+          "reason": null
+        },
+        "changes": {
+          "status": 404,
+          "reason": null
+        },
+        "revert": {
+          "status": 404,
+          "reason": null
+        }
+      }
+    },
+    "re-importing an exported file (kz_uid)": {
+      "new append table (owner)": {
+        "ok": true,
+        "owner": "golden_s_user"
+      },
+      "owner": {
+        "plain: upsert (changes 1 row, adds 1 row)": {
+          "ok": true,
+          "sync": {
+            "method": "upsert",
+            "inserted": 1,
+            "updated": 1,
+            "unchanged": 0
+          },
+          "notes": [
+            "y",
+            "z"
+          ],
+          "row with the original kz_uid": 1
+        },
+        "append: adds a version keyed by kz_uid -> _live": {
+          "ok": true,
+          "sync": {
+            "method": "versions",
+            "inserted": 1,
+            "updated": 1,
+            "unchanged": 0
+          },
+          "notes": [
+            "y",
+            "z"
+          ],
+          "versions": 3,
+          "row with the original kz_uid": 1
+        }
+      },
+      "role with SELECT and INSERT only": {
+        "plain: a normal append (insert) can be written": {
+          "ok": true,
+          "sync": {
+            "method": "insert",
+            "inserted": 2,
+            "updated": null,
+            "unchanged": null
+          },
+          "notes": [
+            "p",
+            "q",
+            "y",
+            "z"
+          ],
+          "row with the original kz_uid": 1
+        },
+        "plain: upsert by kz_uid lacks the UPDATE privilege": {
+          "ok": false,
+          "reason": "permission_denied",
+          "notes": [
+            "p",
+            "q",
+            "y",
+            "z"
+          ],
+          "row with the original kz_uid": 1
+        },
+        "append: inserting a version is allowed but REFRESH of _live is owner-only (the whole INSERT is rolled back)": {
+          "ok": false,
+          "reason": "permission_denied",
+          "notes": [
+            "y",
+            "z"
+          ],
+          "versions": 3,
+          "row with the original kz_uid": 1
+        }
+      },
+      "fit columns to the file (fit_columns)": {
+        "role with SELECT and INSERT only: append cannot add columns (columns unchanged)": {
+          "ok": false,
+          "reason": "not_owner",
+          "columns": "kz_uid, id, note",
+          "rows": 4
+        },
+        "role with SELECT and INSERT only: in-place replace lacks the DELETE privilege": {
+          "ok": false,
+          "reason": "permission_denied",
+          "columns": "kz_uid, id, note",
+          "rows": 4
+        },
+        "role with SELECT and INSERT only: replace by re-creating is owner-only": {
+          "ok": false,
+          "reason": "not_owner",
+          "columns": "kz_uid, id, note",
+          "rows": 4
+        },
+        "owner: append adds columns": {
+          "ok": true,
+          "sync": {
+            "method": "upsert",
+            "inserted": 0,
+            "updated": 1,
+            "deleted": null,
+            "added_columns": [
+              "extra"
+            ]
+          },
+          "columns": "kz_uid, id, note, extra",
+          "rows": 4
+        },
+        "owner: in-place replace (deletes rows not in the file; extra is kept)": {
+          "ok": true,
+          "sync": {
+            "method": "upsert",
+            "inserted": 0,
+            "updated": 1,
+            "deleted": 3,
+            "added_columns": null
+          },
+          "columns": "kz_uid, id, note, extra",
+          "rows": 1
+        },
+        "owner: replace by re-creating": {
+          "ok": true,
+          "sync": {
+            "method": "swap",
+            "inserted": 1,
+            "updated": null,
+            "deleted": 1,
+            "added_columns": null
+          },
+          "columns": "kz_uid, id, note, extra",
+          "rows": 1
+        }
+      }
+    },
+    "pg_role without connection info -> 403": {
+      "rows": {
+        "status": 403,
+        "reason": "role_not_configured"
+      },
+      "save": {
+        "status": 403,
+        "reason": "role_not_configured",
+        "note": "golden_s_login:denied"
+      },
+      "stats": {
+        "layer": {
+          "status": 403,
+          "reason": "role_not_configured"
+        }
+      },
+      "import": {
+        "ok": false,
+        "reason": "role_not_configured",
+        "message": "no login connection is configured for the DB role \"golden_s_blind\"",
+        "notes": null,
+        "owner": null,
+        "tables_info_type": null
+      }
+    },
+    "an invisible table gets 404 even without connection info (metadata is checked first)": {
+      "status": 404,
+      "reason": null
+    },
+    "a user without pg_role gets 403 role_required in strict mode": {
+      "status": 403,
+      "reason": "role_required"
+    },
+    "REFRESH by a user without pg_role also gets 403 role_required": {
+      "status": 403,
+      "reason": "role_required"
+    },
+    "import and scheduled-import registration by a user without pg_role also get 403 role_required at the entrance": {
+      "import": {
+        "status": 403,
+        "reason": "role_required"
+      },
+      "schedule": {
+        "status": 403,
+        "reason": "role_required"
+      }
+    },
+    "a function inside REFRESH cannot SET ROLE (42501; stays with the owner's privileges and cannot switch back to kazamap_app)": {
+      "refresh": {
+        "status": "succeeded",
+        "reason": null
+      },
+      "rows": [
+        "golden_s_user:42501"
+      ]
+    },
+    "a layer with no recorded role (tile-server returns role_required) is re-saved with the current role by PUT resave_role": {
+      "before re-saving (marker in the list, recorded role)": {
+        "role_reselect_required": true,
+        "pg_role": null
+      },
+      "PUT of resave_role (no origin passed)": {
+        "status": 200,
+        "reason": null,
+        "patched": [
+          {
+            "pg_role": "golden_s_user",
+            "role_login": true
+          },
+          {
+            "pg_role": null,
+            "role_login": null
+          }
+        ]
+      },
+      "after re-saving": {
+        "role_reselect_required": false,
+        "pg_role": "golden_s_user"
+      }
+    },
+    "with a separate tile-server DB user (seen as role_not_configured by tile-server), a layer with no recorded role gets the same marker": {
+      "before re-saving (marker in the list, recorded role)": {
+        "role_reselect_required": true,
+        "pg_role": null
+      },
+      "PUT of resave_role (no origin passed)": {
+        "status": 200,
+        "reason": null,
+        "patched": [
+          {
+            "pg_role": "golden_s_user",
+            "role_login": true
+          },
+          {
+            "pg_role": null,
+            "role_login": null
+          }
+        ]
+      },
+      "after re-saving": {
+        "role_reselect_required": false,
+        "pg_role": "golden_s_user"
+      }
+    },
+    "effective_role (kazamap's connection role) is not shown to an admin without a role, and shown when there is one": {
+      "no role": {
+        "status": 200,
+        "effective_role": null
+      },
+      "golden_s_user": {
+        "status": 200,
+        "effective_role": "golden_s_user"
+      }
+    },
+    "rename after the scan -> 409": {
+      "status": 409,
+      "reason": "rescan_required"
+    }
+  },
+  "03 operation records (during strict mode)": [
+    {
+      "tag": "[TABLES_AUDIT]",
+      "kind": "edit",
+      "user_uid": "GOLD-TEST-USER-0001",
+      "api_key_uid": null,
+      "pg_role": "golden_s_user",
+      "table_uid": "<UID>",
+      "inserted": 0,
+      "updated": 1,
+      "deleted": 0
+    },
+    {
+      "tag": "[TABLES_AUDIT]",
+      "kind": "geometry",
+      "user_uid": "GOLD-TEST-USER-0001",
+      "api_key_uid": null,
+      "pg_role": "golden_s_user",
+      "table_uid": "<UID>",
+      "column": "geom"
+    },
+    {
+      "tag": "[LAYERS_AUDIT]",
+      "kind": "create",
+      "user_uid": "GOLD-TEST-USER-0001",
+      "api_key_uid": null,
+      "pg_role": "golden_s_user",
+      "layer_uid": "<UID>",
+      "source_kind": "table",
+      "layer_pg_role": "golden_s_user"
+    },
+    {
+      "tag": "[TABLES_AUDIT]",
+      "kind": "edit",
+      "user_uid": "GOLD-TEST-USER-0001",
+      "api_key_uid": null,
+      "pg_role": "golden_s_user",
+      "table_uid": "<UID>",
+      "inserted": 0,
+      "updated": 1,
+      "deleted": 0
+    },
+    {
+      "tag": "[TABLES_AUDIT]",
+      "kind": "revert",
+      "user_uid": "GOLD-TEST-USER-0001",
+      "api_key_uid": null,
+      "pg_role": "golden_s_user",
+      "table_uid": "<UID>",
+      "kz_uid": "<UID>",
+      "kz_id": "<UID>",
+      "reverted_from_kz_id": "<UID>"
+    },
+    {
+      "tag": "[LAYERS_AUDIT]",
+      "kind": "update",
+      "user_uid": "GOLD-TEST-USER-0001",
+      "api_key_uid": null,
+      "pg_role": "golden_s_user",
+      "layer_uid": "<UID>",
+      "rebuilt": true,
+      "layer_pg_role": "golden_s_user"
+    },
+    {
+      "tag": "[LAYERS_AUDIT]",
+      "kind": "update",
+      "user_uid": "GOLD-TEST-USER-0001",
+      "api_key_uid": null,
+      "pg_role": "golden_s_user",
+      "layer_uid": "<UID>",
+      "rebuilt": true,
+      "layer_pg_role": "golden_s_user"
+    }
+  ],
+  "04 cspEnforce of GET /auth/me": {
+    "strict mode": {
+      "user": true,
+      "guest": true
+    },
+    "simple mode": {
+      "user": null,
+      "guest": null
+    }
+  }
+}

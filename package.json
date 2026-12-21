@@ -1,0 +1,15 @@
+{
+  "version": "0.0.1",
+  "scripts": {
+    "lint:comments": "node tools/eslint-plugin-kazamap/run_all.mjs",
+    "lint:comments:other": "node tools/comment-check/other_comments.mjs"
+  },
+  "dependencies": {
+    "deepmerge": "^4.3.1"
+  },
+  "devDependencies": {
+    "@typescript-eslint/parser": "^8.76.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-kazamap": "file:tools/eslint-plugin-kazamap"
+  }
+}

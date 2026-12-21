@@ -1,0 +1,4259 @@
+{
+  "01 per layer": {
+    "style": {
+      "version": 8,
+      "name": "Roads",
+      "metadata": {
+        "kazamap:export": {
+          "kind": "layer",
+          "version": "0.0.0-test",
+          "exported_at": "2026-10-21T00:00:00.000Z"
+        }
+      },
+      "glyphs": "https://kazamap.example.com/fonts/{fontstack}/{range}.pbf",
+      "sources": {
+        "kz-ABCD": {
+          "type": "vector",
+          "tiles": [
+            "https://kazamap.example.com/tiles/ABCD-EFGH-JKLM-NPRT/{z}/{x}/{y}.pbf?v=3"
+          ]
+        }
+      },
+      "layers": [
+        {
+          "id": "kz-ABCD-line",
+          "type": "line",
+          "source": "kz-ABCD",
+          "source-layer": "ABCD-EFGH-JKLM-NPRT",
+          "paint": {
+            "line-color": "#d32f2f",
+            "line-width": 2
+          },
+          "metadata": {
+            "kazamap:layer": {
+              "uid": "ABCD-EFGH-JKLM-NPRT",
+              "name": "Roads",
+              "sublayer": 0,
+              "sublayer_id": "line"
+            }
+          }
+        }
+      ]
+    },
+    "issues": []
+  },
+  "02 per map": {
+    "style": {
+      "version": 8,
+      "name": "Test map",
+      "metadata": {
+        "kazamap:export": {
+          "kind": "map",
+          "version": "0.0.0-test",
+          "exported_at": "2026-10-21T00:00:00.000Z",
+          "map": {
+            "uid": "MAP1-0000-0000-0000",
+            "name": "Test map"
+          }
+        }
+      },
+      "center": [
+        139.7,
+        35.68
+      ],
+      "zoom": 11.5,
+      "bearing": 10,
+      "pitch": 30,
+      "glyphs": "https://kazamap.example.com/fonts/{fontstack}/{range}.pbf",
+      "sources": {
+        "kz-DDDD": {
+          "type": "vector",
+          "tiles": [
+            "https://kazamap.example.com/tiles/DDDD-1111-1111-1111/{z}/{x}/{y}.pbf?v=3"
+          ]
+        },
+        "kz-AAAA": {
+          "type": "vector",
+          "tiles": [
+            "https://kazamap.example.com/tiles/AAAA-1111-1111-1111/{z}/{x}/{y}.pbf?v=3"
+          ]
+        }
+      },
+      "layers": [
+        {
+          "id": "kz-DDDD-fill",
+          "type": "fill",
+          "source": "kz-DDDD",
+          "source-layer": "DDDD-1111-1111-1111",
+          "paint": {
+            "fill-opacity": 0.3,
+            "fill-color": "#1976d2"
+          },
+          "metadata": {
+            "kazamap:layer": {
+              "uid": "DDDD-1111-1111-1111",
+              "name": "Bottom (translucent)",
+              "sublayer": 0,
+              "sublayer_id": "fill"
+            }
+          }
+        },
+        {
+          "id": "kz-DDDD-line",
+          "type": "line",
+          "source": "kz-DDDD",
+          "source-layer": "DDDD-1111-1111-1111",
+          "paint": {
+            "line-color": "#0d47a1",
+            "line-width": [
+              "interpolate",
+              [
+                "linear"
+              ],
+              [
+                "zoom"
+              ],
+              5,
+              0.5,
+              12,
+              2
+            ],
+            "line-opacity": 0.5
+          },
+          "metadata": {
+            "kazamap:layer": {
+              "uid": "DDDD-1111-1111-1111",
+              "name": "Bottom (translucent)",
+              "sublayer": 1,
+              "sublayer_id": "outline"
+            }
+          }
+        },
+        {
+          "id": "kz-AAAA-line",
+          "type": "line",
+          "source": "kz-AAAA",
+          "source-layer": "AAAA-1111-1111-1111",
+          "paint": {
+            "line-color": "#d32f2f",
+            "line-width": 2
+          },
+          "metadata": {
+            "kazamap:layer": {
+              "uid": "AAAA-1111-1111-1111",
+              "name": "Top",
+              "sublayer": 0,
+              "sublayer_id": "line"
+            }
+          }
+        }
+      ]
+    },
+    "issues": [
+      {
+        "level": "warning",
+        "code": "layer_undrawable",
+        "layer_uid": "CCCC-1111-1111-1111",
+        "params": {
+          "name": "Source gone"
+        },
+        "message": "layer \"Source gone\" (CCCC-1111-1111-1111): its table is gone or not visible. Left out"
+      },
+      {
+        "level": "warning",
+        "code": "layer_missing",
+        "layer_uid": "EEEE-1111-1111-1111",
+        "message": "layer EEEE-1111-1111-1111 is deleted or not visible to you. Left out"
+      }
+    ]
+  },
+  "02 ArrangeMapLayers": {
+    "placed": [
+      "DDDD-1111-1111-1111",
+      "AAAA-1111-1111-1111"
+    ],
+    "skipped": [
+      {
+        "uid": "CCCC-1111-1111-1111",
+        "reason": "undrawable"
+      },
+      {
+        "uid": "EEEE-1111-1111-1111",
+        "reason": "missing"
+      }
+    ]
+  },
+  "02 style for this map only": {
+    "style": {
+      "version": 8,
+      "name": "Test map",
+      "metadata": {
+        "kazamap:export": {
+          "kind": "map",
+          "version": "0.0.0-test",
+          "exported_at": "2026-10-21T00:00:00.000Z",
+          "map": {
+            "uid": "MAP1-0000-0000-0000",
+            "name": "Test map"
+          }
+        }
+      },
+      "glyphs": "https://kazamap.example.com/fonts/{fontstack}/{range}.pbf",
+      "sources": {
+        "kz-DDDD": {
+          "type": "vector",
+          "tiles": [
+            "https://kazamap.example.com/tiles/DDDD-1111-1111-1111/{z}/{x}/{y}.pbf?v=3"
+          ]
+        },
+        "kz-AAAA": {
+          "type": "vector",
+          "tiles": [
+            "https://kazamap.example.com/tiles/AAAA-1111-1111-1111/{z}/{x}/{y}.pbf?v=3"
+          ]
+        }
+      },
+      "layers": [
+        {
+          "id": "kz-DDDD-fill",
+          "type": "fill",
+          "source": "kz-DDDD",
+          "source-layer": "DDDD-1111-1111-1111",
+          "paint": {
+            "fill-opacity": 0.6,
+            "fill-color": "#1976d2"
+          },
+          "metadata": {
+            "kazamap:layer": {
+              "uid": "DDDD-1111-1111-1111",
+              "name": "Bottom (translucent)",
+              "sublayer": 0,
+              "sublayer_id": "fill"
+            }
+          }
+        },
+        {
+          "id": "kz-DDDD-line",
+          "type": "line",
+          "source": "kz-DDDD",
+          "source-layer": "DDDD-1111-1111-1111",
+          "paint": {
+            "line-color": "#0d47a1",
+            "line-width": [
+              "interpolate",
+              [
+                "linear"
+              ],
+              [
+                "zoom"
+              ],
+              5,
+              0.5,
+              12,
+              2
+            ]
+          },
+          "metadata": {
+            "kazamap:layer": {
+              "uid": "DDDD-1111-1111-1111",
+              "name": "Bottom (translucent)",
+              "sublayer": 1,
+              "sublayer_id": "outline"
+            }
+          }
+        },
+        {
+          "id": "kz-AAAA-line",
+          "type": "line",
+          "source": "kz-AAAA",
+          "source-layer": "AAAA-1111-1111-1111",
+          "paint": {
+            "line-color": "#ff0000",
+            "line-width": 3
+          },
+          "metadata": {
+            "kazamap:layer": {
+              "uid": "AAAA-1111-1111-1111",
+              "name": "Top",
+              "sublayer": 0,
+              "sublayer_id": "own"
+            }
+          }
+        }
+      ]
+    },
+    "issues": [
+      {
+        "level": "warning",
+        "code": "map_style_invalid",
+        "layer_uid": "DDDD-1111-1111-1111",
+        "params": {
+          "name": "Bottom (translucent)"
+        },
+        "message": "layer \"Bottom (translucent)\" (DDDD-1111-1111-1111): the style for this map no longer validates. Exported with the layer's style"
+      }
+    ]
+  },
+  "03 id": {
+    "sources": [
+      "kz-KZKZ1",
+      "kz-WXYZ",
+      "kz-ABCDX",
+      "kz-ABCDEFJ",
+      "kz-ABCDEFG"
+    ],
+    "layers": [
+      "kz-KZKZ-line",
+      "kz-KZKZ1-line",
+      "kz-WXYZ-fill",
+      "kz-WXYZ-line",
+      "kz-WXYZ-fill-2",
+      "kz-WXYZ-line-2",
+      "kz-ABCDX-line",
+      "kz-ABCDEFJ-line",
+      "kz-ABCDEFG-line"
+    ],
+    "metadata": [
+      null,
+      {
+        "kazamap:layer": {
+          "uid": "KZKZ-1111-1111-1111",
+          "name": "KZKZ-1111-1111-1111",
+          "sublayer": 0,
+          "sublayer_id": "line"
+        }
+      },
+      {
+        "kazamap:layer": {
+          "uid": "WXYZ-1111-1111-1111",
+          "name": "WXYZ-1111-1111-1111",
+          "sublayer": 0,
+          "sublayer_id": "fill"
+        }
+      },
+      {
+        "kazamap:layer": {
+          "uid": "WXYZ-1111-1111-1111",
+          "name": "WXYZ-1111-1111-1111",
+          "sublayer": 1,
+          "sublayer_id": "outline"
+        }
+      },
+      {
+        "kazamap:layer": {
+          "uid": "WXYZ-1111-1111-1111",
+          "name": "WXYZ-1111-1111-1111",
+          "sublayer": 2,
+          "sublayer_id": "fill2"
+        }
+      },
+      {
+        "kazamap:layer": {
+          "uid": "WXYZ-1111-1111-1111",
+          "name": "WXYZ-1111-1111-1111",
+          "sublayer": 3,
+          "sublayer_id": "line2"
+        }
+      },
+      {
+        "kazamap:layer": {
+          "uid": "ABCD-XXXX-1111-1111",
+          "name": "ABCD-XXXX-1111-1111",
+          "sublayer": 0,
+          "sublayer_id": "line"
+        }
+      },
+      {
+        "kazamap:layer": {
+          "uid": "ABCD-EFJK-1111-1111",
+          "name": "ABCD-EFJK-1111-1111",
+          "sublayer": 0,
+          "sublayer_id": "line"
+        }
+      },
+      {
+        "kazamap:layer": {
+          "uid": "ABCD-EFGH-1111-1111",
+          "name": "ABCD-EFGH-1111-1111",
+          "sublayer": 0,
+          "sublayer_id": "line"
+        }
+      }
+    ]
+  },
+  "04 fonts": {
+    "fonts": [
+      [
+        "Noto Sans Regular"
+      ],
+      [
+        "Noto Sans CJK JP Regular"
+      ],
+      [
+        "Noto Sans CJK JP Regular"
+      ],
+      [
+        "Noto Sans CJK JP Regular"
+      ],
+      [
+        "step",
+        [
+          "zoom"
+        ],
+        [
+          "literal",
+          [
+            "Noto Sans Regular"
+          ]
+        ],
+        10,
+        [
+          "literal",
+          [
+            "Roboto Medium"
+          ]
+        ]
+      ]
+    ],
+    "issues": [
+      {
+        "level": "warning",
+        "code": "font_replaced",
+        "layer_uid": "FONT-1111-1111-1111",
+        "sublayer": 1,
+        "layer_id": "kz-FONT-symbol-2",
+        "path": [
+          "layout",
+          "text-font"
+        ],
+        "params": {
+          "name": "Labels",
+          "font": "[\"Open Sans Bold\"]",
+          "fallback": "Noto Sans CJK JP Regular"
+        },
+        "message": "layer \"Labels\" sublayer 1: font [\"Open Sans Bold\"] is not served. Replaced with \"Noto Sans CJK JP Regular\""
+      },
+      {
+        "level": "warning",
+        "code": "font_replaced",
+        "layer_uid": "FONT-1111-1111-1111",
+        "sublayer": 2,
+        "layer_id": "kz-FONT-symbol-3",
+        "path": [
+          "layout",
+          "text-font"
+        ],
+        "params": {
+          "name": "Labels",
+          "font": "[\"Noto Sans Regular\",\"Noto Sans CJK JP Regular\"]",
+          "fallback": "Noto Sans CJK JP Regular"
+        },
+        "message": "layer \"Labels\" sublayer 2: font [\"Noto Sans Regular\",\"Noto Sans CJK JP Regular\"] is not served. Replaced with \"Noto Sans CJK JP Regular\""
+      },
+      {
+        "level": "info",
+        "code": "font_defaulted",
+        "layer_uid": "FONT-1111-1111-1111",
+        "sublayer": 3,
+        "layer_id": "kz-FONT-symbol-4",
+        "path": [
+          "layout",
+          "text-font"
+        ],
+        "params": {
+          "name": "Labels",
+          "fallback": "Noto Sans CJK JP Regular"
+        },
+        "message": "layer \"Labels\" sublayer 3: no text-font. Set to \"Noto Sans CJK JP Regular\""
+      },
+      {
+        "level": "warning",
+        "code": "font_expression",
+        "layer_uid": "FONT-1111-1111-1111",
+        "sublayer": 4,
+        "layer_id": "kz-FONT-symbol-5",
+        "path": [
+          "layout",
+          "text-font"
+        ],
+        "params": {
+          "name": "Labels"
+        },
+        "message": "layer \"Labels\" sublayer 4: text-font expression names fonts that are not served. Left as is"
+      }
+    ]
+  },
+  "05 basemap": {
+    "raster": {
+      "style": {
+        "version": 8,
+        "name": "r",
+        "metadata": {
+          "kazamap:export": {
+            "kind": "layer",
+            "version": "0.0.0-test",
+            "exported_at": "2026-10-21T00:00:00.000Z"
+          }
+        },
+        "glyphs": "https://kazamap.example.com/fonts/{fontstack}/{range}.pbf",
+        "sources": {
+          "kazamap:basemap": {
+            "type": "raster",
+            "tiles": [
+              "https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+            ],
+            "tileSize": 256,
+            "scheme": "xyz",
+            "maxzoom": 19,
+            "attribution": "© OSM"
+          },
+          "kz-RAST": {
+            "type": "vector",
+            "tiles": [
+              "https://kazamap.example.com/tiles/RAST-1111-1111-1111/{z}/{x}/{y}.pbf?v=3"
+            ]
+          }
+        },
+        "layers": [
+          {
+            "id": "kazamap:background",
+            "type": "background",
+            "paint": {
+              "background-color": "#fafafa"
+            }
+          },
+          {
+            "id": "kazamap:basemap",
+            "type": "raster",
+            "source": "kazamap:basemap",
+            "paint": {}
+          },
+          {
+            "id": "kz-RAST-line",
+            "type": "line",
+            "source": "kz-RAST",
+            "source-layer": "RAST-1111-1111-1111",
+            "paint": {
+              "line-color": "#d32f2f",
+              "line-width": 2
+            },
+            "metadata": {
+              "kazamap:layer": {
+                "uid": "RAST-1111-1111-1111",
+                "name": "r",
+                "sublayer": 0,
+                "sublayer_id": "line"
+              }
+            }
+          }
+        ]
+      },
+      "issues": []
+    },
+    "style": {
+      "style": {
+        "version": 8,
+        "name": "s",
+        "metadata": {
+          "kazamap:export": {
+            "kind": "layer",
+            "version": "0.0.0-test",
+            "exported_at": "2026-10-21T00:00:00.000Z"
+          }
+        },
+        "glyphs": "https://kazamap.example.com/fonts/{fontstack}/{range}.pbf",
+        "sprite": "https://maps.example.com/sprite/std",
+        "sources": {
+          "v": {
+            "type": "vector",
+            "tiles": [
+              "https://maps.example.com/styles/std/tiles/{z}/{x}/{y}.pbf"
+            ],
+            "attribution": "basemap"
+          },
+          "kz-STYL": {
+            "type": "vector",
+            "tiles": [
+              "https://kazamap.example.com/tiles/STYL-1111-1111-1111/{z}/{x}/{y}.pbf?v=3"
+            ]
+          }
+        },
+        "layers": [
+          {
+            "id": "bg",
+            "type": "background",
+            "paint": {
+              "background-color": "#eee"
+            }
+          },
+          {
+            "id": "road",
+            "type": "line",
+            "source": "v",
+            "source-layer": "road"
+          },
+          {
+            "id": "label1",
+            "type": "symbol",
+            "source": "v",
+            "source-layer": "label",
+            "layout": {
+              "text-field": [
+                "get",
+                "name"
+              ],
+              "text-font": [
+                "Noto Sans CJK JP Regular"
+              ]
+            }
+          },
+          {
+            "id": "label2",
+            "type": "symbol",
+            "source": "v",
+            "source-layer": "label",
+            "layout": {
+              "text-field": [
+                "get",
+                "name"
+              ],
+              "text-font": [
+                "Noto Sans CJK JP Regular"
+              ]
+            }
+          },
+          {
+            "id": "kz-STYL-line",
+            "type": "line",
+            "source": "kz-STYL",
+            "source-layer": "STYL-1111-1111-1111",
+            "paint": {
+              "line-color": "#d32f2f",
+              "line-width": 2
+            },
+            "metadata": {
+              "kazamap:layer": {
+                "uid": "STYL-1111-1111-1111",
+                "name": "s",
+                "sublayer": 0,
+                "sublayer_id": "line"
+              }
+            }
+          }
+        ]
+      },
+      "issues": [
+        {
+          "level": "warning",
+          "code": "font_replaced",
+          "path": [
+            "layout",
+            "text-font"
+          ],
+          "params": {
+            "font": "[\"NotoSansJP-Regular\"]",
+            "fallback": "Noto Sans CJK JP Regular",
+            "count": 2
+          },
+          "message": "basemap: font [\"NotoSansJP-Regular\"] is not served by kazamap's glyphs (2 layers). Replaced with \"Noto Sans CJK JP Regular\""
+        }
+      ]
+    },
+    "basemap_glyphs": "https://maps.example.com/styles/std/glyphs/{fontstack}/{range}.pbf",
+    "unavailable": [
+      {
+        "level": "warning",
+        "code": "basemap_unavailable",
+        "params": {
+          "basemap": "std"
+        },
+        "message": "basemap \"std\": its style JSON is not available. Only the background is exported"
+      }
+    ]
+  },
+  "06 custom protocols": {
+    "web": [
+      {
+        "level": "info",
+        "code": "protocol_kept",
+        "params": {
+          "protocol": "pmtiles",
+          "sources": "pm"
+        },
+        "message": "sources pm use pmtiles://. Register the protocol before loading the style: import { Protocol } from \"pmtiles\"; maplibregl.addProtocol(\"pmtiles\", new Protocol().tile)"
+      },
+      {
+        "level": "info",
+        "code": "protocol_kept",
+        "params": {
+          "protocol": "cog",
+          "sources": "cog"
+        },
+        "message": "sources cog use cog://. Register the protocol before loading the style: import { cogProtocol } from \"@geomatico/maplibre-cog-protocol\"; maplibregl.addProtocol(\"cog\", cogProtocol)"
+      }
+    ],
+    "native": [
+      {
+        "level": "warning",
+        "code": "protocol_dropped",
+        "source_id": "cog",
+        "params": {
+          "protocol": "cog",
+          "source": "cog",
+          "layers": "cog-raster"
+        },
+        "message": "source \"cog\" uses cog://, which MapLibre Native cannot read. The source and its layers (cog-raster) were left out"
+      },
+      {
+        "level": "info",
+        "code": "protocol_kept",
+        "params": {
+          "protocol": "pmtiles",
+          "sources": "pm"
+        },
+        "message": "sources pm use pmtiles:// as is (readable from MapLibre Native Android 11.8.0 / iOS 6.10.0)"
+      }
+    ]
+  },
+  "07 URLs unreachable from outside": {
+    "issues": [
+      {
+        "level": "warning",
+        "code": "unreachable_url",
+        "params": {
+          "origin": "http://localhost:5173",
+          "url": "http://localhost:5173/fonts/{fontstack}/{range}.pbf"
+        },
+        "message": "http://localhost:5173 is not reachable from other machines (localhost, a private address or an internal host name): http://localhost:5173/fonts/{fontstack}/{range}.pbf"
+      }
+    ],
+    "hosts": {
+      "localhost": true,
+      "kazamap.localhost": true,
+      "nas.local": true,
+      "db.internal": true,
+      "127.0.0.1": true,
+      "10.1.2.3": true,
+      "172.16.0.1": true,
+      "172.31.255.255": true,
+      "192.168.1.10": true,
+      "169.254.169.254": true,
+      "100.64.0.1": true,
+      "[::1]": true,
+      "[fd00::1]": true,
+      "[fe80::1]": true,
+      "tile": true,
+      "localhost.": true,
+      "[::ffff:127.0.0.1]": true,
+      "[::ffff:c0a8:1]": true,
+      "172.32.0.1": false,
+      "8.8.8.8": false,
+      "kazamap.example.com": false,
+      "[2001:db8::1]": false,
+      "kazamap.example.com.": false,
+      "[::ffff:808:808]": false
+    }
+  },
+  "08 style that cannot be converted": [
+    {
+      "level": "warning",
+      "code": "layer_invalid",
+      "layer_uid": "BRKN-1111-1111-1111",
+      "params": {
+        "name": "Broken"
+      },
+      "message": "layer \"Broken\" (BRKN-1111-1111-1111): its style cannot be converted and was left out: layers[0].type: unknown layer type \"no-such-type\""
+    }
+  ],
+  "08 undrawable layer in per-layer export": [
+    {
+      "level": "warning",
+      "code": "layer_undrawable",
+      "layer_uid": "GONE-1111-1111-1111",
+      "params": {
+        "name": "Source gone"
+      },
+      "message": "layer \"Source gone\" (GONE-1111-1111-1111): its table is gone or not visible. Exported as is, but no tiles are served now"
+    }
+  ],
+  "09 initial styles of the webui": {
+    "point": {
+      "layers": [
+        "kz-INIT-circle"
+      ],
+      "issues": []
+    },
+    "line": {
+      "layers": [
+        "kz-INIT-line"
+      ],
+      "issues": []
+    },
+    "polygon": {
+      "layers": [
+        "kz-INIT-fill",
+        "kz-INIT-line"
+      ],
+      "issues": []
+    },
+    "any": {
+      "layers": [
+        "kz-INIT-fill",
+        "kz-INIT-line",
+        "kz-INIT-line-2",
+        "kz-INIT-circle"
+      ],
+      "issues": []
+    }
+  },
+  "10 mapbox-json: unchanged parts": {
+    "layers": [
+      "kz-DDDD-fill",
+      "kz-DDDD-line",
+      "kz-AAAA-line"
+    ],
+    "mapbox_errors": []
+  },
+  "11 mapbox-json: things only MapLibre has": {
+    "style": {
+      "version": 8,
+      "projection": {
+        "name": "globe"
+      },
+      "sprite": "https://s.example.com/a",
+      "glyphs": "https://g.example.com/{fontstack}/{range}.pbf",
+      "sources": {
+        "v": {
+          "type": "vector",
+          "tiles": [
+            "https://t.example.com/{z}/{x}/{y}.pbf"
+          ]
+        },
+        "mvt": {
+          "type": "vector",
+          "tiles": [
+            "https://t.example.com/mvt/{z}/{x}/{y}"
+          ]
+        },
+        "dem2": {
+          "type": "raster-dem",
+          "tiles": [
+            "https://t.example.com/dem2/{z}/{x}/{y}.png"
+          ]
+        },
+        "r": {
+          "type": "raster",
+          "tiles": [
+            "https://t.example.com/r/{z}/{x}/{y}.png"
+          ],
+          "tileSize": 256
+        }
+      },
+      "layers": [
+        {
+          "id": "state-paint",
+          "type": "fill",
+          "source": "v",
+          "source-layer": "a",
+          "paint": {
+            "fill-opacity": 0.5
+          }
+        },
+        {
+          "id": "state-filter",
+          "type": "fill",
+          "source": "v",
+          "source-layer": "a"
+        },
+        {
+          "id": "lines",
+          "type": "line",
+          "source": "v",
+          "source-layer": "a",
+          "layout": {
+            "line-round-limit": 1.05
+          }
+        },
+        {
+          "id": "labels",
+          "type": "symbol",
+          "source": "v",
+          "source-layer": "a",
+          "layout": {
+            "text-field": [
+              "get",
+              "name"
+            ],
+            "icon-allow-overlap": false,
+            "icon-padding": 4,
+            "text-rotation-alignment": "viewport",
+            "text-allow-overlap": true
+          }
+        },
+        {
+          "id": "labels2",
+          "type": "symbol",
+          "source": "v",
+          "source-layer": "a",
+          "layout": {
+            "icon-padding": 2
+          }
+        },
+        {
+          "id": "raster",
+          "type": "raster",
+          "source": "r",
+          "paint": {
+            "raster-resampling": "nearest"
+          }
+        },
+        {
+          "id": "shade",
+          "type": "hillshade",
+          "source": "dem2",
+          "paint": {
+            "hillshade-illumination-direction": 270,
+            "hillshade-shadow-color": "#000",
+            "hillshade-highlight-color": "#fff"
+          }
+        }
+      ],
+      "fog": {
+        "color": "#ccc",
+        "high-color": "#88c"
+      }
+    },
+    "issues": [
+      {
+        "level": "warning",
+        "code": "mapbox_dropped",
+        "path": [
+          "centerAltitude"
+        ],
+        "params": {
+          "property": "centerAltitude"
+        },
+        "message": "centerAltitude is not in Mapbox. Dropped"
+      },
+      {
+        "level": "warning",
+        "code": "mapbox_dropped",
+        "path": [
+          "roll"
+        ],
+        "params": {
+          "property": "roll"
+        },
+        "message": "roll is not in Mapbox. Dropped"
+      },
+      {
+        "level": "warning",
+        "code": "mapbox_dropped",
+        "path": [
+          "state"
+        ],
+        "params": {
+          "property": "state"
+        },
+        "message": "state is not in Mapbox. Dropped"
+      },
+      {
+        "level": "warning",
+        "code": "mapbox_dropped",
+        "path": [
+          "font-faces"
+        ],
+        "params": {
+          "property": "font-faces"
+        },
+        "message": "font-faces is not in Mapbox. Dropped"
+      },
+      {
+        "level": "warning",
+        "code": "mapbox_approximated",
+        "path": [
+          "sprite"
+        ],
+        "params": {
+          "sprite": "default",
+          "dropped": "extra"
+        },
+        "message": "sprite: Mapbox takes one sprite. Kept \"default\", dropped extra; images named \"<id>:<name>\" will not be found"
+      },
+      {
+        "level": "warning",
+        "code": "mapbox_approximated",
+        "path": [
+          "sky"
+        ],
+        "params": {
+          "mapped": "fog-color → color, sky-color → high-color",
+          "dropped": "atmosphere-blend"
+        },
+        "message": "sky is not in Mapbox. Written as fog (fog-color → color, sky-color → high-color); dropped atmosphere-blend"
+      },
+      {
+        "level": "info",
+        "code": "mapbox_converted",
+        "path": [
+          "projection"
+        ],
+        "message": "projection: { type: \"globe\" } → { name: \"globe\" }"
+      },
+      {
+        "level": "warning",
+        "code": "mapbox_dropped",
+        "source_id": "mlt",
+        "params": {
+          "source": "mlt"
+        },
+        "message": "source \"mlt\": mlt encoding is not in Mapbox. The source and its layers were dropped"
+      },
+      {
+        "level": "warning",
+        "code": "mapbox_dropped",
+        "source_id": "dem",
+        "params": {
+          "source": "dem"
+        },
+        "message": "source \"dem\": custom encoding is not in Mapbox. The source and its layers were dropped"
+      },
+      {
+        "level": "warning",
+        "code": "mapbox_dropped",
+        "layer_id": "relief",
+        "params": {
+          "type": "color-relief"
+        },
+        "message": "layer \"relief\": the color-relief layer type is not in Mapbox. Dropped"
+      },
+      {
+        "level": "warning",
+        "code": "mapbox_dropped",
+        "layer_id": "state-paint",
+        "path": [
+          "paint",
+          "fill-color"
+        ],
+        "params": {
+          "property": "fill-color"
+        },
+        "message": "layer \"state-paint\" paint.fill-color: uses global-state, which Mapbox does not have. Dropped"
+      },
+      {
+        "level": "warning",
+        "code": "mapbox_dropped",
+        "layer_id": "state-filter",
+        "path": [
+          "filter"
+        ],
+        "params": {
+          "operators": "global-state"
+        },
+        "message": "layer \"state-filter\": the filter uses global-state, which Mapbox does not have. The filter was dropped (all features are drawn)"
+      },
+      {
+        "level": "warning",
+        "code": "mapbox_dropped",
+        "layer_id": "lines",
+        "path": [
+          "layout",
+          "line-miter-limit"
+        ],
+        "params": {
+          "property": "line-miter-limit"
+        },
+        "message": "layer \"lines\" layout.line-miter-limit: Mapbox does not take feature values here. Dropped"
+      },
+      {
+        "level": "info",
+        "code": "mapbox_converted",
+        "layer_id": "labels",
+        "path": [
+          "layout",
+          "text-overlap"
+        ],
+        "params": {
+          "property": "text-overlap"
+        },
+        "message": "layer \"labels\" layout.text-overlap: always → text-allow-overlap: true"
+      },
+      {
+        "level": "warning",
+        "code": "mapbox_approximated",
+        "layer_id": "labels",
+        "path": [
+          "layout",
+          "icon-overlap"
+        ],
+        "params": {
+          "property": "icon-overlap"
+        },
+        "message": "layer \"labels\" layout.icon-overlap: cooperative is not in Mapbox. icon-allow-overlap: false"
+      },
+      {
+        "level": "warning",
+        "code": "mapbox_approximated",
+        "layer_id": "labels",
+        "path": [
+          "layout",
+          "icon-padding"
+        ],
+        "params": {
+          "property": "icon-padding"
+        },
+        "message": "layer \"labels\" layout.icon-padding: Mapbox takes one padding for all sides. [1, 2, 3, 4] → 4"
+      },
+      {
+        "level": "warning",
+        "code": "mapbox_approximated",
+        "layer_id": "labels",
+        "path": [
+          "layout",
+          "text-rotation-alignment"
+        ],
+        "params": {
+          "property": "text-rotation-alignment"
+        },
+        "message": "layer \"labels\" layout.text-rotation-alignment: viewport-glyph is not in Mapbox. Replaced with viewport"
+      },
+      {
+        "level": "warning",
+        "code": "mapbox_dropped",
+        "layer_id": "labels",
+        "path": [
+          "layout",
+          "text-variable-anchor-offset"
+        ],
+        "params": {
+          "property": "text-variable-anchor-offset"
+        },
+        "message": "layer \"labels\" layout.text-variable-anchor-offset: not in Mapbox. Dropped"
+      },
+      {
+        "level": "warning",
+        "code": "mapbox_dropped",
+        "layer_id": "labels2",
+        "path": [
+          "layout",
+          "text-field"
+        ],
+        "params": {
+          "property": "text-field"
+        },
+        "message": "layer \"labels2\" layout.text-field: uses join, which Mapbox does not have. Dropped"
+      },
+      {
+        "level": "info",
+        "code": "mapbox_converted",
+        "layer_id": "labels2",
+        "path": [
+          "layout",
+          "icon-padding"
+        ],
+        "params": {
+          "property": "icon-padding"
+        },
+        "message": "layer \"labels2\" layout.icon-padding: [2] → 2"
+      },
+      {
+        "level": "info",
+        "code": "mapbox_converted",
+        "layer_id": "raster",
+        "path": [
+          "paint",
+          "resampling"
+        ],
+        "params": {
+          "property": "resampling"
+        },
+        "message": "layer \"raster\" paint.resampling: resampling → raster-resampling"
+      },
+      {
+        "level": "warning",
+        "code": "mapbox_dropped",
+        "layer_id": "shade",
+        "path": [
+          "paint",
+          "hillshade-method"
+        ],
+        "params": {
+          "property": "hillshade-method"
+        },
+        "message": "layer \"shade\" paint.hillshade-method: not in Mapbox. Dropped"
+      },
+      {
+        "level": "warning",
+        "code": "mapbox_approximated",
+        "layer_id": "shade",
+        "path": [
+          "paint",
+          "hillshade-illumination-direction"
+        ],
+        "params": {
+          "property": "hillshade-illumination-direction"
+        },
+        "message": "layer \"shade\" paint.hillshade-illumination-direction: Mapbox has one light source. Only the first of 2 was kept"
+      },
+      {
+        "level": "warning",
+        "code": "mapbox_dropped",
+        "layer_id": "shade",
+        "path": [
+          "paint",
+          "hillshade-illumination-altitude"
+        ],
+        "params": {
+          "property": "hillshade-illumination-altitude"
+        },
+        "message": "layer \"shade\" paint.hillshade-illumination-altitude: not in Mapbox. Dropped"
+      },
+      {
+        "level": "info",
+        "code": "mapbox_converted",
+        "layer_id": "shade",
+        "path": [
+          "paint",
+          "hillshade-shadow-color"
+        ],
+        "params": {
+          "property": "hillshade-shadow-color"
+        },
+        "message": "layer \"shade\" paint.hillshade-shadow-color: one light source: the array was unwrapped"
+      },
+      {
+        "level": "warning",
+        "code": "mapbox_dropped",
+        "layer_id": "shade",
+        "path": [
+          "paint",
+          "resampling"
+        ],
+        "params": {
+          "property": "resampling"
+        },
+        "message": "layer \"shade\" paint.resampling: not in Mapbox. Dropped"
+      }
+    ],
+    "mapbox_errors": []
+  },
+  "12 mapbox-json: custom protocols": [
+    {
+      "level": "warning",
+      "code": "protocol_dropped",
+      "source_id": "pm",
+      "params": {
+        "protocol": "pmtiles",
+        "source": "pm",
+        "layers": "pm-fill"
+      },
+      "message": "source \"pm\" uses pmtiles://, which Mapbox cannot read. The source and its layers (pm-fill) were left out"
+    },
+    {
+      "level": "warning",
+      "code": "protocol_dropped",
+      "source_id": "cog",
+      "params": {
+        "protocol": "cog",
+        "source": "cog",
+        "layers": "cog-raster"
+      },
+      "message": "source \"cog\" uses cog://, which Mapbox cannot read. The source and its layers (cog-raster) were left out"
+    }
+  ],
+  "13 mapbox-json: initial styles of the webui": {
+    "point": {
+      "issues": [],
+      "mapbox_errors": []
+    },
+    "line": {
+      "issues": [],
+      "mapbox_errors": []
+    },
+    "polygon": {
+      "issues": [],
+      "mapbox_errors": []
+    },
+    "any": {
+      "issues": [],
+      "mapbox_errors": []
+    }
+  },
+  "14 mapbox-json: value positions and inside expressions": {
+    "layers": [
+      {
+        "id": "label-join",
+        "type": "line",
+        "source": "v",
+        "source-layer": "a",
+        "filter": [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          [
+            "join",
+            "road"
+          ],
+          true,
+          false
+        ],
+        "paint": {
+          "line-color": {
+            "property": "kind",
+            "type": "categorical",
+            "stops": [
+              [
+                "join",
+                "#f00"
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "id": "within",
+        "type": "line",
+        "source": "v",
+        "source-layer": "a",
+        "layout": {
+          "line-join": "miter",
+          "line-round-limit": [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "zoom"
+            ],
+            0,
+            1,
+            10,
+            2
+          ]
+        }
+      },
+      {
+        "id": "glyph-step",
+        "type": "symbol",
+        "source": "v",
+        "source-layer": "a",
+        "layout": {
+          "text-field": "x",
+          "text-rotation-alignment": [
+            "step",
+            [
+              "zoom"
+            ],
+            "map",
+            10,
+            "viewport"
+          ]
+        }
+      }
+    ],
+    "issues": [
+      {
+        "level": "warning",
+        "code": "mapbox_dropped",
+        "layer_id": "within",
+        "path": [
+          "layout",
+          "line-miter-limit"
+        ],
+        "params": {
+          "property": "line-miter-limit"
+        },
+        "message": "layer \"within\" layout.line-miter-limit: Mapbox does not take feature values here. Dropped"
+      },
+      {
+        "level": "warning",
+        "code": "mapbox_approximated",
+        "layer_id": "glyph-step",
+        "path": [
+          "layout",
+          "text-rotation-alignment"
+        ],
+        "params": {
+          "property": "text-rotation-alignment"
+        },
+        "message": "layer \"glyph-step\" layout.text-rotation-alignment: viewport-glyph in the expression is not in Mapbox. Replaced with viewport"
+      }
+    ],
+    "mapbox_errors": []
+  },
+  "15 using the PMTiles export as the tile source": {
+    "web": {
+      "style": {
+        "version": 8,
+        "name": "Baked",
+        "metadata": {
+          "kazamap:export": {
+            "kind": "layer",
+            "version": "0.0.0-test",
+            "exported_at": "2026-10-21T00:00:00.000Z"
+          }
+        },
+        "glyphs": "https://kazamap.example.com/fonts/{fontstack}/{range}.pbf",
+        "sources": {
+          "kz-PMTL": {
+            "type": "vector",
+            "url": "pmtiles://https://kazamap.example.com/pmtiles/PMTL/1.pmtiles"
+          }
+        },
+        "layers": [
+          {
+            "id": "kz-PMTL-line",
+            "type": "line",
+            "source": "kz-PMTL",
+            "source-layer": "PMTL-1111-1111-1111",
+            "paint": {
+              "line-color": "#d32f2f",
+              "line-width": 2
+            },
+            "metadata": {
+              "kazamap:layer": {
+                "uid": "PMTL-1111-1111-1111",
+                "name": "Baked",
+                "sublayer": 0,
+                "sublayer_id": "line"
+              }
+            }
+          }
+        ]
+      },
+      "issues": [
+        {
+          "level": "info",
+          "code": "protocol_kept",
+          "params": {
+            "protocol": "pmtiles",
+            "sources": "kz-PMTL"
+          },
+          "message": "sources kz-PMTL use pmtiles://. Register the protocol before loading the style: import { Protocol } from \"pmtiles\"; maplibregl.addProtocol(\"pmtiles\", new Protocol().tile)"
+        }
+      ]
+    },
+    "mapbox": [
+      {
+        "level": "warning",
+        "code": "protocol_dropped",
+        "source_id": "kz-PMTL",
+        "params": {
+          "protocol": "pmtiles",
+          "source": "kz-PMTL",
+          "layers": "kz-PMTL-line"
+        },
+        "message": "source \"kz-PMTL\" uses pmtiles://, which Mapbox cannot read. The source and its layers (kz-PMTL-line) were left out"
+      }
+    ]
+  },
+  "16 code samples for Flutter and React Native": {
+    "maplibre_gl": {
+      "map": [
+        "// kazamap style export: Code sample map line 2",
+        "// maplibre_gl 0.27.1 (MapLibre Native Android 13.5.0 / iOS 6.28.0)",
+        "// pubspec.yaml: maplibre_gl: ^0.27.1",
+        "// Request headers (e.g. auth in front of the tile server): setHttpHeaders (top level) / MapLibreMapController.setCustomHeaders",
+        "import 'package:flutter/widgets.dart';",
+        "import 'package:maplibre_gl/maplibre_gl.dart';",
+        "",
+        "/// The exported style (MapLibre style JSON). It can also be put in a separate file.",
+        "const kazamapStyle = r'''",
+        "{",
+        "  \"version\": 8,",
+        "  \"name\": \"Code sample map\\nline 2\",",
+        "  \"metadata\": {",
+        "          \"sublayer\": 1,",
+        "          \"sublayer_id\": \"line\"",
+        "        }",
+        "      }",
+        "    }",
+        "  ]",
+        "}",
+        "''';",
+        "",
+        "class KazamapMap extends StatelessWidget {",
+        "  const KazamapMap({super.key});",
+        "",
+        "  @override",
+        "  Widget build(BuildContext context) {",
+        "    return MapLibreMap(",
+        "      styleString: kazamapStyle,",
+        "      initialCameraPosition: const CameraPosition(",
+        "        target: LatLng(35.68, 139.7),",
+        "        zoom: 11.5,",
+        "        bearing: 10,",
+        "        tilt: 30,",
+        "      ),",
+        "    );",
+        "  }",
+        "}",
+        ""
+      ],
+      "map_file": [
+        "// kazamap style export: Code sample map line 2",
+        "// maplibre_gl 0.27.1 (MapLibre Native Android 13.5.0 / iOS 6.28.0)",
+        "// pubspec.yaml: maplibre_gl: ^0.27.1",
+        "// Put assets/kazamap_style.json in the app and list it under flutter: assets: in pubspec.yaml.",
+        "// Request headers (e.g. auth in front of the tile server): setHttpHeaders (top level) / MapLibreMapController.setCustomHeaders",
+        "import 'package:flutter/widgets.dart';",
+        "import 'package:maplibre_gl/maplibre_gl.dart';",
+        "",
+        "/// The exported style (MapLibre style JSON) is in assets/kazamap_style.json.",
+        "const kazamapStyle = 'assets/kazamap_style.json';",
+        "",
+        "class KazamapMap extends StatelessWidget {",
+        "  const KazamapMap({super.key});",
+        "",
+        "  @override",
+        "  Widget build(BuildContext context) {",
+        "    return MapLibreMap(",
+        "      styleString: kazamapStyle,",
+        "      initialCameraPosition: const CameraPosition(",
+        "        target: LatLng(35.68, 139.7),",
+        "        zoom: 11.5,",
+        "        bearing: 10,",
+        "        tilt: 30,",
+        "      ),",
+        "    );",
+        "  }",
+        "}",
+        ""
+      ],
+      "map_no_camera": [
+        "class KazamapMap extends StatelessWidget {",
+        "  const KazamapMap({super.key});",
+        "",
+        "  @override",
+        "  Widget build(BuildContext context) {",
+        "    return MapLibreMap(",
+        "      styleString: kazamapStyle,",
+        "    );",
+        "  }",
+        "}",
+        ""
+      ],
+      "layer": [
+        "// kazamap style export: it's ''' kazamap",
+        "// maplibre_gl 0.27.1 (MapLibre Native Android 13.5.0 / iOS 6.28.0)",
+        "// pubspec.yaml: maplibre_gl: ^0.27.1",
+        "// Request headers (e.g. auth in front of the tile server): setHttpHeaders (top level) / MapLibreMapController.setCustomHeaders",
+        "import 'package:flutter/widgets.dart';",
+        "import 'package:maplibre_gl/maplibre_gl.dart';",
+        "",
+        "class KazamapMap extends StatelessWidget {",
+        "  const KazamapMap({super.key});",
+        "",
+        "  @override",
+        "  Widget build(BuildContext context) {",
+        "    return MapLibreMap(",
+        "      styleString: kazamapStyle,",
+        "    );",
+        "  }",
+        "}",
+        ""
+      ]
+    },
+    "maplibre": {
+      "map": [
+        "// kazamap style export: Code sample map line 2",
+        "// maplibre 0.3.6 (MapLibre Native; Dart 3.12 / Flutter 3.44+)",
+        "// pubspec.yaml: maplibre: ^0.3.6",
+        "// This package has no API for request headers (use maplibre_gl if the tiles need them).",
+        "import 'package:flutter/widgets.dart';",
+        "import 'package:maplibre/maplibre.dart';",
+        "",
+        "/// The exported style (MapLibre style JSON). It can also be put in a separate file.",
+        "const kazamapStyle = r'''",
+        "{",
+        "  \"version\": 8,",
+        "  \"name\": \"Code sample map\\nline 2\",",
+        "  \"metadata\": {",
+        "          \"sublayer\": 1,",
+        "          \"sublayer_id\": \"line\"",
+        "        }",
+        "      }",
+        "    }",
+        "  ]",
+        "}",
+        "''';",
+        "",
+        "class KazamapMap extends StatelessWidget {",
+        "  const KazamapMap({super.key});",
+        "",
+        "  @override",
+        "  Widget build(BuildContext context) {",
+        "    return MapLibreMap(",
+        "      options: MapOptions(",
+        "        initStyle: kazamapStyle,",
+        "        initCenter: Geographic(lon: 139.7, lat: 35.68),",
+        "        initZoom: 11.5,",
+        "        initBearing: 10,",
+        "        initPitch: 30,",
+        "      ),",
+        "    );",
+        "  }",
+        "}",
+        ""
+      ],
+      "map_file": [
+        "// kazamap style export: Code sample map line 2",
+        "// maplibre 0.3.6 (MapLibre Native; Dart 3.12 / Flutter 3.44+)",
+        "// pubspec.yaml: maplibre: ^0.3.6",
+        "// Put assets/kazamap_style.json in the app and list it under flutter: assets: in pubspec.yaml.",
+        "// This package has no API for request headers (use maplibre_gl if the tiles need them).",
+        "import 'package:flutter/services.dart';",
+        "import 'package:flutter/widgets.dart';",
+        "import 'package:maplibre/maplibre.dart';",
+        "",
+        "/// The exported style (MapLibre style JSON) is in assets/kazamap_style.json.",
+        "final kazamapStyle = rootBundle.loadString('assets/kazamap_style.json');",
+        "",
+        "class KazamapMap extends StatelessWidget {",
+        "  const KazamapMap({super.key});",
+        "",
+        "  @override",
+        "  Widget build(BuildContext context) {",
+        "    return FutureBuilder<String>(",
+        "      future: kazamapStyle,",
+        "      builder: (context, snapshot) {",
+        "        final style = snapshot.data;",
+        "        if (style == null) return const SizedBox.shrink();",
+        "        return MapLibreMap(",
+        "          options: MapOptions(",
+        "            initStyle: style,",
+        "            initCenter: Geographic(lon: 139.7, lat: 35.68),",
+        "            initZoom: 11.5,",
+        "            initBearing: 10,",
+        "            initPitch: 30,",
+        "          ),",
+        "        );",
+        "      },",
+        "    );",
+        "  }",
+        "}",
+        ""
+      ],
+      "map_no_camera": [
+        "class KazamapMap extends StatelessWidget {",
+        "  const KazamapMap({super.key});",
+        "",
+        "  @override",
+        "  Widget build(BuildContext context) {",
+        "    return MapLibreMap(",
+        "      options: MapOptions(",
+        "        initStyle: kazamapStyle,",
+        "      ),",
+        "    );",
+        "  }",
+        "}",
+        ""
+      ],
+      "layer": [
+        "// kazamap style export: it's ''' kazamap",
+        "// maplibre 0.3.6 (MapLibre Native; Dart 3.12 / Flutter 3.44+)",
+        "// pubspec.yaml: maplibre: ^0.3.6",
+        "// This package has no API for request headers (use maplibre_gl if the tiles need them).",
+        "import 'package:flutter/widgets.dart';",
+        "import 'package:maplibre/maplibre.dart';",
+        "  const KazamapMap({super.key});",
+        "",
+        "  @override",
+        "  Widget build(BuildContext context) {",
+        "    return MapLibreMap(",
+        "      options: MapOptions(",
+        "        initStyle: kazamapStyle,",
+        "      ),",
+        "    );",
+        "  }",
+        "}",
+        ""
+      ]
+    },
+    "mapbox_maps_flutter": {
+      "map": [
+        "// kazamap style export: Code sample map line 2",
+        "// mapbox_maps_flutter 3.33.0 (Mapbox Maps SDK v11)",
+        "// pubspec.yaml: mapbox_maps_flutter: ^3.33.0",
+        "// Request headers (e.g. auth in front of the tile server): mapboxMap.httpService.setCustomHeadersForHost",
+        "import 'package:flutter/widgets.dart';",
+        "import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';",
+        "",
+        "/// Call once before runApp (the access token is not included in the export).",
+        "void setUpMapbox() => MapboxOptions.setAccessToken('<YOUR_MAPBOX_ACCESS_TOKEN>');",
+        "",
+        "/// The exported style (Mapbox style JSON). It can also be put in a separate file.",
+        "const kazamapStyle = r'''",
+        "{",
+        "      }",
+        "    }",
+        "  ]",
+        "}",
+        "''';",
+        "",
+        "class KazamapMap extends StatelessWidget {",
+        "  const KazamapMap({super.key});",
+        "",
+        "  @override",
+        "  Widget build(BuildContext context) {",
+        "    return MapWidget(",
+        "      onMapCreated: (mapboxMap) {",
+        "        // Older versions: mapboxMap.style.setStyleJSON",
+        "        mapboxMap.setStyleJSON(kazamapStyle);",
+        "        mapboxMap.setCamera(CameraOptions(",
+        "          center: Point(coordinates: Position(139.7, 35.68)),",
+        "          zoom: 11.5,",
+        "          bearing: 10,",
+        "          pitch: 30,",
+        "        ));",
+        "      },",
+        "    );",
+        "  }",
+        "}",
+        ""
+      ],
+      "map_file": [
+        "// kazamap style export: Code sample map line 2",
+        "// mapbox_maps_flutter 3.33.0 (Mapbox Maps SDK v11)",
+        "// pubspec.yaml: mapbox_maps_flutter: ^3.33.0",
+        "// Put assets/kazamap_style.json in the app and list it under flutter: assets: in pubspec.yaml.",
+        "// Request headers (e.g. auth in front of the tile server): mapboxMap.httpService.setCustomHeadersForHost",
+        "import 'package:flutter/services.dart';",
+        "import 'package:flutter/widgets.dart';",
+        "import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';",
+        "",
+        "/// Call once before runApp (the access token is not included in the export).",
+        "void setUpMapbox() => MapboxOptions.setAccessToken('<YOUR_MAPBOX_ACCESS_TOKEN>');",
+        "",
+        "/// The exported style (Mapbox style JSON) is in assets/kazamap_style.json.",
+        "final kazamapStyle = rootBundle.loadString('assets/kazamap_style.json');",
+        "",
+        "class KazamapMap extends StatelessWidget {",
+        "  const KazamapMap({super.key});",
+        "",
+        "  @override",
+        "  Widget build(BuildContext context) {",
+        "    return MapWidget(",
+        "      onMapCreated: (mapboxMap) async {",
+        "        // Older versions: mapboxMap.style.setStyleJSON",
+        "        mapboxMap.setStyleJSON(await kazamapStyle);",
+        "        mapboxMap.setCamera(CameraOptions(",
+        "          center: Point(coordinates: Position(139.7, 35.68)),",
+        "          zoom: 11.5,",
+        "          bearing: 10,",
+        "          pitch: 30,",
+        "        ));",
+        "      },",
+        "    );",
+        "  }",
+        "}",
+        ""
+      ],
+      "map_no_camera": [
+        "class KazamapMap extends StatelessWidget {",
+        "  const KazamapMap({super.key});",
+        "",
+        "  @override",
+        "  Widget build(BuildContext context) {",
+        "    return MapWidget(",
+        "      onMapCreated: (mapboxMap) {",
+        "        // Older versions: mapboxMap.style.setStyleJSON",
+        "        mapboxMap.setStyleJSON(kazamapStyle);",
+        "      },",
+        "    );",
+        "  }",
+        "}",
+        ""
+      ],
+      "layer": [
+        "// kazamap style export: it's ''' kazamap",
+        "// mapbox_maps_flutter 3.33.0 (Mapbox Maps SDK v11)",
+        "// pubspec.yaml: mapbox_maps_flutter: ^3.33.0",
+        "// Request headers (e.g. auth in front of the tile server): mapboxMap.httpService.setCustomHeadersForHost",
+        "import 'package:flutter/widgets.dart';",
+        "import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';",
+        "",
+        "  @override",
+        "  Widget build(BuildContext context) {",
+        "    return MapWidget(",
+        "      onMapCreated: (mapboxMap) {",
+        "        // Older versions: mapboxMap.style.setStyleJSON",
+        "        mapboxMap.setStyleJSON(kazamapStyle);",
+        "      },",
+        "    );",
+        "  }",
+        "}",
+        ""
+      ]
+    },
+    "maplibre_react_native": {
+      "map": [
+        "// kazamap style export: Code sample map line 2",
+        "// @maplibre/maplibre-react-native 11.5.0 (MapLibre Native Android 13.6.1 / iOS 6.31.0)",
+        "// v10: import { MapView } from \"@maplibre/maplibre-react-native\" + <MapView mapStyle={kazamapStyle} />",
+        "// Request headers (e.g. auth in front of the tile server): TransformRequestManager.addHeader({ name, value, match })",
+        "import { Camera, Map, type MapProps } from \"@maplibre/maplibre-react-native\"",
+        "",
+        "/** The exported style (MapLibre style JSON). It can also be put in a separate file. */",
+        "const kazamapStyle: Extract<MapProps[\"mapStyle\"], object> = {",
+        "  \"version\": 8,",
+        "  \"name\": \"Code sample map\\nline 2\",",
+        "  \"metadata\": {",
+        "    \"kazamap:export\": {",
+        "      \"kind\": \"map\",",
+        "      },",
+        "      \"metadata\": {",
+        "        \"kazamap:layer\": {",
+        "          \"uid\": \"CODE-1111-1111-1111\",",
+        "          \"name\": \"it\\u0027s \\u0027\\u0027\\u0027\\nkazamap\",",
+        "          \"sublayer\": 1,",
+        "          \"sublayer_id\": \"line\"",
+        "        }",
+        "      }",
+        "    }",
+        "  ]",
+        "}",
+        "",
+        "export const KazamapMap = () => (",
+        "  <Map style={{ flex: 1 }} mapStyle={kazamapStyle}>",
+        "    <Camera",
+        "      initialViewState={{",
+        "        center: [139.7, 35.68],",
+        "        zoom: 11.5,",
+        "        bearing: 10,",
+        "        pitch: 30,",
+        "      }}",
+        "    />",
+        "  </Map>",
+        ")",
+        ""
+      ],
+      "map_file": [
+        "// kazamap style export: Code sample map line 2",
+        "// @maplibre/maplibre-react-native 11.5.0 (MapLibre Native Android 13.6.1 / iOS 6.31.0)",
+        "// Put kazamap_style.json next to this file.",
+        "// v10: import { MapView } from \"@maplibre/maplibre-react-native\" + <MapView mapStyle={kazamapStyle} />",
+        "// Request headers (e.g. auth in front of the tile server): TransformRequestManager.addHeader({ name, value, match })",
+        "import { Camera, Map } from \"@maplibre/maplibre-react-native\"",
+        "",
+        "/** The exported style (MapLibre style JSON) is in kazamap_style.json. */",
+        "import kazamapStyle from \"./kazamap_style.json\"",
+        "",
+        "export const KazamapMap = () => (",
+        "  <Map style={{ flex: 1 }} mapStyle={JSON.stringify(kazamapStyle)}>",
+        "    <Camera",
+        "      initialViewState={{",
+        "        center: [139.7, 35.68],",
+        "        zoom: 11.5,",
+        "        bearing: 10,",
+        "        pitch: 30,",
+        "      }}",
+        "    />",
+        "  </Map>",
+        ")",
+        ""
+      ],
+      "map_no_camera": [
+        "export const KazamapMap = () => (",
+        "  <Map style={{ flex: 1 }} mapStyle={kazamapStyle} />",
+        ")",
+        ""
+      ],
+      "layer": [
+        "// kazamap style export: it's ''' kazamap",
+        "// @maplibre/maplibre-react-native 11.5.0 (MapLibre Native Android 13.6.1 / iOS 6.31.0)",
+        "// v10: import { MapView } from \"@maplibre/maplibre-react-native\" + <MapView mapStyle={kazamapStyle} />",
+        "// Request headers (e.g. auth in front of the tile server): TransformRequestManager.addHeader({ name, value, match })",
+        "import { Map, type MapProps } from \"@maplibre/maplibre-react-native\"",
+        "",
+        "          \"sublayer\": 1,",
+        "          \"sublayer_id\": \"line\"",
+        "        }",
+        "      }",
+        "    }",
+        "  ]",
+        "}",
+        "",
+        "export const KazamapMap = () => (",
+        "  <Map style={{ flex: 1 }} mapStyle={kazamapStyle} />",
+        ")",
+        ""
+      ]
+    },
+    "rnmapbox": {
+      "map": [
+        "// kazamap style export: Code sample map line 2",
+        "// @rnmapbox/maps 10.3.11 (Mapbox Maps SDK 11.23.1)",
+        "// Request headers (e.g. auth in front of the tile server): Mapbox.addCustomHeader(name, value, { urlRegexp })",
+        "import Mapbox, { Camera, MapView } from \"@rnmapbox/maps\"",
+        "",
+        "// The access token is not included in the export.",
+        "Mapbox.setAccessToken(\"<YOUR_MAPBOX_ACCESS_TOKEN>\")",
+        "",
+        "/** The exported style (Mapbox style JSON). It can also be put in a separate file. */",
+        "const kazamapStyle = {",
+        "  \"version\": 8,",
+        "  \"name\": \"Code sample map\\nline 2\",",
+        "  \"metadata\": {",
+        "      },",
+        "      \"metadata\": {",
+        "        \"kazamap:layer\": {",
+        "          \"uid\": \"CODE-1111-1111-1111\",",
+        "          \"name\": \"it\\u0027s \\u0027\\u0027\\u0027\\nkazamap\",",
+        "          \"sublayer\": 1,",
+        "          \"sublayer_id\": \"line\"",
+        "        }",
+        "      }",
+        "    }",
+        "  ]",
+        "}",
+        "",
+        "export const KazamapMap = () => (",
+        "  <MapView style={{ flex: 1 }} styleJSON={JSON.stringify(kazamapStyle)}>",
+        "    <Camera",
+        "      defaultSettings={{",
+        "        centerCoordinate: [139.7, 35.68],",
+        "        zoomLevel: 11.5,",
+        "        heading: 10,",
+        "        pitch: 30,",
+        "      }}",
+        "    />",
+        "  </MapView>",
+        ")",
+        ""
+      ],
+      "map_file": [
+        "// kazamap style export: Code sample map line 2",
+        "// @rnmapbox/maps 10.3.11 (Mapbox Maps SDK 11.23.1)",
+        "// Put kazamap_style.json next to this file.",
+        "// Request headers (e.g. auth in front of the tile server): Mapbox.addCustomHeader(name, value, { urlRegexp })",
+        "import Mapbox, { Camera, MapView } from \"@rnmapbox/maps\"",
+        "/** The exported style (Mapbox style JSON) is in kazamap_style.json. */",
+        "import kazamapStyle from \"./kazamap_style.json\"",
+        "",
+        "// The access token is not included in the export.",
+        "Mapbox.setAccessToken(\"<YOUR_MAPBOX_ACCESS_TOKEN>\")",
+        "",
+        "export const KazamapMap = () => (",
+        "  <MapView style={{ flex: 1 }} styleJSON={JSON.stringify(kazamapStyle)}>",
+        "    <Camera",
+        "      defaultSettings={{",
+        "        centerCoordinate: [139.7, 35.68],",
+        "        zoomLevel: 11.5,",
+        "        heading: 10,",
+        "        pitch: 30,",
+        "      }}",
+        "    />",
+        "  </MapView>",
+        ")",
+        ""
+      ],
+      "map_no_camera": [
+        "export const KazamapMap = () => (",
+        "  <MapView style={{ flex: 1 }} styleJSON={JSON.stringify(kazamapStyle)} />",
+        ")",
+        ""
+      ],
+      "layer": [
+        "// kazamap style export: it's ''' kazamap",
+        "// @rnmapbox/maps 10.3.11 (Mapbox Maps SDK 11.23.1)",
+        "// Request headers (e.g. auth in front of the tile server): Mapbox.addCustomHeader(name, value, { urlRegexp })",
+        "import Mapbox, { MapView } from \"@rnmapbox/maps\"",
+        "",
+        "// The access token is not included in the export.",
+        "          \"sublayer\": 1,",
+        "          \"sublayer_id\": \"line\"",
+        "        }",
+        "      }",
+        "    }",
+        "  ]",
+        "}",
+        "",
+        "export const KazamapMap = () => (",
+        "  <MapView style={{ flex: 1 }} styleJSON={JSON.stringify(kazamapStyle)} />",
+        ")",
+        ""
+      ]
+    }
+  },
+  "17 CartoCSS": {
+    "17-1 mapping table and reference": {
+      "3.0.22": [],
+      "4.2.0": []
+    },
+    "17-2 filter": {
+      "eq": {
+        "selectors": [
+          "#kz-CRTO::fill[kind = \"a'b\"] {"
+        ],
+        "issues": [
+          "cartocss_note"
+        ]
+      },
+      "ne_number": {
+        "selectors": [
+          "#kz-CRTO::fill[n != 1.5] {"
+        ],
+        "issues": [
+          "cartocss_note"
+        ]
+      },
+      "swapped": {
+        "selectors": [
+          "#kz-CRTO::fill[n > 10] {"
+        ],
+        "issues": [
+          "cartocss_note"
+        ]
+      },
+      "to_number": {
+        "selectors": [
+          "#kz-CRTO::fill[n >= 3] {"
+        ],
+        "issues": [
+          "cartocss_note"
+        ]
+      },
+      "all_any_not": {
+        "selectors": [
+          "#kz-CRTO::fill[a = 1][b <= 2],",
+          "#kz-CRTO::fill[a = 1][c = null] {"
+        ],
+        "issues": [
+          "cartocss_note"
+        ]
+      },
+      "not_any": {
+        "selectors": [
+          "#kz-CRTO::fill[a != 1][a != 2] {"
+        ],
+        "issues": [
+          "cartocss_note"
+        ]
+      },
+      "in": {
+        "selectors": [
+          "#kz-CRTO::fill[kind = \"x\"],",
+          "#kz-CRTO::fill[kind = \"y\"] {"
+        ],
+        "issues": [
+          "cartocss_note"
+        ]
+      },
+      "not_in": {
+        "selectors": [
+          "#kz-CRTO::fill[kind != \"x\"][kind != \"y\"] {"
+        ],
+        "issues": [
+          "cartocss_note"
+        ]
+      },
+      "match": {
+        "selectors": [
+          "#kz-CRTO::fill[kind = \"x\"],",
+          "#kz-CRTO::fill[kind = \"y\"] {"
+        ],
+        "issues": [
+          "cartocss_note"
+        ]
+      },
+      "match_default_true": {
+        "selectors": [
+          "#kz-CRTO::fill[kind != \"z\"] {"
+        ],
+        "issues": [
+          "cartocss_note"
+        ]
+      },
+      "geometry_type": {
+        "selectors": [
+          "#kz-CRTO::fill[\"mapnik::geometry_type\" = polygon] {"
+        ],
+        "issues": [
+          "cartocss_note"
+        ]
+      },
+      "legacy": {
+        "selectors": [
+          "#kz-CRTO::fill[kind = \"x\"][n = 1][c = null][\"mapnik::geometry_type\" = polygon],",
+          "#kz-CRTO::fill[kind = \"x\"][n = 2][c = null][\"mapnik::geometry_type\" = polygon] {"
+        ],
+        "issues": [
+          "cartocss_note"
+        ]
+      },
+      "quoted_keys": {
+        "selectors": [
+          "#kz-CRTO::fill[\"種別\" = \"駅\"][\"zoom\" = 3][\"a b\" = true][x = null] {"
+        ],
+        "issues": [
+          "cartocss_note"
+        ]
+      },
+      "clause_dropped": {
+        "selectors": [
+          "#kz-CRTO::fill[a = 1] {"
+        ],
+        "issues": [
+          "cartocss_dropped",
+          "cartocss_note"
+        ]
+      },
+      "whole_dropped": {
+        "selectors": [
+          "#kz-CRTO::fill {"
+        ],
+        "issues": [
+          "cartocss_dropped",
+          "cartocss_note"
+        ]
+      },
+      "double_quote": {
+        "selectors": [
+          "#kz-CRTO::fill {"
+        ],
+        "issues": [
+          "cartocss_dropped",
+          "cartocss_note"
+        ]
+      },
+      "never": {
+        "selectors": [],
+        "issues": [
+          "cartocss_dropped"
+        ]
+      }
+    },
+    "17-3 zoom": {
+      "mss": [
+        "/* carto: exported from kazamap as CartoCSS (a lossy approximation of the MapLibre style). Mapnik 3.0.22 */",
+        "",
+        "/* carto · sublayer 1 (kz-CRTO-line) */",
+        "#kz-CRTO::line[zoom >= 10][zoom <= 15] {",
+        "  line-color: #000000;",
+        "  line-width: 1;",
+        "  [zoom = 12] { line-width: 2; }",
+        "  [zoom = 13] { line-width: 3; }",
+        "  [zoom >= 14] { line-width: 4; }",
+        "}",
+        "",
+        "/* carto · sublayer 2 (kz-CRTO-line-2) */",
+        "#kz-CRTO::line-2[zoom >= 10] {",
+        "  line-color: #000000;",
+        "  [zoom >= 13] { line-color: #ff0000; }",
+        "}",
+        ""
+      ],
+      "issues": [
+        {
+          "level": "info",
+          "code": "cartocss_converted",
+          "layer_uid": "CRTO-1111-1111-1111",
+          "layer_id": "kz-CRTO-line",
+          "sublayer": 0,
+          "path": [
+            "line-width"
+          ]
+        },
+        {
+          "level": "warning",
+          "code": "cartocss_approximated",
+          "layer_uid": "CRTO-1111-1111-1111",
+          "layer_id": "kz-CRTO-line-2",
+          "sublayer": 1,
+          "path": [
+            "minzoom"
+          ]
+        },
+        {
+          "level": "info",
+          "code": "cartocss_converted",
+          "layer_uid": "CRTO-1111-1111-1111",
+          "layer_id": "kz-CRTO-line-2",
+          "sublayer": 1,
+          "path": [
+            "line-color"
+          ]
+        },
+        {
+          "level": "warning",
+          "code": "cartocss_note",
+          "layer_uid": "CRTO-1111-1111-1111",
+          "source_id": "kz-CRTO",
+          "params": {
+            "kind": "no_data",
+            "name": "carto"
+          }
+        }
+      ]
+    },
+    "17-4 data expressions": {
+      "mss": [
+        "/* Map: exported from kazamap as CartoCSS (a lossy approximation of the MapLibre style). Mapnik 3.0.22 */",
+        "",
+        "/* Data · sublayer 1 (kz-DATA-circle) */",
+        "#kz-DATA::circle {",
+        "  marker-fill: #999999;",
+        "  marker-fill-opacity: 0.5;",
+        "  marker-width: 8;",
+        "  marker-height: 8;",
+        "  marker-line-width: 0;",
+        "  marker-line-opacity: 0.5;",
+        "  marker-allow-overlap: true;",
+        "  marker-ignore-placement: true;",
+        "  [kind = 1] { marker-fill: #e41a1c; }",
+        "  [kind = \"x\"] { marker-fill: #377eb8; }",
+        "}",
+        "",
+        "/* Data · sublayer 2 (kz-DATA-fill) */",
+        "#kz-DATA::fill {",
+        "  polygon-fill: #eeeeee;",
+        "  polygon-opacity: 0.5;",
+        "  [pop >= 10][pop < 100] { polygon-fill: #cccccc; }",
+        "  [pop >= 100] { polygon-fill: #333333; }",
+        "  [pop = null] { polygon-fill: #000000; }",
+        "}",
+        "",
+        "/* Data · sublayer 3 (kz-DATA-line) */",
+        "#kz-DATA::line {",
+        "  line-color: #000000;",
+        "  line-width: 1;",
+        "  line-opacity: 0.5;",
+        "  [pop >= 0][pop < 50] { line-color: #404040; }",
+        "  [pop >= 50][pop < 100] { line-color: #bfbfbf; }",
+        "  [pop >= 100] { line-color: #ffffff; line-width: 11; }",
+        "  [pop >= 0][pop < 100] { line-width: [pop] * 0.1 + 1; }",
+        "}",
+        "",
+        "/* Data · sublayer 4 (kz-DATA-fill-2) */",
+        "#kz-DATA::fill-2 {",
+        "  polygon-fill: #000000;",
+        "  polygon-opacity: 0.25;",
+        "  [pop >= 10] { polygon-opacity: 0.45; }",
+        "  [pop = null] { polygon-opacity: 0.05; }",
+        "}",
+        ""
+      ],
+      "issues": [
+        {
+          "level": "info",
+          "code": "cartocss_converted",
+          "layer_uid": "DATA-1111-1111-1111",
+          "layer_id": "kz-DATA-circle",
+          "sublayer": 0,
+          "path": [
+            "circle-radius"
+          ]
+        },
+        {
+          "level": "warning",
+          "code": "cartocss_approximated",
+          "layer_uid": "DATA-1111-1111-1111",
+          "layer_id": "kz-DATA-line",
+          "sublayer": 2,
+          "path": [
+            "line-color"
+          ]
+        },
+        {
+          "level": "warning",
+          "code": "cartocss_note",
+          "layer_uid": "DATA-1111-1111-1111",
+          "source_id": "kz-DATA",
+          "params": {
+            "kind": "no_data",
+            "name": "Data"
+          }
+        }
+      ]
+    },
+    "17-4b column types": {
+      "typed": [
+        "/* carto: exported from kazamap as CartoCSS (a lossy approximation of the MapLibre style). Mapnik 3.0.22 */",
+        "",
+        "/* carto · sublayer 1 (kz-CRTO-circle) */",
+        "#kz-CRTO::circle {",
+        "  marker-fill: #ff0000;",
+        "  marker-width: 10;",
+        "  marker-height: 10;",
+        "  marker-line-width: 0;",
+        "  marker-allow-overlap: true;",
+        "  marker-ignore-placement: true;",
+        "  [open = true] { marker-fill: #00ff00; }",
+        "}",
+        "",
+        "/* carto · sublayer 2 (kz-CRTO-circle-2) */",
+        "#kz-CRTO::circle-2 {",
+        "  marker-fill: #999999;",
+        "  marker-width: 10;",
+        "  marker-height: 10;",
+        "  marker-line-width: 0;",
+        "  marker-allow-overlap: true;",
+        "  marker-ignore-placement: true;",
+        "  [rate = 1.50] { marker-fill: #0000ff; }",
+        "}",
+        "",
+        "/* carto · sublayer 3 (kz-CRTO-circle-3) */",
+        "#kz-CRTO::circle-3 {",
+        "  marker-fill: #999999;",
+        "  marker-width: 10;",
+        "  marker-height: 10;",
+        "  marker-line-width: 0;",
+        "  marker-allow-overlap: true;",
+        "  marker-ignore-placement: true;",
+        "  [code = \"01\"] { marker-fill: #111111; }",
+        "  [code = \"1\"] { marker-fill: #222222; }",
+        "}",
+        "",
+        "/* carto · sublayer 4 (kz-CRTO-circle-4) */",
+        "#kz-CRTO::circle-4[rate = 2.0][code = \"1\"] {",
+        "  marker-fill: #000000;",
+        "  marker-width: 10;",
+        "  marker-height: 10;",
+        "  marker-line-width: 0;",
+        "  marker-allow-overlap: true;",
+        "  marker-ignore-placement: true;",
+        "}",
+        ""
+      ],
+      "guessed": [
+        "/* carto: exported from kazamap as CartoCSS (a lossy approximation of the MapLibre style). Mapnik 3.0.22 */",
+        "",
+        "/* carto · sublayer 1 (kz-CRTO-circle) */",
+        "#kz-CRTO::circle {",
+        "  marker-fill: #ff0000;",
+        "  marker-width: 10;",
+        "  marker-height: 10;",
+        "  marker-line-width: 0;",
+        "  marker-allow-overlap: true;",
+        "  marker-ignore-placement: true;",
+        "  [open = true] { marker-fill: #00ff00; }",
+        "}",
+        "",
+        "/* carto · sublayer 2 (kz-CRTO-circle-2) */",
+        "#kz-CRTO::circle-2 {",
+        "  marker-fill: #999999;",
+        "  marker-width: 10;",
+        "  marker-height: 10;",
+        "  marker-line-width: 0;",
+        "  marker-allow-overlap: true;",
+        "  marker-ignore-placement: true;",
+        "  [rate = \"1.50\"] { marker-fill: #0000ff; }",
+        "}",
+        "",
+        "/* carto · sublayer 3 (kz-CRTO-circle-3) */",
+        "#kz-CRTO::circle-3 {",
+        "  marker-fill: #999999;",
+        "  marker-width: 10;",
+        "  marker-height: 10;",
+        "  marker-line-width: 0;",
+        "  marker-allow-overlap: true;",
+        "  marker-ignore-placement: true;",
+        "  [code = \"01\"] { marker-fill: #111111; }",
+        "  [code = \"1\"] { marker-fill: #222222; }",
+        "}",
+        "",
+        "/* carto · sublayer 4 (kz-CRTO-circle-4) */",
+        "#kz-CRTO::circle-4[rate = \"2.0\"][code = 1] {",
+        "  marker-fill: #000000;",
+        "  marker-width: 10;",
+        "  marker-height: 10;",
+        "  marker-line-width: 0;",
+        "  marker-allow-overlap: true;",
+        "  marker-ignore-placement: true;",
+        "}",
+        ""
+      ]
+    },
+    "17-5 dropped things": {
+      "dropped": [
+        "kz-CRTO-heatmap heatmap",
+        "kz-CRTO-symbol text-field",
+        "kz-CRTO-symbol-2 text-field",
+        "kz-CRTO-symbol-3 text-field",
+        "kz-CRTO-circle circle-blur",
+        "kz-CRTO-line line-width",
+        "kz-CRTO-line line-gap-width",
+        "kz-CRTO-line-2 line-color",
+        "kz-CRTO-line-3 line"
+      ],
+      "mss": [
+        "/* carto: exported from kazamap as CartoCSS (a lossy approximation of the MapLibre style). Mapnik 3.0.22 */",
+        "",
+        "/* carto · sublayer 1 (kz-CRTO-fill-extrusion) */",
+        "#kz-CRTO::fill-extrusion {",
+        "  building-height: 0.00006388019798;",
+        "  building-fill: #000000;",
+        "  [zoom = 1] { building-height: 0.000127760396; }",
+        "  [zoom = 2] { building-height: 0.0002555207919; }",
+        "  [zoom = 3] { building-height: 0.0005110415839; }",
+        "  [zoom = 4] { building-height: 0.001022083168; }",
+        "  [zoom = 5] { building-height: 0.002044166335; }",
+        "  [zoom = 6] { building-height: 0.004088332671; }",
+        "  [zoom = 7] { building-height: 0.008176665342; }",
+        "  [zoom = 8] { building-height: 0.01635333068; }",
+        "  [zoom = 9] { building-height: 0.03270666137; }",
+        "  [zoom = 10] { building-height: 0.06541332273; }",
+        "  [zoom = 11] { building-height: 0.1308266455; }",
+        "  [zoom = 12] { building-height: 0.2616532909; }",
+        "  [zoom = 13] { building-height: 0.5233065819; }",
+        "  [zoom = 14] { building-height: 1.046613164; }",
+        "  [zoom = 15] { building-height: 2.093226327; }",
+        "  [zoom = 16] { building-height: 4.186452655; }",
+        "  [zoom = 17] { building-height: 8.37290531; }",
+        "  [zoom = 18] { building-height: 16.74581062; }",
+        "  [zoom = 19] { building-height: 33.49162124; }",
+        "  [zoom = 20] { building-height: 66.98324248; }",
+        "  [zoom = 21] { building-height: 133.966485; }",
+        "  [zoom >= 22] { building-height: 200; }",
+        "}",
+        "",
+        "/* carto · sublayer 6 (kz-CRTO-circle) */",
+        "#kz-CRTO::circle {",
+        "  /* Dropped circle-blur: 1 */",
+        "  marker-fill: #000000;",
+        "  marker-width: 10;",
+        "  marker-height: 10;",
+        "  marker-line-width: 0;",
+        "  marker-allow-overlap: true;",
+        "  marker-ignore-placement: true;",
+        "}",
+        "",
+        "/* carto · sublayer 7 (kz-CRTO-line) */",
+        "#kz-CRTO::line {",
+        "  /* Dropped line-width: [\"interpolate\",[\"linear\"],[\"zoom\"],5,[\"get\",\"w\"],10,2] */",
+        "  /* Dropped line-gap-width: 2 */",
+        "  line-color: #000000;",
+        "}",
+        "",
+        "/* carto · sublayer 8 (kz-CRTO-line-2) */",
+        "#kz-CRTO::line-2 {",
+        "  /* Dropped line-color: [\"coalesce\",[\"get\",\"c\"],\"#000\"] */",
+        "}",
+        ""
+      ],
+      "issues": [
+        {
+          "level": "info",
+          "code": "font_defaulted",
+          "layer_uid": "CRTO-1111-1111-1111",
+          "sublayer": 3,
+          "layer_id": "kz-CRTO-symbol-2",
+          "path": [
+            "layout",
+            "text-font"
+          ],
+          "params": {
+            "name": "carto",
+            "fallback": "Noto Sans CJK JP Regular"
+          }
+        },
+        {
+          "level": "info",
+          "code": "font_defaulted",
+          "layer_uid": "CRTO-1111-1111-1111",
+          "sublayer": 4,
+          "layer_id": "kz-CRTO-symbol-3",
+          "path": [
+            "layout",
+            "text-font"
+          ],
+          "params": {
+            "name": "carto",
+            "fallback": "Noto Sans CJK JP Regular"
+          }
+        },
+        {
+          "level": "warning",
+          "code": "cartocss_approximated",
+          "layer_uid": "CRTO-1111-1111-1111",
+          "layer_id": "kz-CRTO-fill-extrusion",
+          "sublayer": 0,
+          "path": [
+            "fill-extrusion-height"
+          ]
+        },
+        {
+          "level": "warning",
+          "code": "cartocss_approximated",
+          "layer_uid": "CRTO-1111-1111-1111",
+          "layer_id": "kz-CRTO-fill-extrusion",
+          "sublayer": 0,
+          "path": [
+            "fill-extrusion-height"
+          ]
+        },
+        {
+          "level": "warning",
+          "code": "cartocss_dropped",
+          "layer_uid": "CRTO-1111-1111-1111",
+          "layer_id": "kz-CRTO-heatmap",
+          "sublayer": 1,
+          "params": {
+            "type": "heatmap"
+          }
+        },
+        {
+          "level": "warning",
+          "code": "cartocss_dropped",
+          "layer_uid": "CRTO-1111-1111-1111",
+          "layer_id": "kz-CRTO-symbol",
+          "sublayer": 2,
+          "params": {
+            "type": "symbol"
+          },
+          "path": [
+            "text-field"
+          ]
+        },
+        {
+          "level": "warning",
+          "code": "cartocss_dropped",
+          "layer_uid": "CRTO-1111-1111-1111",
+          "layer_id": "kz-CRTO-symbol-2",
+          "sublayer": 3,
+          "params": {
+            "type": "symbol"
+          },
+          "path": [
+            "text-field"
+          ]
+        },
+        {
+          "level": "warning",
+          "code": "cartocss_dropped",
+          "layer_uid": "CRTO-1111-1111-1111",
+          "layer_id": "kz-CRTO-symbol-3",
+          "sublayer": 4,
+          "params": {
+            "type": "symbol"
+          },
+          "path": [
+            "text-field"
+          ]
+        },
+        {
+          "level": "warning",
+          "code": "cartocss_dropped",
+          "layer_uid": "CRTO-1111-1111-1111",
+          "layer_id": "kz-CRTO-circle",
+          "sublayer": 5,
+          "path": [
+            "circle-blur"
+          ]
+        },
+        {
+          "level": "warning",
+          "code": "cartocss_dropped",
+          "layer_uid": "CRTO-1111-1111-1111",
+          "layer_id": "kz-CRTO-line",
+          "sublayer": 6,
+          "path": [
+            "line-width"
+          ]
+        },
+        {
+          "level": "warning",
+          "code": "cartocss_dropped",
+          "layer_uid": "CRTO-1111-1111-1111",
+          "layer_id": "kz-CRTO-line",
+          "sublayer": 6,
+          "path": [
+            "line-gap-width"
+          ]
+        },
+        {
+          "level": "warning",
+          "code": "cartocss_dropped",
+          "layer_uid": "CRTO-1111-1111-1111",
+          "layer_id": "kz-CRTO-line-2",
+          "sublayer": 7,
+          "path": [
+            "line-color"
+          ]
+        },
+        {
+          "level": "info",
+          "code": "cartocss_dropped",
+          "layer_uid": "CRTO-1111-1111-1111",
+          "layer_id": "kz-CRTO-line-3",
+          "sublayer": 8,
+          "params": {
+            "type": "line"
+          }
+        },
+        {
+          "level": "warning",
+          "code": "cartocss_note",
+          "layer_uid": "CRTO-1111-1111-1111",
+          "source_id": "kz-CRTO",
+          "params": {
+            "kind": "no_data",
+            "name": "carto"
+          }
+        }
+      ]
+    },
+    "17-6 things that are fixed": {
+      "mss": [
+        "/* carto: exported from kazamap as CartoCSS (a lossy approximation of the MapLibre style). Mapnik 3.0.22 */",
+        "",
+        "/* carto · sublayer 1 (kz-CRTO-fill) */",
+        "#kz-CRTO::fill {",
+        "  polygon-fill: #123456;",
+        "  polygon-geometry-transform: translate(2, -3);",
+        "  line-color: #000000;",
+        "  line-width: 1;",
+        "}",
+        "",
+        "/* carto · sublayer 2 (kz-CRTO-line) */",
+        "#kz-CRTO::line {",
+        "  line-color: #000000;",
+        "  line-width: 2;",
+        "  line-cap: round;",
+        "  line-offset: -4;",
+        "  line-dasharray: 6, 2;",
+        "}",
+        "",
+        "/* carto · sublayer 3 (kz-CRTO-circle) */",
+        "#kz-CRTO::circle {",
+        "  marker-fill: rgba(255, 0, 0, 0.5);",
+        "  marker-width: 12;",
+        "  marker-height: 12;",
+        "  marker-line-width: 0;",
+        "  marker-allow-overlap: true;",
+        "  marker-ignore-placement: true;",
+        "}",
+        "",
+        "/* carto · sublayer 4 (kz-CRTO-symbol) */",
+        "#kz-CRTO::symbol {",
+        "  text-name: [name] + \" (\" + [ref] + \")\";",
+        "  text-face-name: \"Noto Sans Regular\";",
+        "  text-size: 10;",
+        "  text-wrap-width: 80;",
+        "  text-character-spacing: 1;",
+        "  text-dx: 5;",
+        "  text-dy: -10;",
+        "  text-horizontal-alignment: right;",
+        "  text-vertical-alignment: top;",
+        "  text-margin: 4;",
+        "}",
+        "",
+        "/* carto · sublayer 5 (kz-CRTO-symbol-2) */",
+        "#kz-CRTO::symbol-2 {",
+        "  text-name: [name] + \" \" + [ref];",
+        "  text-face-name: \"Noto Sans CJK JP Regular\";",
+        "  text-size: 16;",
+        "  text-placement: line;",
+        "  text-spacing: 250;",
+        "}",
+        ""
+      ],
+      "issues": [
+        {
+          "level": "info",
+          "code": "font_defaulted",
+          "layer_uid": "CRTO-1111-1111-1111",
+          "sublayer": 4,
+          "layer_id": "kz-CRTO-symbol-2",
+          "path": [
+            "layout",
+            "text-font"
+          ],
+          "params": {
+            "name": "carto",
+            "fallback": "Noto Sans CJK JP Regular"
+          }
+        },
+        {
+          "level": "warning",
+          "code": "cartocss_approximated",
+          "layer_uid": "CRTO-1111-1111-1111",
+          "layer_id": "kz-CRTO-fill",
+          "sublayer": 0,
+          "path": [
+            "fill-outline-color"
+          ]
+        },
+        {
+          "level": "info",
+          "code": "cartocss_converted",
+          "layer_uid": "CRTO-1111-1111-1111",
+          "layer_id": "kz-CRTO-line",
+          "sublayer": 1,
+          "path": [
+            "line-offset"
+          ]
+        },
+        {
+          "level": "info",
+          "code": "cartocss_converted",
+          "layer_uid": "CRTO-1111-1111-1111",
+          "layer_id": "kz-CRTO-line",
+          "sublayer": 1,
+          "path": [
+            "line-dasharray"
+          ]
+        },
+        {
+          "level": "info",
+          "code": "cartocss_converted",
+          "layer_uid": "CRTO-1111-1111-1111",
+          "layer_id": "kz-CRTO-circle",
+          "sublayer": 2,
+          "path": [
+            "circle-radius"
+          ]
+        },
+        {
+          "level": "info",
+          "code": "cartocss_converted",
+          "layer_uid": "CRTO-1111-1111-1111",
+          "layer_id": "kz-CRTO-symbol",
+          "sublayer": 3,
+          "path": [
+            "text-max-width"
+          ]
+        },
+        {
+          "level": "info",
+          "code": "cartocss_converted",
+          "layer_uid": "CRTO-1111-1111-1111",
+          "layer_id": "kz-CRTO-symbol",
+          "sublayer": 3,
+          "path": [
+            "text-letter-spacing"
+          ]
+        },
+        {
+          "level": "info",
+          "code": "cartocss_converted",
+          "layer_uid": "CRTO-1111-1111-1111",
+          "layer_id": "kz-CRTO-symbol",
+          "sublayer": 3,
+          "path": [
+            "text-offset"
+          ]
+        },
+        {
+          "level": "info",
+          "code": "cartocss_converted",
+          "layer_uid": "CRTO-1111-1111-1111",
+          "layer_id": "kz-CRTO-symbol",
+          "sublayer": 3,
+          "path": [
+            "text-anchor"
+          ]
+        },
+        {
+          "level": "warning",
+          "code": "cartocss_note",
+          "layer_uid": "CRTO-1111-1111-1111",
+          "source_id": "kz-CRTO",
+          "params": {
+            "kind": "no_data",
+            "name": "carto"
+          }
+        },
+        {
+          "level": "info",
+          "code": "cartocss_note",
+          "params": {
+            "kind": "fonts",
+            "fonts": "Noto Sans Regular, Noto Sans CJK JP Regular"
+          }
+        }
+      ]
+    },
+    "17-7 .mml": {
+      "3.0.22": {
+        "mml": {
+          "name": "Map",
+          "srs": "+proj=merc +a=6378137 +b=6378137 +lat_ts=0 +lon_0=0 +x_0=0 +y_0=0 +k=1 +units=m +nadgrids=@null +wktext +no_defs +over",
+          "center": [
+            133.93,
+            34.66,
+            13
+          ],
+          "Stylesheet": [
+            "kazamap.mss"
+          ],
+          "Layer": [
+            {
+              "id": "kz-NONE",
+              "name": "kz-NONE"
+            },
+            {
+              "id": "kz-QURY",
+              "name": "kz-QURY",
+              "Datasource": {
+                "type": "postgis",
+                "table": "(\nSELECT * FROM stations\n) AS data",
+                "geometry_field": "geom"
+              }
+            },
+            {
+              "id": "kz-TABL",
+              "name": "kz-TABL",
+              "srs": "+init=epsg:6668",
+              "Datasource": {
+                "type": "postgis",
+                "table": "(\nSELECT t.geom, t.pref, t.name, t.\"人口\" FROM public.\"Mesh 500\" AS t\nWHERE t.pref = 'Oka''yama' AND t.name::text ILIKE '%' || replace(replace(replace(E'a_b\\\\c%'::text, E'\\\\', E'\\\\\\\\'), '%', E'\\\\%'), '_', E'\\\\_') || '%' AND t.x IS NULL\n) AS data",
+                "geometry_field": "geom",
+                "srid": 6668
+              }
+            }
+          ],
+          "metadata": {
+            "kazamap:export": {
+              "kind": "map",
+              "version": "0.0.0-test",
+              "exported_at": "2026-10-21T00:00:00.000Z",
+              "map": {
+                "uid": "MAPM",
+                "name": "Map"
+              }
+            },
+            "kazamap:layers": {
+              "kz-NONE": {
+                "uid": "NONE-1111-1111-1111",
+                "name": "No source"
+              },
+              "kz-QURY": {
+                "uid": "QURY-1111-1111-1111",
+                "name": "Query"
+              },
+              "kz-TABL": {
+                "uid": "TABL-1111-1111-1111",
+                "name": "Table"
+              }
+            }
+          }
+        },
+        "notes": [
+          "info connection",
+          "info search_path",
+          "info srs_init",
+          "warning no_data",
+          "warning raw_sql",
+          "warning srid"
+        ]
+      },
+      "4.2.0": {
+        "mml": {
+          "name": "Map",
+          "srs": "epsg:3857",
+          "center": [
+            133.93,
+            34.66,
+            13
+          ],
+          "Stylesheet": [
+            "kazamap.mss"
+          ],
+          "Layer": [
+            {
+              "id": "kz-NONE",
+              "name": "kz-NONE"
+            },
+            {
+              "id": "kz-QURY",
+              "name": "kz-QURY",
+              "Datasource": {
+                "type": "postgis",
+                "table": "(\nSELECT * FROM stations\n) AS data",
+                "geometry_field": "geom"
+              }
+            },
+            {
+              "id": "kz-TABL",
+              "name": "kz-TABL",
+              "srs": "epsg:6668",
+              "Datasource": {
+                "type": "postgis",
+                "table": "(\nSELECT t.geom, t.pref, t.name, t.\"人口\" FROM public.\"Mesh 500\" AS t\nWHERE t.pref = 'Oka''yama' AND t.name::text ILIKE '%' || replace(replace(replace(E'a_b\\\\c%'::text, E'\\\\', E'\\\\\\\\'), '%', E'\\\\%'), '_', E'\\\\_') || '%' AND t.x IS NULL\n) AS data",
+                "geometry_field": "geom",
+                "srid": 6668
+              }
+            }
+          ],
+          "metadata": {
+            "kazamap:export": {
+              "kind": "map",
+              "version": "0.0.0-test",
+              "exported_at": "2026-10-21T00:00:00.000Z",
+              "map": {
+                "uid": "MAPM",
+                "name": "Map"
+              }
+            },
+            "kazamap:layers": {
+              "kz-NONE": {
+                "uid": "NONE-1111-1111-1111",
+                "name": "No source"
+              },
+              "kz-QURY": {
+                "uid": "QURY-1111-1111-1111",
+                "name": "Query"
+              },
+              "kz-TABL": {
+                "uid": "TABL-1111-1111-1111",
+                "name": "Table"
+              }
+            }
+          }
+        },
+        "notes": [
+          "info connection",
+          "info mapnik_api",
+          "info search_path",
+          "warning no_data",
+          "warning raw_sql",
+          "warning srid"
+        ]
+      }
+    },
+    "17-7b language of comments": {
+      "en": [
+        "/* Language line 2: exported from kazamap as CartoCSS (a lossy approximation of the MapLibre style). Mapnik 3.0.22 */",
+        "",
+        "/* Language line 2 · sublayer 1 (kz-LANG-circle) */",
+        "#kz-LANG::circle[a = 1] {",
+        "  /* Removed from the filter (more features are drawn): [\"within\",{\"type\":\"Polygon\",\"coordinates\":[]}] */",
+        "  /* Dropped circle-blur: 1 */",
+        "  marker-fill: #000000;",
+        "  marker-width: 10;",
+        "  marker-height: 10;",
+        "  marker-line-width: 0;",
+        "  marker-allow-overlap: true;",
+        "  marker-ignore-placement: true;",
+        "}",
+        ""
+      ]
+    },
+    "17-9 fill-extrusion": {
+      "mss": [
+        "/* Buildings: exported from kazamap as CartoCSS (a lossy approximation of the MapLibre style). Mapnik 3.0.22 */",
+        "",
+        "/* Buildings · sublayer 1 (kz-BLDG-fill-extrusion) */",
+        "#kz-BLDG::fill-extrusion[zoom >= 15] {",
+        "  /* Dropped fill-extrusion-base: 2 */",
+        "  building-height: 4.186452655;",
+        "  building-fill: #888888;",
+        "  [zoom = 16] { building-height: 8.37290531; }",
+        "  [zoom = 17] { building-height: 16.74581062; }",
+        "  [zoom = 18] { building-height: 33.49162124; }",
+        "  [zoom = 19] { building-height: 66.98324248; }",
+        "  [zoom = 20] { building-height: 133.966485; }",
+        "  [zoom >= 21] { building-height: 200; }",
+        "}",
+        "",
+        "/* Buildings · sublayer 2 (kz-BLDG-fill-extrusion-2) */",
+        "#kz-BLDG::fill-extrusion-2[zoom >= 16][zoom <= 17] {",
+        "  building-height: [height] * 0.837290531;",
+        "  building-fill: #888888;",
+        "  [height > 238.8657134] { building-height: 200; }",
+        "  [zoom = 17] { building-height: [height] * 1.674581062; }",
+        "  [zoom = 17][height > 119.4328567] { building-height: 200; }",
+        "}",
+        "",
+        "/* Buildings · sublayer 3 (kz-BLDG-fill-extrusion-3) */",
+        "#kz-BLDG::fill-extrusion-3[zoom >= 16][zoom <= 17] {",
+        "  building-height: 0;",
+        "  building-fill: #888888;",
+        "  [zoom = 17] { building-height: 33.49162124; }",
+        "}",
+        "",
+        "/* Buildings · sublayer 4 (kz-BLDG-fill-extrusion-4) */",
+        "#kz-BLDG::fill-extrusion-4 {",
+        "  /* Dropped fill-extrusion-height: [\"interpolate\",[\"linear\"],[\"zoom\"],15,0,16,[\"get\",\"h\"]] */",
+        "  building-fill: #888888;",
+        "}",
+        ""
+      ],
+      "issues": [
+        {
+          "level": "warning",
+          "code": "cartocss_approximated",
+          "layer_uid": "BLDG-1111-1111-1111",
+          "layer_id": "kz-BLDG-fill-extrusion",
+          "sublayer": 0,
+          "path": [
+            "fill-extrusion-height"
+          ]
+        },
+        {
+          "level": "warning",
+          "code": "cartocss_approximated",
+          "layer_uid": "BLDG-1111-1111-1111",
+          "layer_id": "kz-BLDG-fill-extrusion",
+          "sublayer": 0,
+          "path": [
+            "fill-extrusion-height"
+          ]
+        },
+        {
+          "level": "warning",
+          "code": "cartocss_dropped",
+          "layer_uid": "BLDG-1111-1111-1111",
+          "layer_id": "kz-BLDG-fill-extrusion",
+          "sublayer": 0,
+          "path": [
+            "fill-extrusion-base"
+          ]
+        },
+        {
+          "level": "warning",
+          "code": "cartocss_approximated",
+          "layer_uid": "BLDG-1111-1111-1111",
+          "layer_id": "kz-BLDG-fill-extrusion-2",
+          "sublayer": 1,
+          "path": [
+            "fill-extrusion-height"
+          ]
+        },
+        {
+          "level": "warning",
+          "code": "cartocss_approximated",
+          "layer_uid": "BLDG-1111-1111-1111",
+          "layer_id": "kz-BLDG-fill-extrusion-2",
+          "sublayer": 1,
+          "path": [
+            "fill-extrusion-height"
+          ]
+        },
+        {
+          "level": "warning",
+          "code": "cartocss_approximated",
+          "layer_uid": "BLDG-1111-1111-1111",
+          "layer_id": "kz-BLDG-fill-extrusion-3",
+          "sublayer": 2,
+          "path": [
+            "fill-extrusion-height"
+          ]
+        },
+        {
+          "level": "warning",
+          "code": "cartocss_dropped",
+          "layer_uid": "BLDG-1111-1111-1111",
+          "layer_id": "kz-BLDG-fill-extrusion-4",
+          "sublayer": 3,
+          "path": [
+            "fill-extrusion-height"
+          ]
+        },
+        {
+          "level": "warning",
+          "code": "cartocss_note",
+          "layer_uid": "BLDG-1111-1111-1111",
+          "source_id": "kz-BLDG",
+          "params": {
+            "kind": "no_data",
+            "name": "Buildings"
+          }
+        }
+      ]
+    },
+    "17-10 review cases": {
+      "big": [
+        "/* carto: exported from kazamap as CartoCSS (a lossy approximation of the MapLibre style). Mapnik 3.0.22 */",
+        "",
+        "/* carto · sublayer 1 (kz-CRTO-fill) */",
+        "#kz-CRTO::fill[pop = 12345678901] {",
+        "  polygon-fill: #000000;",
+        "}",
+        "",
+        "/* carto · sublayer 2 (kz-CRTO-circle) */",
+        "#kz-CRTO::circle {",
+        "  marker-fill: #999999;",
+        "  marker-width: 10;",
+        "  marker-height: 10;",
+        "  marker-line-width: 0;",
+        "  marker-allow-overlap: true;",
+        "  marker-ignore-placement: true;",
+        "  [code = 12345678901234567890] { marker-fill: #ff0000; }",
+        "}",
+        "",
+        "/* carto · sublayer 3 (kz-CRTO-circle-2) */",
+        "#kz-CRTO::circle-2 {",
+        "  marker-fill: #000000;",
+        "  marker-width: 10;",
+        "  marker-height: 10;",
+        "  marker-line-width: 0;",
+        "  marker-allow-overlap: true;",
+        "  marker-ignore-placement: true;",
+        "  [pop >= 12345678901] { marker-fill: #ffffff; }",
+        "}",
+        "",
+        "/* carto · sublayer 4 (kz-CRTO-fill-2) */",
+        "#kz-CRTO::fill-2[v < 0.0000001] {",
+        "  polygon-fill: #000000;",
+        "}",
+        ""
+      ],
+      "text": {
+        "mss": [
+          "/* carto: exported from kazamap as CartoCSS (a lossy approximation of the MapLibre style). Mapnik 3.0.22 */",
+          "",
+          "/* carto · sublayer 1 (kz-CRTO-symbol) */",
+          "#kz-CRTO::symbol {",
+          "  text-name: [name] + \"\\n\" + [pop];",
+          "  text-face-name: \"Noto Sans CJK JP Regular\";",
+          "  text-size: 16;",
+          "  text-wrap-width: 160;",
+          "}",
+          "",
+          "/* carto · sublayer 2 (kz-CRTO-fill) */",
+          "#kz-CRTO::fill {",
+          "  /* Removed from the filter (more features are drawn): [\"==\",[\"get\",\"name\"],\"A&B\"] */",
+          "  polygon-fill: #000000;",
+          "}",
+          "",
+          "/* carto · sublayer 3 (kz-CRTO-fill-2) */",
+          "#kz-CRTO::fill-2 {",
+          "  /* Removed from the filter (more features are drawn): [\"==\",[\"get\",\"a<b\"],1] */",
+          "  polygon-fill: #000000;",
+          "}",
+          "",
+          "/* carto · sublayer 4 (kz-CRTO-fill-3) */",
+          "#kz-CRTO::fill-3 {",
+          "  /* Removed from the filter (more features are drawn): [\"==\",[\"get\",\"a\\nb\"],1] */",
+          "  polygon-fill: #000000;",
+          "}",
+          ""
+        ],
+        "issues": [
+          {
+            "level": "info",
+            "code": "font_defaulted",
+            "layer_uid": "CRTO-1111-1111-1111",
+            "sublayer": 0,
+            "layer_id": "kz-CRTO-symbol",
+            "path": [
+              "layout",
+              "text-font"
+            ],
+            "params": {
+              "name": "carto",
+              "fallback": "Noto Sans CJK JP Regular"
+            }
+          },
+          {
+            "level": "warning",
+            "code": "cartocss_dropped",
+            "layer_uid": "CRTO-1111-1111-1111",
+            "layer_id": "kz-CRTO-fill",
+            "sublayer": 1,
+            "path": [
+              "filter"
+            ],
+            "params": {
+              "filter": "[\"==\",[\"get\",\"name\"],\"A&B\"]"
+            }
+          },
+          {
+            "level": "warning",
+            "code": "cartocss_dropped",
+            "layer_uid": "CRTO-1111-1111-1111",
+            "layer_id": "kz-CRTO-fill-2",
+            "sublayer": 2,
+            "path": [
+              "filter"
+            ],
+            "params": {
+              "filter": "[\"==\",[\"get\",\"a<b\"],1]"
+            }
+          },
+          {
+            "level": "warning",
+            "code": "cartocss_dropped",
+            "layer_uid": "CRTO-1111-1111-1111",
+            "layer_id": "kz-CRTO-fill-3",
+            "sublayer": 3,
+            "path": [
+              "filter"
+            ],
+            "params": {
+              "filter": "[\"==\",[\"get\",\"a\\nb\"],1]"
+            }
+          },
+          {
+            "level": "warning",
+            "code": "cartocss_note",
+            "layer_uid": "CRTO-1111-1111-1111",
+            "source_id": "kz-CRTO",
+            "params": {
+              "kind": "no_data",
+              "name": "carto"
+            }
+          },
+          {
+            "level": "info",
+            "code": "cartocss_note",
+            "params": {
+              "kind": "fonts",
+              "fonts": "Noto Sans CJK JP Regular"
+            }
+          }
+        ]
+      },
+      "null": [
+        "/* carto: exported from kazamap as CartoCSS (a lossy approximation of the MapLibre style). Mapnik 3.0.22 */",
+        "",
+        "/* carto · sublayer 1 (kz-CRTO-fill) */",
+        "#kz-CRTO::fill {",
+        "  polygon-fill: #ff0000;",
+        "  [pop >= 10] { polygon-fill: #00ff00; }",
+        "  [pop = null] { polygon-fill: #000000; }",
+        "}",
+        "",
+        "/* carto · sublayer 2 (kz-CRTO-fill-2) */",
+        "#kz-CRTO::fill-2 {",
+        "  polygon-fill: #ff0000;",
+        "  [pop >= -1] { polygon-fill: #00ff00; }",
+        "  [pop = null] { polygon-fill: #00ff00; }",
+        "}",
+        "",
+        "/* carto · sublayer 3 (kz-CRTO-line) */",
+        "#kz-CRTO::line {",
+        "  line-width: 1;",
+        "  [pop >= 10] { line-width: 2; }",
+        "}",
+        ""
+      ],
+      "query": "(\nSELECT q.c1 AS \"id\", q.c2 AS \"geom\" FROM (\nSELECT * FROM a JOIN b USING (id)\n) AS q(c1, c2)\n) AS data",
+      "table": {
+        "mml": {
+          "name": "carto",
+          "srs": "+proj=merc +a=6378137 +b=6378137 +lat_ts=0 +lon_0=0 +x_0=0 +y_0=0 +k=1 +units=m +nadgrids=@null +wktext +no_defs +over",
+          "Stylesheet": [
+            "kazamap.mss"
+          ],
+          "Layer": [
+            {
+              "id": "kz-CRTO",
+              "name": "kz-CRTO",
+              "srs": "+init=epsg:4326",
+              "Datasource": {
+                "type": "postgis",
+                "table": "(\nSELECT t.geom, t.a FROM public.t AS t\nWHERE t.a = '!bbox!' AND t.a <> 'x]]>y'\n) AS data",
+                "geometry_field": "geom",
+                "srid": 4326
+              }
+            }
+          ],
+          "metadata": {
+            "kazamap:export": {
+              "kind": "layer",
+              "version": "0.0.0-test",
+              "exported_at": "2026-10-21T00:00:00.000Z"
+            },
+            "kazamap:layers": {
+              "kz-CRTO": {
+                "uid": "CRTO-1111-1111-1111",
+                "name": "carto"
+              }
+            }
+          }
+        },
+        "notes": [
+          "srs_init",
+          "filter_removed",
+          "filter_removed",
+          "mapnik_token",
+          "cdata_end",
+          "connection"
+        ]
+      }
+    },
+    "17-8 initial styles of the webui": {
+      "point": {
+        "mss": [
+          "/* carto: exported from kazamap as CartoCSS (a lossy approximation of the MapLibre style). Mapnik 3.0.22 */",
+          "",
+          "/* carto · sublayer 1 (kz-CRTO-circle) */",
+          "#kz-CRTO::circle {",
+          "  marker-fill: #1976d2;",
+          "  marker-fill-opacity: 1;",
+          "  marker-width: 8;",
+          "  marker-height: 8;",
+          "  marker-line-width: 1;",
+          "  marker-line-color: #ffffff;",
+          "  marker-line-opacity: 1;",
+          "  marker-allow-overlap: true;",
+          "  marker-ignore-placement: true;",
+          "}",
+          ""
+        ],
+        "issues": [
+          {
+            "level": "info",
+            "code": "cartocss_converted",
+            "layer_uid": "CRTO-1111-1111-1111",
+            "layer_id": "kz-CRTO-circle",
+            "sublayer": 0,
+            "path": [
+              "circle-radius"
+            ]
+          },
+          {
+            "level": "warning",
+            "code": "cartocss_note",
+            "layer_uid": "CRTO-1111-1111-1111",
+            "source_id": "kz-CRTO",
+            "params": {
+              "kind": "no_data",
+              "name": "carto"
+            }
+          }
+        ]
+      },
+      "line": {
+        "mss": [
+          "/* carto: exported from kazamap as CartoCSS (a lossy approximation of the MapLibre style). Mapnik 3.0.22 */",
+          "",
+          "/* carto · sublayer 1 (kz-CRTO-line) */",
+          "#kz-CRTO::line {",
+          "  line-color: #1976d2;",
+          "  line-width: 2;",
+          "  line-opacity: 1;",
+          "}",
+          ""
+        ],
+        "issues": [
+          {
+            "level": "warning",
+            "code": "cartocss_note",
+            "layer_uid": "CRTO-1111-1111-1111",
+            "source_id": "kz-CRTO",
+            "params": {
+              "kind": "no_data",
+              "name": "carto"
+            }
+          }
+        ]
+      },
+      "polygon": {
+        "mss": [
+          "/* carto: exported from kazamap as CartoCSS (a lossy approximation of the MapLibre style). Mapnik 3.0.22 */",
+          "",
+          "/* carto · sublayer 1 (kz-CRTO-fill) */",
+          "#kz-CRTO::fill {",
+          "  polygon-fill: #1976d2;",
+          "  polygon-opacity: 0.25;",
+          "}",
+          "",
+          "/* carto · sublayer 2 (kz-CRTO-line) */",
+          "#kz-CRTO::line {",
+          "  line-color: #1976d2;",
+          "  line-width: 1.25;",
+          "  line-opacity: 1;",
+          "}",
+          ""
+        ],
+        "issues": [
+          {
+            "level": "warning",
+            "code": "cartocss_note",
+            "layer_uid": "CRTO-1111-1111-1111",
+            "source_id": "kz-CRTO",
+            "params": {
+              "kind": "no_data",
+              "name": "carto"
+            }
+          }
+        ]
+      },
+      "any": {
+        "mss": [
+          "/* carto: exported from kazamap as CartoCSS (a lossy approximation of the MapLibre style). Mapnik 3.0.22 */",
+          "",
+          "/* carto · sublayer 1 (kz-CRTO-fill) */",
+          "#kz-CRTO::fill[\"mapnik::geometry_type\" = polygon] {",
+          "  polygon-fill: #1976d2;",
+          "  polygon-opacity: 0.25;",
+          "}",
+          "",
+          "/* carto · sublayer 2 (kz-CRTO-line) */",
+          "#kz-CRTO::line[\"mapnik::geometry_type\" = polygon] {",
+          "  line-color: #1976d2;",
+          "  line-width: 1.25;",
+          "  line-opacity: 1;",
+          "}",
+          "",
+          "/* carto · sublayer 3 (kz-CRTO-line-2) */",
+          "#kz-CRTO::line-2[\"mapnik::geometry_type\" = linestring] {",
+          "  line-color: #1976d2;",
+          "  line-width: 2;",
+          "  line-opacity: 1;",
+          "}",
+          "",
+          "/* carto · sublayer 4 (kz-CRTO-circle) */",
+          "#kz-CRTO::circle[\"mapnik::geometry_type\" = point] {",
+          "  marker-fill: #1976d2;",
+          "  marker-fill-opacity: 1;",
+          "  marker-width: 8;",
+          "  marker-height: 8;",
+          "  marker-line-width: 1;",
+          "  marker-line-color: #ffffff;",
+          "  marker-line-opacity: 1;",
+          "  marker-allow-overlap: true;",
+          "  marker-ignore-placement: true;",
+          "}",
+          ""
+        ],
+        "issues": [
+          {
+            "level": "info",
+            "code": "cartocss_converted",
+            "layer_uid": "CRTO-1111-1111-1111",
+            "layer_id": "kz-CRTO-circle",
+            "sublayer": 3,
+            "path": [
+              "circle-radius"
+            ]
+          },
+          {
+            "level": "warning",
+            "code": "cartocss_note",
+            "layer_uid": "CRTO-1111-1111-1111",
+            "source_id": "kz-CRTO",
+            "params": {
+              "kind": "no_data",
+              "name": "carto"
+            }
+          }
+        ]
+      }
+    },
+    "17 not in reference": []
+  },
+  "18 simplified-at-low-zoom stages": {
+    "18-1 export": {
+      "style": {
+        "version": 8,
+        "name": "Buildings",
+        "metadata": {
+          "kazamap:export": {
+            "kind": "layer",
+            "version": "0.0.0-test",
+            "exported_at": "2026-10-21T00:00:00.000Z"
+          }
+        },
+        "glyphs": "https://kazamap.example.com/fonts/{fontstack}/{range}.pbf",
+        "sources": {
+          "kz-OVER": {
+            "type": "vector",
+            "tiles": [
+              "https://kazamap.example.com/tiles/OVER-1111-1111-1111/{z}/{x}/{y}.pbf?v=3"
+            ]
+          },
+          "kz-OVER-ov0": {
+            "type": "vector",
+            "tiles": [
+              "https://kazamap.example.com/tiles/OVER-ov0/{z}/{x}/{y}.pbf?v=2"
+            ],
+            "minzoom": 0,
+            "maxzoom": 6
+          },
+          "kz-OVER-ov1": {
+            "type": "vector",
+            "tiles": [
+              "https://kazamap.example.com/tiles/OVER-ov1/{z}/{x}/{y}.pbf?v=2"
+            ],
+            "minzoom": 7,
+            "maxzoom": 9
+          }
+        },
+        "layers": [
+          {
+            "type": "heatmap",
+            "source-layer": "OVER-ov0",
+            "minzoom": 0,
+            "maxzoom": 7,
+            "paint": {
+              "heatmap-weight": [
+                "ln",
+                [
+                  "+",
+                  1,
+                  [
+                    "to-number",
+                    [
+                      "get",
+                      "__kazamap_count"
+                    ],
+                    1
+                  ]
+                ]
+              ],
+              "heatmap-intensity": 0.3,
+              "heatmap-radius": [
+                "interpolate",
+                [
+                  "exponential",
+                  2
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                1.5,
+                7,
+                12
+              ],
+              "heatmap-color": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "heatmap-density"
+                ],
+                0,
+                "rgba(25, 118, 210, 0)",
+                0.05,
+                "rgba(25, 118, 210, 0.45)",
+                0.4,
+                "rgba(21, 100, 179, 0.7)",
+                1,
+                "rgba(18, 83, 147, 0.85)"
+              ],
+              "heatmap-opacity": 1
+            },
+            "id": "kz-OVER-ov0-heatmap",
+            "source": "kz-OVER-ov0",
+            "metadata": {
+              "kazamap:layer": {
+                "uid": "OVER-1111-1111-1111",
+                "name": "Buildings",
+                "overview": 0
+              }
+            }
+          },
+          {
+            "type": "heatmap",
+            "source-layer": "OVER-ov1",
+            "minzoom": 7,
+            "maxzoom": 10,
+            "paint": {
+              "heatmap-weight": [
+                "ln",
+                [
+                  "+",
+                  1,
+                  [
+                    "to-number",
+                    [
+                      "get",
+                      "__kazamap_count"
+                    ],
+                    1
+                  ]
+                ]
+              ],
+              "heatmap-intensity": 0.3,
+              "heatmap-radius": [
+                "interpolate",
+                [
+                  "exponential",
+                  2
+                ],
+                [
+                  "zoom"
+                ],
+                7,
+                1.5,
+                10,
+                12
+              ],
+              "heatmap-color": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "heatmap-density"
+                ],
+                0,
+                "rgba(25, 118, 210, 0)",
+                0.05,
+                "rgba(25, 118, 210, 0.45)",
+                0.4,
+                "rgba(21, 100, 179, 0.7)",
+                1,
+                "rgba(18, 83, 147, 0.85)"
+              ],
+              "heatmap-opacity": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                9,
+                1,
+                10,
+                0
+              ]
+            },
+            "id": "kz-OVER-ov1-heatmap",
+            "source": "kz-OVER-ov1",
+            "metadata": {
+              "kazamap:layer": {
+                "uid": "OVER-1111-1111-1111",
+                "name": "Buildings",
+                "overview": 1
+              }
+            }
+          },
+          {
+            "id": "kz-OVER-fill",
+            "type": "fill",
+            "source": "kz-OVER",
+            "source-layer": "OVER-1111-1111-1111",
+            "paint": {
+              "fill-opacity": 0.6,
+              "fill-color": "#1976d2"
+            },
+            "minzoom": 9,
+            "metadata": {
+              "kazamap:layer": {
+                "uid": "OVER-1111-1111-1111",
+                "name": "Buildings",
+                "sublayer": 0,
+                "sublayer_id": "fill"
+              }
+            }
+          },
+          {
+            "id": "kz-OVER-line",
+            "type": "line",
+            "source": "kz-OVER",
+            "source-layer": "OVER-1111-1111-1111",
+            "paint": {
+              "line-color": "#0d47a1",
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                5,
+                0.5,
+                12,
+                2
+              ]
+            },
+            "minzoom": 9,
+            "metadata": {
+              "kazamap:layer": {
+                "uid": "OVER-1111-1111-1111",
+                "name": "Buildings",
+                "sublayer": 1,
+                "sublayer_id": "outline"
+              }
+            }
+          }
+        ]
+      },
+      "issues": [
+        {
+          "level": "info",
+          "code": "overview_included",
+          "layer_uid": "OVER-1111-1111-1111",
+          "params": {
+            "name": "Buildings",
+            "from": 9
+          },
+          "message": "layer \"Buildings\" (OVER-1111-1111-1111): zoomed-out views are drawn as a heatmap of its overview levels (kazamap's tile-server); the features start at z9. If the overview is turned off in kazamap, zoomed-out views will be empty"
+        }
+      ]
+    },
+    "18-2 not exported": {
+      "style": {
+        "version": 8,
+        "name": "Buildings",
+        "metadata": {
+          "kazamap:export": {
+            "kind": "layer",
+            "version": "0.0.0-test",
+            "exported_at": "2026-10-21T00:00:00.000Z"
+          }
+        },
+        "glyphs": "https://kazamap.example.com/fonts/{fontstack}/{range}.pbf",
+        "sources": {
+          "kz-OVER": {
+            "type": "vector",
+            "tiles": [
+              "https://kazamap.example.com/tiles/OVER-1111-1111-1111/{z}/{x}/{y}.pbf?v=3"
+            ]
+          }
+        },
+        "layers": [
+          {
+            "id": "kz-OVER-fill",
+            "type": "fill",
+            "source": "kz-OVER",
+            "source-layer": "OVER-1111-1111-1111",
+            "paint": {
+              "fill-opacity": 0.6,
+              "fill-color": "#1976d2"
+            },
+            "metadata": {
+              "kazamap:layer": {
+                "uid": "OVER-1111-1111-1111",
+                "name": "Buildings",
+                "sublayer": 0,
+                "sublayer_id": "fill"
+              }
+            }
+          },
+          {
+            "id": "kz-OVER-line",
+            "type": "line",
+            "source": "kz-OVER",
+            "source-layer": "OVER-1111-1111-1111",
+            "paint": {
+              "line-color": "#0d47a1",
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                5,
+                0.5,
+                12,
+                2
+              ]
+            },
+            "metadata": {
+              "kazamap:layer": {
+                "uid": "OVER-1111-1111-1111",
+                "name": "Buildings",
+                "sublayer": 1,
+                "sublayer_id": "outline"
+              }
+            }
+          }
+        ]
+      },
+      "issues": [
+        {
+          "level": "info",
+          "code": "overview_left_out",
+          "layer_uid": "OVER-1111-1111-1111",
+          "params": {
+            "name": "Buildings"
+          },
+          "message": "layer \"Buildings\" (OVER-1111-1111-1111): exported without its overview levels. Zoomed-out views load the features' tiles, which can be heavy"
+        }
+      ]
+    },
+    "18-3 minzoom of the style": {
+      "high": {
+        "style": {
+          "version": 8,
+          "name": "Buildings",
+          "metadata": {
+            "kazamap:export": {
+              "kind": "layer",
+              "version": "0.0.0-test",
+              "exported_at": "2026-10-21T00:00:00.000Z"
+            }
+          },
+          "glyphs": "https://kazamap.example.com/fonts/{fontstack}/{range}.pbf",
+          "sources": {
+            "kz-OVER": {
+              "type": "vector",
+              "tiles": [
+                "https://kazamap.example.com/tiles/OVER-1111-1111-1111/{z}/{x}/{y}.pbf?v=3"
+              ]
+            }
+          },
+          "layers": [
+            {
+              "id": "kz-OVER-fill",
+              "type": "fill",
+              "source": "kz-OVER",
+              "source-layer": "OVER-1111-1111-1111",
+              "minzoom": 12,
+              "paint": {
+                "fill-opacity": 0.6,
+                "fill-color": "#1976d2"
+              },
+              "metadata": {
+                "kazamap:layer": {
+                  "uid": "OVER-1111-1111-1111",
+                  "name": "Buildings",
+                  "sublayer": 0,
+                  "sublayer_id": "fill"
+                }
+              }
+            },
+            {
+              "id": "kz-OVER-line",
+              "type": "line",
+              "source": "kz-OVER",
+              "source-layer": "OVER-1111-1111-1111",
+              "minzoom": 12,
+              "paint": {
+                "line-color": "#0d47a1",
+                "line-width": [
+                  "interpolate",
+                  [
+                    "linear"
+                  ],
+                  [
+                    "zoom"
+                  ],
+                  5,
+                  0.5,
+                  12,
+                  2
+                ]
+              },
+              "metadata": {
+                "kazamap:layer": {
+                  "uid": "OVER-1111-1111-1111",
+                  "name": "Buildings",
+                  "sublayer": 1,
+                  "sublayer_id": "outline"
+                }
+              }
+            }
+          ]
+        },
+        "issues": []
+      },
+      "mid": {
+        "style": {
+          "version": 8,
+          "name": "Buildings",
+          "metadata": {
+            "kazamap:export": {
+              "kind": "layer",
+              "version": "0.0.0-test",
+              "exported_at": "2026-10-21T00:00:00.000Z"
+            }
+          },
+          "glyphs": "https://kazamap.example.com/fonts/{fontstack}/{range}.pbf",
+          "sources": {
+            "kz-OVER": {
+              "type": "vector",
+              "tiles": [
+                "https://kazamap.example.com/tiles/OVER-1111-1111-1111/{z}/{x}/{y}.pbf?v=3"
+              ]
+            },
+            "kz-OVER-ov1": {
+              "type": "vector",
+              "tiles": [
+                "https://kazamap.example.com/tiles/OVER-ov1/{z}/{x}/{y}.pbf?v=2"
+              ],
+              "minzoom": 7,
+              "maxzoom": 9
+            }
+          },
+          "layers": [
+            {
+              "type": "heatmap",
+              "source-layer": "OVER-ov1",
+              "minzoom": 8,
+              "maxzoom": 10,
+              "paint": {
+                "heatmap-weight": [
+                  "ln",
+                  [
+                    "+",
+                    1,
+                    [
+                      "to-number",
+                      [
+                        "get",
+                        "__kazamap_count"
+                      ],
+                      1
+                    ]
+                  ]
+                ],
+                "heatmap-intensity": 0.3,
+                "heatmap-radius": [
+                  "interpolate",
+                  [
+                    "exponential",
+                    2
+                  ],
+                  [
+                    "zoom"
+                  ],
+                  7,
+                  1.5,
+                  10,
+                  12
+                ],
+                "heatmap-color": [
+                  "interpolate",
+                  [
+                    "linear"
+                  ],
+                  [
+                    "heatmap-density"
+                  ],
+                  0,
+                  "rgba(25, 118, 210, 0)",
+                  0.05,
+                  "rgba(25, 118, 210, 0.45)",
+                  0.4,
+                  "rgba(21, 100, 179, 0.7)",
+                  1,
+                  "rgba(18, 83, 147, 0.85)"
+                ],
+                "heatmap-opacity": [
+                  "interpolate",
+                  [
+                    "linear"
+                  ],
+                  [
+                    "zoom"
+                  ],
+                  9,
+                  1,
+                  10,
+                  0
+                ]
+              },
+              "id": "kz-OVER-ov1-heatmap",
+              "source": "kz-OVER-ov1",
+              "metadata": {
+                "kazamap:layer": {
+                  "uid": "OVER-1111-1111-1111",
+                  "name": "Buildings",
+                  "overview": 1
+                }
+              }
+            },
+            {
+              "id": "kz-OVER-fill",
+              "type": "fill",
+              "source": "kz-OVER",
+              "source-layer": "OVER-1111-1111-1111",
+              "minzoom": 9,
+              "paint": {
+                "fill-opacity": 0.6,
+                "fill-color": "#1976d2"
+              },
+              "metadata": {
+                "kazamap:layer": {
+                  "uid": "OVER-1111-1111-1111",
+                  "name": "Buildings",
+                  "sublayer": 0,
+                  "sublayer_id": "fill"
+                }
+              }
+            },
+            {
+              "id": "kz-OVER-line",
+              "type": "line",
+              "source": "kz-OVER",
+              "source-layer": "OVER-1111-1111-1111",
+              "minzoom": 9,
+              "paint": {
+                "line-color": "#0d47a1",
+                "line-width": [
+                  "interpolate",
+                  [
+                    "linear"
+                  ],
+                  [
+                    "zoom"
+                  ],
+                  5,
+                  0.5,
+                  12,
+                  2
+                ]
+              },
+              "metadata": {
+                "kazamap:layer": {
+                  "uid": "OVER-1111-1111-1111",
+                  "name": "Buildings",
+                  "sublayer": 1,
+                  "sublayer_id": "outline"
+                }
+              }
+            }
+          ]
+        },
+        "issues": [
+          {
+            "level": "info",
+            "code": "overview_included",
+            "layer_uid": "OVER-1111-1111-1111",
+            "params": {
+              "name": "Buildings",
+              "from": 9
+            },
+            "message": "layer \"Buildings\" (OVER-1111-1111-1111): zoomed-out views are drawn as a heatmap of its overview levels (kazamap's tile-server); the features start at z9. If the overview is turned off in kazamap, zoomed-out views will be empty"
+          }
+        ]
+      }
+    },
+    "18-4 per-map opacity": {
+      "style": {
+        "version": 8,
+        "name": "Map",
+        "metadata": {
+          "kazamap:export": {
+            "kind": "map",
+            "version": "0.0.0-test",
+            "exported_at": "2026-10-21T00:00:00.000Z",
+            "map": {
+              "uid": "MAP0-1111-1111-1111",
+              "name": "Map"
+            }
+          }
+        },
+        "glyphs": "https://kazamap.example.com/fonts/{fontstack}/{range}.pbf",
+        "sources": {
+          "kz-OVER": {
+            "type": "vector",
+            "tiles": [
+              "https://kazamap.example.com/tiles/OVER-1111-1111-1111/{z}/{x}/{y}.pbf?v=3"
+            ]
+          },
+          "kz-OVER-ov0": {
+            "type": "vector",
+            "tiles": [
+              "https://kazamap.example.com/tiles/OVER-ov0/{z}/{x}/{y}.pbf?v=2"
+            ],
+            "minzoom": 0,
+            "maxzoom": 6
+          },
+          "kz-OVER-ov1": {
+            "type": "vector",
+            "tiles": [
+              "https://kazamap.example.com/tiles/OVER-ov1/{z}/{x}/{y}.pbf?v=2"
+            ],
+            "minzoom": 7,
+            "maxzoom": 9
+          }
+        },
+        "layers": [
+          {
+            "type": "heatmap",
+            "source-layer": "OVER-ov0",
+            "minzoom": 0,
+            "maxzoom": 7,
+            "paint": {
+              "heatmap-weight": [
+                "ln",
+                [
+                  "+",
+                  1,
+                  [
+                    "to-number",
+                    [
+                      "get",
+                      "__kazamap_count"
+                    ],
+                    1
+                  ]
+                ]
+              ],
+              "heatmap-intensity": 0.3,
+              "heatmap-radius": [
+                "interpolate",
+                [
+                  "exponential",
+                  2
+                ],
+                [
+                  "zoom"
+                ],
+                0,
+                1.5,
+                7,
+                12
+              ],
+              "heatmap-color": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "heatmap-density"
+                ],
+                0,
+                "rgba(25, 118, 210, 0)",
+                0.05,
+                "rgba(25, 118, 210, 0.45)",
+                0.4,
+                "rgba(21, 100, 179, 0.7)",
+                1,
+                "rgba(18, 83, 147, 0.85)"
+              ],
+              "heatmap-opacity": 0.5
+            },
+            "id": "kz-OVER-ov0-heatmap",
+            "source": "kz-OVER-ov0",
+            "metadata": {
+              "kazamap:layer": {
+                "uid": "OVER-1111-1111-1111",
+                "name": "Buildings",
+                "overview": 0
+              }
+            }
+          },
+          {
+            "type": "heatmap",
+            "source-layer": "OVER-ov1",
+            "minzoom": 7,
+            "maxzoom": 10,
+            "paint": {
+              "heatmap-weight": [
+                "ln",
+                [
+                  "+",
+                  1,
+                  [
+                    "to-number",
+                    [
+                      "get",
+                      "__kazamap_count"
+                    ],
+                    1
+                  ]
+                ]
+              ],
+              "heatmap-intensity": 0.3,
+              "heatmap-radius": [
+                "interpolate",
+                [
+                  "exponential",
+                  2
+                ],
+                [
+                  "zoom"
+                ],
+                7,
+                1.5,
+                10,
+                12
+              ],
+              "heatmap-color": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "heatmap-density"
+                ],
+                0,
+                "rgba(25, 118, 210, 0)",
+                0.05,
+                "rgba(25, 118, 210, 0.45)",
+                0.4,
+                "rgba(21, 100, 179, 0.7)",
+                1,
+                "rgba(18, 83, 147, 0.85)"
+              ],
+              "heatmap-opacity": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                9,
+                0.5,
+                10,
+                0
+              ]
+            },
+            "id": "kz-OVER-ov1-heatmap",
+            "source": "kz-OVER-ov1",
+            "metadata": {
+              "kazamap:layer": {
+                "uid": "OVER-1111-1111-1111",
+                "name": "Buildings",
+                "overview": 1
+              }
+            }
+          },
+          {
+            "id": "kz-OVER-fill",
+            "type": "fill",
+            "source": "kz-OVER",
+            "source-layer": "OVER-1111-1111-1111",
+            "paint": {
+              "fill-opacity": 0.3,
+              "fill-color": "#1976d2"
+            },
+            "minzoom": 9,
+            "metadata": {
+              "kazamap:layer": {
+                "uid": "OVER-1111-1111-1111",
+                "name": "Buildings",
+                "sublayer": 0,
+                "sublayer_id": "fill"
+              }
+            }
+          },
+          {
+            "id": "kz-OVER-line",
+            "type": "line",
+            "source": "kz-OVER",
+            "source-layer": "OVER-1111-1111-1111",
+            "paint": {
+              "line-color": "#0d47a1",
+              "line-width": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                5,
+                0.5,
+                12,
+                2
+              ],
+              "line-opacity": 0.5
+            },
+            "minzoom": 9,
+            "metadata": {
+              "kazamap:layer": {
+                "uid": "OVER-1111-1111-1111",
+                "name": "Buildings",
+                "sublayer": 1,
+                "sublayer_id": "outline"
+              }
+            }
+          }
+        ]
+      },
+      "issues": [
+        {
+          "level": "info",
+          "code": "overview_included",
+          "layer_uid": "OVER-1111-1111-1111",
+          "params": {
+            "name": "Buildings",
+            "from": 9
+          },
+          "message": "layer \"Buildings\" (OVER-1111-1111-1111): zoomed-out views are drawn as a heatmap of its overview levels (kazamap's tile-server); the features start at z9. If the overview is turned off in kazamap, zoomed-out views will be empty"
+        }
+      ]
+    }
+  }
+}

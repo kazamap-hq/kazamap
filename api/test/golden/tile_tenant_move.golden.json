@@ -1,0 +1,347 @@
+{
+  "02 argument errors": {
+    "no destination given": {
+      "code": 1,
+      "stderr": [
+        "[kazamap-tile] specify at least one of --host, --port and --database"
+      ]
+    },
+    "--ca with --ca-fingerprint": {
+      "code": 1,
+      "stderr": [
+        "[kazamap-tile] --ca and --ca-fingerprint cannot be used together"
+      ]
+    },
+    "same destination as now": {
+      "code": 1,
+      "stderr": [
+        "[kazamap-tile] the new target is the same as the current one (<host>:<port>/golden_tm_a)"
+      ]
+    },
+    "unknown tenant": {
+      "code": 1,
+      "stderr": [
+        "[kazamap-tile] tenant city-q not found in servers.yaml (or it has no db)"
+      ]
+    },
+    "default": {
+      "code": 1,
+      "stderr": [
+        "[kazamap-tile] tenant move is for servers.yaml tenants (default is db.yaml)"
+      ]
+    }
+  },
+  "03 same system_role on the same server": {
+    "code": 1,
+    "error": [
+      "[tenant move] failed city-m: db_owner_role_not_allowed: golden_tm_owner cannot be the owner role (it can log in, has privileges such as CREATEROLE, is a member of other roles, owns objects outside the <su> schemas, or is the admin user or the connection user itself). Use a different name for system_role in city-m in servers.yaml; servers.yaml not changed",
+      "[tenant move] on the same server, the owner role golden_tm_owner also owns the schemas in golden_tm_a. Pass --system-role <new owner role> (tenant move creates it)"
+    ],
+    "no schema left at the destination": true
+  },
+  "03b missing render_select (not a terminal and no --allow-missing-select)": {
+    "code": 1,
+    "output": [
+      "[tenant move] city-m: <host>:<port>/golden_tm_a → <host>:<port>/golden_tm_b (schema golden_tm_tile)",
+      "[tenant move] system_role: golden_tm_owner → golden_tm_owner2",
+      "[tenant move] <host>:<port> does not accept SSL; connecting without TLS as before",
+      "[tenant move] render_select has relations that do not exist in <host>:<port>/golden_tm_b: golden_tm_data.extra",
+      "[tenant move] if you continue, layers that read them will fail to render until they exist (then run kazamap-tile tenant grant)"
+    ],
+    "error": [
+      "[tenant move] add --allow-missing-select to continue without them (this is not a TTY); nothing changed",
+      "[tenant move] failed city-m: db_render_select_not_found: render_select in city-m in servers.yaml has relations that do not exist: golden_tm_data.extra; servers.yaml not changed"
+    ],
+    "servers.yaml unchanged": true,
+    "no schema left at the destination": true,
+    "still NOLOGIN, owner2 not created (rolled back with the transaction)": {
+      "app": false,
+      "render": false,
+      "owner2": null
+    }
+  },
+  "04 another database on the same server (--allow-missing-select)": {
+    "code": 0,
+    "output": [
+      "[tenant move] city-m: <host>:<port>/golden_tm_a → <host>:<port>/golden_tm_b (schema golden_tm_tile)",
+      "[tenant move] system_role: golden_tm_owner → golden_tm_owner2",
+      "[tenant move] <host>:<port> does not accept SSL; connecting without TLS as before",
+      "New block in servers.yaml (then prepare the new DB as tenant setup does):",
+      "city-m:",
+      "  auth: none",
+      "  db:",
+      "    host: 127.0.0.1",
+      "    port: <port>",
+      "    database: golden_tm_b",
+      "    user: golden_tm_app",
+      "    password: (unchanged)",
+      "    system_schema: golden_tm_tile",
+      "    system_role: golden_tm_owner2",
+      "    render:",
+      "      user: golden_tm_render",
+      "      password: (unchanged)",
+      "  render_select:",
+      "    - golden_tm_data.pts",
+      "    - golden_tm_data.extra",
+      "[Setup] as <su>, prepared schemas golden_tm_tile and golden_tm_tile_cache owned by golden_tm_owner2, and made golden_tm_app (login and password reset) a member",
+      "[tenant move] render_select has relations that do not exist in <host>:<port>/golden_tm_b: golden_tm_data.extra",
+      "[tenant move] if you continue, layers that read them will fail to render until they exist (then run kazamap-tile tenant grant)",
+      "[Setup] render user golden_tm_render (login and password reset): SELECT on 1 relation(s)",
+      "[Setup] version: <latest> (ok)",
+      "[CLI_AUDIT] {\"cli\":\"kazamap-tile\",\"command\":\"tenant move\",\"tenant\":\"city-m\",\"from\":\"<host>:<port>/golden_tm_a\",\"to\":\"<host>:<port>/golden_tm_b\",\"tls\":\"no TLS\",\"ca_sha256\":null}",
+      "[tenant move] done servers.yaml now points city-m to <host>:<port>/golden_tm_b (previous file saved as servers.yaml.bak)",
+      "[tenant move] the old target <host>:<port>/golden_tm_a was left as it is (its tile-server schema and roles). Remove them by hand when they are no longer needed",
+      "Next: kazamap-tile reload"
+    ],
+    "error": [
+      "[Setup] render_select: not granted (missing in this DB): golden_tm_data.extra"
+    ],
+    "servers.yaml": [
+      "# servers.yaml (golden tenant move)",
+      "city-m:",
+      "  auth: none",
+      "  db:",
+      "    host: 127.0.0.1",
+      "    port: <port>",
+      "    database: golden_tm_b",
+      "    user: golden_tm_app",
+      "    password: golden-tm-pass-app-1",
+      "    system_schema: golden_tm_tile",
+      "    system_role: golden_tm_owner2",
+      "    render:",
+      "      user: golden_tm_render",
+      "      password: golden-tm-pass-render-2",
+      "  render_select:",
+      "    - golden_tm_data.pts",
+      "    - golden_tm_data.extra",
+      "",
+      "# city-n stays as it is",
+      "city-n:",
+      "  auth: none",
+      "  db: { host: 127.0.0.1, port: <port>, database: golden_tm_a, user: golden_tm_n_app, password: golden-tm-pass-n-3, system_schema: golden_tm_n }",
+      ""
+    ],
+    ".bak is the previous file": true,
+    "login (new destination)": {
+      "app": "ok",
+      "render": "ok"
+    },
+    "render user's SELECT": {
+      "pts": true
+    },
+    "old destination is kept": true,
+    "tenant list": [
+      "OK city-m (/v1/city-m/)",
+      "   target <host>:<port>/golden_tm_b (schema golden_tm_tile), auth=none, role_mode=switch",
+      "   version ok",
+      "   render user ok",
+      "NG city-n (/v1/city-n/)",
+      "   target <host>:<port>/golden_tm_a (schema golden_tm_n), auth=none, role_mode=switch",
+      "   version uninitialized (system v0, DB none, tile-server <latest>)",
+      "   to run: kazamap-tile tenant setup city-n [--su-user <admin user>]",
+      "   render user none (user SQL runs as the connection user / pg_role)"
+    ]
+  },
+  "05 stops on another server (self-signed)": {
+    "not a terminal and no fingerprint (not trusted even with --yes)": {
+      "code": 1,
+      "output": [
+        "[tenant move] city-m: <host>:<port>/golden_tm_b → <relay>/golden_tm_a (schema golden_tm_tile)",
+        "[tenant move] server certificate",
+        "  subject:     CN=golden-pg.local",
+        "  issuer:      CN=golden-pg.local (self-signed)",
+        "  valid:       <time> – <time>",
+        "  sha256:      <sha256>",
+        "[tenant move] the certificate above is not signed by a CA this environment trusts. Compare its sha256 with the server certificate on the DB server (its ssl_cert_file / server.crt): openssl x509 -noout -fingerprint -sha256 -in <that file>",
+        "[tenant move] cancelled (certificate not trusted); nothing changed"
+      ],
+      "error": [
+        "[tenant move] the certificate needs your confirmation and this is not a TTY; pass --ca-fingerprint <sha256> (after comparing it with the DB server) or --ca <PEM file>. Nothing changed"
+      ],
+      "servers.yaml unchanged": true
+    },
+    "wrong fingerprint": {
+      "code": 1,
+      "error": [
+        "[tenant move] --ca-fingerprint matches none of the certificates the server sent; nothing changed"
+      ],
+      "servers.yaml unchanged": true
+    },
+    "another CA (--ca)": {
+      "code": 1,
+      "error": [
+        "[tenant move] cannot verify <relay> with these settings (self-signed certificate); nothing changed"
+      ],
+      "servers.yaml unchanged": true
+    },
+    "matching CA (--ca) but the certificate does not claim the IP and --servername is missing": {
+      "code": 1,
+      "error": [
+        "[tenant move] the certificate does not name 127.0.0.1. Pass --servername <name in the certificate> (it names golden-pg.local; check that this is the DB you mean); nothing changed"
+      ],
+      "servers.yaml unchanged": true
+    }
+  },
+  "06 to another server with a matching fingerprint": {
+    "code": 0,
+    "output": [
+      "[tenant move] city-m: <host>:<port>/golden_tm_b → <relay>/golden_tm_a (schema golden_tm_tile)",
+      "[tenant move] system_role: golden_tm_owner2 → golden_tm_owner",
+      "[tenant move] server certificate",
+      "  subject:     CN=golden-pg.local",
+      "  issuer:      CN=golden-pg.local (self-signed)",
+      "  valid:       <time> – <time>",
+      "  sha256:      <sha256>",
+      "[tenant move] TLS verified (--ca-fingerprint, servername golden-pg.local)",
+      "New block in servers.yaml (then prepare the new DB as tenant setup does):",
+      "city-m:",
+      "  auth: none",
+      "  db:",
+      "    host: 127.0.0.1",
+      "    port: <relay-port>",
+      "    database: golden_tm_a",
+      "    user: golden_tm_app",
+      "    password: (unchanged)",
+      "    system_schema: golden_tm_tile",
+      "    system_role: golden_tm_owner",
+      "    render:",
+      "      user: golden_tm_render",
+      "      password: (unchanged)",
+      "    ssl:",
+      "      servername: golden-pg.local",
+      "      ca: (PEM, sha256 <sha256>…)",
+      "  render_select:",
+      "    - golden_tm_data.pts",
+      "    - golden_tm_data.extra",
+      "[Setup] as <su>, prepared schemas golden_tm_tile and golden_tm_tile_cache owned by golden_tm_owner, and made golden_tm_app (login and password reset) a member",
+      "[Setup] render user golden_tm_render (login and password reset): SELECT on 2 relation(s)",
+      "[Setup] version: <latest> (ok)",
+      "[CLI_AUDIT] {\"cli\":\"kazamap-tile\",\"command\":\"tenant move\",\"tenant\":\"city-m\",\"from\":\"<host>:<port>/golden_tm_b\",\"to\":\"<relay>/golden_tm_a\",\"tls\":\"--ca-fingerprint\",\"ca_sha256\":\"<sha256>\"}",
+      "[tenant move] done servers.yaml now points city-m to <relay>/golden_tm_a (previous file saved as servers.yaml.bak)",
+      "[tenant move] the old target <host>:<port>/golden_tm_b was left as it is (its tile-server schema and roles). Remove them by hand when they are no longer needed",
+      "Next: kazamap-tile reload"
+    ],
+    "error": [],
+    "written db": {
+      "host": "127.0.0.1",
+      "port": "<relay-port>",
+      "database": "golden_tm_a",
+      "user": "golden_tm_app",
+      "password": "golden-tm-pass-app-1",
+      "system_schema": "golden_tm_tile",
+      "system_role": "golden_tm_owner",
+      "render": {
+        "user": "golden_tm_render",
+        "password": "golden-tm-pass-render-2"
+      },
+      "ssl": {
+        "servername": "golden-pg.local",
+        "ca": "(as in server.pem)"
+      }
+    },
+    "connected over TLS": true,
+    "tenant list": [
+      "OK city-m (/v1/city-m/)",
+      "   target <relay>/golden_tm_a (schema golden_tm_tile), auth=none, role_mode=switch",
+      "   version ok",
+      "   render user ok",
+      "NG city-n (/v1/city-n/)",
+      "   target <host>:<port>/golden_tm_a (schema golden_tm_n), auth=none, role_mode=switch",
+      "   version uninitialized (system v0, DB none, tile-server <latest>)",
+      "   to run: kazamap-tile tenant setup city-n [--su-user <admin user>]",
+      "   render user none (user SQL runs as the connection user / pg_role)"
+    ]
+  },
+  "07 destination verifiable with the current ssl.ca": {
+    "code": 0,
+    "output": [
+      "[tenant move] TLS verified (the current ssl.ca, servername golden-pg.local)",
+      "[tenant move] done servers.yaml now points city-m to <relay>/golden_tm_b (previous file saved as servers.yaml.bak)"
+    ],
+    "ca unchanged": true
+  },
+  "10 servers.yaml is an SSM hierarchy": {
+    "10a exceeds 4 KB": {
+      "code": 1,
+      "error": [
+        "[tenant move] the new value of SSM parameter /golden/tm/tenants/10-m would be 5689 bytes, over the 4096 bytes of a Standard parameter; nothing changed. Move some tenants to other parameters (TILE_SERVER_SERVERS_SSM ending with /)"
+      ],
+      "nothing written": true,
+      "destination unchanged": true
+    },
+    "10b the version changed just before writing": {
+      "code": 1,
+      "error": [
+        "[tenant move] SSM parameter /golden/tm/tenants/10-m was changed after it was read (version 4 → 5); not written (<relay>/golden_tm_a is already prepared; running tenant move again is safe)"
+      ],
+      "nothing written": true
+    },
+    "10c rewrite": {
+      "code": 0,
+      "output": [
+        "[CLI_AUDIT] {\"cli\":\"kazamap-tile\",\"command\":\"tenant move\",\"tenant\":\"city-m\",\"from\":\"…\",\"to\":\"…\",\"tls\":\"the current ssl.ca\",\"ca_sha256\":\"<sha256>\",\"ssm_parameter\":\"/golden/tm/tenants/10-m\",\"ssm_version_from\":5,\"ssm_version_to\":6}",
+        "[tenant move] done SSM parameter /golden/tm/tenants/10-m now points city-m to <relay>/golden_tm_a (version 6; to go back, put version 5 of SSM parameter /golden/tm/tenants/10-m back (aws ssm get-parameter --name '/golden/tm/tenants/10-m:5' --with-decryption))"
+      ],
+      "error": [],
+      "written once, only city-m's parameter": [
+        "/golden/tm/tenants/10-m"
+      ],
+      "type, key, tier, description, overwrite": {
+        "Type": "SecureString",
+        "KeyId": "alias/golden-key",
+        "Tier": "Standard",
+        "Description": "city-m",
+        "Overwrite": true
+      },
+      "version": "5 → 6",
+      "written value": [
+        "# servers.yaml (golden tenant move)",
+        "city-m:",
+        "  auth: none",
+        "  db:",
+        "    host: 127.0.0.1",
+        "    port: <relay-port>",
+        "    database: golden_tm_a",
+        "    user: golden_tm_app",
+        "    password: golden-tm-pass-app-1",
+        "    system_schema: golden_tm_tile",
+        "    system_role: golden_tm_owner",
+        "    render:",
+        "      user: golden_tm_render",
+        "      password: golden-tm-pass-render-2",
+        "    ssl:",
+        "      servername: golden-pg.local",
+        "      ca: |",
+        "        (server.pem)",
+        "  render_select:",
+        "    - golden_tm_data.pts",
+        "    - golden_tm_data.extra",
+        "",
+        ""
+      ],
+      "city-n's parameter unchanged": true,
+      "this task's servers.yaml was reloaded too": true,
+      "tenant list": [
+        "OK city-m (/v1/city-m/)",
+        "   target <relay>/golden_tm_a (schema golden_tm_tile), auth=none, role_mode=switch",
+        "   version ok",
+        "   render user ok",
+        "NG city-n (/v1/city-n/)",
+        "   target <host>:<port>/golden_tm_a (schema golden_tm_n), auth=none, role_mode=switch",
+        "   version uninitialized (system v0, DB none, tile-server <latest>)",
+        "   to run: kazamap-tile tenant setup city-n [--su-user <admin user>]",
+        "   render user none (user SQL runs as the connection user / pg_role)"
+      ]
+    },
+    "10d written version is not +1 (no reload)": {
+      "code": 1,
+      "error": [
+        "[Setup] render_select: not granted (missing in this DB): golden_tm_data.extra",
+        "[tenant move] SSM parameter /golden/tm/tenants/10-m is now version 8, not 7: someone else wrote it at the same time. Compare versions 7..8 (aws ssm get-parameter-history --name '/golden/tm/tenants/10-m' --with-decryption), fix the value, then run kazamap-tile reload"
+      ],
+      "reload not run": true
+    }
+  },
+  "08 no password printed": 0,
+  "09 no lock left behind": true
+}

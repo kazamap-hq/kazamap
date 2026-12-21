@@ -1,0 +1,32 @@
+# Judging and contract tests for an import pack (kind: import).
+# Judging calls the core's reusable workflow (kazamap's .github/workflows/pack-judge.yml) pinned by SHA. The judging code (plugin-api/) and
+# the dependency lock come from that pinned core version; only the pack directory is taken from this PR.
+# If this PR rewrites this file (.github/), the gate (review.yml) does not trust the judging artifact and sets L4 (a core reviewer must approve).
+# The result (level, SQL needing human review, fetch hosts, boundary lines) is shown in the job Summary. review.yml sets the level label and the required check kazamap/risk.
+#
+# To update the core version, set the same SHA after @ in uses and in kazamap-ref (kazamap's plugin-api/ci/README.md).
+# TODO: the core repository and version here are placeholders until the organization and pack repositories are created
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  pack:
+    uses: kazamap-hq/kazamap/.github/workflows/pack-judge.yml@0000000000000000000000000000000000000000
+    with:
+      kazamap-repository: kazamap-hq/kazamap
+      kazamap-ref: "0000000000000000000000000000000000000000"
+      # Import packs cannot have code keys (keySql), so PG is not used
+      contract-pg: false
+

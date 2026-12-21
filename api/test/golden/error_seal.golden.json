@@ -1,0 +1,71 @@
+{
+  "1 round trip": {
+    "opens": true,
+    "envelope fields": [
+      "v",
+      "kid",
+      "enc_key",
+      "nonce",
+      "ct"
+    ],
+    "v": 1,
+    "kid is the public key id (16 hex digits)": true,
+    "a different key gives a different kid": true,
+    "the same kid after parsing the PEM again": true,
+    "length of enc_key (384 bytes)": 384,
+    "length of nonce (12 bytes)": 12,
+    "ciphertext = plaintext + 16-byte tag": 16,
+    "nonce changes every time": true,
+    "enc_key and ciphertext change every time": true,
+    "no plaintext in the envelope": true,
+    "passes the envelope shape check": true
+  },
+  "2 cannot open": {
+    "unknown kid (the key id does not match)": "error:unknown_kid",
+    "KMS unreachable (stays unavailable; the classification is kept)": "error:unavailable",
+    "other KMS failure (the text is not shown)": "error:unwrap_failed",
+    "kid replaced with B's (tries to open with B's key)": "error:unwrap_failed",
+    "kid replaced (opened with A's key = different AAD)": "error:decrypt_failed",
+    "v set to 2 (rejected by shape)": "error:bad_envelope",
+    "ciphertext rewritten": "error:decrypt_failed",
+    "tag rewritten": "error:decrypt_failed",
+    "nonce rewritten": "error:decrypt_failed",
+    "enc_key rewritten": "error:unwrap_failed",
+    "enc_key replaced with another envelope's": "error:decrypt_failed",
+    "sealed with B's key but with A's id": "error:unwrap_failed"
+  },
+  "3 envelope shape": {
+    "unknown field": "rejected",
+    "missing fields": "rejected",
+    "v is a string": "rejected",
+    "kid is upper case": "rejected",
+    "kid has 15 digits": "rejected",
+    "+ and = of base64": "rejected",
+    "base64url that does not round-trip (the spare bits are not 0)": "rejected",
+    "enc_key is 256 bytes (RSA 2048)": "rejected",
+    "nonce is 16 bytes": "rejected",
+    "ciphertext is only the tag": "rejected",
+    "ciphertext is the limit + 1": "rejected",
+    "array": "rejected",
+    "null": "rejected"
+  },
+  "4 size": {
+    "the sealable limit equals ERROR_REPORT_MAX_BYTES": true,
+    "exactly the limit can be sealed and opened": true,
+    "limit + 1 throws (the contents are not shown)": "error:error report is too large to seal",
+    "Japanese is counted in UTF-8 bytes": "error:error report is too large to seal",
+    "JSON size of the envelope at the limit = ERROR_REPORT_ENVELOPE_MAX_BYTES": true,
+    "ERROR_REPORT_ENVELOPE_MAX_BYTES": 44304
+  },
+  "5 public key": {
+    "RSA 3072": "ok",
+    "RSA 2048": "rejected",
+    "RSA 4096": "rejected",
+    "EC P-256": "rejected",
+    "PEM of a private key": "rejected",
+    "surrounding whitespace and newlines are accepted": "ok",
+    "corrupt the PEM contents": "rejected",
+    "not a string": "rejected",
+    "empty": "rejected"
+  }
+}

@@ -1,0 +1,809 @@
+{
+  "01 endpoint settings": {
+    "get_info": {
+      "role": "user",
+      "denyApiKey": true
+    },
+    "post_messages": {
+      "role": "user",
+      "denyApiKey": true,
+      "handleResponse": true
+    }
+  },
+  "02 GET /ai/info": {
+    "no ai": {
+      "org": {
+        "enabled": false,
+        "provider": null,
+        "model": null
+      },
+      "user_key": {
+        "enabled": true
+      },
+      "mcp_oauth": {
+        "enabled": true,
+        "resource": "http://localhost/api/mcp",
+        "connections": 0
+      }
+    },
+    "anthropic": {
+      "org": {
+        "enabled": true,
+        "provider": "anthropic",
+        "model": "claude-opus-5-5"
+      },
+      "user_key": {
+        "enabled": true
+      },
+      "mcp_oauth": {
+        "enabled": true,
+        "resource": "http://localhost/api/mcp",
+        "connections": 0
+      }
+    },
+    "access: admin, as user": {
+      "org": {
+        "enabled": false,
+        "provider": null,
+        "model": null
+      },
+      "user_key": {
+        "enabled": true
+      },
+      "mcp_oauth": {
+        "enabled": true,
+        "resource": "http://localhost/api/mcp",
+        "connections": 0
+      }
+    },
+    "access: admin, as admin": {
+      "org": {
+        "enabled": true,
+        "provider": "anthropic",
+        "model": "claude-opus-5-5"
+      },
+      "user_key": {
+        "enabled": true
+      },
+      "mcp_oauth": {
+        "enabled": true,
+        "resource": "http://localhost/api/mcp",
+        "connections": 0
+      }
+    },
+    "user_key.access: none": {
+      "org": {
+        "enabled": true,
+        "provider": "anthropic",
+        "model": "claude-opus-5-5"
+      },
+      "user_key": {
+        "enabled": false
+      },
+      "mcp_oauth": {
+        "enabled": true,
+        "resource": "http://localhost/api/mcp",
+        "connections": 0
+      }
+    },
+    "no provider, user_key.access: admin, as user": {
+      "org": {
+        "enabled": false,
+        "provider": null,
+        "model": null
+      },
+      "user_key": {
+        "enabled": false
+      },
+      "mcp_oauth": {
+        "enabled": true,
+        "resource": "http://localhost/api/mcp",
+        "connections": 0
+      }
+    },
+    "no provider, user_key.access: admin, as admin": {
+      "org": {
+        "enabled": false,
+        "provider": null,
+        "model": null
+      },
+      "user_key": {
+        "enabled": true
+      },
+      "mcp_oauth": {
+        "enabled": true,
+        "resource": "http://localhost/api/mcp",
+        "connections": 0
+      }
+    },
+    "gemini without a model (unusable setting)": {
+      "org": {
+        "enabled": false,
+        "provider": null,
+        "model": null
+      },
+      "user_key": {
+        "enabled": true
+      },
+      "mcp_oauth": {
+        "enabled": true,
+        "resource": "http://localhost/api/mcp",
+        "connections": 0
+      }
+    },
+    "gemini": {
+      "org": {
+        "enabled": true,
+        "provider": "gemini",
+        "model": "gemini-golden-pro"
+      },
+      "user_key": {
+        "enabled": true
+      },
+      "mcp_oauth": {
+        "enabled": true,
+        "resource": "http://localhost/api/mcp",
+        "connections": 0
+      }
+    }
+  },
+  "03 import AI assist with gemini": {
+    "info": {
+      "enabled": false,
+      "provider": null,
+      "model": null,
+      "auto_translate": {
+        "table_names": false,
+        "column_names": false
+      }
+    },
+    "assist": {
+      "status": 403,
+      "reason": "ai_disabled"
+    }
+  },
+  "04 relay round trips": {
+    "anthropic": {
+      "sent": [
+        {
+          "path": "/v1/messages",
+          "headers": {
+            "content-type": "application/json",
+            "x-api-key": "<KEY>",
+            "anthropic-version": "2023-06-01"
+          },
+          "model": "claude-opus-5-5",
+          "effort": "medium"
+        }
+      ],
+      "reply": {
+        "status": 200,
+        "rows": [
+          {
+            "message": {
+              "role": "assistant",
+              "parts": [
+                {
+                  "type": "opaque",
+                  "provider": "anthropic",
+                  "value": {
+                    "type": "thinking",
+                    "thinking": "short",
+                    "signature": "sig-1"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": "hello from anthropic"
+                }
+              ]
+            },
+            "stop": "end",
+            "model": "claude-opus-5-5",
+            "usage": {
+              "input": 120,
+              "output": 12
+            }
+          }
+        ]
+      }
+    },
+    "openai": {
+      "sent": [
+        {
+          "path": "/v1/responses",
+          "headers": {
+            "content-type": "application/json",
+            "authorization": "Bearer <KEY>"
+          },
+          "model": "gpt-golden",
+          "effort": null
+        }
+      ],
+      "reply": {
+        "status": 200,
+        "rows": [
+          {
+            "message": {
+              "role": "assistant",
+              "parts": [
+                {
+                  "type": "opaque",
+                  "provider": "openai",
+                  "value": {
+                    "type": "reasoning",
+                    "id": "rs_1",
+                    "summary": [],
+                    "encrypted_content": "enc-1"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": "hello from openai"
+                }
+              ]
+            },
+            "stop": "end",
+            "model": "gpt-golden",
+            "usage": {
+              "input": 130,
+              "output": 13
+            }
+          }
+        ]
+      }
+    },
+    "gemini": {
+      "sent": [
+        {
+          "path": "/v1beta/models/gemini-golden-pro:generateContent",
+          "headers": {
+            "content-type": "application/json",
+            "x-goog-api-key": "<KEY>"
+          },
+          "model": null,
+          "effort": null
+        }
+      ],
+      "reply": {
+        "status": 200,
+        "rows": [
+          {
+            "message": {
+              "role": "assistant",
+              "parts": [
+                {
+                  "type": "opaque",
+                  "provider": "gemini",
+                  "value": {
+                    "thoughtSignature": "gsig-1"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": "hello from gemini"
+                }
+              ]
+            },
+            "stop": "end",
+            "model": "gemini-golden-pro",
+            "usage": {
+              "input": 140,
+              "output": 14
+            }
+          }
+        ]
+      }
+    },
+    "ollama": {
+      "sent": [
+        {
+          "path": "/v1/chat/completions",
+          "headers": {
+            "content-type": "application/json"
+          },
+          "model": "qwen3:8b",
+          "effort": null
+        }
+      ],
+      "reply": {
+        "status": 200,
+        "rows": [
+          {
+            "message": {
+              "role": "assistant",
+              "parts": [
+                {
+                  "type": "text",
+                  "text": "hello from ollama"
+                }
+              ]
+            },
+            "stop": "end",
+            "model": "qwen3:8b",
+            "usage": {
+              "input": 150,
+              "output": 15
+            }
+          }
+        ]
+      }
+    }
+  },
+  "05 users who cannot use it, and body shape": {
+    "no ai": {
+      "status": 403,
+      "reason": "ai_disabled"
+    },
+    "access: admin, as user": {
+      "status": 403,
+      "reason": "ai_disabled"
+    },
+    "access: none, as admin": {
+      "status": 403,
+      "reason": "ai_disabled"
+    },
+    "sending a model": {
+      "status": 400,
+      "reason": "invalid_request",
+      "detail": [
+        {
+          "path": [],
+          "code": "unrecognized_keys",
+          "message": "Unrecognized key: \"model\""
+        }
+      ]
+    },
+    "empty messages": {
+      "status": 400,
+      "reason": "invalid_request",
+      "detail": [
+        {
+          "path": [
+            "messages"
+          ],
+          "code": "too_small",
+          "message": "Too small: expected array to have >=1 items"
+        }
+      ]
+    },
+    "unknown part": {
+      "status": 400,
+      "reason": "invalid_request",
+      "detail": [
+        {
+          "path": [
+            "messages",
+            0,
+            "parts",
+            0,
+            "type"
+          ],
+          "code": "invalid_union",
+          "message": "Invalid discriminator value. Expected 'text' | 'tool_call' | 'tool_result' | 'opaque'"
+        }
+      ]
+    },
+    "adding a type to a tool (server tool)": {
+      "status": 400,
+      "reason": "invalid_request",
+      "detail": [
+        {
+          "path": [
+            "tools",
+            0
+          ],
+          "code": "unrecognized_keys",
+          "message": "Unrecognized key: \"type\""
+        }
+      ]
+    },
+    "tool name of 129 characters": {
+      "status": 400,
+      "reason": "invalid_request",
+      "detail": [
+        {
+          "path": [
+            "tools",
+            0,
+            "name"
+          ],
+          "code": "too_big",
+          "message": "Too big: expected string to have <=128 characters"
+        }
+      ]
+    },
+    "inputSchema is not an object": {
+      "status": 400,
+      "reason": "invalid_request",
+      "detail": [
+        {
+          "path": [
+            "tools",
+            0,
+            "inputSchema",
+            "type"
+          ],
+          "code": "invalid_value",
+          "message": "Invalid input: expected \"object\""
+        },
+        {
+          "path": [
+            "tools",
+            0,
+            "inputSchema",
+            "properties"
+          ],
+          "code": "invalid_type",
+          "message": "Invalid input: expected record, received undefined"
+        }
+      ]
+    },
+    "document in anthropic opaque": {
+      "status": 400,
+      "reason": "invalid_request",
+      "detail": [
+        {
+          "path": [
+            "messages",
+            1,
+            "parts",
+            0,
+            "value"
+          ],
+          "code": "opaque_not_allowed",
+          "message": "this opaque part cannot be relayed"
+        }
+      ]
+    },
+    "extra field in anthropic thinking": {
+      "status": 400,
+      "reason": "invalid_request",
+      "detail": [
+        {
+          "path": [
+            "messages",
+            1,
+            "parts",
+            0,
+            "value"
+          ],
+          "code": "opaque_not_allowed",
+          "message": "this opaque part cannot be relayed"
+        }
+      ]
+    },
+    "item_reference in openai opaque": {
+      "status": 400,
+      "reason": "invalid_request",
+      "detail": [
+        {
+          "path": [
+            "messages",
+            1,
+            "parts",
+            0,
+            "value"
+          ],
+          "code": "opaque_not_allowed",
+          "message": "this opaque part cannot be relayed"
+        }
+      ]
+    },
+    "openai reasoning without encrypted_content": {
+      "status": 400,
+      "reason": "invalid_request",
+      "detail": [
+        {
+          "path": [
+            "messages",
+            1,
+            "parts",
+            0,
+            "value"
+          ],
+          "code": "opaque_not_allowed",
+          "message": "this opaque part cannot be relayed"
+        }
+      ]
+    },
+    "fileData in gemini opaque": {
+      "status": 400,
+      "reason": "invalid_request",
+      "detail": [
+        {
+          "path": [
+            "messages",
+            1,
+            "parts",
+            0,
+            "value"
+          ],
+          "code": "opaque_not_allowed",
+          "message": "this opaque part cannot be relayed"
+        }
+      ]
+    },
+    "nothing was sent": true
+  },
+  "06 allowed opaque and other providers' opaque": {
+    "anthropic": {
+      "reply": 200,
+      "assistant": [
+        {
+          "type": "thinking",
+          "thinking": "t",
+          "signature": "s"
+        },
+        {
+          "type": "text",
+          "text": "hello"
+        }
+      ]
+    },
+    "openai": {
+      "reply": 200,
+      "input": [
+        {
+          "role": "user",
+          "content": "hi"
+        },
+        {
+          "type": "reasoning",
+          "id": "rs_1",
+          "summary": [],
+          "encrypted_content": "e"
+        },
+        {
+          "role": "assistant",
+          "content": "hello"
+        },
+        {
+          "role": "user",
+          "content": "again"
+        }
+      ]
+    },
+    "gemini": {
+      "reply": 200,
+      "contents": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "hi"
+            }
+          ]
+        },
+        {
+          "role": "model",
+          "parts": [
+            {
+              "text": "hello",
+              "thoughtSignature": "g"
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "again"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "06b tool name round trip": {
+    "status": 200,
+    "stop": "tool_calls"
+  },
+  "07 failures": {
+    "wrong key (passing a tool result): anthropic": {
+      "status": 502,
+      "reason": "ai_auth_failed"
+    },
+    "wrong key: anthropic": {
+      "status": 502,
+      "reason": "ai_auth_failed"
+    },
+    "rate limit: openai": {
+      "status": 429,
+      "reason": "ai_rate_limited"
+    },
+    "timeout (timeout_sec: 0.2): gemini": {
+      "status": 504,
+      "reason": "ai_timeout"
+    }
+  },
+  "07b stop when the connection drops": {
+    "not_written": true,
+    "reached_provider": 1,
+    "finished within 1 s": true
+  },
+  "08 audit log": [
+    {
+      "tag": "[AI_AUDIT]",
+      "kind": "relay",
+      "user_uid": "GOLD-AIRL-USER-0001",
+      "api_key_uid": null,
+      "pg_role": "kz_reader",
+      "provider": "anthropic",
+      "model": "claude-opus-5-5",
+      "tool_results": [],
+      "tool_calls": [],
+      "stop": "end",
+      "input_tokens": 120,
+      "output_tokens": 12
+    },
+    {
+      "tag": "[AI_AUDIT]",
+      "kind": "relay",
+      "user_uid": "GOLD-AIRL-USER-0001",
+      "api_key_uid": null,
+      "pg_role": "kz_reader",
+      "provider": "openai",
+      "model": "gpt-golden",
+      "tool_results": [],
+      "tool_calls": [],
+      "stop": "end",
+      "input_tokens": 130,
+      "output_tokens": 13
+    },
+    {
+      "tag": "[AI_AUDIT]",
+      "kind": "relay",
+      "user_uid": "GOLD-AIRL-USER-0001",
+      "api_key_uid": null,
+      "pg_role": "kz_reader",
+      "provider": "gemini",
+      "model": "gemini-golden-pro",
+      "tool_results": [],
+      "tool_calls": [],
+      "stop": "end",
+      "input_tokens": 140,
+      "output_tokens": 14
+    },
+    {
+      "tag": "[AI_AUDIT]",
+      "kind": "relay",
+      "user_uid": "GOLD-AIRL-USER-0001",
+      "api_key_uid": null,
+      "pg_role": "kz_reader",
+      "provider": "ollama",
+      "model": "qwen3:8b",
+      "tool_results": [],
+      "tool_calls": [],
+      "stop": "end",
+      "input_tokens": 150,
+      "output_tokens": 15
+    },
+    {
+      "tag": "[AI_AUDIT]",
+      "kind": "relay",
+      "user_uid": "GOLD-AIRL-USER-0001",
+      "api_key_uid": null,
+      "pg_role": "kz_reader",
+      "provider": "anthropic",
+      "model": "claude-opus-5-5",
+      "tool_results": [],
+      "tool_calls": [],
+      "stop": "end",
+      "input_tokens": 120,
+      "output_tokens": 12
+    },
+    {
+      "tag": "[AI_AUDIT]",
+      "kind": "relay",
+      "user_uid": "GOLD-AIRL-USER-0001",
+      "api_key_uid": null,
+      "pg_role": "kz_reader",
+      "provider": "openai",
+      "model": "gpt-golden",
+      "tool_results": [],
+      "tool_calls": [],
+      "stop": "end",
+      "input_tokens": 130,
+      "output_tokens": 13
+    },
+    {
+      "tag": "[AI_AUDIT]",
+      "kind": "relay",
+      "user_uid": "GOLD-AIRL-USER-0001",
+      "api_key_uid": null,
+      "pg_role": "kz_reader",
+      "provider": "gemini",
+      "model": "gemini-golden-pro",
+      "tool_results": [],
+      "tool_calls": [],
+      "stop": "end",
+      "input_tokens": 140,
+      "output_tokens": 14
+    },
+    {
+      "tag": "[AI_AUDIT]",
+      "kind": "relay",
+      "user_uid": "GOLD-AIRL-USER-0001",
+      "api_key_uid": null,
+      "pg_role": "kz_reader",
+      "provider": "anthropic",
+      "model": "claude-opus-5-5",
+      "tool_results": [
+        "get_rows",
+        "describe_table"
+      ],
+      "tool_calls": [
+        "run_query"
+      ],
+      "stop": "tool_calls",
+      "input_tokens": 300,
+      "output_tokens": 30
+    },
+    {
+      "tag": "[AI_AUDIT]",
+      "kind": "relay_failed",
+      "user_uid": "GOLD-AIRL-USER-0001",
+      "api_key_uid": null,
+      "pg_role": "kz_reader",
+      "provider": "anthropic",
+      "model": "claude-opus-5-5",
+      "tool_results": [
+        "list_tables"
+      ],
+      "reason": "ai_auth_failed",
+      "status": 401
+    },
+    {
+      "tag": "[AI_AUDIT]",
+      "kind": "relay_failed",
+      "user_uid": "GOLD-AIRL-USER-0001",
+      "api_key_uid": null,
+      "pg_role": "kz_reader",
+      "provider": "anthropic",
+      "model": "claude-opus-5-5",
+      "tool_results": [],
+      "reason": "ai_auth_failed",
+      "status": 401
+    },
+    {
+      "tag": "[AI_AUDIT]",
+      "kind": "relay_failed",
+      "user_uid": "GOLD-AIRL-USER-0001",
+      "api_key_uid": null,
+      "pg_role": "kz_reader",
+      "provider": "openai",
+      "model": "gpt-golden",
+      "tool_results": [],
+      "reason": "ai_rate_limited",
+      "status": 429
+    },
+    {
+      "tag": "[AI_AUDIT]",
+      "kind": "relay_failed",
+      "user_uid": "GOLD-AIRL-USER-0001",
+      "api_key_uid": null,
+      "pg_role": "kz_reader",
+      "provider": "gemini",
+      "model": "gemini-golden-pro",
+      "tool_results": [],
+      "reason": "ai_timeout",
+      "status": 0
+    },
+    {
+      "tag": "[AI_AUDIT]",
+      "kind": "relay_failed",
+      "user_uid": "GOLD-AIRL-USER-0001",
+      "api_key_uid": null,
+      "pg_role": "kz_reader",
+      "provider": "anthropic",
+      "model": "claude-opus-5-5",
+      "tool_results": [],
+      "reason": "ai_aborted",
+      "status": 0
+    }
+  ],
+  "09 no key in responses or audit log": true,
+  "09b no tool input or result values in the audit log": true,
+  "10 body size limit (bodyParser in app.ts)": 4194304
+}

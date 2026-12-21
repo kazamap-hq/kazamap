@@ -1,0 +1,214 @@
+{
+  "01 simple mode": {
+    "points (circle radius = expression 10px + edge = attribute; default radius 5)": {
+      "C (p1 is inside, p4 at 15px <= 5+12, p5 at 19px <= 5+20, hidden excluded by the filter)": {
+        "status": 200,
+        "features": [
+          "pts p1 d=0",
+          "pts p4 d=15",
+          "pts p5 d=19"
+        ]
+      },
+      "radius=0 (15px of p4 exceeds 12; p5 is within 20)": {
+        "status": 200,
+        "features": [
+          "pts p1 d=0",
+          "pts p5 d=19"
+        ]
+      },
+      "all=true (hidden too)": {
+        "status": 200,
+        "features": [
+          "pts hidden",
+          "pts p1",
+          "pts p4",
+          "pts p5"
+        ]
+      },
+      "distance=m": {
+        "status": 200,
+        "features": [
+          "pts p1 d=0",
+          "pts p4 d=117.4",
+          "pts p5 d=148.7"
+        ]
+      },
+      "geometry=true (radius=0)": {
+        "status": 200,
+        "features": [
+          "pts p1 Point",
+          "pts p5 Point"
+        ]
+      },
+      "longitude + 360 wraps around to the same result": {
+        "status": 200,
+        "features": [
+          "pts p1 d=0",
+          "pts p4 d=15",
+          "pts p5 d=19"
+        ]
+      },
+      "longitude - 360 too": {
+        "status": 200,
+        "features": [
+          "pts p1 d=0",
+          "pts p4 d=15",
+          "pts p5 d=19"
+        ]
+      }
+    },
+    "line (up to 9px = half of width 8 + 5; near is 7px, far is 12px)": {
+      "status": 200,
+      "features": [
+        "lines near d=7"
+      ]
+    },
+    "polygons": {
+      "C (inside A = -1)": {
+        "status": 200,
+        "features": [
+          "polys A d=-1"
+        ]
+      },
+      "22px east (B is 1px, A is 2px; nearest first)": {
+        "status": 200,
+        "features": [
+          "polys B d=1",
+          "polys A d=2"
+        ]
+      },
+      "z12.5 (outside minzoom 13)": {
+        "status": 200,
+        "features": []
+      },
+      "z12.5, all=true": {
+        "status": 200,
+        "features": [
+          "polys A"
+        ]
+      }
+    },
+    "layer without a style (drawn size 0, no filter; p1 and hidden at radius 5)": {
+      "status": 200,
+      "features": [
+        "bare hidden d=0",
+        "bare p1 d=0"
+      ]
+    },
+    "tile endpoint": {
+      "points (hidden excluded)": {
+        "status": 200,
+        "features": [
+          "pts p1",
+          "pts p4",
+          "pts p5"
+        ]
+      },
+      "points, all=true": {
+        "status": 200,
+        "features": [
+          "pts p1",
+          "pts hidden",
+          "pts p4",
+          "pts p5"
+        ]
+      },
+      "polygons": {
+        "status": 200,
+        "features": [
+          "polys A",
+          "polys B"
+        ]
+      }
+    },
+    "map": {
+      "points (from the point layer above; polygons come after)": {
+        "status": 200,
+        "features": [
+          "pts p1",
+          "pts p4",
+          "pts p5",
+          "polys A"
+        ]
+      },
+      "CORS": "*",
+      "tile endpoint": {
+        "status": 200,
+        "features": [
+          "pts p1",
+          "pts p4",
+          "pts p5",
+          "polys A",
+          "polys B"
+        ]
+      },
+      "no CORS on info": {
+        "status": 200,
+        "cors": null
+      }
+    },
+    "bad parameters": {
+      "no z": {
+        "status": 422,
+        "reason": "invalid_parameter"
+      },
+      "radius=17": {
+        "status": 422,
+        "reason": "invalid_parameter"
+      },
+      "distance=km": {
+        "status": 422,
+        "reason": "invalid_parameter"
+      },
+      "latitude 86": {
+        "status": 422,
+        "reason": "invalid_parameter"
+      },
+      "tile coordinates out of range": {
+        "status": 404
+      }
+    }
+  },
+  "02 strict mode (a layer without a role, and a map containing it, return 403)": {
+    "layer with a role (points)": {
+      "status": 200,
+      "features": [
+        "pts p1",
+        "pts p4",
+        "pts p5"
+      ]
+    },
+    "tile endpoint of the layer with a role": {
+      "status": 200,
+      "features": [
+        "pts p1",
+        "pts p4",
+        "pts p5"
+      ]
+    },
+    "layer without a role (polygons)": {
+      "status": 403,
+      "reason": "role_required"
+    },
+    "tile endpoint of the layer without a role": {
+      "status": 403,
+      "reason": "role_required"
+    },
+    "map containing the layer without a role": {
+      "status": 403,
+      "reason": "role_required"
+    },
+    "tile endpoint of the map containing the layer without a role": {
+      "status": 403,
+      "reason": "role_required"
+    },
+    "map with layers that have roles only": {
+      "status": 200,
+      "features": [
+        "pts p1",
+        "pts p4",
+        "pts p5"
+      ]
+    }
+  }
+}

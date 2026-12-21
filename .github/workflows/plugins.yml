@@ -1,0 +1,266 @@
+# Checks and contract tests for region packs.
+# For each pack in plugins/ and each template (plugin-api/template, template_import for import packs), runs the check (plugin-api/check.ts,
+# as an official pack) and the contract tests (plugin-api/harness/run.ts).
+# The check result (SQL and fetch hosts that need human review, etc.) appears in the job Summary. New SQL expressions, hosts and boundary lines
+# get human review even when this passes.
+# TODO: once the jp pack has its own repository, run the same there, and check out packs here at a pinned version
+#
+# SECURITY (pack review): two jobs:
+#   judge: check only. plugins.gen.ts is built without packs (gen.mjs --none), so no pack code runs before the check.
+#          check.ts loads only packs that passed the code check, through the guarded copy (it cannot read values without loading them)
+#   packs: only when every check passed, builds plugins.gen.ts with the packs that passed and runs the samples (which read the current packs)
+#          and the contract tests
+# Before restoring pull_request: a PR runs the workflows and plugin-api/ of its own branch, so it could skip the check. The check must sit
+# where a PR cannot rewrite it (a reusable workflow in another repository, or a required workflow of a ruleset)
+name: plugins
+
+# Runs only when started by hand until release (golden tests run locally).
+# TODO: rebuild the CI once the public environment and the country or region pack repositories exist.
+# (Original triggers to restore)
+#   push:
+#     branches: [main]
+#     paths: ["plugins/**", "plugin-api/**", "shared/**", "api/src/manager/ingest/duckdb.ts", "api/package*.json", ".github/workflows/plugins.yml"]
+#   pull_request:
+#     paths: (same as push)
+on:
+  workflow_dispatch:
+
+# SECURITY (pack review): GITHUB_TOKEN is read-only
+permissions:
+  contents: read
+
+concurrency:
+  group: plugins-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  judge:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    outputs:
+      # ids of the packs that passed (commas around and between: ",jp,us,") and the template directory names (space separated)
+      passed: ${{ steps.judge.outputs.passed }}
+      templates: ${{ steps.judge.outputs.templates }}
+    steps:
+      # SECURITY (pack review): uses: pinned by SHA (version in the comment). The token is not left in .git/config.
+      # Fetch the full history to read the --base base (a shallow clone cannot)
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      # Do not change a pack and the checking code (plugin-api/, .github/) in one PR (the check could be rewritten to pass one's own change). Not a protection,
+      # only a clear early error: a PR can delete this step, so the protection is keeping the check outside the PR (pack-judge.yml)
+      - name: PR does not change a pack and the checking code together
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          changed=$(git diff --name-only "origin/$BASE_REF"...HEAD)
+          if printf '%s\n' "$changed" | grep -q '^plugins/' && printf '%s\n' "$changed" | grep -Eq '^(\.github/|plugin-api/)'; then
+            echo "::error::do not change a pack (plugins/) and the checking code (plugin-api/, .github/) in the same PR. Split the PR"
+            exit 1
+          fi
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            shared/package-lock.json
+            api/package-lock.json
+
+      - name: npm ci
+        run: |
+          (cd shared && npm ci)
+          (cd api && npm ci)
+
+      # plugins.gen.ts without packs (the judge job does not load pack code), DuckDB extensions, types
+      - name: plugins.gen.ts (no packs), DuckDB extensions, types
+        working-directory: api
+        run: |
+          node ../plugin-api/gen.mjs --none
+          node bin/install_duckdb_extensions.mjs duckdb_extensions
+          npm run plugin:typecheck
+
+      # Samples for the code check itself (every loophole sample fails)
+      - name: Code check samples
+        working-directory: api
+        run: npm run plugin:check-code
+
+      # Samples for the UI text check (the web UI reads them in the browser; anything but objects of strings fails)
+      - name: UI text check samples
+        working-directory: api
+        run: npm run plugin:check-ui-texts
+
+      # The shape rules of the font declaration (data/fonts.json) live in two places: CheckFontSources and the jq in webui/fonts/build_all.sh.
+      # The same samples check both (jq is on the ubuntu runner)
+      - name: Font declaration samples
+        working-directory: api
+        run: npm run plugin:fonts
+
+      # Samples for the official review signature (plugin-api/signature.mjs). Packs signed with a test key are tampered with and must fail
+      - name: Signature samples
+        working-directory: api
+        run: npm run plugin:sig
+
+      # Samples for the parts of the pack repository CI tools (plugin-api/ci/: gate, pre-signing check, text passed to the AI) that do not call GitHub
+      - name: Pack repository CI samples
+        working-directory: api
+        run: npm run plugin:ci
+
+      # SECURITY (pack review): the pack list comes only from gen.mjs --list0 (the same list as gen.mjs and webui/fonts/build_all.sh use),
+      # and no pack missing from the list may be in the directory.
+      # The PR version is before signing, so list without failing on signatures (--ignore-signatures only affects --list0)
+      - name: List of packs to check
+        working-directory: api
+        run: |
+          node ../plugin-api/gen.mjs --list0 --ignore-signatures > "$RUNNER_TEMP/packs.list0"
+          node ../plugin-api/pack_list_check.mjs ../plugins < "$RUNNER_TEMP/packs.list0"
+
+      - name: Check
+        id: judge
+        working-directory: api
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          status=0
+          passed=","
+          templates=""
+          # On a PR, diff mode (--base; reports the review level). If the base cannot be read, check.ts sets the whole PR to L4
+          base=()
+          if [ "$EVENT" = pull_request ]; then base=(--base "origin/$BASE_REF"); fi
+          judge() { # <dir> <official or not (--official or empty)>
+            echo "::group::check $1"
+            if npx tsx ../plugin-api/check.ts "$1" $2 "${base[@]}"; then ok=0; else ok=1; fi
+            echo "::endgroup::"
+            return $ok
+          }
+          while IFS= read -r -d '' dir; do
+            if judge "$dir" --official; then
+              passed="$passed$(basename "$dir"),"
+            else
+              status=1
+              echo "::error::$dir failed the check, so its contract tests are not run"
+            fi
+          done < "$RUNNER_TEMP/packs.list0"
+          # The templates (plugin-api/template, template_import; docs/plugins/README.md) must pass the same check.
+          # They keep a placeholder maintainer and a world-wide bbox (failing as official), so only the non-official check. No diff
+          base=()
+          for t in template template_import; do
+            if judge "../plugin-api/$t/" ""; then templates="$templates $t"; else status=1; echo "::error::plugin-api/$t failed the check"; fi
+          done
+          echo "passed=$passed" >> "$GITHUB_OUTPUT"
+          echo "templates=$templates" >> "$GITHUB_OUTPUT"
+          exit $status
+
+  packs:
+    # Runs only when every check (templates included) passed. If any fails, it does not run (the golden of the SQL samples holds results
+    # for all current packs, so running with only the passed ones would mix check failures with other failures)
+    needs: judge
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    services:
+      # Compares the PG expression of code keys (keySql) with the JS version. Only SELECTs the expression (no PostGIS needed)
+      db:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: kazamap
+          POSTGRES_PASSWORD: kazamap
+          POSTGRES_DB: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U kazamap"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      KAZAMAP_CONTRACT_PG_URL: postgres://kazamap:kazamap@localhost:5432/postgres
+      PASSED: ${{ needs.judge.outputs.passed }}
+      TEMPLATES: ${{ needs.judge.outputs.templates }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            shared/package-lock.json
+            api/package-lock.json
+            webui/package-lock.json
+
+      # vite is a web UI dependency, so npm ci the web UI too (runtime guard samples)
+      - name: npm ci
+        run: |
+          (cd shared && npm ci)
+          (cd api && npm ci)
+          (cd webui && npm ci)
+
+      # SECURITY (pack review): build plugins.gen.ts only from packs that passed (KAZAMAP_PLUGINS takes ids; no packs if none passed).
+      # Also check that every loaded pack is among those that passed
+      - name: plugins.gen.ts (packs that passed), DuckDB extensions
+        working-directory: api
+        run: |
+          ids=$(printf '%s' "$PASSED" | sed 's/^,//; s/,$//')
+          # Packs that passed are pre-signing versions, so name them by id to include them (allowed as unsigned)
+          if [ -n "$ids" ]; then KAZAMAP_PLUGINS="$ids" KAZAMAP_PLUGINS_UNSIGNED="$ids" node ../plugin-api/gen.mjs; else node ../plugin-api/gen.mjs --none; fi
+          npx tsx -e 'import("../shared/plugins.gen.ts").then(({ PLUGIN_MODULES }) => {
+            const extra = PLUGIN_MODULES.map(m => String(m.manifest.id)).filter(id => !process.env.PASSED.includes(`,${id},`))
+            if (extra.length) { console.error(`::error::plugins.gen.ts has packs that did not pass the check: ${extra.join(", ")}`); process.exit(1) }
+          })'
+          node bin/install_duckdb_extensions.mjs duckdb_extensions
+
+      # Samples for the runtime guard (rewriting a[k]), and that gen.mjs, tsx, esbuild and vite all bundle the rewritten code
+      - name: Runtime guard samples
+        working-directory: api
+        run: npm run plugin:guard
+
+      # Samples for the SQL allowlist (libpg-query for PG, the json_serialize_sql syntax tree for DuckDB). Every loophole sample fails
+      # and the current packs pass
+      - name: SQL allowlist samples
+        working-directory: api
+        run: npm run plugin:sql
+
+      # Samples for the basemap style (data/styles) check (CheckBasemapStyleFile, used by check.ts and gen.mjs --styles-out),
+      # and that gen.mjs does not copy files that failed or are not regular files
+      - name: Basemap style samples
+        working-directory: api
+        run: npm run plugin:styles
+
+      # Samples for the review levels of diff mode (check.ts --base). Copies and edits jp, then checks the level of the whole PR and the reported items
+      # (this loads jp code, so only when jp passed. The sample whose base is a git ref without packs is skipped on a shallow checkout)
+      - name: Diff mode samples
+        if: contains(needs.judge.outputs.passed, ',jp,')
+        working-directory: api
+        run: npm run plugin:diff
+
+      - name: Contract tests
+        working-directory: api
+        run: |
+          status=0
+          while IFS= read -r -d '' dir; do
+            case "$PASSED" in *",$(basename "$dir"),"*) ;; *) continue ;; esac
+            echo "::group::contract $dir"
+            npx tsx ../plugin-api/harness/run.ts "$dir" --require-pg || status=1
+            echo "::endgroup::"
+          done < <(KAZAMAP_PLUGINS="$(printf '%s' "$PASSED" | sed 's/^,//; s/,$//')" node ../plugin-api/gen.mjs --list0 --ignore-signatures)
+          for t in $TEMPLATES; do
+            echo "::group::contract plugin-api/$t"
+            npx tsx ../plugin-api/harness/run.ts "../plugin-api/$t/" --require-pg || status=1
+            echo "::endgroup::"
+          done
+          exit $status
+
+      - name: Contract test diffs
+        if: failure()
+        run: |
+          for f in plugins/*/test/contract.golden.actual.json plugins/*/*/test/contract.golden.actual.json plugin-api/template*/test/contract.golden.actual.json; do
+            [ -e "$f" ] || continue
+            echo "::group::$f"
+            diff "${f%.actual.json}.json" "$f" || true
+            echo "::endgroup::"
+          done

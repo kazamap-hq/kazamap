@@ -1,0 +1,288 @@
+{
+  "01 ReadSqlModeInput": [
+    {
+      "label": "nothing -> {} (simple)",
+      "result": {}
+    },
+    {
+      "label": "simple -> {}",
+      "result": {}
+    },
+    {
+      "label": "strict and roles -> as is (only the keys that may be written)",
+      "result": {
+        "sql_mode": "strict",
+        "roles": {
+          "editor": {
+            "user": "editor_login",
+            "password": "pw1"
+          },
+          "viewer": {
+            "password": "pw2",
+            "host": "replica",
+            "port": 5433,
+            "ssl": true,
+            "max_connection": 4
+          }
+        }
+      }
+    },
+    {
+      "label": "strict, role without a password -> passes (certificates etc.)",
+      "result": {
+        "sql_mode": "strict",
+        "roles": {
+          "viewer": {}
+        }
+      }
+    },
+    {
+      "label": "strict, whitespace around host is dropped",
+      "result": {
+        "sql_mode": "strict",
+        "roles": {
+          "viewer": {
+            "password": "p",
+            "host": "replica"
+          }
+        }
+      }
+    },
+    {
+      "label": "misspelled sql_mode -> invalid_parameter",
+      "result": "invalid_parameter"
+    },
+    {
+      "label": "strict without roles -> db_strict_roles_required",
+      "result": "db_strict_roles_required"
+    },
+    {
+      "label": "strict with empty roles -> db_strict_roles_required",
+      "result": "db_strict_roles_required"
+    },
+    {
+      "label": "simple with roles -> db_roles_need_strict (not silently dropped)",
+      "result": "db_roles_need_strict"
+    },
+    {
+      "label": "roles without sql_mode -> db_roles_need_strict",
+      "result": "db_roles_need_strict"
+    },
+    {
+      "label": "roles is an array -> invalid_parameter",
+      "result": "invalid_parameter"
+    },
+    {
+      "label": "unknown key (pasword) -> invalid_parameter",
+      "result": "invalid_parameter"
+    },
+    {
+      "label": "pg_role starts with pg_ -> invalid_parameter",
+      "result": "invalid_parameter"
+    },
+    {
+      "label": "pg_role is PUBLIC -> invalid_parameter",
+      "result": "invalid_parameter"
+    },
+    {
+      "label": "pg_role is current_user -> invalid_parameter",
+      "result": "invalid_parameter"
+    },
+    {
+      "label": "whitespace around pg_role -> invalid_parameter",
+      "result": "invalid_parameter"
+    },
+    {
+      "label": "pg_role is 64 bytes -> invalid_parameter",
+      "result": "invalid_parameter"
+    },
+    {
+      "label": "empty user -> invalid_parameter",
+      "result": "invalid_parameter"
+    },
+    {
+      "label": "password is a number -> invalid_parameter",
+      "result": "invalid_parameter"
+    },
+    {
+      "label": "port is a string -> invalid_parameter",
+      "result": "invalid_parameter"
+    },
+    {
+      "label": "max_connection is 0 -> invalid_parameter",
+      "result": "invalid_parameter"
+    },
+    {
+      "label": "ssl is a string -> invalid_parameter",
+      "result": "invalid_parameter"
+    },
+    {
+      "label": "role value is null -> invalid_parameter",
+      "result": "invalid_parameter"
+    }
+  ],
+  "02 CheckDBConfig (before connecting)": {
+    "strict without roles": "db_strict_roles_required",
+    "simple with roles": "db_roles_need_strict",
+    "malformed roles": "invalid_parameter"
+  },
+  "03 BuildSetupConfigs (db of tile_server)": [
+    {
+      "label": "reuse -> sql_mode and roles as is",
+      "db": {
+        "host": "db",
+        "port": 5432,
+        "database": "kazamap",
+        "user": "kazamap",
+        "password": "pw",
+        "su_user": "kazamap",
+        "su_password": "pw",
+        "sql_mode": "strict",
+        "roles": {
+          "viewer": {
+            "password": "vp"
+          }
+        }
+      }
+    },
+    {
+      "label": "same DB specified, sql_mode and roles not written -> both inherited",
+      "db": {
+        "host": "db",
+        "database": "kazamap",
+        "user": "tile",
+        "system_schema": "kazamap_tile",
+        "sql_mode": "strict",
+        "roles": {
+          "viewer": {
+            "password": "vp"
+          }
+        }
+      }
+    },
+    {
+      "label": "different DB specified, not written -> only sql_mode inherited",
+      "db": {
+        "host": "tile-db",
+        "database": "tiles",
+        "user": "tile",
+        "sql_mode": "strict"
+      }
+    },
+    {
+      "label": "roles written for a different DB -> those",
+      "db": {
+        "host": "tile-db",
+        "database": "tiles",
+        "user": "tile",
+        "roles": {
+          "viewer": {
+            "password": "tp"
+          }
+        },
+        "sql_mode": "strict"
+      }
+    },
+    {
+      "label": "sql_mode: simple written -> kept without inheriting",
+      "db": {
+        "host": "db",
+        "database": "kazamap",
+        "user": "tile",
+        "sql_mode": "simple"
+      }
+    },
+    {
+      "label": "api is simple -> nothing added",
+      "db": {
+        "host": "db",
+        "database": "kazamap",
+        "user": "tile"
+      }
+    }
+  ],
+  "04 CheckTileServerConfig (before connecting)": {
+    "reuse (strict) -> true": true,
+    "sql_mode: simple written -> TILE_SQL_MODE_MISMATCH": "TILE_SQL_MODE_MISMATCH",
+    "different DB without roles -> db_strict_roles_required": "db_strict_roles_required",
+    "different DB with malformed roles -> invalid_parameter": "invalid_parameter"
+  },
+  "05 UpdateDBConfig (strict)": {
+    "result": true,
+    "sql_mode": "strict",
+    "roles": {
+      "golden_sst_viewer": {
+        "user": "golden_sst_login",
+        "password": "<encrypted>"
+      }
+    },
+    "no plaintext password": true
+  },
+  "06 UpdateDBConfig (simple) -> sql_mode and roles are not written": {
+    "sql_mode": null,
+    "roles": null
+  },
+  "07 roles of the wrong shape in tile-server's POST /setup": {
+    "status": 422,
+    "reason": "invalid_parameter",
+    "db.yaml is not written": true
+  },
+  "08 InitialTileServer (strict)": {
+    "result": true,
+    "db.yaml of tile-server": {
+      "sql_mode": "strict",
+      "roles": {
+        "golden_sst_viewer": {
+          "user": "golden_sst_login",
+          "password": "<encrypted>"
+        }
+      },
+      "system_schema": "golden_sst_tile"
+    },
+    "no plaintext password": true,
+    "max_connection of roles is not written": true,
+    "sql_mode of GET /connection": "strict",
+    "CheckTileServer": true
+  },
+  "09 retry (409)": {
+    "with simple -> TILE_SQL_MODE_MISMATCH": "TILE_SQL_MODE_MISMATCH",
+    "with strict -> true": true,
+    "strict with the same password -> plaintext is not written": true,
+    "strict with a changed password -> true": true,
+    "db.yaml after the change is rewritten and has no plaintext": true,
+    "max_connection of roles is not written to db.yaml after the change": true,
+    "login connection fails -> not written": {
+      "result": "db_role_connect_error",
+      "db.yaml is unchanged": true
+    },
+    "not the bundled DB -> not replaced": {
+      "result": true,
+      "db.yaml is unchanged": true
+    },
+    "not split and the new password is not applied yet -> replaced": {
+      "result": true,
+      "db.yaml is rewritten and has no plaintext": true,
+      "back to the current password -> true": true
+    },
+    "CheckTileServer (simple) -> TILE_SQL_MODE_MISMATCH": "TILE_SQL_MODE_MISMATCH"
+  },
+  "09b whether to replace on 409": {
+    "bundled, strict": true,
+    "bundled, strict, different tile-server user": true,
+    "bundled, simple, same user (re-granted password)": true,
+    "bundled, simple, different tile-server user": false,
+    "bundled, different database": false,
+    "admin user differs from the bundled one (existing DB)": false,
+    "tile-server's connection target cannot be read": false
+  },
+  "10 tile-server is unreachable": {
+    "CheckTileServer (strict) -> tile_server_connect_error": "tile_server_connect_error",
+    "CheckTileServer (simple) -> true": true
+  },
+  "11 CheckDB (login connection of roles)": {
+    "connects -> true": true,
+    "wrong password -> db_role_connect_error": "db_role_connect_error",
+    "simple -> true without connecting": true
+  },
+  "12 no password appears in the logs": true
+}

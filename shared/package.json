@@ -1,0 +1,33 @@
+{
+  "name": "kazamap-shared",
+  "version": "1.0.0",
+  "description": "",
+  "license": "Apache-2.0",
+  "author": "",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "lint:comments": "eslint ."
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/geojson": "^7946.0.16",
+    "@types/node": "^26.0.1",
+    "@types/pg": "^8.21.0"
+  },
+  "dependencies": {
+    "@maplibre/maplibre-gl-style-spec": "^27.2.0",
+    "@modelcontextprotocol/node": "2.1.2",
+    "@modelcontextprotocol/server": "2.4.0",
+    "ansuko": "^2.0.14",
+    "cors": "^2.8.6",
+    "deepmerge": "^4.3.1",
+    "ioredis": "^5.11.1",
+    "js-yaml": "^5.6.0",
+    "pg": "^8.23.0",
+    "pg-connection-string": "^2.14.1",
+    "pgpass": "^1.0.5",
+    "zod": "^4.6.7"
+  }
+}

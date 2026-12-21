@@ -1,0 +1,273 @@
+{
+  "build": [
+    {
+      "preset": "cognito",
+      "fields": {
+        "user_pool_id": "ap-northeast-1_AbC123",
+        "domain": "https://ex.auth.ap-northeast-1.amazoncognito.com/"
+      },
+      "auth": {
+        "client_id": "abc123"
+      },
+      "result": {
+        "client_id": "abc123",
+        "issuer_url": "https://cognito-idp.ap-northeast-1.amazonaws.com/ap-northeast-1_AbC123",
+        "logout_url": "https://ex.auth.ap-northeast-1.amazoncognito.com/logout?client_id=abc123&logout_uri=http%3A%2F%2Flocalhost%3A8080%2F"
+      }
+    },
+    {
+      "preset": "cognito",
+      "fields": {
+        "user_pool_id": "ap-northeast-1_AbC123",
+        "domain": "ex.auth.ap-northeast-1.amazoncognito.com"
+      },
+      "auth": {
+        "client_id": "${COGNITO_CLIENT_ID}"
+      },
+      "result": {
+        "client_id": "${COGNITO_CLIENT_ID}",
+        "issuer_url": "https://cognito-idp.ap-northeast-1.amazonaws.com/ap-northeast-1_AbC123",
+        "logout_url": "https://ex.auth.ap-northeast-1.amazoncognito.com/logout?client_id=${COGNITO_CLIENT_ID}&logout_uri=http%3A%2F%2Flocalhost%3A8080%2F"
+      }
+    },
+    {
+      "preset": "cognito",
+      "fields": {
+        "user_pool_id": "ap-northeast-1_AbC123",
+        "domain": ""
+      },
+      "auth": {
+        "client_id": "abc",
+        "logout_url": "https://old/logout"
+      },
+      "result": {
+        "client_id": "abc",
+        "issuer_url": "https://cognito-idp.ap-northeast-1.amazonaws.com/ap-northeast-1_AbC123"
+      }
+    },
+    {
+      "preset": "cognito",
+      "fields": {
+        "user_pool_id": "not-a-pool"
+      },
+      "result": {}
+    },
+    {
+      "preset": "auth0",
+      "fields": {
+        "domain": "example.jp.auth0.com"
+      },
+      "result": {
+        "issuer_url": "https://example.jp.auth0.com/"
+      }
+    },
+    {
+      "preset": "auth0",
+      "fields": {
+        "domain": ""
+      },
+      "result": {}
+    },
+    {
+      "preset": "google",
+      "fields": {},
+      "result": {
+        "issuer_url": "https://accounts.google.com"
+      }
+    },
+    {
+      "preset": "entra",
+      "fields": {
+        "tenant_id": " 11111111-2222-3333-4444-555555555555 "
+      },
+      "result": {
+        "issuer_url": "https://login.microsoftonline.com/11111111-2222-3333-4444-555555555555/v2.0"
+      }
+    },
+    {
+      "preset": "keycloak",
+      "fields": {
+        "base_url": "https://kc.example.jp/",
+        "realm": "kazamap"
+      },
+      "result": {
+        "issuer_url": "https://kc.example.jp/realms/kazamap"
+      }
+    },
+    {
+      "preset": "keycloak",
+      "fields": {
+        "base_url": "https://kc.example.jp",
+        "realm": ""
+      },
+      "result": {}
+    },
+    {
+      "preset": "other",
+      "fields": {
+        "issuer_url": " https://idp.example.jp "
+      },
+      "result": {
+        "issuer_url": "https://idp.example.jp"
+      }
+    }
+  ],
+  "detect": [
+    {
+      "auth": {},
+      "preset": "cognito",
+      "fields": {}
+    },
+    {
+      "auth": {
+        "issuer_url": "https://cognito-idp.ap-northeast-1.amazonaws.com/ap-northeast-1_AbC123",
+        "logout_url": "https://ex.auth.ap-northeast-1.amazoncognito.com/logout?client_id=a&logout_uri=x"
+      },
+      "preset": "cognito",
+      "fields": {
+        "user_pool_id": "ap-northeast-1_AbC123",
+        "domain": "ex.auth.ap-northeast-1.amazoncognito.com"
+      }
+    },
+    {
+      "auth": {
+        "issuer_url": "https://cognito-idp.ap-northeast-1.amazonaws.com/ap-northeast-1_AbC123"
+      },
+      "preset": "cognito",
+      "fields": {
+        "user_pool_id": "ap-northeast-1_AbC123",
+        "domain": ""
+      }
+    },
+    {
+      "auth": {
+        "issuer_url": "https://example.jp.auth0.com/"
+      },
+      "preset": "auth0",
+      "fields": {
+        "domain": "example.jp.auth0.com"
+      }
+    },
+    {
+      "auth": {
+        "issuer_url": "https://login.example.jp/"
+      },
+      "preset": "other",
+      "fields": {
+        "issuer_url": "https://login.example.jp/"
+      }
+    },
+    {
+      "auth": {
+        "issuer_url": "https://accounts.google.com"
+      },
+      "preset": "google",
+      "fields": {}
+    },
+    {
+      "auth": {
+        "issuer_url": "https://login.microsoftonline.com/1111/v2.0"
+      },
+      "preset": "entra",
+      "fields": {
+        "tenant_id": "1111"
+      }
+    },
+    {
+      "auth": {
+        "issuer_url": "https://kc.example.jp/auth/realms/my%20realm"
+      },
+      "preset": "keycloak",
+      "fields": {
+        "base_url": "https://kc.example.jp/auth",
+        "realm": "my realm"
+      }
+    }
+  ],
+  "firebase": [
+    {
+      "input": "const firebaseConfig = {\n  apiKey: \"AIzaSyA-xyz\",\n  authDomain: \"my-proj.firebaseapp.com\",\n  projectId: \"my-proj\",\n};",
+      "result": {
+        "project_id": "my-proj",
+        "api_key": "AIzaSyA-xyz"
+      }
+    },
+    {
+      "input": "{ \"apiKey\": \"AIzaSyA-xyz\", \"projectId\": \"my-proj\" }",
+      "result": {
+        "project_id": "my-proj",
+        "api_key": "AIzaSyA-xyz"
+      }
+    },
+    {
+      "input": "projectId: 'only-project'",
+      "result": {
+        "project_id": "only-project"
+      }
+    },
+    {
+      "input": "nothing here",
+      "result": null
+    }
+  ],
+  "env": [
+    {
+      "input": "${OIDC_CLIENT_SECRET}",
+      "result": [
+        "OIDC_CLIENT_SECRET"
+      ]
+    },
+    {
+      "input": "https://${HOST}/realms/${REALM}?x=${HOST}",
+      "result": [
+        "HOST",
+        "REALM"
+      ]
+    },
+    {
+      "input": "plain",
+      "result": []
+    },
+    {
+      "input": "$NOT_BRACED",
+      "result": []
+    },
+    {
+      "input": 12,
+      "result": []
+    }
+  ],
+  "expand": [
+    {
+      "input": "${KZ_ENV_GOLDEN_SECRET}",
+      "expanded": "s3cret",
+      "missing": []
+    },
+    {
+      "input": "https://evil.example/${GOLDEN_API_OWN_SECRET}",
+      "expanded": "https://evil.example/",
+      "missing": [
+        "GOLDEN_API_OWN_SECRET"
+      ]
+    },
+    {
+      "input": "${KZ_ENV_GOLDEN_MISSING}",
+      "expanded": "",
+      "missing": [
+        "KZ_ENV_GOLDEN_MISSING"
+      ]
+    },
+    {
+      "input": "${KZ_ENV_}",
+      "expanded": "",
+      "missing": [
+        "KZ_ENV_"
+      ]
+    },
+    {
+      "input": "plain",
+      "expanded": "plain",
+      "missing": []
+    }
+  ]
+}

@@ -1,0 +1,490 @@
+{
+  "01 presets": {
+    "build": [
+      {
+        "preset": "ses_api",
+        "fields": {
+          "region": " ap-northeast-1 "
+        },
+        "mail": {
+          "from": "a@example.jp",
+          "host": "smtp.old",
+          "user": "u",
+          "pass": "p"
+        },
+        "result": {
+          "from": "a@example.jp",
+          "transport": "ses",
+          "region": "ap-northeast-1"
+        }
+      },
+      {
+        "preset": "ses_api",
+        "fields": {
+          "region": ""
+        },
+        "result": {
+          "transport": "ses"
+        }
+      },
+      {
+        "preset": "ses_smtp",
+        "fields": {
+          "region": "ap-northeast-1"
+        },
+        "mail": {
+          "user": "AKIA…",
+          "pass": "${SES_SMTP_PASSWORD}"
+        },
+        "result": {
+          "user": "AKIA…",
+          "pass": "${SES_SMTP_PASSWORD}",
+          "transport": "smtp",
+          "host": "email-smtp.ap-northeast-1.amazonaws.com",
+          "port": 587
+        }
+      },
+      {
+        "preset": "ses_smtp",
+        "fields": {
+          "region": "not a region"
+        },
+        "mail": {
+          "host": "email-smtp.us-east-1.amazonaws.com"
+        },
+        "result": {
+          "transport": "smtp",
+          "port": 587
+        }
+      },
+      {
+        "preset": "google_relay",
+        "fields": {},
+        "mail": {
+          "user": "u",
+          "pass": "p"
+        },
+        "result": {
+          "user": "u",
+          "pass": "p",
+          "transport": "smtp",
+          "host": "smtp-relay.gmail.com",
+          "port": 587
+        }
+      },
+      {
+        "preset": "gmail",
+        "fields": {},
+        "mail": {
+          "user": "me@gmail.com"
+        },
+        "result": {
+          "user": "me@gmail.com",
+          "transport": "smtp",
+          "host": "smtp.gmail.com",
+          "port": 465,
+          "secure": true
+        }
+      },
+      {
+        "preset": "other",
+        "fields": {},
+        "mail": {
+          "transport": "ses",
+          "region": "us-east-1"
+        },
+        "result": {
+          "transport": "smtp"
+        }
+      }
+    ],
+    "detect": [
+      {
+        "mail": {
+          "transport": "ses",
+          "region": "us-west-2"
+        },
+        "preset": "ses_api",
+        "fields": {
+          "region": "us-west-2"
+        }
+      },
+      {
+        "mail": {
+          "transport": "ses"
+        },
+        "preset": "ses_api",
+        "fields": {
+          "region": ""
+        }
+      },
+      {
+        "mail": {
+          "host": "email-smtp.eu-west-1.amazonaws.com",
+          "port": 587
+        },
+        "preset": "ses_smtp",
+        "fields": {
+          "region": "eu-west-1"
+        }
+      },
+      {
+        "mail": {
+          "host": "smtp-relay.gmail.com"
+        },
+        "preset": "google_relay",
+        "fields": {}
+      },
+      {
+        "mail": {
+          "transport": "smtp",
+          "host": "smtp.gmail.com",
+          "port": 465,
+          "secure": true
+        },
+        "preset": "gmail",
+        "fields": {}
+      },
+      {
+        "mail": {
+          "host": "mail.example.jp"
+        },
+        "preset": "other",
+        "fields": {}
+      }
+    ]
+  },
+  "02 sender address formats": [
+    {
+      "from": "noreply@example.jp",
+      "address": "noreply@example.jp"
+    },
+    {
+      "from": "kazamap <noreply@example.jp>",
+      "address": "noreply@example.jp"
+    },
+    {
+      "from": " \"kazamap Notifications\" < noreply@example.jp > ",
+      "address": "noreply@example.jp"
+    },
+    {
+      "from": "kazamap",
+      "address": null
+    },
+    {
+      "from": "a@b",
+      "address": null
+    },
+    {
+      "from": "<a@b.jp",
+      "address": null
+    },
+    {
+      "from": "a b@c.jp",
+      "address": null
+    },
+    {
+      "address": null
+    }
+  ],
+  "03 IAM policy for SES": {
+    "with sender and region": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Sid": "KazamapSendMail",
+          "Effect": "Allow",
+          "Action": "ses:SendEmail",
+          "Resource": [
+            "arn:aws:ses:ap-northeast-1:*:identity/example.jp",
+            "arn:aws:ses:ap-northeast-1:*:identity/noreply@example.jp"
+          ]
+        },
+        {
+          "Sid": "KazamapCheckAccount",
+          "Effect": "Allow",
+          "Action": "ses:GetAccount",
+          "Resource": "*"
+        }
+      ]
+    },
+    "neither": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Sid": "KazamapSendMail",
+          "Effect": "Allow",
+          "Action": "ses:SendEmail",
+          "Resource": [
+            "arn:aws:ses:*:*:identity/*"
+          ]
+        },
+        {
+          "Sid": "KazamapCheckAccount",
+          "Effect": "Allow",
+          "Action": "ses:GetAccount",
+          "Resource": "*"
+        }
+      ]
+    }
+  },
+  "04 ResolveMail": {
+    "smtp (default port)": {
+      "transport": "smtp",
+      "from": "a@example.jp",
+      "host": "h.example.jp",
+      "port": 587,
+      "secure": false,
+      "user": null,
+      "pass": null,
+      "defaultLocale": "en_US"
+    },
+    "smtp (default port with secure)": {
+      "transport": "smtp",
+      "from": "a@example.jp",
+      "host": "h.example.jp",
+      "port": 465,
+      "secure": true,
+      "user": null,
+      "pass": null,
+      "defaultLocale": "en_US"
+    },
+    "expands ${ENV} (pass)": {
+      "transport": "smtp",
+      "from": "kazamap <noreply@example.jp>",
+      "host": "smtp.example.jp",
+      "port": 587,
+      "secure": false,
+      "user": "kazamap",
+      "pass": "<expanded>",
+      "defaultLocale": "en_US"
+    },
+    "ses (region can be omitted)": {
+      "transport": "ses",
+      "from": "a@example.jp",
+      "region": null,
+      "defaultLocale": "en_US"
+    },
+    "empty": "NOT_DEFINED",
+    "no host": "invalid_parameter",
+    "not a sender address": "MAIL_INVALID_FROM",
+    "unknown transport": "invalid_parameter",
+    "missing environment variable": "MAIL_ENV_NOT_SET"
+  },
+  "05 VerifyMail": {
+    "smtp passes": {
+      "result": {
+        "status": true
+      },
+      "called": [
+        {
+          "verify": "smtp",
+          "host": "smtp.example.jp",
+          "port": 587,
+          "secure": false,
+          "user": "kazamap",
+          "pass": "<set>"
+        }
+      ]
+    },
+    "smtp authentication failure (the message text is not returned)": {
+      "result": {
+        "status": "MAIL_AUTH_ERROR"
+      },
+      "called": [
+        {
+          "verify": "smtp",
+          "host": "smtp.example.jp",
+          "port": 587,
+          "secure": false,
+          "user": "kazamap",
+          "pass": "<set>"
+        }
+      ]
+    },
+    "smtp cannot connect": {
+      "result": {
+        "status": "MAIL_CONNECT_ERROR"
+      },
+      "called": [
+        {
+          "verify": "smtp",
+          "host": "smtp.example.jp",
+          "port": 587,
+          "secure": false,
+          "user": "kazamap",
+          "pass": "<set>"
+        }
+      ]
+    },
+    "missing environment variable (returns the name)": {
+      "result": {
+        "status": "MAIL_ENV_NOT_SET",
+        "missing_env": [
+          "KZ_ENV_GOLDEN_MAIL_MISSING"
+        ]
+      },
+      "called": []
+    },
+    "ses sandbox": {
+      "result": {
+        "status": true,
+        "ses": {
+          "sandbox": true,
+          "max_24_hour_send": 200
+        }
+      },
+      "called": [
+        {
+          "verify": "ses",
+          "region": "ap-northeast-1"
+        }
+      ]
+    },
+    "ses production": {
+      "result": {
+        "status": true,
+        "ses": {
+          "sandbox": false,
+          "max_24_hour_send": 50000
+        }
+      },
+      "called": [
+        {
+          "verify": "ses",
+          "region": "ap-northeast-1"
+        }
+      ]
+    },
+    "ses sending is disabled": {
+      "result": {
+        "status": "MAIL_SES_SENDING_DISABLED"
+      },
+      "called": [
+        {
+          "verify": "ses",
+          "region": "ap-northeast-1"
+        }
+      ]
+    },
+    "ses has no credentials": {
+      "result": {
+        "status": "MAIL_SES_NO_CREDENTIALS"
+      },
+      "called": [
+        {
+          "verify": "ses",
+          "region": "ap-northeast-1"
+        }
+      ]
+    },
+    "ses has no permission": {
+      "result": {
+        "status": "MAIL_SES_ACCESS_DENIED"
+      },
+      "called": [
+        {
+          "verify": "ses",
+          "region": "ap-northeast-1"
+        }
+      ]
+    }
+  },
+  "06 SendMail": {
+    "sends (empty and duplicate recipients removed)": [
+      {
+        "transport": "smtp",
+        "from": "kazamap <noreply@example.jp>",
+        "to": [
+          "a@example.jp"
+        ],
+        "subject": "s",
+        "text": "t"
+      }
+    ],
+    "ses": [
+      {
+        "transport": "ses",
+        "from": "noreply@example.jp",
+        "to": [
+          "a@example.jp"
+        ],
+        "subject": "s",
+        "text": "t"
+      }
+    ],
+    "masks pass in the failure message": "Invalid login: 535 for user / ***",
+    "mail is empty": "mail_not_configured",
+    "no recipients": "no recipients"
+  },
+  "07 setup": {
+    "MaskSecrets (mail.pass of app)": {
+      "cors": false,
+      "mail": {
+        "host": "smtp.example.jp",
+        "port": 587,
+        "user": "kazamap",
+        "pass": {
+          "$secret": "mail.pass"
+        },
+        "from": "kazamap <noreply@example.jp>"
+      }
+    },
+    "FoldMailIntoApp (with mail)": {
+      "cors": false,
+      "mail": {
+        "transport": "ses",
+        "region": "ap-northeast-1",
+        "from": "noreply@example.jp"
+      }
+    },
+    "FoldMailIntoApp (empty mail leaves app as is)": {
+      "cors": false,
+      "mail": {
+        "host": "from-app-yaml"
+      }
+    },
+    "BuildSetupConfigs (goes into mail of app.yaml)": {
+      "app": {
+        "cors": false,
+        "tile_server_endpoint": "/tiles",
+        "mail": {
+          "transport": "ses",
+          "region": "ap-northeast-1",
+          "from": "noreply@example.jp"
+        },
+        "regions": []
+      },
+      "mail": {
+        "transport": "ses",
+        "region": "ap-northeast-1",
+        "from": "noreply@example.jp"
+      }
+    },
+    "BuildSetupConfigs (without mail)": {
+      "app": {
+        "cors": false,
+        "tile_server_endpoint": "/tiles",
+        "regions": []
+      },
+      "mail": {}
+    },
+    "CheckMailConfig (not used when empty)": {
+      "result": true,
+      "called": []
+    },
+    "CheckMailConfig (verified when present)": {
+      "result": "MAIL_CONNECT_ERROR",
+      "called": [
+        {
+          "verify": "smtp",
+          "host": "smtp.example.jp",
+          "port": 587,
+          "secure": false,
+          "user": "kazamap",
+          "pass": "<set>"
+        }
+      ]
+    }
+  }
+}

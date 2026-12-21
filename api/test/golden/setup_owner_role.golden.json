@@ -1,0 +1,91 @@
+{
+  "missing role (created)": {
+    "result": {
+      "ok": true,
+      "role": "golden_or_new"
+    }
+  },
+  "existing role that owns nothing": {
+    "result": {
+      "ok": true,
+      "role": "golden_or_fresh"
+    }
+  },
+  "owner of tables in another schema": {
+    "result": {
+      "ok": false,
+      "reason": "db_owner_role_not_allowed"
+    }
+  },
+  "has SELECT on other tables": {
+    "result": {
+      "ok": false,
+      "reason": "db_owner_role_not_allowed"
+    }
+  },
+  "has CONNECT on the database": {
+    "result": {
+      "ok": false,
+      "reason": "db_owner_role_not_allowed"
+    }
+  },
+  "tile reuse (owns things only inside the schema)": {
+    "result": {
+      "ok": true,
+      "role": "golden_or_tile_owner"
+    }
+  },
+  "makes tile's owner the owner of the api schema (owns things outside the schema)": {
+    "result": {
+      "ok": false,
+      "reason": "db_owner_role_not_allowed"
+    }
+  },
+  "creates the app user (ASCII)": {
+    "result": {
+      "ok": true,
+      "role": "golden_or_new2"
+    },
+    "created_user": {
+      "rolcanlogin": true,
+      "rolsuper": false
+    }
+  },
+  "creates the app user (non-ASCII is not created)": {
+    "result": {
+      "ok": false,
+      "reason": "db_owner_role_error"
+    },
+    "created_user": null
+  },
+  "extensions (not installed unless passed, installed when passed)": {
+    "plain": true,
+    "trgm_after_plain": false,
+    "with": true,
+    "trgm_after_with": true
+  },
+  "existing app user (not re-granted)": {
+    "result": {
+      "ok": true,
+      "role": "golden_or_rs"
+    },
+    "changed": false,
+    "scram": false
+  },
+  "existing app user (re-granted)": {
+    "result": {
+      "ok": true,
+      "role": "golden_or_rs"
+    },
+    "changed": true,
+    "scram": true
+  },
+  "existing app user is a superuser (not re-granted, stops)": {
+    "result": {
+      "ok": false,
+      "reason": "db_owner_role_error"
+    },
+    "changed": false,
+    "scram": false
+  }
+}

@@ -1,0 +1,12 @@
+#!/bin/sh
+# Checks that functions in the migrate SQL are qualified with their schema (api/tools/check_migrate_sql.ts).
+# Enable once per clone: git config core.hooksPath .githooks
+# Looks at the staged api / tile-server migrate/**/*.sql (reads the working tree content). To skip: git commit --no-verify
+files=$(git diff --cached --name-only --diff-filter=ACMR -- 'api/migrate/*.sql' 'api/migrate/**/*.sql' 'tile-server/migrate/*.sql' 'tile-server/migrate/**/*.sql')
+[ -z "$files" ] && exit 0
+root=$(git rev-parse --show-toplevel)
+args=""
+for f in $files; do args="$args $root/$f"; done
+cd "$root/api" || exit 1
+# shellcheck disable=SC2086
+npx --no-install tsx tools/check_migrate_sql.ts $args

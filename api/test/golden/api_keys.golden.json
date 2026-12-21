@@ -1,0 +1,360 @@
+{
+  "00 issue": {
+    "status": 200,
+    "key format (kz_ + 43 base64url chars)": true,
+    "prefix is the start of the key": true,
+    "label": "k1",
+    "owner": "GOLD-APIK-USER-0001",
+    "expires_at": null,
+    "the table holds only the SHA-256": true,
+    "the table has no raw key": true,
+    "written by": "GOLD-APIK-USER-0001"
+  },
+  "01 use with a Bearer key": {
+    "GET /auth/me": {
+      "status": 200,
+      "uid": "GOLD-APIK-USER-0001",
+      "role": "user",
+      "isApi": true
+    },
+    "GET /maps": 200,
+    "used before the cookie (another user)": {
+      "status": 200,
+      "uid": "GOLD-APIK-USER-0001",
+      "role": "user",
+      "isApi": true
+    },
+    "POST /auth/password/change (cannot be done with a key)": "200 AUTH_PASSWORD_CHANGE not_supported"
+  },
+  "02 a key cannot manage keys": {
+    "GET /auth/api_keys": "403 API_KEY_GATEWAY api_key_not_allowed",
+    "POST /auth/api_key": "403 API_KEY_GATEWAY api_key_not_allowed",
+    "DELETE /auth/api_key/:uid": "403 API_KEY_GATEWAY api_key_not_allowed"
+  },
+  "03 things that do not work": {
+    "nonexistent key": 401,
+    "kz_ only": 401,
+    "api_key in the query (old way of sending)": {
+      "status": 200,
+      "uid": null,
+      "role": "guest",
+      "isApi": false
+    },
+    "api_key in the body (old way of sending)": 401,
+    "with password auth, a JWT-shaped token stays guest": {
+      "status": 200,
+      "uid": null,
+      "role": "guest",
+      "isApi": false
+    }
+  },
+  "04 list": {
+    "own keys (no raw key)": [
+      {
+        "name": "k1",
+        "label": "k1",
+        "user_uid": "GOLD-APIK-USER-0001",
+        "has_key": false,
+        "expires": null
+      }
+    ],
+    "?user= is self": [
+      {
+        "name": "k1",
+        "label": "k1",
+        "user_uid": "GOLD-APIK-USER-0001",
+        "has_key": false,
+        "expires": null
+      }
+    ],
+    "?user= is another user (a user cannot see them)": "403 API_KEYS forbidden",
+    "admin sees another user's keys with ?user=": [
+      {
+        "name": "k2",
+        "label": "k2",
+        "user_uid": "GOLD-APIK-USER-0002",
+        "has_key": false,
+        "expires": null
+      }
+    ],
+    "admin's own keys (empty)": [],
+    "not logged in": 401
+  },
+  "05 revoke": {
+    "another user's key is 404": "404 API_KEYS not_found",
+    "still usable after another user tries to revoke it": {
+      "status": 200,
+      "uid": "GOLD-APIK-USER-0002",
+      "role": "user",
+      "isApi": true
+    },
+    "nonexistent uid": "404 API_KEYS not_found",
+    "the owner": 200,
+    "after revoking": 401,
+    "list after revoking": [],
+    "a second time is 404": "404 API_KEYS not_found",
+    "admin can revoke another user's key": 200,
+    "after admin revoked it": 401,
+    "who wrote the revoking version": [
+      "GOLD-APIK-ADMN-0001"
+    ]
+  },
+  "06 expiry": {
+    "the label is trimmed": "with expiry",
+    "before expiry": {
+      "status": 200,
+      "uid": "GOLD-APIK-USER-0001",
+      "role": "user",
+      "isApi": true
+    },
+    "still in live after expiry (judged by the REFRESH time)": true,
+    "after expiry": 401,
+    "list after expiry": [],
+    "expiry in the past": "400 API_KEYS invalid_expires_at",
+    "unparsable expiry": "400 API_KEYS invalid_expires_at",
+    "numeric expiry": "400 API_KEYS invalid_expires_at",
+    "label too long": "400 API_KEYS invalid_label",
+    "non-string label": "400 API_KEYS invalid_label"
+  },
+  "12 writing in the query tab is allowed per key": {
+    "wrong shape": "400 API_KEYS invalid_sql_write",
+    "a user who cannot write cannot create a key that allows writing": "400 API_KEYS sql_write_not_allowed",
+    "sql_write in the list": [
+      [
+        "kw-on",
+        true
+      ],
+      [
+        "kw-off",
+        false
+      ]
+    ],
+    "admin's cookie can write": {
+      "status": 200,
+      "kind": "write"
+    },
+    "a key that does not allow writing cannot write, even for admin": {
+      "settings": false,
+      "run": {
+        "status": 400,
+        "reason": "not_a_query"
+      }
+    },
+    "a key that allows writing can write": {
+      "settings": true,
+      "run": {
+        "status": 200,
+        "kind": "write"
+      }
+    },
+    "audit log: writing with an allowed key records the key uid": "kw-on",
+    "audit log: null for a cookie": null,
+    "reading with an allowed key is unchanged": 200,
+    "key of a user who has the permission": {
+      "issue": 200,
+      "run": {
+        "status": 200,
+        "kind": "write"
+      },
+      "after removing the owner's permission, the key cannot write either": {
+        "status": 400,
+        "reason": "not_a_query"
+      }
+    }
+  },
+  "10 even an admin key cannot use user management, notifications or settings": {
+    "GET /users": "403 API_KEY_GATEWAY api_key_not_allowed",
+    "POST /users": "403 API_KEY_GATEWAY api_key_not_allowed",
+    "POST /users/:uid/password_link": "403 API_KEY_GATEWAY api_key_not_allowed",
+    "DELETE /users/:uid": "403 API_KEY_GATEWAY api_key_not_allowed",
+    "GET /system/notify": "403 API_KEY_GATEWAY api_key_not_allowed",
+    "POST /system/notify": "403 API_KEY_GATEWAY api_key_not_allowed",
+    "GET /system/config_secrets": "403 API_KEY_GATEWAY api_key_not_allowed",
+    "POST /system/config_secrets/encrypt": "403 API_KEY_GATEWAY api_key_not_allowed",
+    "POST /system/config_secrets/enable": "403 API_KEY_GATEWAY api_key_not_allowed",
+    "POST /system/config_secrets/rekey": "403 API_KEY_GATEWAY api_key_not_allowed",
+    "PUT /users/:uid/export_grant": "403 API_KEY_GATEWAY api_key_not_allowed",
+    "PUT /setup": "403 API_KEY_GATEWAY api_key_not_allowed",
+    "POST /setup/valid_db": "403 API_KEY_GATEWAY api_key_not_allowed",
+    "POST /setup/inspect_db": "403 API_KEY_GATEWAY api_key_not_allowed",
+    "POST /setup/valid_redis": "403 API_KEY_GATEWAY api_key_not_allowed",
+    "POST /setup/check": "403 API_KEY_GATEWAY api_key_not_allowed",
+    "POST /setup/valid_auth": "403 API_KEY_GATEWAY api_key_not_allowed",
+    "POST /setup/valid_mail": "403 API_KEY_GATEWAY api_key_not_allowed",
+    "POST /setup/valid_ai": "403 API_KEY_GATEWAY api_key_not_allowed",
+    "GET /setup/current": "403 API_KEY_GATEWAY api_key_not_allowed",
+    "POST /setup/db_check": "403 API_KEY_GATEWAY api_key_not_allowed",
+    "POST /setup/db_switch": "403 API_KEY_GATEWAY api_key_not_allowed",
+    "a cookie user cannot use POST /setup/db_check (excluded by role, falls to POST /setup and gives 409)": 409,
+    "POST /setup/strict_check": "403 API_KEY_GATEWAY api_key_not_allowed",
+    "a cookie user cannot use POST /setup/strict_check": 409,
+    "POST /setup/strict_switch": "403 API_KEY_GATEWAY api_key_not_allowed",
+    "a cookie user cannot use POST /setup/strict_switch": 409,
+    "a cookie admin can use GET /setup/current": 200,
+    "a cookie user cannot use GET /setup/current": 401,
+    "a cookie user cannot use POST /system/config_secrets/rekey": 401,
+    "a cookie admin can use POST /setup/valid_db (400 because the body is empty)": 400,
+    "GET /system/map (usable unless it is admin-only)": 200,
+    "a cookie admin can use GET /users": 200
+  },
+  "07 lowering the owner's role also applies to the key": {
+    "as admin": {
+      "GET /auth/me": {
+        "status": 200,
+        "uid": "GOLD-APIK-ADMN-0001",
+        "role": "admin",
+        "isApi": true
+      },
+      "GET /users": "403 API_KEY_GATEWAY api_key_not_allowed"
+    },
+    "after lowering to user": {
+      "GET /auth/me": {
+        "status": 200,
+        "uid": "GOLD-APIK-ADMN-0001",
+        "role": "user",
+        "isApi": true
+      },
+      "GET /users": 401
+    }
+  },
+  "08 key whose owner does not exist": 401,
+  "11 local-admin cannot have keys": {
+    "issue": "403 API_KEYS local_admin_not_allowed",
+    "key inserted directly into the table": 401,
+    "the list can be viewed (to revoke other users' keys)": true,
+    "apiKeyIssuable of GET /auth/me (local-admin)": false,
+    "apiKeyIssuable of GET /auth/me (user)": true
+  },
+  "13 in strict mode, write endpoints are blocked for keys that do not allow writing": {
+    "a user who cannot write in the query tab can still create a key that allows writing": 200,
+    "read_only of /auth/roles": {
+      "key that does not allow writing": true,
+      "key created in simple mode (not allowing writing)": true,
+      "key that allows writing": null,
+      "cookie": null
+    },
+    "key that does not allow writing": {
+      "PUT /layers/:uid": "api_key_write_not_allowed",
+      "DELETE /maps/:uid": "api_key_write_not_allowed",
+      "PUT /tables/:uid": "api_key_write_not_allowed",
+      "POST /tables/:uid/rows": "api_key_write_not_allowed",
+      "DELETE /imports/:uid": "api_key_write_not_allowed",
+      "PUT /ai/drafts/:uid": "passes",
+      "POST /queries/parse": "passes",
+      "POST /imports/try_date_format": "passes",
+      "GET /layers": "passes"
+    },
+    "key that allows writing": {
+      "PUT /layers/:uid": "passes",
+      "DELETE /maps/:uid": "passes",
+      "PUT /tables/:uid": "passes",
+      "POST /tables/:uid/rows": "passes",
+      "DELETE /imports/:uid": "passes",
+      "PUT /ai/drafts/:uid": "passes",
+      "POST /queries/parse": "passes",
+      "POST /imports/try_date_format": "passes",
+      "GET /layers": "passes"
+    }
+  },
+  "14 not blocked in simple mode": {
+    "read_only of /auth/roles": null,
+    "key that does not allow writing": {
+      "PUT /layers/:uid": "passes",
+      "DELETE /maps/:uid": "passes",
+      "PUT /tables/:uid": "passes",
+      "POST /tables/:uid/rows": "passes",
+      "DELETE /imports/:uid": "passes",
+      "PUT /ai/drafts/:uid": "passes",
+      "POST /queries/parse": "passes",
+      "POST /imports/try_date_format": "passes",
+      "GET /layers": "passes"
+    }
+  },
+  "15 api_key.access": {
+    "default (user)": {
+      "user key": {
+        "status": 200,
+        "uid": "GOLD-APIK-USER-0001",
+        "role": "user",
+        "isApi": true
+      },
+      "admin key": {
+        "status": 200,
+        "uid": "GOLD-APIK-ADMN-0002",
+        "role": "admin",
+        "isApi": true
+      },
+      "user issue": 200,
+      "admin issue": 200,
+      "user /auth/me": {
+        "apiKeysVisible": true,
+        "apiKeyIssuable": true
+      },
+      "admin /auth/me": {
+        "apiKeysVisible": true,
+        "apiKeyIssuable": true
+      }
+    },
+    "admin": {
+      "user key": "403 AUTH_GATEWAY api_key_not_allowed",
+      "admin key": {
+        "status": 200,
+        "uid": "GOLD-APIK-ADMN-0002",
+        "role": "admin",
+        "isApi": true
+      },
+      "user issue": "403 API_KEYS api_key_not_allowed",
+      "admin issue": 200,
+      "user /auth/me": {
+        "apiKeysVisible": true,
+        "apiKeyIssuable": false
+      },
+      "admin /auth/me": {
+        "apiKeysVisible": true,
+        "apiKeyIssuable": true
+      }
+    },
+    "none": {
+      "user key": "403 AUTH_GATEWAY api_key_not_allowed",
+      "admin key": "403 AUTH_GATEWAY api_key_not_allowed",
+      "user issue": "403 API_KEYS api_key_not_allowed",
+      "admin issue": "403 API_KEYS api_key_not_allowed",
+      "user /auth/me": {
+        "apiKeysVisible": true,
+        "apiKeyIssuable": false
+      },
+      "admin /auth/me": {
+        "apiKeysVisible": true,
+        "apiKeyIssuable": false
+      },
+      "the user's list has the stopped keys": true,
+      "user revoke": 200
+    },
+    "usable again after restoring (a revoked key does not come back)": {
+      "user key": {
+        "status": 200,
+        "uid": "GOLD-APIK-USER-0001",
+        "role": "user",
+        "isApi": true
+      },
+      "revoked key": 401
+    },
+    "an unknown value falls back to user": {
+      "status": 200,
+      "uid": "GOLD-APIK-USER-0001",
+      "role": "user",
+      "isApi": true
+    },
+    "setup check": {
+      "1": "invalid_parameter",
+      "none": true,
+      "admin": true,
+      "user": true,
+      "bogus": "invalid_parameter"
+    }
+  },
+  "09 limit": {
+    "up to the limit": "20 / 20",
+    "over the limit": "409 API_KEYS too_many_keys"
+  }
+}

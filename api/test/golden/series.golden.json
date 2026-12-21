@@ -1,0 +1,789 @@
+{
+  "scenes": {
+    "shp5": {
+      "groups": [
+        {
+          "name": "shelter",
+          "files": [
+            "2024/shelter.shp",
+            "2025/shelter.shp"
+          ],
+          "rule": null,
+          "uniform": true
+        },
+        {
+          "name": "school",
+          "files": [
+            "school.shp"
+          ],
+          "rule": null,
+          "uniform": true
+        },
+        {
+          "name": "park",
+          "files": [
+            "noprj/park.shp"
+          ],
+          "rule": null,
+          "uniform": true
+        },
+        {
+          "name": "road",
+          "files": [
+            "jgd2000/road.shp"
+          ],
+          "rule": null,
+          "uniform": true
+        }
+      ],
+      "excluded": [],
+      "fold": "series"
+    },
+    "plateau_dirs": {
+      "groups": [
+        {
+          "name": "bldg",
+          "files": [
+            "13101/bldg.shp",
+            "13102/bldg.shp"
+          ],
+          "rule": null,
+          "uniform": true
+        },
+        {
+          "name": "road",
+          "files": [
+            "13101/road.shp",
+            "13102/road.shp"
+          ],
+          "rule": null,
+          "uniform": true
+        }
+      ],
+      "excluded": [],
+      "fold": "series"
+    },
+    "p05": {
+      "groups": [
+        {
+          "name": "P05-22",
+          "files": [
+            "P05-22_01.shp",
+            "P05-22_13.shp",
+            "P05-22_47.shp"
+          ],
+          "rule": null,
+          "uniform": true
+        }
+      ],
+      "excluded": [],
+      "fold": "series"
+    },
+    "a16": {
+      "groups": [
+        {
+          "name": "A16-20_DID",
+          "files": [
+            "A16-20_01_DID.shp",
+            "A16-20_13_DID.shp",
+            "A16-20_47_DID.shp"
+          ],
+          "rule": null,
+          "uniform": true
+        }
+      ],
+      "excluded": [],
+      "fold": "series"
+    },
+    "mesh_1km": {
+      "groups": [
+        {
+          "name": "1km_mesh_2024",
+          "files": [
+            "1km_mesh_2024_01.shp",
+            "1km_mesh_2024_13.shp",
+            "1km_mesh_2024_47.shp"
+          ],
+          "rule": null,
+          "uniform": true
+        }
+      ],
+      "excluded": [],
+      "fold": "series"
+    },
+    "p11_dirs": {
+      "groups": [
+        {
+          "name": "P11-22",
+          "files": [
+            "P11-22_01_SHP/P11-22_01.shp",
+            "P11-22_13_SHP/P11-22_13.shp",
+            "P11-22_47_SHP/P11-22_47.shp"
+          ],
+          "rule": null,
+          "uniform": true
+        }
+      ],
+      "excluded": [],
+      "fold": "series"
+    },
+    "l03b": {
+      "groups": [
+        {
+          "name": "L03-b-21",
+          "files": [
+            "L03-b-21_5339.shp",
+            "L03-b-21_5340.shp",
+            "L03-b-21_5439.shp"
+          ],
+          "rule": null,
+          "uniform": true
+        }
+      ],
+      "excluded": [],
+      "fold": "series"
+    },
+    "numbered": {
+      "groups": [
+        {
+          "name": "bldg",
+          "files": [
+            "bldg_01.shp",
+            "bldg_02.shp",
+            "bldg_10.shp"
+          ],
+          "rule": null,
+          "uniform": true
+        }
+      ],
+      "excluded": [],
+      "fold": "series"
+    },
+    "yearly": {
+      "groups": [
+        {
+          "name": "shelter",
+          "files": [
+            "2024_shelter.shp",
+            "2025_shelter.shp"
+          ],
+          "rule": null,
+          "uniform": true
+        }
+      ],
+      "excluded": [],
+      "fold": "series"
+    },
+    "n02": {
+      "groups": [
+        {
+          "name": "N02-25_RailroadSection",
+          "files": [
+            "N02-25_RailroadSection.shp"
+          ],
+          "rule": null,
+          "uniform": true
+        },
+        {
+          "name": "N02-25_Station",
+          "files": [
+            "N02-25_Station.shp"
+          ],
+          "rule": null,
+          "uniform": true
+        }
+      ],
+      "excluded": [],
+      "fold": "series"
+    },
+    "code_prefix": {
+      "groups": [
+        {
+          "name": "13101_bldg",
+          "files": [
+            "13101_bldg.shp"
+          ],
+          "rule": null,
+          "uniform": true
+        },
+        {
+          "name": "13101_road",
+          "files": [
+            "13101_road.shp"
+          ],
+          "rule": null,
+          "uniform": true
+        }
+      ],
+      "excluded": [],
+      "fold": "series"
+    },
+    "us": {
+      "groups": [
+        {
+          "name": "tl_2026_tract",
+          "files": [
+            "tl_2026_01_tract.shp",
+            "tl_2026_02_tract.shp"
+          ],
+          "rule": null,
+          "uniform": true
+        },
+        {
+          "name": "tl_2026_us_county",
+          "files": [
+            "tl_2026_us_county.shp"
+          ],
+          "rule": null,
+          "uniform": true
+        },
+        {
+          "name": "tl_2026_us_zcta520",
+          "files": [
+            "tl_2026_us_zcta520.shp"
+          ],
+          "rule": null,
+          "uniform": true
+        }
+      ],
+      "excluded": [],
+      "fold": "series"
+    },
+    "a31a_auto": {
+      "groups": [
+        {
+          "name": "A31a-25_8301_1",
+          "files": [
+            "A31a-10-25_8301_1.shp",
+            "A31a-20-25_8301_1.shp"
+          ],
+          "rule": null,
+          "uniform": true
+        }
+      ],
+      "excluded": [],
+      "fold": "series"
+    },
+    "digits_only": {
+      "groups": [
+        {
+          "name": null,
+          "files": [
+            "533945.shp",
+            "533946.shp"
+          ],
+          "rule": null,
+          "uniform": true
+        }
+      ],
+      "excluded": [],
+      "fold": "series"
+    },
+    "case_mixed": {
+      "groups": [
+        {
+          "name": "Bldg",
+          "files": [
+            "Bldg_01.SHP",
+            "bldg_02.shp"
+          ],
+          "rule": null,
+          "uniform": true
+        }
+      ],
+      "excluded": [],
+      "fold": "series"
+    }
+  },
+  "content": {
+    "columns_differ": {
+      "groups": [
+        {
+          "name": "bldg",
+          "files": [
+            "bldg_01.shp",
+            "bldg_03.shp"
+          ],
+          "rule": null,
+          "uniform": true
+        },
+        {
+          "name": "bldg_02",
+          "files": [
+            "bldg_02.shp"
+          ],
+          "rule": null,
+          "uniform": true
+        }
+      ],
+      "excluded": [],
+      "fold": "series"
+    },
+    "columns_order": {
+      "groups": [
+        {
+          "name": "bldg",
+          "files": [
+            "bldg_01.shp",
+            "bldg_02.shp"
+          ],
+          "rule": null,
+          "uniform": true
+        }
+      ],
+      "excluded": [],
+      "fold": "series"
+    },
+    "shape_differ": {
+      "groups": [
+        {
+          "name": "x_1",
+          "files": [
+            "x_1.shp"
+          ],
+          "rule": null,
+          "uniform": true
+        },
+        {
+          "name": "x_2",
+          "files": [
+            "x_2.shp"
+          ],
+          "rule": null,
+          "uniform": true
+        }
+      ],
+      "excluded": [],
+      "fold": "series"
+    },
+    "srid_differ": {
+      "groups": [
+        {
+          "name": "bldg",
+          "files": [
+            "zone_09/bldg.shp"
+          ],
+          "rule": null,
+          "uniform": true
+        },
+        {
+          "name": "bldg_2",
+          "files": [
+            "zone_10/bldg.shp"
+          ],
+          "rule": null,
+          "uniform": true
+        }
+      ],
+      "excluded": [],
+      "fold": "series"
+    },
+    "srid_merge": {
+      "groups": [
+        {
+          "name": "bldg",
+          "files": [
+            "zone_09/bldg.shp",
+            "zone_10/bldg.shp"
+          ],
+          "rule": null,
+          "uniform": true
+        }
+      ],
+      "excluded": [],
+      "fold": "series"
+    },
+    "format_differ": {
+      "groups": [
+        {
+          "name": "points",
+          "files": [
+            "a/points.shp"
+          ],
+          "rule": null,
+          "uniform": true
+        },
+        {
+          "name": "points_2",
+          "files": [
+            "b/points.csv"
+          ],
+          "rule": null,
+          "uniform": true
+        }
+      ],
+      "excluded": [],
+      "fold": "series"
+    },
+    "unknown": {
+      "groups": [
+        {
+          "name": "bldg",
+          "files": [
+            "bldg_01.shp",
+            "bldg_02.shp",
+            "bldg_03.shp"
+          ],
+          "rule": null,
+          "uniform": false
+        }
+      ],
+      "excluded": [],
+      "fold": "series"
+    },
+    "doubtful": {
+      "groups": [
+        {
+          "name": "bldg",
+          "files": [
+            "bldg_01.shp",
+            "bldg_02.shp",
+            "bldg_03.shp"
+          ],
+          "rule": null,
+          "uniform": false
+        }
+      ],
+      "excluded": [],
+      "fold": "series"
+    },
+    "unknown_largest": {
+      "groups": [
+        {
+          "name": "bldg_01",
+          "files": [
+            "bldg_01.shp"
+          ],
+          "rule": null,
+          "uniform": true
+        },
+        {
+          "name": "bldg",
+          "files": [
+            "bldg_02.shp",
+            "bldg_03.shp",
+            "bldg_04.shp"
+          ],
+          "rule": null,
+          "uniform": false
+        },
+        {
+          "name": "road",
+          "files": [
+            "road_1.shp",
+            "road_3.shp"
+          ],
+          "rule": null,
+          "uniform": false
+        },
+        {
+          "name": "road_2",
+          "files": [
+            "road_2.shp"
+          ],
+          "rule": null,
+          "uniform": true
+        }
+      ],
+      "excluded": [],
+      "fold": "series"
+    },
+    "unknown_only": {
+      "groups": [
+        {
+          "name": "bldg",
+          "files": [
+            "bldg_01.shp",
+            "bldg_02.shp"
+          ],
+          "rule": null,
+          "uniform": false
+        },
+        {
+          "name": "road",
+          "files": [
+            "road.shp"
+          ],
+          "rule": null,
+          "uniform": true
+        }
+      ],
+      "excluded": [],
+      "fold": "series"
+    },
+    "unknown_format": {
+      "groups": [
+        {
+          "name": "points_1",
+          "files": [
+            "points_1.shp"
+          ],
+          "rule": null,
+          "uniform": true
+        },
+        {
+          "name": "points_2",
+          "files": [
+            "points_2.csv"
+          ],
+          "rule": null,
+          "uniform": true
+        }
+      ],
+      "excluded": [],
+      "fold": "series"
+    }
+  },
+  "rules": {
+    "glob": {
+      "groups": [
+        {
+          "name": "bldg",
+          "files": [
+            "13101/bldg.shp",
+            "13102/bldg.shp"
+          ],
+          "rule": 0,
+          "uniform": false
+        },
+        {
+          "name": "bldg_2",
+          "files": [
+            "bldg.shp"
+          ],
+          "rule": null,
+          "uniform": true
+        }
+      ],
+      "excluded": [],
+      "fold": "folder"
+    },
+    "regex": {
+      "groups": [
+        {
+          "name": "a31a_10",
+          "files": [
+            "A31a-10-25_8301_1.shp",
+            "A31a-10-25_8302_1.shp"
+          ],
+          "rule": 1,
+          "uniform": true
+        },
+        {
+          "name": "a31a_20",
+          "files": [
+            "A31a-20-25_8301_1.shp",
+            "A31a-20-25_8302_1.shp"
+          ],
+          "rule": 1,
+          "uniform": true
+        }
+      ],
+      "excluded": [],
+      "fold": "folder"
+    },
+    "single": {
+      "groups": [
+        {
+          "name": "readme_01",
+          "files": [
+            "doc/readme_01.csv"
+          ],
+          "rule": 2,
+          "uniform": true
+        },
+        {
+          "name": "readme_02",
+          "files": [
+            "doc/readme_02.csv"
+          ],
+          "rule": 2,
+          "uniform": true
+        }
+      ],
+      "excluded": [],
+      "fold": "folder"
+    },
+    "format_differ": {
+      "groups": [
+        {
+          "name": "bldg",
+          "files": [
+            "a/bldg.shp"
+          ],
+          "rule": 0,
+          "uniform": true
+        },
+        {
+          "name": "bldg_2",
+          "files": [
+            "b/bldg.shp"
+          ],
+          "rule": 0,
+          "uniform": true
+        }
+      ],
+      "excluded": [],
+      "fold": "folder"
+    },
+    "fallthrough": {
+      "groups": [
+        {
+          "name": "bldg",
+          "files": [
+            "13101/bldg.shp",
+            "13102/bldg.shp"
+          ],
+          "rule": 0,
+          "uniform": true
+        },
+        {
+          "name": "road",
+          "files": [
+            "road_1.shp",
+            "road_2.shp"
+          ],
+          "rule": null,
+          "uniform": true
+        }
+      ],
+      "excluded": [],
+      "fold": "folder"
+    },
+    "exclude": {
+      "groups": [
+        {
+          "name": "x",
+          "files": [
+            "data/x.shp"
+          ],
+          "rule": null,
+          "uniform": true
+        },
+        {
+          "name": "notes",
+          "files": [
+            "data/notes.txt"
+          ],
+          "rule": null,
+          "uniform": true
+        },
+        {
+          "name": "x_2",
+          "files": [
+            "__MACOSX/data/._x.shp"
+          ],
+          "rule": null,
+          "uniform": true
+        }
+      ],
+      "excluded": [
+        "data/notes.txt",
+        "__MACOSX/data/._x.shp"
+      ],
+      "fold": "folder"
+    }
+  },
+  "glob": {
+    "*/bldg.shp 13101/bldg.shp": true,
+    "*/bldg.shp a/b/bldg.shp": false,
+    "*/bldg.shp bldg.shp": false,
+    "bldg.shp a/b/BLDG.SHP": true,
+    "**/*.txt readme.txt": true,
+    "**/*.txt a/b/readme.txt": true,
+    "__MACOSX/** __MACOSX/a/._x.shp": true,
+    "data/?.shp data/x.shp": true,
+    "data/?.shp data/xy.shp": false,
+    "a/**/c.shp a/c.shp": true,
+    "a/**/c.shp a/b/b2/c.shp": true
+  },
+  "folds": {
+    "series": [
+      {
+        "label": "shelter",
+        "files": [
+          "2024/shelter.shp",
+          "2025/shelter.shp"
+        ]
+      },
+      {
+        "label": "park",
+        "files": [
+          "2024/park.shp",
+          "2025/park.shp"
+        ]
+      },
+      {
+        "label": "school",
+        "files": [
+          "school.shp"
+        ]
+      }
+    ],
+    "folder": [
+      {
+        "label": "2024",
+        "files": [
+          "2024/shelter.shp",
+          "2024/park.shp"
+        ]
+      },
+      {
+        "label": "2025",
+        "files": [
+          "2025/shelter.shp",
+          "2025/park.shp"
+        ]
+      },
+      {
+        "label": "",
+        "files": [
+          "school.shp"
+        ]
+      }
+    ]
+  },
+  "schema": {
+    "minimal": "ok",
+    "bad_version": [
+      "version: Invalid input: expected 1"
+    ],
+    "unknown_key": [
+      ": Unrecognized key: \"columns\""
+    ],
+    "bad_fold": [
+      "fold: Invalid option: expected one of \"series\"|\"folder\""
+    ],
+    "both_match": [
+      "groups.0: Invalid input"
+    ],
+    "bad_regex": [
+      "groups.0.match_re: invalid regular expression"
+    ],
+    "long_pattern": [
+      "groups.0.match: Too big: expected string to have <=256 characters"
+    ],
+    "empty_series": [
+      "groups.0.series: Too small: expected string to have >=1 characters"
+    ],
+    "nested_quantifier": [
+      "groups.0.match_re: nested quantifier (a repetition inside a repetition) is not allowed"
+    ]
+  },
+  "nested_quantifier": {
+    "(a+)+": true,
+    "(\\d*)*": true,
+    "(x+){2,}": true,
+    "((ab)*c)+": true,
+    "(?:[a-z]+_)*x": true,
+    "(a{2,5})+": true,
+    "P05-\\d+_(.*)\\.shp": false,
+    "(a+)?": false,
+    "(a+){3}": false,
+    "[(+)]+": false,
+    "\\(a+\\)+": false,
+    "(abc)+": false,
+    "(a{0,1})+": false,
+    "N03-(\\d{4})(\\d{2})": false
+  }
+}

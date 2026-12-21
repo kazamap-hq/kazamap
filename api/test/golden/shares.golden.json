@@ -1,0 +1,595 @@
+{
+  "01 no sharing": {
+    "OTHER cannot open": {
+      "status": 404,
+      "reason": null
+    },
+    "OTHER list is empty": 0,
+    "OTHER cannot open the layer either": {
+      "status": 404,
+      "reason": null
+    },
+    "OTHER layer list does not show others layers": [
+      {
+        "uid": "LY-OTHER-0000000001",
+        "access": "owner"
+      }
+    ],
+    "admin list does not show others unshared maps either": 0,
+    "admin can open by uid (access owner)": "owner",
+    "current share": {
+      "status": 200,
+      "all": null,
+      "all_hide_sql": false,
+      "users": []
+    }
+  },
+  "02 chosen users (view)": {
+    "response": {
+      "status": 200,
+      "all": null,
+      "all_hide_sql": false,
+      "users": [
+        {
+          "user_uid": "<other>",
+          "access": "view",
+          "hide_sql": false,
+          "name": "Other Person",
+          "email": "other@example.com",
+          "disabled": false
+        }
+      ]
+    },
+    "OTHER can open (access, owner name)": {
+      "status": 200,
+      "access": "view",
+      "owner_name": "Me Tester",
+      "created_user_uid": "<me>"
+    },
+    "owner layers placed on the map are visible (no missing)": [
+      [
+        "LY-ME-0000000000001",
+        false
+      ],
+      [
+        "LY-ME-0000000000002",
+        false
+      ]
+    ],
+    "OTHER list": [
+      {
+        "name": "My map",
+        "access": "view",
+        "owner_uid": "<me>",
+        "owner_name": "Me Tester"
+      }
+    ],
+    "?owner=me only mine": 0,
+    "?owner=<owner>": 1,
+    "not visible to THIRD": {
+      "status": 404,
+      "reason": null
+    },
+    "layer opens as view through the map (access view)": {
+      "status": 200,
+      "access": "view",
+      "owner_name": "Me Tester"
+    },
+    "layers reached through a map are not in the list": [
+      "LY-OTHER-0000000001"
+    ],
+    "unshared map is not visible to OTHER": {
+      "status": 404,
+      "reason": null
+    },
+    "sending the same value adds no version": 1,
+    "sending again keeps one version": 1
+  },
+  "03 view-only user": {
+    "cannot edit -> 403 not_editable": {
+      "status": 403,
+      "reason": "not_editable"
+    },
+    "cannot delete -> 403 not_owner": {
+      "status": 403,
+      "reason": "not_owner"
+    },
+    "cannot see the share -> 403 not_owner": {
+      "status": 403,
+      "reason": "not_owner"
+    },
+    "cannot change the share -> 403 not_owner": {
+      "status": 403,
+      "reason": "not_owner"
+    },
+    "can duplicate (the duplicator is the owner)": {
+      "status": 200,
+      "access": "owner",
+      "owner_name": "Other Person",
+      "layers": [
+        [
+          "LY-ME-0000000000001",
+          false
+        ],
+        [
+          "LY-ME-0000000000002",
+          false
+        ]
+      ]
+    }
+  },
+  "04 share for editing": {
+    "access": "edit",
+    "can edit": {
+      "status": 200,
+      "name": "Edited by other"
+    },
+    "stale base_created_at -> 409": {
+      "status": 409,
+      "reason": "conflict"
+    },
+    "can add own layer": {
+      "status": 200,
+      "layers": [
+        [
+          "LY-ME-0000000000001",
+          false
+        ],
+        [
+          "LY-ME-0000000000002",
+          false
+        ],
+        [
+          "LY-OTHER-0000000001",
+          false
+        ]
+      ]
+    },
+    "cannot delete -> 403 not_owner": {
+      "status": 403,
+      "reason": "not_owner"
+    },
+    "cannot change the share -> 403 not_owner": {
+      "status": 403,
+      "reason": "not_owner"
+    },
+    "version writer (latest is OTHER; owner stays ME from the first version)": [
+      {
+        "latest_writer": "<other>",
+        "owner": "<me>",
+        "updated_user_uid": "<other>"
+      }
+    ],
+    "one level only: THIRD (view) cannot see the OTHER layer that OTHER placed": [
+      [
+        "LY-ME-0000000000001",
+        false
+      ],
+      [
+        "LY-ME-0000000000002",
+        false
+      ],
+      [
+        "~2",
+        true
+      ]
+    ],
+    "THIRD cannot open the OTHER layer directly": {
+      "status": 404,
+      "reason": null
+    },
+    "THIRD can open the owner layer through the map": {
+      "status": 200,
+      "access": "view"
+    }
+  },
+  "05 everyone and individuals (the stronger wins)": {
+    "current share": {
+      "status": 200,
+      "all": "edit",
+      "all_hide_sql": false,
+      "users": [
+        {
+          "user_uid": "<other>",
+          "access": "view",
+          "hide_sql": false,
+          "name": "Other Person",
+          "email": "other@example.com",
+          "disabled": false
+        }
+      ]
+    },
+    "OTHER: individual view, everyone edit -> edit": "edit",
+    "THIRD: individual entry gone, everyone edit": "edit",
+    "admin list shows shared maps": [
+      {
+        "name": "Edited by other",
+        "access": "edit"
+      }
+    ],
+    "admin opens a shared map the same as the owner": "owner",
+    "remove everyone": null,
+    "after removal THIRD cannot open": {
+      "status": 404,
+      "reason": null
+    },
+    "individual shares remain": [
+      {
+        "user_uid": "<other>",
+        "access": "view",
+        "hide_sql": false,
+        "name": "Other Person",
+        "email": "other@example.com",
+        "disabled": false
+      }
+    ]
+  },
+  "06 share validation": {
+    "no body": {
+      "status": 400,
+      "reason": "invalid_body"
+    },
+    "all is not view or edit": {
+      "status": 400,
+      "reason": "invalid_access"
+    },
+    "wrong access": {
+      "status": 400,
+      "reason": "invalid_access"
+    },
+    "users is not an array": {
+      "status": 400,
+      "reason": "invalid_body"
+    },
+    "nonexistent user (uid in detail)": {
+      "status": 400,
+      "reason": "unknown_user",
+      "detail": [
+        "GOLD-NOBODY-0000001"
+      ]
+    },
+    "cannot share with a disabled user": {
+      "status": 400,
+      "reason": "unknown_user",
+      "detail": [
+        "<off>"
+      ]
+    },
+    "cannot share with local-admin": {
+      "status": 400,
+      "reason": "unknown_user",
+      "detail": [
+        "GOLD-LOCAL-ADMIN-01"
+      ]
+    },
+    "the owner cannot be the other party": {
+      "status": 400,
+      "reason": "owner_as_user",
+      "detail": "<me>"
+    },
+    "no such map -> 404": {
+      "status": 404,
+      "reason": null
+    },
+    "unknown subpath -> 404": {
+      "status": 404,
+      "reason": null
+    },
+    "share is unchanged when validation fails": [
+      {
+        "user_uid": "<other>",
+        "access": "view",
+        "hide_sql": false,
+        "name": "Other Person",
+        "email": "other@example.com",
+        "disabled": false
+      }
+    ]
+  },
+  "07 disabled user": {
+    "share remains, marked as disabled": [
+      {
+        "user_uid": "<other>",
+        "access": "view",
+        "hide_sql": false,
+        "name": "Other Person",
+        "email": "other@example.com",
+        "disabled": true
+      }
+    ],
+    "adding another share keeps the disabled user share": [
+      [
+        "<other>",
+        true
+      ],
+      [
+        "<third>",
+        false
+      ]
+    ]
+  },
+  "08 shares versions": {
+    "version count": 8,
+    "live count (removed ones excluded)": 2,
+    "removed versions (deleted_at set)": 2
+  },
+  "09 layer share": {
+    "OTHER is disabled so cannot be added": {
+      "status": 400,
+      "reason": "unknown_user",
+      "detail": [
+        "<other>"
+      ]
+    },
+    "add": {
+      "status": 200,
+      "all": null,
+      "all_hide_sql": false,
+      "users": [
+        {
+          "user_uid": "<other>",
+          "access": "view",
+          "hide_sql": false,
+          "name": "Other Person",
+          "email": "other@example.com",
+          "disabled": false
+        },
+        {
+          "user_uid": "<third>",
+          "access": "edit",
+          "hide_sql": false,
+          "name": "Third 100%",
+          "email": "third@example.com",
+          "disabled": false
+        }
+      ]
+    },
+    "THIRD (edit) can open": {
+      "status": 200,
+      "access": "edit",
+      "owner_name": "Me Tester"
+    },
+    "appears in THIRD list (as someone else's)": [
+      {
+        "uid": "LY-ME-0000000000001",
+        "access": "edit",
+        "owner_name": "Me Tester"
+      }
+    ],
+    "?owner=me only own layers": 0,
+    "can edit name and tags": {
+      "status": 200,
+      "name": "Edited by THIRD",
+      "tags": [
+        "shared"
+      ]
+    },
+    "data (source) cannot be changed -> 403 not_editable": {
+      "status": 403,
+      "reason": "not_editable"
+    },
+    "simplify, auto seed and re-saving the role are also 403": [
+      403,
+      403,
+      403
+    ],
+    "cannot delete -> 403 not_owner": {
+      "status": 403,
+      "reason": "not_owner"
+    },
+    "cannot change the share -> 403 not_owner": {
+      "status": 403,
+      "reason": "not_owner"
+    },
+    "version writer (latest is THIRD; owner stays ME)": [
+      {
+        "latest_writer": "<third>",
+        "owner": "<me>"
+      }
+    ],
+    "OTHER (view) cannot edit -> 403 not_editable": {
+      "status": 403,
+      "reason": "not_editable"
+    },
+    "duplicate by OTHER (view) is not stopped at the entrance (404 for a user with no share)": [
+      true,
+      404
+    ],
+    "endpoints that read data (columns, extent) are closed to shared users (404)": {
+      "status": 404,
+      "reason": null
+    },
+    "/maps for a non-owner is 403 not_owner": {
+      "status": 403,
+      "reason": "not_owner"
+    },
+    "the owner can see the share": [
+      [
+        "<other>",
+        "view"
+      ],
+      [
+        "<third>",
+        "edit"
+      ]
+    ],
+    "OTHER cannot see the share -> 403": {
+      "status": 403,
+      "reason": "not_owner"
+    },
+    "remove the layer share": [],
+    "after removal THIRD cannot open directly (THIRD views the map, so the ME layer is visible through it)": {
+      "status": 200,
+      "access": "view"
+    }
+  },
+  "10 after deletion": {
+    "a deleted map is invisible to share recipients too": {
+      "status": 404,
+      "reason": null
+    },
+    "a deleted layer cannot be opened": {
+      "status": 404,
+      "reason": null
+    },
+    "the owner map list excludes deleted ones": [
+      "Edited by other"
+    ]
+  },
+  "12 hide SQL": {
+    "add": {
+      "status": 200,
+      "all": null,
+      "all_hide_sql": false,
+      "users": [
+        {
+          "user_uid": "<third>",
+          "access": "view",
+          "hide_sql": true,
+          "name": "Third 100%",
+          "email": "third@example.com",
+          "disabled": false
+        },
+        {
+          "user_uid": "<other>",
+          "access": "view",
+          "hide_sql": false,
+          "name": "Other Person",
+          "email": "other@example.com",
+          "disabled": false
+        }
+      ]
+    },
+    "shown by default (OTHER)": "SELECT 1 AS secret",
+    "null for the recipient chosen not to show (THIRD)": null,
+    "the owner and admin always get the text": [
+      "SELECT 1 AS secret",
+      "SELECT 1 AS secret"
+    ],
+    "a recipient who cannot see SQL cannot duplicate -> 403 sql_hidden": {
+      "status": 403,
+      "reason": "sql_hidden"
+    },
+    "duplicate by a recipient who can see SQL is not stopped at the entrance": true,
+    "version count so far (2 recipients)": 2,
+    "hide from everyone": {
+      "status": 200,
+      "all": "view",
+      "all_hide_sql": true,
+      "users": [
+        {
+          "user_uid": "<third>",
+          "access": "view",
+          "hide_sql": true,
+          "name": "Third 100%",
+          "email": "third@example.com",
+          "disabled": false
+        },
+        {
+          "user_uid": "<other>",
+          "access": "view",
+          "hide_sql": false,
+          "name": "Other Person",
+          "email": "other@example.com",
+          "disabled": false
+        }
+      ]
+    },
+    "even if the everyone entry hides it, a user chosen to see it (OTHER) sees it": "SELECT 1 AS secret",
+    "null for a user with only the everyone entry": null,
+    "all_hide_sql alone changes the everyone setting (access unchanged)": {
+      "status": 200,
+      "all": "view",
+      "all_hide_sql": false,
+      "users": [
+        {
+          "user_uid": "<third>",
+          "access": "view",
+          "hide_sql": true,
+          "name": "Third 100%",
+          "email": "third@example.com",
+          "disabled": false
+        },
+        {
+          "user_uid": "<other>",
+          "access": "view",
+          "hide_sql": false,
+          "name": "Other Person",
+          "email": "other@example.com",
+          "disabled": false
+        }
+      ]
+    },
+    "after the change, a user with only the everyone entry also gets the text": "SELECT 1 AS secret",
+    "remove the individual hide_sql": {
+      "status": 200,
+      "all": "view",
+      "all_hide_sql": false,
+      "users": [
+        {
+          "user_uid": "<third>",
+          "access": "view",
+          "hide_sql": false,
+          "name": "Third 100%",
+          "email": "third@example.com",
+          "disabled": false
+        },
+        {
+          "user_uid": "<other>",
+          "access": "view",
+          "hide_sql": false,
+          "name": "Other Person",
+          "email": "other@example.com",
+          "disabled": false
+        }
+      ]
+    },
+    "after removal THIRD also gets the text": "SELECT 1 AS secret",
+    "cannot be set on a map share -> 400 hide_sql_not_allowed": {
+      "status": 400,
+      "reason": "hide_sql_not_allowed"
+    },
+    "hide_sql is not a boolean -> 400": {
+      "status": 400,
+      "reason": "invalid_body"
+    },
+    "all_hide_sql is not a boolean -> 400": {
+      "status": 400,
+      "reason": "invalid_body"
+    }
+  },
+  "11 candidates for the other party": {
+    "one character is empty": [],
+    "no q": [],
+    "part of a name (disabled users, local-admin and self are not shown)": [
+      {
+        "uid": "<other>",
+        "display_name": "Other Person",
+        "email": "other@example.com"
+      }
+    ],
+    "part of an email address": [
+      {
+        "uid": "<admin>",
+        "display_name": "Admin Boss",
+        "email": "admin@example.com"
+      }
+    ],
+    "case-insensitive": [
+      {
+        "uid": "<third>",
+        "display_name": "Third 100%",
+        "email": "third@example.com"
+      }
+    ],
+    "% is a literal character (only Third 100%)": [
+      {
+        "uid": "<third>",
+        "display_name": "Third 100%",
+        "email": "third@example.com"
+      }
+    ],
+    "_ is a literal character too (does not match everyone)": [],
+    "self is not shown": []
+  }
+}

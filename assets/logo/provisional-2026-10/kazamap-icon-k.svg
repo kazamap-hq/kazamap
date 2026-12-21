@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="kzStem" gradientUnits="userSpaceOnUse" x1="0" y1="84.5" x2="0" y2="286.9">
+      <stop offset="0" stop-color="#939d96"/>
+      <stop offset="1" stop-color="#78837b"/>
+    </linearGradient>
+    <linearGradient id="kzBand" gradientUnits="userSpaceOnUse" x1="395.9" y1="95" x2="118.8" y2="411.7">
+      <stop offset="0.36" stop-color="#848c83"/>
+      <stop offset="0.41" stop-color="#7e867e"/>
+      <stop offset="0.53" stop-color="#737e75"/>
+      <stop offset="0.66" stop-color="#627166"/>
+      <stop offset="0.79" stop-color="#536559"/>
+      <stop offset="0.91" stop-color="#43584b"/>
+      <stop offset="1" stop-color="#334d41"/>
+    </linearGradient>
+    <clipPath id="kzBandClip"><path d="M 89.7,323.1 L 312.7,84.5 H 420.9 L 100.3,427.5 H 89.7 Z"/></clipPath>
+    <linearGradient id="kzGloss" gradientUnits="userSpaceOnUse" x1="395.9" y1="95" x2="250.7" y2="195.3">
+      <stop offset="0" stop-color="#a0a8a2"/>
+      <stop offset="1" stop-color="#9ba398"/>
+    </linearGradient>
+    <linearGradient id="kzFoot" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b4534"/>
+      <stop offset="1" stop-color="#294337"/>
+    </linearGradient>
+    <linearGradient id="kzLeg" gradientUnits="userSpaceOnUse" x1="277.1" y1="258.6" x2="369.5" y2="427.5">
+      <stop offset="0" stop-color="#9b9389"/>
+      <stop offset="0.5" stop-color="#857360"/>
+      <stop offset="1" stop-color="#735a42"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="121.4" fill="#252e3e"/>
+  <rect x="1" y="1" width="510" height="510" rx="120.3" fill="none" stroke="#ffffff" stroke-opacity="0.05" stroke-width="2"/>
+  <path d="M 89.7,84.5 H 180.8 V 189.5 L 89.7,286.9 Z" fill="url(#kzStem)"/>
+  <path d="M 89.7,323.1 L 180.8,225.6 V 427.5 H 89.7 Z" fill="url(#kzFoot)"/>
+  <path d="M 89.7,323.1 L 312.7,84.5 H 420.9 L 100.3,427.5 H 89.7 Z" fill="url(#kzBand)"/>
+  <g clip-path="url(#kzBandClip)">
+    <path d="M 79.2,52.8 H 448.7 V 186.9 L 323.3,186.9 Q 266.6,202.2 208.5,193.5 L 79.2,193.5 Z" fill="url(#kzGloss)"/>
+    <path d="M 208.5,193.5 Q 266.6,202.2 323.3,186.9" fill="none" stroke="#a6aea4" stroke-width="3.2" stroke-opacity="0.7"/>
+  </g>
+  <path d="M 292.9,260 L 422.3,427.5 H 315.4 L 258.6,345.7 C 249.4,331.2 250.7,292.9 267.9,271.8 C 275.8,262.6 283.7,258.6 292.9,260 Z" fill="url(#kzLeg)"/>
+</svg>

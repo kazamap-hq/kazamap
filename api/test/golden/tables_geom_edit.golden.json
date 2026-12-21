@@ -1,0 +1,576 @@
+{
+  "00 scanned geometry columns": [
+    {
+      "name": "pt",
+      "geom_type": "Point",
+      "srid": 4326,
+      "dims": 2,
+      "srid_sampled": false
+    },
+    {
+      "name": "mp",
+      "geom_type": "MultiPolygon",
+      "srid": 6677,
+      "dims": 2,
+      "srid_sampled": false
+    },
+    {
+      "name": "anyg",
+      "geom_type": "Geometry",
+      "srid": 4326,
+      "dims": 2,
+      "srid_sampled": false
+    },
+    {
+      "name": "pz",
+      "geom_type": "PointZ",
+      "srid": 4326,
+      "dims": 3,
+      "srid_sampled": false
+    },
+    {
+      "name": "nosrid",
+      "geom_type": "Geometry",
+      "srid": 4326,
+      "dims": null,
+      "srid_sampled": true
+    }
+  ],
+  "01 fetch": {
+    "Point 4326": {
+      "status": 200,
+      "geojson": {
+        "type": "Point",
+        "coordinates": [
+          139.7,
+          35.68
+        ]
+      },
+      "hash": "734ddd108c64f45d9461fcb80766ce32",
+      "vertices": 1
+    },
+    "MultiPolygon 6677 -> GeoJSON in 4326 (9 decimal places)": {
+      "status": 200,
+      "geojson": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                139.7,
+                35.68
+              ],
+              [
+                139.71,
+                35.68
+              ],
+              [
+                139.71,
+                35.69
+              ],
+              [
+                139.7,
+                35.69
+              ],
+              [
+                139.7,
+                35.68
+              ]
+            ]
+          ]
+        ]
+      },
+      "hash": "ecdd764a1de435a97a9b67178a908b71",
+      "vertices": 5
+    },
+    "LineString in a Geometry-typed column": {
+      "status": 200,
+      "geojson": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            139.7,
+            35.68
+          ],
+          [
+            139.71,
+            35.69
+          ]
+        ]
+      },
+      "hash": "dc8be29580fb836777476f51039afd2f",
+      "vertices": 2
+    },
+    "NULL": {
+      "status": 200,
+      "geojson": null,
+      "hash": null,
+      "vertices": 0
+    },
+    "PointZ column -> not_editable_geom (z_m)": {
+      "status": 400,
+      "reason": "not_editable_geom",
+      "detail": {
+        "code": "z_m"
+      }
+    },
+    "Geometry-typed column, GeometryCollection -> unsupported_type": {
+      "status": 400,
+      "reason": "not_editable_geom",
+      "detail": {
+        "code": "unsupported_type"
+      }
+    },
+    "column without a type modifier (SRID is sampled) -> not_editable_geom (unknown_srid)": {
+      "status": 400,
+      "reason": "not_editable_geom",
+      "detail": {
+        "code": "unknown_srid"
+      }
+    },
+    "column without a type modifier, value with a different SRID -> same": {
+      "status": 400,
+      "reason": "not_editable_geom",
+      "detail": {
+        "code": "unknown_srid"
+      }
+    },
+    "vertex count over the limit -> 413": {
+      "status": 413,
+      "reason": "too_many_vertices",
+      "detail": {
+        "vertices": 10401,
+        "max": 10000
+      }
+    },
+    "no such row -> 404": {
+      "status": 404,
+      "reason": null
+    },
+    "non-geometry column -> invalid_column": {
+      "status": 400,
+      "reason": "invalid_column"
+    },
+    "no such column -> invalid_column": {
+      "status": 400,
+      "reason": "invalid_column"
+    },
+    "malformed key -> invalid_key": {
+      "status": 400,
+      "reason": "invalid_key"
+    },
+    "role with only column-level SELECT -> 404 (without table-level SELECT the table is not visible, same as read_roles in the list)": {
+      "status": 404,
+      "reason": null
+    }
+  },
+  "02 save": {
+    "send the fetched shape and hash as they are (6677 round trip)": {
+      "status": 200,
+      "inserted": 0,
+      "updated": 1,
+      "deleted": 0,
+      "inserted_keys": []
+    },
+    "round-trip error (Hausdorff distance < 1mm; type and SRID stay as the column's)": {
+      "within_1mm": true,
+      "type": "MULTIPOLYGON",
+      "srid": 6677
+    },
+    "move a point": {
+      "status": 200,
+      "inserted": 0,
+      "updated": 1,
+      "deleted": 0,
+      "inserted_keys": []
+    },
+    "the moved point": "POINT(139.8 35.7)",
+    "Polygon for a MultiPolygon column -> wrapped with ST_Multi": {
+      "status": 200,
+      "inserted": 0,
+      "updated": 1,
+      "deleted": 0,
+      "inserted_keys": []
+    },
+    "the wrapped shape": {
+      "type": "MULTIPOLYGON",
+      "srid": 6677,
+      "parts": 1
+    },
+    "set to NULL": {
+      "status": 200,
+      "inserted": 0,
+      "updated": 1,
+      "deleted": 0,
+      "inserted_keys": []
+    },
+    "result of setting NULL": {
+      "is_null": true
+    },
+    "add a row with shapes": {
+      "status": 200,
+      "inserted": 1,
+      "updated": 0,
+      "deleted": 0,
+      "inserted_keys": [
+        "[\"10\"]"
+      ]
+    },
+    "the added row": {
+      "pt": "SRID=4326;POINT(140 36)",
+      "anyg": "SRID=4326;MULTIPOINT(1 2,3 4)"
+    }
+  },
+  "03 conflicts": {
+    "rewritten on another connection after the fetch -> 409 (current is the present row)": {
+      "status": 409,
+      "reason": "conflict",
+      "detail": {
+        "conflicts": [
+          {
+            "op": "update",
+            "index": 0,
+            "key": "[\"1\"]",
+            "current": {
+              "columns": [
+                "id",
+                "name",
+                "pt",
+                "mp",
+                "anyg",
+                "pz",
+                "nosrid"
+              ],
+              "row": [
+                1,
+                "ok",
+                {
+                  "type": "POINT",
+                  "points": 1,
+                  "srid": 4326
+                },
+                {
+                  "type": "MULTIPOLYGON",
+                  "points": 5,
+                  "srid": 6677
+                },
+                {
+                  "type": "LINESTRING",
+                  "points": 2,
+                  "srid": 4326
+                },
+                {
+                  "type": "POINT",
+                  "points": 1,
+                  "srid": 4326
+                },
+                {
+                  "type": "POINT",
+                  "points": 1,
+                  "srid": 4326
+                }
+              ],
+              "key": "[\"1\"]"
+            }
+          }
+        ]
+      }
+    },
+    "old is null (it was NULL when read) but a value exists -> 409": {
+      "status": 409,
+      "reason": "conflict",
+      "detail": {
+        "conflicts": [
+          {
+            "op": "update",
+            "index": 0,
+            "key": "[\"1\"]",
+            "current": {
+              "columns": [
+                "id",
+                "name",
+                "pt",
+                "mp",
+                "anyg",
+                "pz",
+                "nosrid"
+              ],
+              "row": [
+                1,
+                "ok",
+                {
+                  "type": "POINT",
+                  "points": 1,
+                  "srid": 4326
+                },
+                {
+                  "type": "MULTIPOLYGON",
+                  "points": 5,
+                  "srid": 6677
+                },
+                {
+                  "type": "LINESTRING",
+                  "points": 2,
+                  "srid": 4326
+                },
+                {
+                  "type": "POINT",
+                  "points": 1,
+                  "srid": 4326
+                },
+                {
+                  "type": "POINT",
+                  "points": 1,
+                  "srid": 4326
+                }
+              ],
+              "key": "[\"1\"]"
+            }
+          }
+        ]
+      }
+    },
+    "not rewritten": "POINT(1 1)"
+  },
+  "04 rejection": {
+    "self-intersection (bowtie) -> invalid_value, invalid_geometry": {
+      "status": 400,
+      "reason": "invalid_value",
+      "detail": {
+        "op": "update",
+        "index": 0,
+        "code": "invalid_geometry",
+        "constraint": null,
+        "column": "mp"
+      },
+      "message": "Self-intersection[-11627.2732469359 -43815.3512430453]"
+    },
+    "not rewritten": {
+      "valid": true
+    },
+    "unclosed ring -> invalid_geometry (cannot build the GeoJSON)": {
+      "status": 400,
+      "reason": "invalid_value",
+      "detail": {
+        "op": "update",
+        "index": 0,
+        "code": "invalid_geometry",
+        "constraint": null,
+        "column": "mp"
+      },
+      "message": "IllegalArgumentException: Points of LinearRing do not form a closed linestring"
+    },
+    "longitude beyond 180 -> invalid_value": {
+      "status": 400,
+      "reason": "invalid_value"
+    },
+    "2nd of a batch is self-intersecting -> index 1": {
+      "status": 400,
+      "reason": "invalid_value",
+      "detail": {
+        "op": "insert",
+        "index": 1,
+        "code": "invalid_geometry",
+        "constraint": null,
+        "column": "mp"
+      },
+      "message": "Self-intersection[-11627.2732469359 -43815.3512430453]"
+    },
+    "2nd of a batch is unclosed -> index 1": {
+      "status": 400,
+      "reason": "invalid_value",
+      "detail": {
+        "op": "insert",
+        "index": 1,
+        "code": "invalid_geometry",
+        "constraint": null,
+        "column": "mp"
+      },
+      "message": "IllegalArgumentException: Points of LinearRing do not form a closed linestring"
+    },
+    "rejected batches were not inserted": {
+      "n": 6
+    },
+    "3D coordinates": {
+      "status": 400,
+      "reason": "invalid_value"
+    },
+    "sent a Feature": {
+      "status": 400,
+      "reason": "invalid_value"
+    },
+    "unknown key (crs)": {
+      "status": 400,
+      "reason": "invalid_value"
+    },
+    "coordinates are strings": {
+      "status": 400,
+      "reason": "invalid_value"
+    },
+    "empty coordinates": {
+      "status": 400,
+      "reason": "invalid_value"
+    },
+    "GeometryCollection": {
+      "status": 400,
+      "reason": "invalid_value"
+    },
+    "WKT string": {
+      "status": 400,
+      "reason": "invalid_value"
+    },
+    "vertex count over the limit": {
+      "status": 400,
+      "reason": "invalid_value"
+    },
+    "old is not shaped like a hash": {
+      "status": 400,
+      "reason": "invalid_value"
+    },
+    "LineString for a Point column -> type mismatch (PG class 22)": {
+      "status": 400,
+      "reason": "invalid_value",
+      "detail": {
+        "op": "update",
+        "index": 0,
+        "code": "22023",
+        "constraint": null,
+        "column": null
+      },
+      "message": "Geometry type (LineString) does not match column type (Point)"
+    },
+    "PointZ column -> not_editable_column": {
+      "status": 400,
+      "reason": "not_editable_column"
+    },
+    "column without a type modifier (SRID is sampled) -> not_editable_column": {
+      "status": 400,
+      "reason": "not_editable_column"
+    },
+    "role with SELECT only -> 403": {
+      "status": 403,
+      "reason": "permission_denied",
+      "detail": {
+        "op": "update",
+        "index": 0,
+        "code": "42501",
+        "constraint": null,
+        "column": null
+      },
+      "message": "permission denied for table shapes"
+    }
+  },
+  "05 append's _live": {
+    "fetch": {
+      "status": 200,
+      "geojson": {
+        "type": "Point",
+        "coordinates": [
+          139,
+          35
+        ]
+      },
+      "hash": "edb448270d612707d5f77d1b387a8b3e",
+      "vertices": 1
+    },
+    "move the shape": {
+      "status": 200,
+      "inserted": 0,
+      "updated": 1,
+      "deleted": 0,
+      "inserted_keys": []
+    },
+    "versions (base)": [
+      {
+        "v": "first",
+        "geom": "POINT(139 35)",
+        "live": true
+      },
+      {
+        "v": "first",
+        "geom": "POINT(139.5 35.5)",
+        "live": true
+      }
+    ],
+    "_live (after REFRESH)": {
+      "v": "first",
+      "geom": "POINT(139.5 35.5)"
+    },
+    "with an old hash -> 409": {
+      "status": 409,
+      "reason": "conflict",
+      "detail": {
+        "conflicts": [
+          {
+            "op": "update",
+            "index": 0,
+            "key": "[\"LOG0-0000-0000-0001\"]",
+            "current": {
+              "columns": [
+                "kz_id",
+                "kz_uid",
+                "kz_created_at",
+                "kz_updated_at",
+                "kz_created_user_uid",
+                "v",
+                "geom"
+              ],
+              "row": [
+                "<id>",
+                "LOG0-0000-0000-0001",
+                "<time>",
+                "<time>",
+                "GOLD-TEST-USER-0001",
+                "first",
+                {
+                  "type": "POINT",
+                  "points": 1,
+                  "srid": 4326
+                }
+              ],
+              "key": "[\"LOG0-0000-0000-0001\"]"
+            }
+          }
+        ]
+      }
+    },
+    "change only attributes -> the shape is copied from the latest version": {
+      "status": 200,
+      "inserted": 0,
+      "updated": 1,
+      "deleted": 0,
+      "inserted_keys": []
+    },
+    "versions (base, after the 2nd save)": [
+      {
+        "v": "first",
+        "geom": "POINT(139 35)",
+        "live": true
+      },
+      {
+        "v": "first",
+        "geom": "POINT(139.5 35.5)",
+        "live": true
+      },
+      {
+        "v": "second",
+        "geom": "POINT(139.5 35.5)",
+        "live": true
+      }
+    ],
+    "change attributes after moving the latest version's time 1 hour ahead": {
+      "status": 200,
+      "inserted": 0,
+      "updated": 1,
+      "deleted": 0,
+      "inserted_keys": []
+    },
+    "shows up in _live (even if the clock went back)": {
+      "v": "third"
+    },
+    "coordinate is not a finite number (1e400 becomes null in JSON) -> invalid_value": {
+      "status": 400,
+      "reason": "invalid_value"
+    }
+  }
+}

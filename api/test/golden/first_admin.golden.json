@@ -1,0 +1,1164 @@
+{
+  "01 not waiting (as before)": {
+    "GET /auth/first_admin": {
+      "pending": false
+    },
+    "new person's callback (created as user)": {
+      "redirect": "/",
+      "new_sid": true,
+      "role": "user",
+      "uid": true
+    },
+    "new person's Bearer JWT (created as user)": {
+      "status": 200,
+      "role": "user"
+    },
+    "ticket (not waiting)": {
+      "status": 403,
+      "reason": "not_pending"
+    },
+    "users": [
+      {
+        "subject": "gold-fa-plain",
+        "role": "user"
+      },
+      {
+        "subject": "gold-fa-plain-bearer",
+        "role": "user"
+      }
+    ]
+  },
+  "02 while waiting (after the setup right is issued)": {
+    "GET /auth/first_admin": {
+      "pending": true
+    },
+    "callback of a new person with no intent (not created; held and sent to /first-admin)": {
+      "redirect": "/first-admin",
+      "new_sid": true,
+      "role": "guest",
+      "uid": false,
+      "pending": {
+        "iss": "<idp>",
+        "sub": "gold-fa-blocked",
+        "email": "blocked@example.jp",
+        "name": "blocked"
+      }
+    },
+    "existing person's callback (unchanged)": {
+      "redirect": "/",
+      "new_sid": true,
+      "role": "user",
+      "uid": true
+    },
+    "new person's Bearer JWT: /auth/me is 403": {
+      "status": 403,
+      "reason": "first_admin_pending"
+    },
+    "new person's Bearer JWT: GET /auth/first_admin is let through": {
+      "status": 200,
+      "pending": true
+    },
+    "existing person's Bearer JWT (unchanged)": {
+      "status": 200,
+      "role": "user"
+    },
+    "users (blocked is not created)": [
+      {
+        "subject": "gold-fa-plain",
+        "role": "user"
+      },
+      {
+        "subject": "gold-fa-plain-bearer",
+        "role": "user"
+      }
+    ],
+    "audit": [
+      {
+        "tag": "[AUTH_AUDIT]",
+        "kind": "first_admin_setup_issued",
+        "user_uid": null,
+        "api_key_uid": null,
+        "pg_role": null,
+        "via": "setup",
+        "replaced": false
+      },
+      {
+        "tag": "[AUTH_AUDIT]",
+        "kind": "first_admin_pending_blocked",
+        "user_uid": null,
+        "api_key_uid": null,
+        "pg_role": null,
+        "via": "callback",
+        "iss": "<idp>",
+        "sub": "gold-fa-blocked"
+      },
+      {
+        "tag": "[AUTH_AUDIT]",
+        "kind": "first_admin_pending_blocked",
+        "user_uid": null,
+        "api_key_uid": null,
+        "pg_role": null,
+        "via": "bearer",
+        "iss": "<idp>",
+        "sub": "gold-fa-blocked-bearer"
+      }
+    ]
+  },
+  "03 ticket and claim (the callback's hold)": {
+    "wrong setup right": {
+      "status": 403,
+      "reason": "setup_mismatch"
+    },
+    "matching (first)": {
+      "status": 200,
+      "ticket": true
+    },
+    "matching (reissued)": {
+      "status": 200,
+      "ticket": true
+    },
+    "callback with intent (held and sent to /first-admin)": {
+      "redirect": "/first-admin",
+      "new_sid": true,
+      "role": "guest",
+      "uid": false,
+      "pending": {
+        "iss": "<idp>",
+        "sub": "gold-fa-first",
+        "email": "first@example.jp",
+        "name": "first"
+      }
+    },
+    "not created at the hold stage": [
+      {
+        "subject": "gold-fa-plain",
+        "role": "user"
+      },
+      {
+        "subject": "gold-fa-plain-bearer",
+        "role": "user"
+      }
+    ],
+    "a different ticket creates nothing": {
+      "status": 403,
+      "reason": "ticket_mismatch",
+      "control_session_left": true
+    },
+    "the ticket from before the reissue is unusable": {
+      "status": 403,
+      "reason": "ticket_mismatch",
+      "control_session_left": true
+    },
+    "no hold and no Bearer": {
+      "status": 403,
+      "reason": "no_identity"
+    },
+    "becomes admin with the reissued ticket": {
+      "status": 200,
+      "role": "admin",
+      "uid": true,
+      "new_session": {
+        "role": "admin",
+        "control_session_left": false
+      }
+    },
+    "not waiting after use": {
+      "pending": false,
+      "claims": 0
+    },
+    "second use of the same ticket (by a different person)": {
+      "status": 403,
+      "reason": "not_pending"
+    },
+    "after use, a new person is created as user": {
+      "redirect": "/",
+      "new_sid": true,
+      "role": "user",
+      "uid": true
+    },
+    "users": [
+      {
+        "subject": "gold-fa-after",
+        "role": "user"
+      },
+      {
+        "subject": "gold-fa-first",
+        "role": "admin"
+      },
+      {
+        "subject": "gold-fa-plain",
+        "role": "user"
+      },
+      {
+        "subject": "gold-fa-plain-bearer",
+        "role": "user"
+      }
+    ],
+    "audit": [
+      {
+        "tag": "[AUTH_AUDIT]",
+        "kind": "first_admin_ticket_rejected",
+        "user_uid": null,
+        "api_key_uid": null,
+        "pg_role": null,
+        "reason": "setup_mismatch"
+      },
+      {
+        "tag": "[AUTH_AUDIT]",
+        "kind": "first_admin_ticket_issued",
+        "user_uid": null,
+        "api_key_uid": null,
+        "pg_role": null
+      },
+      {
+        "tag": "[AUTH_AUDIT]",
+        "kind": "first_admin_ticket_issued",
+        "user_uid": null,
+        "api_key_uid": null,
+        "pg_role": null
+      },
+      {
+        "tag": "[AUTH_AUDIT]",
+        "kind": "first_admin_claim_rejected",
+        "user_uid": null,
+        "api_key_uid": null,
+        "pg_role": null,
+        "reason": "ticket_mismatch",
+        "iss": "<idp>",
+        "sub": "gold-fa-first"
+      },
+      {
+        "tag": "[AUTH_AUDIT]",
+        "kind": "first_admin_claim_rejected",
+        "user_uid": null,
+        "api_key_uid": null,
+        "pg_role": null,
+        "reason": "ticket_mismatch",
+        "iss": "<idp>",
+        "sub": "gold-fa-first"
+      },
+      {
+        "tag": "[AUTH_AUDIT]",
+        "kind": "first_admin",
+        "user_uid": null,
+        "api_key_uid": null,
+        "pg_role": null,
+        "iss": "<idp>",
+        "sub": "gold-fa-first",
+        "target_uid": "<UID>",
+        "created": true
+      }
+    ]
+  },
+  "04 two simultaneous claims (only one becomes admin)": {
+    "result (count of successes, count of not waiting)": {
+      "ok": 1,
+      "not_pending": 1
+    },
+    "number of race admins": 1,
+    "number of race users (the loser is not created)": 1,
+    "claims": 0
+  },
+  "05 CLI status and cancel": {
+    "status (not waiting)": {
+      "exit": 0,
+      "output": [
+        "auth type:      oidc",
+        "waiting:        no",
+        "other admins:   yes (besides local-admin)"
+      ]
+    },
+    "status (waiting)": {
+      "exit": 0,
+      "output": [
+        "auth type:      oidc",
+        "waiting:        yes",
+        "  created at:   <time>",
+        "  ticket at:    - (last Admin ticket issued by the setup browser)",
+        "  new OIDC / firebase users are not created while waiting (lock)",
+        "other admins:   yes (besides local-admin)"
+      ]
+    },
+    "cancel (no --yes, not a terminal)": {
+      "exit": 1,
+      "output": [
+        "Cancelling the first admin claim:",
+        "  - the setup right and the Admin ticket in the browser can no longer create an admin",
+        "  - the lock is released: new OIDC / firebase users are created as \"user\" again",
+        "  - to make an admin afterwards, sign in as local-admin and use \"Make admin\" (or run kazamap first-admin reissue)",
+        "[kazamap] add --yes when confirmation cannot be entered (not a TTY)",
+        "Usage:",
+        "  kazamap status [--json]",
+        "  kazamap queue list [<queue> [--state <state>] [--limit <n>]] [--json]",
+        "  kazamap queue clean <queue> (--failed | --completed | --waiting | --all | --active) [--yes]",
+        "  kazamap queue retry <queue> [<job id>] [--yes]",
+        "  kazamap redis info [--json]",
+        "  kazamap redis flush --sessions [--yes]",
+        "  kazamap migrate [--su-user <name> --su-password <password>]",
+        "  kazamap first-admin status",
+        "  kazamap first-admin cancel [--yes]",
+        "  kazamap first-admin reissue [--yes]",
+        "  kazamap local-admin reset-password [--username <name>] [--yes]",
+        "  kazamap user reset-password <email> [--yes]",
+        "  kazamap raster-styles resend [--layer <uid>]... [--map <uid>]... [--yes]",
+        "  kazamap tile-token keygen",
+        "  kazamap balus [--su-user <name> [--su-password <password>]] [--confirm <system schema>]",
+        "status, queue and redis go through the api when Redis is not reachable from here (outside the api container):",
+        "  add --api-url <url of the api, e.g. https://map.example.com/api> --api-key <an admin's API key>,",
+        "  or set KAZAMAP_API_URL and KAZAMAP_API_KEY (keeps the key out of the shell history).",
+        "  It waits KAZAMAP_REDIS_PROBE_SEC seconds (default 3) for Redis before going through the api"
+      ]
+    },
+    "cancel --yes": {
+      "exit": 0,
+      "output": [
+        "Cancelling the first admin claim:",
+        "  - the setup right and the Admin ticket in the browser can no longer create an admin",
+        "  - the lock is released: new OIDC / firebase users are created as \"user\" again",
+        "  - to make an admin afterwards, sign in as local-admin and use \"Make admin\" (or run kazamap first-admin reissue)",
+        "[AUTH_AUDIT] …",
+        "[CLI_AUDIT] …",
+        "[first-admin] cancelled"
+      ]
+    },
+    "not waiting after cancel": {
+      "pending": false,
+      "claims": 0
+    },
+    "the setup right is unusable after cancel": {
+      "status": 403,
+      "reason": "not_pending"
+    },
+    "after cancel, a new person is created as user": {
+      "redirect": "/",
+      "new_sid": true,
+      "role": "user",
+      "uid": true
+    },
+    "cancel (not waiting)": {
+      "exit": 0,
+      "output": [
+        "not waiting for the first admin; nothing to cancel"
+      ]
+    }
+  },
+  "06 CLI reissue (can be issued even when an admin exists and then the lock applies; promotes an existing person to admin)": {
+    "reissue (an admin exists)": {
+      "exit": 0,
+      "output": [
+        "Issuing a new first admin setup right:",
+        "  - admins already exist (besides local-admin); the one who signs in with this URL also becomes an admin",
+        "  - until it is used (or cancelled), new OIDC / firebase users are not created (lock)",
+        "  - open the URL in the browser that should become the first admin, then sign in there",
+        "[AUTH_AUDIT] …",
+        "[CLI_AUDIT] …",
+        "[first-admin] open this URL in the browser (shown only once; it is not logged):",
+        "http://localhost:3000/first-admin/setup#setup=<setup>"
+      ]
+    },
+    "reissue (replaces)": {
+      "exit": 0,
+      "output": [
+        "Issuing a new first admin setup right:",
+        "  - the current one is replaced (its setup right and Admin ticket can no longer be used)",
+        "  - admins already exist (besides local-admin); the one who signs in with this URL also becomes an admin",
+        "  - until it is used (or cancelled), new OIDC / firebase users are not created (lock)",
+        "  - open the URL in the browser that should become the first admin, then sign in there",
+        "[AUTH_AUDIT] …",
+        "[CLI_AUDIT] …",
+        "[first-admin] open this URL in the browser (shown only once; it is not logged):",
+        "http://localhost:3000/first-admin/setup#setup=<setup>"
+      ]
+    },
+    "the replaced setup right is unusable": {
+      "status": 403,
+      "reason": "setup_mismatch"
+    },
+    "status": {
+      "exit": 0,
+      "output": [
+        "auth type:      oidc",
+        "waiting:        yes",
+        "  created at:   <time>",
+        "  ticket at:    <time> (last Admin ticket issued by the setup browser)",
+        "  new OIDC / firebase users are not created while waiting (lock)",
+        "other admins:   yes (besides local-admin)"
+      ]
+    },
+    "the lock applies (a new person with no intent is only held)": {
+      "redirect": "/first-admin",
+      "new_sid": true,
+      "role": "guest",
+      "uid": false,
+      "pending": {
+        "iss": "<idp>",
+        "sub": "gold-fa-blocked-reissue",
+        "email": "blocked-reissue@example.jp",
+        "name": "blocked-reissue"
+      }
+    },
+    "ticket with the new setup right": {
+      "status": 200,
+      "ticket": true
+    },
+    "an existing person is held too if they have intent": {
+      "redirect": "/first-admin",
+      "new_sid": true,
+      "role": "guest",
+      "uid": false,
+      "pending": {
+        "iss": "<idp>",
+        "sub": "gold-fa-plain",
+        "email": "plain@example.jp",
+        "name": "plain"
+      }
+    },
+    "promotes an existing person (user) to admin": {
+      "status": 200,
+      "role": "admin",
+      "uid": true,
+      "new_session": {
+        "role": "admin",
+        "control_session_left": false
+      }
+    },
+    "users": [
+      {
+        "subject": "gold-fa-after",
+        "role": "user"
+      },
+      {
+        "subject": "gold-fa-after-cancel",
+        "role": "user"
+      },
+      {
+        "subject": "gold-fa-first",
+        "role": "admin"
+      },
+      {
+        "subject": "gold-fa-plain",
+        "role": "admin"
+      },
+      {
+        "subject": "gold-fa-plain-bearer",
+        "role": "user"
+      },
+      {
+        "subject": "gold-fa-race-a",
+        "role": "admin"
+      }
+    ],
+    "audit": [
+      {
+        "tag": "[AUTH_AUDIT]",
+        "kind": "first_admin_setup_issued",
+        "user_uid": null,
+        "api_key_uid": null,
+        "pg_role": null,
+        "via": "setup",
+        "replaced": false
+      },
+      {
+        "tag": "[AUTH_AUDIT]",
+        "kind": "first_admin_ticket_issued",
+        "user_uid": null,
+        "api_key_uid": null,
+        "pg_role": null
+      },
+      {
+        "tag": "[AUTH_AUDIT]",
+        "kind": "first_admin_ticket_rejected",
+        "user_uid": null,
+        "api_key_uid": null,
+        "pg_role": null,
+        "reason": "setup_mismatch"
+      },
+      {
+        "tag": "[AUTH_AUDIT]",
+        "kind": "first_admin_pending_blocked",
+        "user_uid": null,
+        "api_key_uid": null,
+        "pg_role": null,
+        "via": "callback",
+        "iss": "<idp>",
+        "sub": "gold-fa-blocked-reissue"
+      },
+      {
+        "tag": "[AUTH_AUDIT]",
+        "kind": "first_admin",
+        "user_uid": null,
+        "api_key_uid": null,
+        "pg_role": null,
+        "iss": "<idp>",
+        "sub": "gold-fa-plain",
+        "target_uid": "<UID>",
+        "created": false
+      }
+    ]
+  },
+  "07 claim with a Bearer JWT (the firebase path)": {
+    "new person's Bearer: /auth/me is 403": {
+      "status": 403,
+      "reason": "first_admin_pending"
+    },
+    "different ticket": {
+      "status": 403,
+      "reason": "ticket_mismatch"
+    },
+    "admin with the matching ticket": {
+      "status": 200,
+      "role": "admin"
+    },
+    "/auth/me afterwards": {
+      "status": 200,
+      "role": "admin"
+    },
+    "users": [
+      {
+        "subject": "gold-fa-after",
+        "role": "user"
+      },
+      {
+        "subject": "gold-fa-after-cancel",
+        "role": "user"
+      },
+      {
+        "subject": "gold-fa-bearer-admin",
+        "role": "admin"
+      },
+      {
+        "subject": "gold-fa-first",
+        "role": "admin"
+      },
+      {
+        "subject": "gold-fa-plain",
+        "role": "admin"
+      },
+      {
+        "subject": "gold-fa-plain-bearer",
+        "role": "user"
+      },
+      {
+        "subject": "gold-fa-race-a",
+        "role": "admin"
+      }
+    ],
+    "audit": [
+      {
+        "tag": "[AUTH_AUDIT]",
+        "kind": "first_admin_ticket_issued",
+        "user_uid": null,
+        "api_key_uid": null,
+        "pg_role": null
+      },
+      {
+        "tag": "[AUTH_AUDIT]",
+        "kind": "first_admin_pending_blocked",
+        "user_uid": null,
+        "api_key_uid": null,
+        "pg_role": null,
+        "via": "bearer",
+        "iss": "<idp>",
+        "sub": "gold-fa-bearer-admin"
+      },
+      {
+        "tag": "[AUTH_AUDIT]",
+        "kind": "first_admin_claim_rejected",
+        "user_uid": null,
+        "api_key_uid": null,
+        "pg_role": null,
+        "reason": "ticket_mismatch",
+        "iss": "<idp>",
+        "sub": "gold-fa-bearer-admin"
+      },
+      {
+        "tag": "[AUTH_AUDIT]",
+        "kind": "first_admin",
+        "user_uid": null,
+        "api_key_uid": null,
+        "pg_role": null,
+        "iss": "<idp>",
+        "sub": "gold-fa-bearer-admin",
+        "target_uid": "<UID>",
+        "created": true
+      }
+    ]
+  },
+  "08 rate limit (ticket and claim are counted under the same key)": {
+    "10 misses after a ticket passed": [
+      "ticket_mismatch",
+      "ticket_mismatch",
+      "ticket_mismatch",
+      "ticket_mismatch",
+      "ticket_mismatch",
+      "ticket_mismatch",
+      "ticket_mismatch",
+      "ticket_mismatch",
+      "ticket_mismatch",
+      "ticket_mismatch"
+    ],
+    "the 11th is over the limit even with a matching ticket": {
+      "status": 429,
+      "reason": "too_many_attempts"
+    },
+    "ticket is over the limit too": {
+      "status": 429,
+      "reason": "too_many_attempts"
+    },
+    "no guess in users": 0
+  },
+  "09 auth.yaml is password (does not wait even if a row remains)": {
+    "GET /auth/first_admin": {
+      "pending": false
+    },
+    "ticket": {
+      "status": 403,
+      "reason": "auth_type_not_supported"
+    },
+    "CLI status": {
+      "exit": 0,
+      "output": [
+        "auth type:      password (the first admin does not apply)",
+        "waiting:        yes (the first user registration of the setup browser; the sign-in screen there shows \"Create administrator\")",
+        "  created at:   <time>",
+        "other admins:   yes (besides local-admin)"
+      ]
+    },
+    "CLI reissue is an error": {
+      "exit": 1,
+      "output": [
+        "[kazamap] auth.yaml type is password; the first admin applies only to oidc / firebase",
+        "Usage:",
+        "  kazamap status [--json]",
+        "  kazamap queue list [<queue> [--state <state>] [--limit <n>]] [--json]",
+        "  kazamap queue clean <queue> (--failed | --completed | --waiting | --all | --active) [--yes]",
+        "  kazamap queue retry <queue> [<job id>] [--yes]",
+        "  kazamap redis info [--json]",
+        "  kazamap redis flush --sessions [--yes]",
+        "  kazamap migrate [--su-user <name> --su-password <password>]",
+        "  kazamap first-admin status",
+        "  kazamap first-admin cancel [--yes]",
+        "  kazamap first-admin reissue [--yes]",
+        "  kazamap local-admin reset-password [--username <name>] [--yes]",
+        "  kazamap user reset-password <email> [--yes]",
+        "  kazamap raster-styles resend [--layer <uid>]... [--map <uid>]... [--yes]",
+        "  kazamap tile-token keygen",
+        "  kazamap balus [--su-user <name> [--su-password <password>]] [--confirm <system schema>]",
+        "status, queue and redis go through the api when Redis is not reachable from here (outside the api container):",
+        "  add --api-url <url of the api, e.g. https://map.example.com/api> --api-key <an admin's API key>,",
+        "  or set KAZAMAP_API_URL and KAZAMAP_API_KEY (keeps the key out of the shell history).",
+        "  It waits KAZAMAP_REDIS_PROBE_SEC seconds (default 3) for Redis before going through the api"
+      ]
+    }
+  },
+  "10 when auth type is switched in system settings (PUT /setup)": {
+    "password -> oidc: done returns the setup right": {
+      "status": {
+        "auth": "DONE"
+      },
+      "done": 1,
+      "setup": "<setup>"
+    },
+    "waiting after the switch": {
+      "pending": true,
+      "claims": 1
+    },
+    "ticket with the returned setup right": {
+      "status": 200,
+      "ticket": true
+    },
+    "saved again as oidc: not returned, the mark remains": {
+      "status": {
+        "auth": "DONE"
+      },
+      "done": 0,
+      "claims": 1
+    },
+    "audit": [
+      {
+        "tag": "[AUTH_AUDIT]",
+        "kind": "first_admin_setup_issued",
+        "user_uid": "GOLD-ENAD-MIN0-0001",
+        "api_key_uid": null,
+        "pg_role": null,
+        "via": "settings",
+        "replaced": true
+      },
+      {
+        "tag": "[AUTH_AUDIT]",
+        "kind": "first_admin_ticket_issued",
+        "user_uid": null,
+        "api_key_uid": null,
+        "pg_role": null
+      }
+    ]
+  },
+  "11 how the first admin's roles are read (FirstAdminPgRolesOf)": {
+    "simple, omitted": null,
+    "simple, specified (has no effect, so not allowed)": "pg_role_not_in_roles",
+    "strict, omitted (all roles, default is the first)": {
+      "roles": [
+        "golden_fa_viewer",
+        "golden_fa_editor"
+      ],
+      "defaultRole": "golden_fa_viewer"
+    },
+    "strict, omitted (default is preferred)": {
+      "roles": [
+        "golden_fa_viewer",
+        "golden_fa_editor"
+      ],
+      "defaultRole": "golden_fa_editor"
+    },
+    "strict, preferred is not in roles": {
+      "roles": [
+        "golden_fa_viewer",
+        "golden_fa_editor"
+      ],
+      "defaultRole": "golden_fa_viewer"
+    },
+    "strict, specified": {
+      "roles": [
+        "golden_fa_editor",
+        "golden_fa_viewer"
+      ],
+      "defaultRole": "golden_fa_editor"
+    },
+    "strict, default only": {
+      "roles": [
+        "golden_fa_viewer"
+      ],
+      "defaultRole": "golden_fa_viewer"
+    },
+    "strict, empty set": {
+      "roles": [],
+      "defaultRole": null
+    },
+    "strict, not in roles": "pg_role_not_in_roles",
+    "strict, default is not in the set": "pg_role_default_not_in_set",
+    "strict, wrong shape (string)": "invalid_pg_roles",
+    "strict, wrong shape (set is a string)": "invalid_pg_roles"
+  },
+  "12 auth.first_admin of POST /setup (SetupFirstAdminPgRoles, CheckAuthConfig)": {
+    "built-in DB, omitted (default is the first writable role)": {
+      "roles": [
+        "viewer",
+        "editor"
+      ],
+      "defaultRole": "editor"
+    },
+    "built-in DB, specified": {
+      "roles": [
+        "viewer"
+      ],
+      "defaultRole": "viewer"
+    },
+    "simple, omitted": null,
+    "check: firebase, strict, valid": true,
+    "check: firebase, strict, not in roles": "pg_role_not_in_roles",
+    "check: firebase, strict, default is not in the set": "pg_role_default_not_in_set",
+    "check: firebase, simple, specified": "pg_role_not_in_roles",
+    "check: password is not looked at (it is done in POST /setup/user)": true
+  },
+  "13 strict-mode mark and claim": {
+    "roles of the omitted mark": [
+      {
+        "pg_roles": [
+          "golden_fa_viewer",
+          "golden_fa_editor"
+        ],
+        "pg_role": "golden_fa_viewer"
+      }
+    ],
+    "new person's claim": {
+      "status": 200,
+      "role": "admin",
+      "uid": true,
+      "new_session": {
+        "role": "admin",
+        "control_session_left": false
+      }
+    },
+    "new person's roles (all of the mark's, default is the first)": {
+      "role": "admin",
+      "pg_roles": [
+        "golden_fa_viewer",
+        "golden_fa_editor"
+      ],
+      "pg_role": "golden_fa_viewer"
+    },
+    "recreating (CLI) copies the previous mark's roles": [
+      {
+        "pg_roles": [
+          "golden_fa_editor"
+        ],
+        "pg_role": "golden_fa_editor"
+      }
+    ],
+    "existing admin, no roles (before claim)": {
+      "role": "admin",
+      "pg_roles": [],
+      "pg_role": null
+    },
+    "existing admin, no roles: claim": {
+      "status": 200,
+      "role": "admin",
+      "uid": true,
+      "new_session": {
+        "role": "admin",
+        "control_session_left": false
+      }
+    },
+    "existing admin's roles (the mark's roles are added, default is the mark's)": {
+      "role": "admin",
+      "pg_roles": [
+        "golden_fa_editor",
+        "golden_fa_viewer"
+      ],
+      "pg_role": "golden_fa_editor"
+    },
+    "existing admin with roles: claim (a mark with another role)": {
+      "status": 200,
+      "role": "admin",
+      "uid": true,
+      "new_session": {
+        "role": "admin",
+        "control_session_left": false
+      }
+    },
+    "existing admin with roles: roles (added, default unchanged)": {
+      "role": "admin",
+      "pg_roles": [
+        "golden_fa_editor",
+        "golden_fa_viewer"
+      ],
+      "pg_role": "golden_fa_editor"
+    },
+    "recreating when there is no previous mark (all of roles)": [
+      {
+        "pg_roles": [
+          "golden_fa_viewer",
+          "golden_fa_editor"
+        ],
+        "pg_role": "golden_fa_viewer"
+      }
+    ],
+    "existing user (before claim)": {
+      "role": "user",
+      "pg_roles": [],
+      "pg_role": null
+    },
+    "existing user's claim": {
+      "status": 200,
+      "role": "admin",
+      "uid": true,
+      "new_session": {
+        "role": "admin",
+        "control_session_left": false
+      }
+    },
+    "existing user's roles (promoted to admin and given the mark's roles)": {
+      "role": "admin",
+      "pg_roles": [
+        "golden_fa_viewer",
+        "golden_fa_editor"
+      ],
+      "pg_role": "golden_fa_viewer"
+    },
+    "audit": [
+      {
+        "tag": "[AUTH_AUDIT]",
+        "kind": "first_admin_setup_issued",
+        "user_uid": null,
+        "api_key_uid": null,
+        "pg_role": null,
+        "via": "setup",
+        "replaced": true,
+        "grant_pg_roles": [
+          "golden_fa_viewer",
+          "golden_fa_editor"
+        ],
+        "grant_pg_role": "golden_fa_viewer"
+      },
+      {
+        "tag": "[AUTH_AUDIT]",
+        "kind": "first_admin_ticket_issued",
+        "user_uid": null,
+        "api_key_uid": null,
+        "pg_role": null
+      },
+      {
+        "tag": "[AUTH_AUDIT]",
+        "kind": "first_admin",
+        "user_uid": null,
+        "api_key_uid": null,
+        "pg_role": null,
+        "iss": "<idp>",
+        "sub": "gold-fa-strict-new",
+        "target_uid": "<UID>",
+        "created": true,
+        "grant_pg_roles": [
+          "golden_fa_viewer",
+          "golden_fa_editor"
+        ]
+      },
+      {
+        "tag": "[AUTH_AUDIT]",
+        "kind": "first_admin_setup_issued",
+        "user_uid": null,
+        "api_key_uid": null,
+        "pg_role": null,
+        "via": "setup",
+        "replaced": false,
+        "grant_pg_roles": [
+          "golden_fa_editor"
+        ],
+        "grant_pg_role": "golden_fa_editor"
+      },
+      {
+        "tag": "[AUTH_AUDIT]",
+        "kind": "first_admin_ticket_issued",
+        "user_uid": null,
+        "api_key_uid": null,
+        "pg_role": null
+      },
+      {
+        "tag": "[AUTH_AUDIT]",
+        "kind": "first_admin",
+        "user_uid": null,
+        "api_key_uid": null,
+        "pg_role": null,
+        "iss": "<idp>",
+        "sub": "gold-fa-plain",
+        "target_uid": "<UID>",
+        "created": false,
+        "grant_pg_roles": [
+          "golden_fa_editor"
+        ]
+      },
+      {
+        "tag": "[AUTH_AUDIT]",
+        "kind": "first_admin_setup_issued",
+        "user_uid": null,
+        "api_key_uid": null,
+        "pg_role": null,
+        "via": "setup",
+        "replaced": false,
+        "grant_pg_roles": [
+          "golden_fa_viewer"
+        ],
+        "grant_pg_role": "golden_fa_viewer"
+      },
+      {
+        "tag": "[AUTH_AUDIT]",
+        "kind": "first_admin_ticket_issued",
+        "user_uid": null,
+        "api_key_uid": null,
+        "pg_role": null
+      },
+      {
+        "tag": "[AUTH_AUDIT]",
+        "kind": "first_admin",
+        "user_uid": null,
+        "api_key_uid": null,
+        "pg_role": null,
+        "iss": "<idp>",
+        "sub": "gold-fa-plain",
+        "target_uid": "<UID>",
+        "created": false,
+        "grant_pg_roles": [
+          "golden_fa_viewer"
+        ]
+      },
+      {
+        "tag": "[AUTH_AUDIT]",
+        "kind": "first_admin_setup_issued",
+        "user_uid": null,
+        "api_key_uid": null,
+        "pg_role": null,
+        "via": "cli",
+        "replaced": false,
+        "grant_pg_roles": [
+          "golden_fa_viewer",
+          "golden_fa_editor"
+        ],
+        "grant_pg_role": "golden_fa_viewer"
+      },
+      {
+        "tag": "[AUTH_AUDIT]",
+        "kind": "first_admin_setup_issued",
+        "user_uid": null,
+        "api_key_uid": null,
+        "pg_role": null,
+        "via": "cli",
+        "replaced": true,
+        "grant_pg_roles": [
+          "golden_fa_viewer",
+          "golden_fa_editor"
+        ],
+        "grant_pg_role": "golden_fa_viewer"
+      },
+      {
+        "tag": "[AUTH_AUDIT]",
+        "kind": "first_admin_ticket_issued",
+        "user_uid": null,
+        "api_key_uid": null,
+        "pg_role": null
+      },
+      {
+        "tag": "[AUTH_AUDIT]",
+        "kind": "first_admin",
+        "user_uid": null,
+        "api_key_uid": null,
+        "pg_role": null,
+        "iss": "<idp>",
+        "sub": "gold-fa-after",
+        "target_uid": "<UID>",
+        "created": false,
+        "grant_pg_roles": [
+          "golden_fa_viewer",
+          "golden_fa_editor"
+        ]
+      }
+    ]
+  },
+  "14 roles of POST /setup/user": {
+    "not in roles": {
+      "status": 200,
+      "reason": "pg_role_not_in_roles"
+    },
+    "default is not in the set": {
+      "status": 200,
+      "reason": "pg_role_default_not_in_set"
+    },
+    "wrong shape": {
+      "status": 200,
+      "reason": "invalid_pg_roles"
+    },
+    "valid (goes on to creating; setup_mismatch because there is no registration mark)": {
+      "status": 200,
+      "reason": "setup_mismatch"
+    },
+    "GET /setup/pg_roles (a user exists)": {
+      "status": 200,
+      "reason": "already_initialized"
+    },
+    "simple, specified (has no effect, so not allowed)": {
+      "status": 200,
+      "reason": "pg_role_not_in_roles"
+    }
+  },
+  "16 registration mark for the first user with password": {
+    "no mark": {
+      "status": 200,
+      "reason": "setup_mismatch"
+    },
+    "mark row (holds no roles)": [
+      {
+        "pg_roles": null,
+        "pg_role": null
+      }
+    ],
+    "with password, OIDC sign-in is not blocked (FirstAdminPending)": false,
+    "wrong value": {
+      "status": 200,
+      "reason": "setup_mismatch"
+    },
+    "not sent": {
+      "status": 200,
+      "reason": "setup_mismatch"
+    },
+    "correct value (already_initialized because a user exists)": {
+      "status": 200,
+      "reason": "already_initialized"
+    },
+    "the mark remains after already_initialized": 1,
+    "while setup is running": {
+      "POST /setup/user": {
+        "status": 200,
+        "reason": "setup_in_progress"
+      },
+      "GET /setup/pg_roles": {
+        "status": 200,
+        "reason": "setup_in_progress"
+      },
+      "second BeginSetupRun": false
+    },
+    "audit": [
+      {
+        "tag": "[AUTH_AUDIT]",
+        "kind": "first_user_rejected",
+        "user_uid": null,
+        "api_key_uid": null,
+        "pg_role": null,
+        "reason": "setup_mismatch"
+      },
+      {
+        "tag": "[AUTH_AUDIT]",
+        "kind": "first_admin_setup_issued",
+        "user_uid": null,
+        "api_key_uid": null,
+        "pg_role": null,
+        "via": "setup",
+        "replaced": false
+      },
+      {
+        "tag": "[AUTH_AUDIT]",
+        "kind": "first_user_rejected",
+        "user_uid": null,
+        "api_key_uid": null,
+        "pg_role": null,
+        "reason": "setup_mismatch"
+      },
+      {
+        "tag": "[AUTH_AUDIT]",
+        "kind": "first_user_rejected",
+        "user_uid": null,
+        "api_key_uid": null,
+        "pg_role": null,
+        "reason": "setup_mismatch"
+      }
+    ]
+  },
+  "15 the default role is the widest one": {
+    "widest (WidestFirstAdminRole)": "golden_fa_w_editor",
+    "recreating when there is no previous mark (settings, CLI): default is a role that can CREATE": [
+      {
+        "pg_roles": [
+          "golden_fa_w_viewer",
+          "golden_fa_w_editor"
+        ],
+        "pg_role": "golden_fa_w_editor"
+      }
+    ],
+    "POST /setup, existing DB, omitted: default is a role that can CREATE": {
+      "roles": [
+        "golden_fa_w_viewer",
+        "golden_fa_w_editor"
+      ],
+      "defaultRole": "golden_fa_w_editor"
+    },
+    "POST /setup, built-in DB: a writable one in create_roles comes first": {
+      "roles": [
+        "viewer",
+        "editor"
+      ],
+      "defaultRole": "editor"
+    },
+    "POST /setup, specified stays as specified": {
+      "roles": [
+        "golden_fa_w_viewer"
+      ],
+      "defaultRole": "golden_fa_w_viewer"
+    },
+    "no role can CREATE: the first one": [
+      {
+        "pg_roles": [
+          "golden_fa_w_viewer",
+          "golden_fa_w_editor"
+        ],
+        "pg_role": "golden_fa_w_viewer"
+      }
+    ]
+  }
+}

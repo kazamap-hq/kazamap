@@ -1,0 +1,38 @@
+# For images built with the repository root as the build context (tile-server etc., to bundle kazamap-shared).
+# The legacy builder (without buildx) reads only the .dockerignore at the root of the context, so everything is collected here.
+
+# node_modules installed on a Mac break in the image, so they are rebuilt during the build
+**/node_modules
+**/dist
+**/sourcemaps
+**/*.tsbuildinfo
+# DuckDB extensions are reinstalled for the platform of the build machine (image); the Mac ones are not brought in
+**/duckdb_extensions
+# Map label fonts (made by hand during development). The image gets the ones built in the fonts stage of webui/Dockerfile
+webui/public/fonts
+# Region pack basemap styles (copied by gen.mjs during development). The image gets the ones copied by the prebuild of npm run build
+webui/public/basemaps
+.git
+**/*.log
+
+# Do not bake local settings for running on the host (DATABASE_URL=localhost etc.) into the image.
+# If baked in, dotenv reads them in the container and BootstrapConfig writes a db.yaml pointing to an unreachable DB
+**/.env
+# SECURITY (secrets): the multi-DB registry holds DB passwords, so it is not baked in either (put in tile-server/config/,
+# the build copies it to dist/config/). Put it in CONFIG_DIR
+**/servers.yaml
+# Also local backups and half-written files under config/ (servers.yaml.bak, db.yaml.bak, *.yaml.<pid>.tmp) and a db.yaml written by hand (DB password).
+# tile-server/config/db.yaml is an empty template, so excluding it reads the same (CONFIG_DIR is provided at runtime)
+**/*.yaml.bak
+**/*.yaml.*.tmp
+**/config/db.yaml
+# .env.local, .env.production and so on too. Only the example is kept
+**/.env.*
+!**/.env.example
+
+# Runtime output and files not needed for the build
+**/cache
+stack/data
+docs
+# The guides are kept (bundled into the web UI as webui/src/guides; api/Dockerfile copies docs/guide)
+!docs/guide

@@ -1,0 +1,474 @@
+{
+  "01 ReadCreateRolesInput": [
+    {
+      "label": "none -> undefined"
+    },
+    {
+      "label": "template -> as is",
+      "result": [
+        {
+          "pg_role": "viewer",
+          "access": "read"
+        },
+        {
+          "pg_role": "editor",
+          "access": "write"
+        }
+      ]
+    },
+    {
+      "label": "empty array -> invalid_parameter",
+      "result": "invalid_parameter"
+    },
+    {
+      "label": "not an array -> invalid_parameter",
+      "result": "invalid_parameter"
+    },
+    {
+      "label": "upper case -> invalid_parameter",
+      "result": "invalid_parameter"
+    },
+    {
+      "label": "starts with pg_ -> invalid_parameter",
+      "result": "invalid_parameter"
+    },
+    {
+      "label": "reserved name public -> invalid_parameter",
+      "result": "invalid_parameter"
+    },
+    {
+      "label": "over 57 characters -> invalid_parameter",
+      "result": "invalid_parameter"
+    },
+    {
+      "label": "57 characters -> passes",
+      "result": [
+        {
+          "pg_role": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "access": "read"
+        }
+      ]
+    },
+    {
+      "label": "wrong access -> invalid_parameter",
+      "result": "invalid_parameter"
+    },
+    {
+      "label": "unknown key -> invalid_parameter",
+      "result": "invalid_parameter"
+    },
+    {
+      "label": "duplicate name -> invalid_parameter",
+      "result": "invalid_parameter"
+    },
+    {
+      "label": "login role name overlaps another pg_role -> invalid_parameter",
+      "result": "invalid_parameter"
+    },
+    {
+      "label": "simple -> db_roles_need_strict",
+      "result": "db_roles_need_strict"
+    },
+    {
+      "label": "not bundled -> db_create_roles_not_builtin",
+      "result": "db_create_roles_not_builtin"
+    },
+    {
+      "label": "not split -> db_create_roles_need_separate_user",
+      "result": "db_create_roles_need_separate_user"
+    },
+    {
+      "label": "same name as the connecting user -> db_create_roles_name_conflict",
+      "result": "db_create_roles_name_conflict"
+    },
+    {
+      "label": "same name as the owner role -> db_create_roles_name_conflict",
+      "result": "db_create_roles_name_conflict"
+    },
+    {
+      "label": "same name as the data schema -> db_create_roles_name_conflict",
+      "result": "db_create_roles_name_conflict"
+    },
+    {
+      "label": "login role has the same name as the admin user -> db_create_roles_name_conflict",
+      "result": "db_create_roles_name_conflict"
+    }
+  ],
+  "02 CreateRolesSql (PG16 and later)": [
+    {
+      "kind": "pg_role",
+      "role": "viewer",
+      "sql": "CREATE ROLE \"viewer\" NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS"
+    },
+    {
+      "kind": "login",
+      "role": "viewer_login",
+      "pgRole": "viewer",
+      "sql": "CREATE ROLE \"viewer_login\" LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS IN ROLE \"viewer\" PASSWORD '<password>'"
+    },
+    {
+      "kind": "pg_role",
+      "role": "editor",
+      "sql": "CREATE ROLE \"editor\" NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS"
+    },
+    {
+      "kind": "login",
+      "role": "editor_login",
+      "pgRole": "editor",
+      "sql": "CREATE ROLE \"editor_login\" LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS IN ROLE \"editor\" PASSWORD '<password>'"
+    },
+    {
+      "kind": "grant",
+      "sql": "GRANT \"viewer\" TO \"kazamap_app\" WITH INHERIT FALSE, SET TRUE"
+    },
+    {
+      "kind": "grant",
+      "sql": "GRANT \"editor\" TO \"kazamap_app\" WITH INHERIT FALSE, SET TRUE"
+    },
+    {
+      "kind": "grant",
+      "sql": "CREATE SCHEMA IF NOT EXISTS \"data\" AUTHORIZATION \"kazamap\""
+    },
+    {
+      "kind": "grant",
+      "sql": "GRANT USAGE ON SCHEMA \"data\" TO \"viewer\""
+    },
+    {
+      "kind": "grant",
+      "sql": "GRANT USAGE, CREATE ON SCHEMA \"data\" TO \"editor\""
+    },
+    {
+      "kind": "grant",
+      "sql": "ALTER DEFAULT PRIVILEGES FOR ROLE \"editor\" IN SCHEMA \"data\" GRANT SELECT ON TABLES TO \"viewer\""
+    }
+  ],
+  "03 CreateRolesSql (PG15 and earlier, two writes)": [
+    "CREATE ROLE \"viewer\" NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS",
+    "CREATE ROLE \"viewer_login\" LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS IN ROLE \"viewer\" PASSWORD '<password>'",
+    "CREATE ROLE \"editor\" NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS",
+    "CREATE ROLE \"editor_login\" LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS IN ROLE \"editor\" PASSWORD '<password>'",
+    "CREATE ROLE \"importer\" NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS",
+    "CREATE ROLE \"importer_login\" LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS IN ROLE \"importer\" PASSWORD '<password>'",
+    "GRANT \"viewer\" TO \"kazamap_app\"",
+    "GRANT \"editor\" TO \"kazamap_app\"",
+    "GRANT \"importer\" TO \"kazamap_app\"",
+    "CREATE SCHEMA IF NOT EXISTS \"data\" AUTHORIZATION \"kazamap\"",
+    "GRANT USAGE ON SCHEMA \"data\" TO \"viewer\"",
+    "GRANT USAGE, CREATE ON SCHEMA \"data\" TO \"editor\", \"importer\"",
+    "ALTER DEFAULT PRIVILEGES FOR ROLE \"editor\" IN SCHEMA \"data\" GRANT SELECT ON TABLES TO \"viewer\"",
+    "ALTER DEFAULT PRIVILEGES FOR ROLE \"editor\" IN SCHEMA \"data\" GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO \"importer\"",
+    "ALTER DEFAULT PRIVILEGES FOR ROLE \"editor\" IN SCHEMA \"data\" GRANT USAGE, SELECT, UPDATE ON SEQUENCES TO \"importer\"",
+    "ALTER DEFAULT PRIVILEGES FOR ROLE \"importer\" IN SCHEMA \"data\" GRANT SELECT ON TABLES TO \"viewer\"",
+    "ALTER DEFAULT PRIVILEGES FOR ROLE \"importer\" IN SCHEMA \"data\" GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO \"editor\"",
+    "ALTER DEFAULT PRIVILEGES FOR ROLE \"importer\" IN SCHEMA \"data\" GRANT USAGE, SELECT, UPDATE ON SEQUENCES TO \"editor\""
+  ],
+  "03b CreateRolesSql (PG17 and later, two writes; MAINTAIN is also granted)": [
+    "CREATE ROLE \"viewer\" NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS",
+    "CREATE ROLE \"viewer_login\" LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS IN ROLE \"viewer\" PASSWORD '<password>'",
+    "CREATE ROLE \"editor\" NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS",
+    "CREATE ROLE \"editor_login\" LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS IN ROLE \"editor\" PASSWORD '<password>'",
+    "CREATE ROLE \"importer\" NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS",
+    "CREATE ROLE \"importer_login\" LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS IN ROLE \"importer\" PASSWORD '<password>'",
+    "GRANT \"viewer\" TO \"kazamap_app\" WITH INHERIT FALSE, SET TRUE",
+    "GRANT \"editor\" TO \"kazamap_app\" WITH INHERIT FALSE, SET TRUE",
+    "GRANT \"importer\" TO \"kazamap_app\" WITH INHERIT FALSE, SET TRUE",
+    "CREATE SCHEMA IF NOT EXISTS \"data\" AUTHORIZATION \"kazamap\"",
+    "GRANT USAGE ON SCHEMA \"data\" TO \"viewer\"",
+    "GRANT USAGE, CREATE ON SCHEMA \"data\" TO \"editor\", \"importer\"",
+    "ALTER DEFAULT PRIVILEGES FOR ROLE \"editor\" IN SCHEMA \"data\" GRANT SELECT ON TABLES TO \"viewer\"",
+    "ALTER DEFAULT PRIVILEGES FOR ROLE \"editor\" IN SCHEMA \"data\" GRANT SELECT, INSERT, UPDATE, DELETE, MAINTAIN ON TABLES TO \"importer\"",
+    "ALTER DEFAULT PRIVILEGES FOR ROLE \"editor\" IN SCHEMA \"data\" GRANT USAGE, SELECT, UPDATE ON SEQUENCES TO \"importer\"",
+    "ALTER DEFAULT PRIVILEGES FOR ROLE \"importer\" IN SCHEMA \"data\" GRANT SELECT ON TABLES TO \"viewer\"",
+    "ALTER DEFAULT PRIVILEGES FOR ROLE \"importer\" IN SCHEMA \"data\" GRANT SELECT, INSERT, UPDATE, DELETE, MAINTAIN ON TABLES TO \"editor\"",
+    "ALTER DEFAULT PRIVILEGES FOR ROLE \"importer\" IN SCHEMA \"data\" GRANT USAGE, SELECT, UPDATE ON SEQUENCES TO \"editor\""
+  ],
+  "04 CacheGrantSql": {
+    "tile-server is the same user": [
+      "GRANT USAGE, CREATE ON SCHEMA \"kazamap_tile_cache\" TO \"viewer\", \"editor\""
+    ],
+    "tile-server is a different user": [
+      "GRANT USAGE, CREATE ON SCHEMA \"kazamap_tile_cache\" TO \"viewer\", \"editor\"",
+      "GRANT \"viewer\" TO \"kazamap_tile\" WITH INHERIT FALSE, SET TRUE",
+      "GRANT \"editor\" TO \"kazamap_tile\" WITH INHERIT FALSE, SET TRUE"
+    ]
+  },
+  "05 BuildSetupConfigs": {
+    "db.roles": {
+      "viewer": {
+        "user": "viewer_login",
+        "password": "<generated>"
+      },
+      "editor": {
+        "user": "editor_login",
+        "password": "<generated>"
+      }
+    },
+    "sql_mode and roles of tile_server.db": {
+      "sql_mode": "strict",
+      "roles": {
+        "viewer": {
+          "user": "viewer_login",
+          "password": "<generated>"
+        },
+        "editor": {
+          "user": "editor_login",
+          "password": "<generated>"
+        }
+      }
+    },
+    "app.import": {
+      "default_schema": "data"
+    },
+    "an existing import.default_schema is kept": {
+      "default_schema": "mine"
+    },
+    "nothing is added without create_roles": null,
+    "building twice gives different passwords": true
+  },
+  "06 CreateRolesOf and CheckDBConfig (before connecting)": {
+    "built shape -> specs": [
+      {
+        "pg_role": "viewer",
+        "access": "read"
+      },
+      {
+        "pg_role": "editor",
+        "access": "write"
+      }
+    ],
+    "roles also written (different name) -> invalid_parameter": "invalid_parameter",
+    "host added to roles -> invalid_parameter": "invalid_parameter",
+    "not bundled -> db_create_roles_not_builtin": "db_create_roles_not_builtin",
+    "not split -> db_create_roles_need_separate_user": "db_create_roles_need_separate_user"
+  },
+  "07 PrepareStrictRoles (first time)": {
+    "result": true,
+    "roles": [
+      {
+        "name": "golden_scr_editor",
+        "login": false,
+        "privileged": false,
+        "memberships": []
+      },
+      {
+        "name": "golden_scr_editor_login",
+        "login": true,
+        "privileged": false,
+        "memberships": [
+          "golden_scr_editor"
+        ]
+      },
+      {
+        "name": "golden_scr_viewer",
+        "login": false,
+        "privileged": false,
+        "memberships": []
+      },
+      {
+        "name": "golden_scr_viewer_login",
+        "login": true,
+        "privileged": false,
+        "memberships": [
+          "golden_scr_viewer"
+        ]
+      }
+    ],
+    "app_memberships": [
+      {
+        "role": "golden_scr_editor",
+        "inherit": false,
+        "set": true
+      },
+      {
+        "role": "golden_scr_viewer",
+        "inherit": false,
+        "set": true
+      }
+    ],
+    "data_owner": {
+      "is_admin": true
+    },
+    "data_privileges": [
+      {
+        "role": "golden_scr_app",
+        "usage": false,
+        "create": false
+      },
+      {
+        "role": "golden_scr_editor",
+        "usage": true,
+        "create": true
+      },
+      {
+        "role": "golden_scr_editor_login",
+        "usage": true,
+        "create": true
+      },
+      {
+        "role": "golden_scr_viewer",
+        "usage": true,
+        "create": false
+      },
+      {
+        "role": "golden_scr_viewer_login",
+        "usage": true,
+        "create": false
+      }
+    ],
+    "default_acl": [
+      {
+        "for_role": "golden_scr_editor",
+        "type": "r",
+        "acl": "{golden_scr_viewer=r/golden_scr_editor}"
+      }
+    ],
+    "the login role's password is a SCRAM verifier": true,
+    "RoleLoginProblems": []
+  },
+  "08 retry (the same name already exists)": {
+    "result": true,
+    "the login role's password changes": true,
+    "same shape": true
+  },
+  "09 the login role has another membership": {
+    "retry -> DB_CREATE_ROLE_CONFLICT": "DB_CREATE_ROLE_CONFLICT",
+    "RoleLoginProblems": [
+      "login role \"golden_scr_editor_login\" is also a member of \"golden_scr_extra\" (it should be a member of its pg_role only)"
+    ]
+  },
+  "10 pg_role has LOGIN -> DB_CREATE_ROLE_CONFLICT": "DB_CREATE_ROLE_CONFLICT",
+  "11 owner of data is not the admin user -> db_schema_owner_mismatch": "db_schema_owner_mismatch",
+  "12 non-ASCII password -> invalid_parameter": "invalid_parameter",
+  "13 GRANT on the cache schema (tile-server is a different user)": {
+    "privileges": [
+      {
+        "role": "golden_scr_editor",
+        "usage": true,
+        "create": true
+      },
+      {
+        "role": "golden_scr_editor_login",
+        "usage": true,
+        "create": true
+      },
+      {
+        "role": "golden_scr_tile",
+        "usage": false,
+        "create": false
+      },
+      {
+        "role": "golden_scr_viewer",
+        "usage": true,
+        "create": true
+      },
+      {
+        "role": "golden_scr_viewer_login",
+        "usage": true,
+        "create": true
+      }
+    ],
+    "tile_memberships": [
+      {
+        "role": "golden_scr_editor",
+        "inherit": false,
+        "set": true
+      },
+      {
+        "role": "golden_scr_viewer",
+        "inherit": false,
+        "set": true
+      }
+    ],
+    "RoleLoginProblems (even with the tile-server user added)": []
+  },
+  "13b table changed on retry (editor to read, viewer removed)": {
+    "result": true,
+    "roles": [
+      {
+        "name": "golden_scr_editor",
+        "login": false,
+        "privileged": false,
+        "memberships": []
+      },
+      {
+        "name": "golden_scr_editor_login",
+        "login": true,
+        "privileged": false,
+        "memberships": [
+          "golden_scr_editor"
+        ]
+      },
+      {
+        "name": "golden_scr_viewer",
+        "login": false,
+        "privileged": false,
+        "memberships": []
+      },
+      {
+        "name": "golden_scr_viewer_login",
+        "login": true,
+        "privileged": false,
+        "memberships": [
+          "golden_scr_viewer"
+        ]
+      }
+    ],
+    "app_memberships": [
+      {
+        "role": "golden_scr_editor",
+        "inherit": false,
+        "set": true
+      }
+    ],
+    "data_privileges": [
+      {
+        "role": "golden_scr_app",
+        "usage": false,
+        "create": false
+      },
+      {
+        "role": "golden_scr_editor",
+        "usage": true,
+        "create": false
+      },
+      {
+        "role": "golden_scr_editor_login",
+        "usage": true,
+        "create": false
+      },
+      {
+        "role": "golden_scr_viewer",
+        "usage": false,
+        "create": false
+      },
+      {
+        "role": "golden_scr_viewer_login",
+        "usage": false,
+        "create": false
+      }
+    ],
+    "default_acl": [],
+    "cache_privileges": [
+      {
+        "role": "golden_scr_editor",
+        "usage": true,
+        "create": true
+      },
+      {
+        "role": "golden_scr_viewer",
+        "usage": false,
+        "create": false
+      }
+    ],
+    "tile_memberships": [
+      {
+        "role": "golden_scr_editor"
+      }
+    ]
+  },
+  "14 no password appears in the logs": true,
+  "15 logs (code locations only)": [
+    "SETUP PrepareStrictRoles:",
+    "SETUP PrepareStrictRoles:"
+  ]
+}

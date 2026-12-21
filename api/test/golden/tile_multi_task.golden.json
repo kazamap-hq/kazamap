@@ -1,0 +1,260 @@
+{
+  "01 startup": {
+    "[MODE] and [CONFIG] of serve": [
+      "[MODE] TILE_SERVER_MODE=serve: only tiles, PMTiles and COGs are served; no management requests, no workers except tile prefetch, no migrate"
+    ],
+    "[MODE] of all": [],
+    "[SECURITY] of auth: none (city-b)": {
+      "all": 1,
+      "serve": 0
+    }
+  },
+  "02 serve endpoints": {
+    "layers created through all": {
+      "city-a": 200,
+      "city-b": 200,
+      "default": 200
+    },
+    "tiles of serve": {
+      "city-a": {
+        "status": 200,
+        "who": [
+          "tm[golden_tm_a]"
+        ]
+      },
+      "city-b": {
+        "status": 200,
+        "who": [
+          "tm[golden_tm_b]"
+        ]
+      },
+      "default (v0)": {
+        "status": 200,
+        "who": [
+          "tm[kazamap_golden]"
+        ]
+      }
+    },
+    "admin endpoints of serve": {
+      "POST /v1/city-a/layers (admin key)": 404,
+      "POST /v1/city-b/layers (auth: none, no key)": 404,
+      "GET /v1/city-a/layers (tenant key)": 404,
+      "GET /layers (v0, admin key)": 404,
+      "POST /setup": 404,
+      "GET /destinations": 404,
+      "GET /v1/city-b/status (auth: none)": 404
+    },
+    "admin endpoint of all (auth: none, no key)": 200,
+    "details of serve": {
+      "/healthz": 200,
+      "admin key": {
+        "status": 200,
+        "mode": "serve",
+        "task": "golden-tm-serve"
+      },
+      "tenant key": {
+        "status": 401
+      },
+      "monitoring token": {
+        "status": 200,
+        "mode": "serve",
+        "task": "golden-tm-serve"
+      }
+    }
+  },
+  "03 workers": {
+    "layer-build": [
+      "golden-tm-all"
+    ],
+    "tile-prefetch": [
+      "golden-tm-all",
+      "golden-tm-serve"
+    ],
+    "pmtiles-export": [
+      "golden-tm-all"
+    ],
+    "tile-seed": [
+      "golden-tm-all"
+    ],
+    "periodic-tasks": [
+      "golden-tm-all"
+    ]
+  },
+  "04 reload (both tasks)": {
+    "code": 0,
+    "results": [
+      "OK golden-tm-all reload <id> applied <at> (add city-c)",
+      "OK golden-tm-serve reload <id> applied <at> (add city-c)"
+    ],
+    "layer of city-c (all)": 200,
+    "tile of city-c (serve)": {
+      "status": 200,
+      "who": [
+        "tm[golden_tm_c]"
+      ]
+    }
+  },
+  "05 SIGTERM finishes in-flight requests (up to 10 seconds)": {
+    "tile in flight": {
+      "status": 200,
+      "longer than 2 seconds": true
+    },
+    "new connections are refused": true,
+    "exit code": 0,
+    "[SHUTDOWN]": []
+  },
+  "06 SIGTERM returns jobs (up to 1 second)": {
+    "the rebuild was running": true,
+    "exit code": 0,
+    "[SHUTDOWN]": [
+      "[SHUTDOWN] running jobs did not finish in 1s; moved 1 back to the queue"
+    ],
+    "returned to the queue (serve does not take rebuilds)": true,
+    "tile of serve while stopped": {
+      "status": 200,
+      "who": [
+        "tm[golden_tm_a]"
+      ]
+    },
+    "the restarted all finishes it": "active"
+  },
+  "07 restart (one at a time; the CLI's own task last)": {
+    "code": 0,
+    "results": [
+      "OK golden-tm-serve restart <id> restarting <at>"
+    ],
+    "last, and the notice": true,
+    "order of completion": [
+      "serve",
+      "all"
+    ],
+    "exit code": {
+      "serve": 0,
+      "all": 0
+    },
+    "lock while serve is down": "golden-tm-serve",
+    "all keeps running while serve is down": true,
+    "the lock is released after restart": true,
+    "tiles after restart": {
+      "all": {
+        "status": 200,
+        "who": [
+          "tm[golden_tm_a]"
+        ]
+      },
+      "serve": {
+        "status": 200,
+        "who": [
+          "tm[golden_tm_c]"
+        ]
+      }
+    }
+  },
+  "08 [CONTROL] log": {
+    "all": [
+      "[CONTROL] cancelled 1 running statement(s) before stopping",
+      "[CONTROL] restart <id>: restarting",
+      "[CONTROL] released the restart lock of golden-tm-all (it has restarted and this process is up)"
+    ],
+    "serve": [
+      "[CONTROL] reload <id>: applied",
+      "[CONTROL] restart <id>: restarting",
+      "[CONTROL] released the restart lock of golden-tm-serve (it has restarted and this process is up)"
+    ]
+  },
+  "09 fetch servers.yaml from SSM": {
+    "missing parameter": {
+      "code": 1,
+      "name and code only": true,
+      "the file is unchanged": true
+    },
+    "servers pull": {
+      "code": 0,
+      "written as is (comments too)": true,
+      "mode": "600"
+    },
+    "requests": [
+      {
+        "target": "AmazonSSM.GetParameter",
+        "Name": "/golden/tm/nope",
+        "WithDecryption": true
+      },
+      {
+        "target": "AmazonSSM.GetParameter",
+        "Name": "/golden/tm/servers",
+        "WithDecryption": true
+      },
+      {
+        "target": "AmazonSSM.GetParameter",
+        "Name": "/golden/tm/servers",
+        "WithDecryption": true
+      }
+    ],
+    "tenant add works only with a file": {
+      "code": 1,
+      "notice": true
+    },
+    "read commands fetch again first (tenant list)": {
+      "code": 0,
+      "city-a": true,
+      "no city-z": true
+    },
+    "no .tmp left": []
+  },
+  "09b fetch servers.yaml from an SSM hierarchy (a name ending in /)": {
+    "nothing directly under it": {
+      "code": 1,
+      "name and reason": true,
+      "the file is unchanged": true
+    },
+    "servers pull": {
+      "code": 0,
+      "in name order, with a name line in between, without reading deeper levels": true,
+      "mode": "600"
+    },
+    "requests": [
+      {
+        "target": "AmazonSSM.GetParametersByPath",
+        "Path": "/golden/tm/tenants",
+        "Recursive": false,
+        "WithDecryption": true
+      },
+      {
+        "target": "AmazonSSM.GetParametersByPath",
+        "Path": "/golden/tm/tenants",
+        "Recursive": false,
+        "WithDecryption": true,
+        "NextToken": "1"
+      }
+    ],
+    "tenant list": {
+      "code": 0,
+      "city-a": true,
+      "city-b": true,
+      "no city-c": true
+    },
+    "the same tenant in two parameters": {
+      "code": 0,
+      "duplicate key": true
+    },
+    "a parameter with only comments is accepted": {
+      "code": 0,
+      "does not show the name": true
+    },
+    "a parameter that is not a mapping of tenants": {
+      "code": 1,
+      "shows the name": true,
+      "the file is unchanged": true
+    }
+  },
+  "10 concurrent migrate runs": {
+    "exit code": [
+      0,
+      0
+    ],
+    "applied": 1,
+    "nothing to apply": 1,
+    "version rows do not overlap and are done": true
+  },
+  "11 passwords and keys do not appear": []
+}

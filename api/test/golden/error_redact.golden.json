@@ -1,0 +1,1145 @@
+{
+  "failures": [],
+  "texts": [
+    {
+      "name": "pg_unique",
+      "out": "duplicate key value violates unique constraint ‹s› Key (‹s›)=(‹s›) already exists."
+    },
+    {
+      "name": "pg_not_null",
+      "out": "null value in column ‹s› of relation ‹s› violates not-null constraint Failing row contains (‹s›)."
+    },
+    {
+      "name": "pg_invalid_input",
+      "out": "invalid input syntax for type integer: ‹s›"
+    },
+    {
+      "name": "pg_relation",
+      "out": "relation ‹s› does not exist"
+    },
+    {
+      "name": "pg_truncated_quote",
+      "out": "invalid input value for enum status: ‹s›"
+    },
+    {
+      "name": "connection",
+      "out": "connect failed: ‹url›"
+    },
+    {
+      "name": "libpq_kv",
+      "out": "could not connect: host=‹s› port=‹s› dbname=‹s› user=‹s› password=‹s›"
+    },
+    {
+      "name": "signed_url",
+      "out": "fetch failed: ‹url›"
+    },
+    {
+      "name": "email",
+      "out": "user ‹email› (‹email›) not found"
+    },
+    {
+      "name": "paths",
+      "out": "ENOENT: no such file or directory, open ‹s› and ‹path›"
+    },
+    {
+      "name": "unquoted_file",
+      "out": "cannot read ‹file› or ‹file›"
+    },
+    {
+      "name": "jwt",
+      "out": "invalid token ‹jwt›"
+    },
+    {
+      "name": "bearer",
+      "out": "Authorization: ‹s› and secret=‹s›"
+    },
+    {
+      "name": "aws_key",
+      "out": "credentials ‹key› / ‹key›"
+    },
+    {
+      "name": "uid",
+      "out": "layer ‹uid› and job ‹uuid› failed"
+    },
+    {
+      "name": "ip",
+      "out": "connect ECONNREFUSED ‹ip›:5432 and ‹ip›"
+    },
+    {
+      "name": "dns",
+      "out": "getaddrinfo ENOTFOUND ‹host›"
+    },
+    {
+      "name": "numbers",
+      "out": "row ‹n› at ‹n›, ‹n› tel ‹n› zip ‹n›"
+    },
+    {
+      "name": "js_type_error",
+      "out": "Cannot read properties of undefined (reading ‹s›)"
+    },
+    {
+      "name": "js_firefox_ja",
+      "out": "undefined ‹t› ‹s› ‹t›"
+    },
+    {
+      "name": "js_plain",
+      "out": "x.map is not a function"
+    },
+    {
+      "name": "idempotent_marks",
+      "out": "‹s› (‹s›)=(‹s›) Bearer ‹s› password=‹s› ENOTFOUND ‹host›"
+    },
+    {
+      "name": "long",
+      "out": "a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a..."
+    }
+  ],
+  "stacks": [
+    {
+      "name": "chrome",
+      "frames": [
+        {
+          "fn": "TableGrid",
+          "file": "assets/index-3f2aB9c1.js",
+          "line": 1,
+          "col": 48211
+        },
+        {
+          "fn": "Object.onSave",
+          "file": "assets/index-3f2aB9c1.js",
+          "line": 2,
+          "col": 1234
+        },
+        {
+          "file": "assets/vendor-Ab12Cd34.js",
+          "line": 9,
+          "col": 99
+        }
+      ]
+    },
+    {
+      "name": "firefox",
+      "frames": [
+        {
+          "fn": "TableGrid",
+          "file": "assets/index-3f2aB9c1.js",
+          "line": 1,
+          "col": 48211
+        },
+        {
+          "fn": "onSave/<",
+          "file": "assets/index-3f2aB9c1.js",
+          "line": 2,
+          "col": 1234
+        },
+        {
+          "file": "assets/index-3f2aB9c1.js",
+          "line": 5,
+          "col": 6
+        }
+      ]
+    },
+    {
+      "name": "vite_dev",
+      "frames": [
+        {
+          "fn": "TableGrid",
+          "file": "src/views/main/table/grid.tsx",
+          "line": 226,
+          "col": 11
+        }
+      ]
+    },
+    {
+      "name": "server_with_user_sql",
+      "frames": [
+        {
+          "fn": "Query",
+          "file": "dist/app.js",
+          "line": 1,
+          "col": 2
+        },
+        {
+          "fn": "runQuery",
+          "file": "api/src/manager/query_run.ts",
+          "line": 275,
+          "col": 13
+        },
+        {
+          "file": "shared/helpers/db.ts",
+          "line": 675,
+          "col": 15
+        }
+      ]
+    }
+  ],
+  "payloads": [
+    {
+      "name": "unknown_fields",
+      "out": {
+        "schema": 3,
+        "version": {
+          "build": "0.4.2",
+          "channel": "stable"
+        },
+        "source": "webui",
+        "kind": "TypeError",
+        "message": "Cannot read properties of undefined (reading ‹s›)",
+        "stack": [
+          {
+            "fn": "TableGrid",
+            "file": "assets/index-3f2aB9c1.js",
+            "line": 1,
+            "col": 48211
+          }
+        ],
+        "env": {
+          "browser": "Chrome 141",
+          "os": "macOS",
+          "pg": "17",
+          "auth": "oidc",
+          "packs": [
+            "jp@1.3"
+          ],
+          "custom_packs": 2
+        }
+      }
+    },
+    {
+      "name": "bad_shapes",
+      "out": {
+        "schema": 3,
+        "version": {
+          "build": "0.4.2",
+          "channel": "stable"
+        },
+        "source": "webui",
+        "kind": "Error",
+        "message": "x",
+        "stack": []
+      }
+    },
+    {
+      "name": "with_code",
+      "out": {
+        "schema": 3,
+        "version": {
+          "build": "0.4.2",
+          "channel": "stable"
+        },
+        "source": "api",
+        "kind": "Error",
+        "code": "TABLE_GRID_RANGE",
+        "stack": [
+          {
+            "fn": "Query",
+            "file": "dist/app.js",
+            "line": 1,
+            "col": 2
+          }
+        ],
+        "route": "/table/:uid"
+      }
+    },
+    {
+      "name": "comment",
+      "out": {
+        "schema": 3,
+        "version": {
+          "build": "0.4.2",
+          "channel": "stable"
+        },
+        "source": "webui",
+        "kind": "Error",
+        "message": "boom",
+        "stack": [],
+        "comment": "保存を押したら落ちました[31mああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああ",
+        "install": "5c1e0a9b3d4f6e78"
+      }
+    },
+    {
+      "name": "boundary_root",
+      "out": {
+        "schema": 3,
+        "version": {
+          "build": "0.4.2",
+          "channel": "stable"
+        },
+        "source": "webui",
+        "kind": "Error",
+        "message": "boom",
+        "stack": [],
+        "boundary": "root"
+      }
+    },
+    {
+      "name": "boundary_bad",
+      "out": {
+        "schema": 3,
+        "version": {
+          "build": "0.4.2",
+          "channel": "stable"
+        },
+        "source": "webui",
+        "kind": "Error",
+        "message": "boom",
+        "stack": []
+      }
+    },
+    {
+      "name": "no_source",
+      "out": null
+    },
+    {
+      "name": "bad_source",
+      "out": null
+    },
+    {
+      "name": "no_version",
+      "out": null
+    },
+    {
+      "name": "not_object",
+      "out": null
+    }
+  ],
+  "big": {
+    "bytes": 32505,
+    "stack": 49,
+    "server_stack": 49,
+    "message": true
+  },
+  "built": {
+    "db_error": {
+      "schema": 3,
+      "version": {
+        "build": "0.4.2",
+        "channel": "stable"
+      },
+      "source": "api",
+      "kind": "Error",
+      "code": "query_error",
+      "stack": [
+        {
+          "fn": "Query",
+          "file": "dist/app.js",
+          "line": 1,
+          "col": 2
+        },
+        {
+          "fn": "runQuery",
+          "file": "api/src/manager/query_run.ts",
+          "line": 275,
+          "col": 13
+        },
+        {
+          "file": "shared/helpers/db.ts",
+          "line": 675,
+          "col": 15
+        }
+      ]
+    },
+    "type_error": {
+      "schema": 3,
+      "version": {
+        "build": "0.4.2",
+        "channel": "stable"
+      },
+      "source": "webui",
+      "kind": "TypeError",
+      "message": "Cannot read properties of undefined (reading ‹s›)",
+      "stack": [
+        {
+          "fn": "TableGrid",
+          "file": "assets/index-3f2aB9c1.js",
+          "line": 1,
+          "col": 48211
+        },
+        {
+          "fn": "Object.onSave",
+          "file": "assets/index-3f2aB9c1.js",
+          "line": 2,
+          "col": 1234
+        },
+        {
+          "file": "assets/vendor-Ab12Cd34.js",
+          "line": 9,
+          "col": 99
+        }
+      ],
+      "route": "/table/:uid",
+      "env": {
+        "browser": "Chrome 141",
+        "os": "macOS"
+      }
+    },
+    "pg_code": {
+      "schema": 3,
+      "version": {
+        "build": "0.4.2",
+        "channel": "stable"
+      },
+      "source": "api",
+      "kind": "Error",
+      "message": "internal error",
+      "stack": [
+        {
+          "file": "api/test/golden/error_redact.ts",
+          "line": 210,
+          "col": 88
+        }
+      ]
+    },
+    "node_error": {
+      "schema": 3,
+      "version": {
+        "build": "0.4.2",
+        "channel": "stable"
+      },
+      "source": "worker",
+      "kind": "Error",
+      "code": "ENOENT",
+      "stack": [
+        {
+          "fn": "readConfig",
+          "file": "src/manager/config.ts",
+          "line": 10,
+          "col": 3
+        }
+      ]
+    },
+    "string_thrown": {
+      "schema": 3,
+      "version": {
+        "build": "0.4.2",
+        "channel": "stable"
+      },
+      "source": "webui",
+      "kind": "Error",
+      "message": "‹t› not found",
+      "stack": []
+    },
+    "code_message": {
+      "schema": 3,
+      "version": {
+        "build": "0.4.2",
+        "channel": "stable"
+      },
+      "source": "api",
+      "kind": "Error",
+      "code": "db_switched",
+      "stack": [
+        {
+          "file": "api/test/golden/error_redact.ts",
+          "line": 213,
+          "col": 79
+        }
+      ]
+    }
+  },
+  "fingerprints": {
+    "base": "webui\nTypeError\n\nTableGrid@assets/index.js\nObject.onSave@assets/index.js\n?@assets/vendor.js",
+    "sha256": "8434f7842902a67c803f68c5a5c725ff18fcf895b6d5058b210d0c3c445d63b3",
+    "variants": [
+      {
+        "label": "different line and column",
+        "key": "webui\nTypeError\n\nTableGrid@assets/index.js\nObject.onSave@assets/index.js\n?@assets/vendor.js",
+        "same": true
+      },
+      {
+        "label": "different bundle hash (another build)",
+        "key": "webui\nTypeError\n\nTableGrid@assets/index.js\nObject.onSave@assets/index.js\n?@assets/vendor.js",
+        "same": true
+      },
+      {
+        "label": "different message, env, route and comment",
+        "key": "webui\nTypeError\n\nTableGrid@assets/index.js\nObject.onSave@assets/index.js\n?@assets/vendor.js",
+        "same": true
+      },
+      {
+        "label": "frames below the 6th differ",
+        "key": "webui\nTypeError\n\nTableGrid@assets/index.js\nObject.onSave@assets/index.js\n?@assets/vendor.js\na@assets/a.js\nb@assets/b.js",
+        "same": true
+      },
+      {
+        "label": "different function",
+        "key": "webui\nTypeError\n\nMapView@assets/index.js\nObject.onSave@assets/index.js\n?@assets/vendor.js",
+        "same": false
+      },
+      {
+        "label": "different code",
+        "key": "webui\nTypeError\nTABLE_GRID_RANGE\nTableGrid@assets/index.js\nObject.onSave@assets/index.js\n?@assets/vendor.js",
+        "same": false
+      },
+      {
+        "label": "different source",
+        "key": "api\nTypeError\n\nTableGrid@assets/index.js\nObject.onSave@assets/index.js\n?@assets/vendor.js",
+        "same": false
+      },
+      {
+        "label": "different kind",
+        "key": "webui\nRangeError\n\nTableGrid@assets/index.js\nObject.onSave@assets/index.js\n?@assets/vendor.js",
+        "same": false
+      }
+    ]
+  },
+  "imports": [
+    {
+      "name": "plain",
+      "out": {
+        "schema": 3,
+        "version": {
+          "build": "0.4.2",
+          "channel": "stable"
+        },
+        "source": "import",
+        "kind": "IngestError",
+        "message": "Conversion Error: Could not convert string ‹s› to INT32 when casting from source column ‹t›_‹t› in file ‹file›",
+        "stack": [],
+        "import": {
+          "reason": "invalid_value",
+          "kind": "table",
+          "format": "csv",
+          "input": "upload",
+          "table_mode": "plain",
+          "if_exists": "error",
+          "columns": 12,
+          "column_types": [
+            "text",
+            "integer",
+            "auto"
+          ],
+          "geometry": "xy",
+          "srid": 4326,
+          "dissolve": true,
+          "inputs": 3,
+          "sqlstate": "22P02"
+        }
+      },
+      "raw_message": null
+    },
+    {
+      "name": "with_raw",
+      "out": {
+        "schema": 3,
+        "version": {
+          "build": "0.4.2",
+          "channel": "stable"
+        },
+        "source": "import",
+        "kind": "IngestError",
+        "message": "Conversion Error: Could not convert string ‹s› to INT32 when casting from source column ‹t›_‹t› in file ‹file›",
+        "stack": [],
+        "import": {
+          "reason": "invalid_value",
+          "kind": "table",
+          "format": "csv",
+          "input": "upload",
+          "table_mode": "plain",
+          "if_exists": "error",
+          "columns": 12,
+          "column_types": [
+            "text",
+            "integer",
+            "auto"
+          ],
+          "geometry": "xy",
+          "srid": 4326,
+          "dissolve": true,
+          "inputs": 3,
+          "sqlstate": "22P02",
+          "raw_message": "invalid input syntax for type integer: \"abc\" (COPY 住民台帳, line 3, column 人口_総数: \"abc\")\n[31m"
+        }
+      },
+      "raw_message": "invalid input syntax for type integer: \"abc\" (COPY 住民台帳, line 3, column 人口_総数: \"abc\")\n[31m"
+    },
+    {
+      "name": "with_raw_long",
+      "out": {
+        "schema": 3,
+        "version": {
+          "build": "0.4.2",
+          "channel": "stable"
+        },
+        "source": "import",
+        "kind": "IngestError",
+        "message": "Conversion Error: Could not convert string ‹s› to INT32 when casting from source column ‹t›_‹t› in file ‹file›",
+        "stack": [],
+        "import": {
+          "reason": "invalid_value",
+          "kind": "table",
+          "format": "csv",
+          "input": "upload",
+          "table_mode": "plain",
+          "if_exists": "error",
+          "columns": 12,
+          "column_types": [
+            "text",
+            "integer",
+            "auto"
+          ],
+          "geometry": "xy",
+          "srid": 4326,
+          "dissolve": true,
+          "inputs": 3,
+          "sqlstate": "22P02",
+          "raw_message": "あああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああ..."
+        }
+      },
+      "raw_message": "あああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああああ..."
+    },
+    {
+      "name": "scenario",
+      "out": {
+        "schema": 3,
+        "version": {
+          "build": "0.4.2",
+          "channel": "stable"
+        },
+        "source": "import",
+        "kind": "IngestError",
+        "message": "Conversion Error: Could not convert string ‹s› to INT32 when casting from source column ‹t›_‹t› in file ‹file›",
+        "stack": [],
+        "import": {
+          "reason": "invalid_value",
+          "kind": "table",
+          "format": "csv",
+          "input": "scenario",
+          "table_mode": "plain",
+          "if_exists": "error",
+          "columns": 12,
+          "column_types": [
+            "text",
+            "integer",
+            "auto"
+          ],
+          "geometry": "xy",
+          "srid": 4326,
+          "dissolve": true,
+          "inputs": 3,
+          "sqlstate": "22P02",
+          "origin": {
+            "scenario": {
+              "id": "jp.fgd_admin",
+              "version": "1.3"
+            }
+          }
+        }
+      },
+      "raw_message": null
+    },
+    {
+      "name": "custom_scenario",
+      "out": {
+        "schema": 3,
+        "version": {
+          "build": "0.4.2",
+          "channel": "stable"
+        },
+        "source": "import",
+        "kind": "IngestError",
+        "message": "Conversion Error: Could not convert string ‹s› to INT32 when casting from source column ‹t›_‹t› in file ‹file›",
+        "stack": [],
+        "import": {
+          "reason": "invalid_value",
+          "kind": "table",
+          "format": "csv",
+          "input": "scenario",
+          "table_mode": "plain",
+          "if_exists": "error",
+          "columns": 12,
+          "column_types": [
+            "text",
+            "integer",
+            "auto"
+          ],
+          "geometry": "xy",
+          "srid": 4326,
+          "dissolve": true,
+          "inputs": 3,
+          "sqlstate": "22P02",
+          "origin": {
+            "scenario": {
+              "custom": true
+            }
+          }
+        }
+      },
+      "raw_message": null
+    },
+    {
+      "name": "url",
+      "out": {
+        "schema": 3,
+        "version": {
+          "build": "0.4.2",
+          "channel": "stable"
+        },
+        "source": "import",
+        "kind": "IngestError",
+        "message": "Conversion Error: Could not convert string ‹s› to INT32 when casting from source column ‹t›_‹t› in file ‹file›",
+        "stack": [],
+        "import": {
+          "reason": "invalid_value",
+          "kind": "table",
+          "format": "csv",
+          "input": "url",
+          "table_mode": "plain",
+          "if_exists": "error",
+          "columns": 12,
+          "column_types": [
+            "text",
+            "integer",
+            "auto"
+          ],
+          "geometry": "xy",
+          "srid": 4326,
+          "dissolve": true,
+          "inputs": 3,
+          "sqlstate": "22P02",
+          "origin": {
+            "url": {
+              "host": "nlftp.mlit.go.jp",
+              "path": "/ksj/gml/data/N03/jumin.csv"
+            }
+          }
+        }
+      },
+      "raw_message": null
+    },
+    {
+      "name": "url_intranet",
+      "out": {
+        "schema": 3,
+        "version": {
+          "build": "0.4.2",
+          "channel": "stable"
+        },
+        "source": "import",
+        "kind": "IngestError",
+        "message": "Conversion Error: Could not convert string ‹s› to INT32 when casting from source column ‹t›_‹t› in file ‹file›",
+        "stack": [],
+        "import": {
+          "reason": "invalid_value",
+          "kind": "table",
+          "format": "csv",
+          "input": "url",
+          "table_mode": "plain",
+          "if_exists": "error",
+          "columns": 12,
+          "column_types": [
+            "text",
+            "integer",
+            "auto"
+          ],
+          "geometry": "xy",
+          "srid": 4326,
+          "dissolve": true,
+          "inputs": 3,
+          "sqlstate": "22P02"
+        }
+      },
+      "raw_message": null
+    },
+    {
+      "name": "url_ip",
+      "out": {
+        "schema": 3,
+        "version": {
+          "build": "0.4.2",
+          "channel": "stable"
+        },
+        "source": "import",
+        "kind": "IngestError",
+        "message": "Conversion Error: Could not convert string ‹s› to INT32 when casting from source column ‹t›_‹t› in file ‹file›",
+        "stack": [],
+        "import": {
+          "reason": "invalid_value",
+          "kind": "table",
+          "format": "csv",
+          "input": "url",
+          "table_mode": "plain",
+          "if_exists": "error",
+          "columns": 12,
+          "column_types": [
+            "text",
+            "integer",
+            "auto"
+          ],
+          "geometry": "xy",
+          "srid": 4326,
+          "dissolve": true,
+          "inputs": 3,
+          "sqlstate": "22P02"
+        }
+      },
+      "raw_message": null
+    },
+    {
+      "name": "url_with_query",
+      "out": {
+        "schema": 3,
+        "version": {
+          "build": "0.4.2",
+          "channel": "stable"
+        },
+        "source": "import",
+        "kind": "IngestError",
+        "message": "Conversion Error: Could not convert string ‹s› to INT32 when casting from source column ‹t›_‹t› in file ‹file›",
+        "stack": [],
+        "import": {
+          "reason": "invalid_value",
+          "kind": "table",
+          "format": "csv",
+          "input": "url",
+          "table_mode": "plain",
+          "if_exists": "error",
+          "columns": 12,
+          "column_types": [
+            "text",
+            "integer",
+            "auto"
+          ],
+          "geometry": "xy",
+          "srid": 4326,
+          "dissolve": true,
+          "inputs": 3,
+          "sqlstate": "22P02"
+        }
+      },
+      "raw_message": null
+    },
+    {
+      "name": "url_bad_shape",
+      "out": {
+        "schema": 3,
+        "version": {
+          "build": "0.4.2",
+          "channel": "stable"
+        },
+        "source": "import",
+        "kind": "IngestError",
+        "message": "Conversion Error: Could not convert string ‹s› to INT32 when casting from source column ‹t›_‹t› in file ‹file›",
+        "stack": [],
+        "import": {
+          "reason": "invalid_value",
+          "kind": "table",
+          "format": "csv",
+          "input": "url",
+          "table_mode": "plain",
+          "if_exists": "error",
+          "columns": 12,
+          "column_types": [
+            "text",
+            "integer",
+            "auto"
+          ],
+          "geometry": "xy",
+          "srid": 4326,
+          "dissolve": true,
+          "inputs": 3,
+          "sqlstate": "22P02"
+        }
+      },
+      "raw_message": null
+    },
+    {
+      "name": "bad_reason",
+      "out": null,
+      "raw_message": null
+    },
+    {
+      "name": "bad_kind",
+      "out": null,
+      "raw_message": null
+    },
+    {
+      "name": "no_block",
+      "out": null,
+      "raw_message": null
+    },
+    {
+      "name": "other_source",
+      "out": {
+        "schema": 3,
+        "version": {
+          "build": "0.4.2",
+          "channel": "stable"
+        },
+        "source": "worker",
+        "kind": "Error",
+        "message": "Conversion Error: Could not convert string ‹s› to INT32 when casting from source column ‹t›_‹t› in file ‹file›",
+        "stack": []
+      },
+      "raw_message": null
+    },
+    {
+      "name": "raster",
+      "out": {
+        "schema": 3,
+        "version": {
+          "build": "0.4.2",
+          "channel": "stable"
+        },
+        "source": "import",
+        "kind": "IngestError",
+        "message": "Conversion Error: Could not convert string ‹s› to INT32 when casting from source column ‹t›_‹t› in file ‹file›",
+        "stack": [],
+        "import": {
+          "reason": "unsupported_raster",
+          "kind": "raster",
+          "format": "geotiff",
+          "input": "upload",
+          "srid": 6668
+        }
+      },
+      "raw_message": null
+    }
+  ],
+  "origin_urls": [
+    {
+      "url": "https://nlftp.mlit.go.jp/ksj/gml/data/N03/N03-2024/N03-20240101_GML.zip?X-Amz-Signature=a1b2c3d4e5f6#frag",
+      "out": {
+        "host": "nlftp.mlit.go.jp",
+        "path": "/ksj/gml/data/N03/N03-2024/N03-20240101_GML.zip"
+      }
+    },
+    {
+      "url": "https://kz-bucket.s3.ap-northeast-1.amazonaws.com/uploads/jumin.csv?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Signature=a1b2c3d4e5f6",
+      "out": {
+        "host": "kz-bucket.s3.ap-northeast-1.amazonaws.com",
+        "path": "/uploads/jumin.csv"
+      }
+    },
+    {
+      "url": "http://www.city.example.lg.jp/data/national-land-numerical-information-2024.csv",
+      "out": {
+        "host": "www.city.example.lg.jp",
+        "path": "/data/national-land-numerical-information-2024.csv"
+      }
+    },
+    {
+      "url": "https://data.example.go.jp/download/3f2504e04f8911d39a0c0305e82c3301abcdef/jumin.csv",
+      "out": {
+        "host": "data.example.go.jp",
+        "path": "/download/‹key›/jumin.csv"
+      }
+    },
+    {
+      "url": "https://data.example.go.jp/download/AbC123dEf456GhI789jKl0/jumin.csv",
+      "out": {
+        "host": "data.example.go.jp",
+        "path": "/download/‹key›/jumin.csv"
+      }
+    },
+    {
+      "url": "https://data.example.go.jp/東京都/住民台帳.csv",
+      "out": {
+        "host": "data.example.go.jp",
+        "path": "/%E6%9D%B1%E4%BA%AC%E9%83%BD/%E4%BD%8F%E6%B0%91%E5%8F%B0%E5%B8%B3.csv"
+      }
+    },
+    {
+      "url": "https://data.example.go.jp/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/x.csv",
+      "out": {
+        "host": "data.example.go.jp",
+        "path": "/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/a/..."
+      }
+    },
+    {
+      "url": "https://taro:s3cr3tPass@data.example.go.jp/jumin.csv",
+      "out": null
+    },
+    {
+      "url": "https://data.example.go.jp:8443/jumin.csv",
+      "out": null
+    },
+    {
+      "url": "ftp://data.example.go.jp/jumin.csv",
+      "out": null
+    },
+    {
+      "url": "https://10.20.30.40/jumin.csv",
+      "out": null
+    },
+    {
+      "url": "https://[fe80::1]/jumin.csv",
+      "out": null
+    },
+    {
+      "url": "https://localhost/jumin.csv",
+      "out": null
+    },
+    {
+      "url": "https://fileserver/jumin.csv",
+      "out": null
+    },
+    {
+      "url": "https://fileserver.city.local/jumin.csv",
+      "out": null
+    },
+    {
+      "url": "https://nas.intranet/jumin.csv",
+      "out": null
+    },
+    {
+      "url": "https://share.example.internal/jumin.csv",
+      "out": null
+    },
+    {
+      "url": "not a url",
+      "out": null
+    }
+  ],
+  "import_fingerprints": {
+    "base": "import\ninvalid_value\ncsv\nupload\n",
+    "variants": [
+      {
+        "label": "different message and version",
+        "key": "import\ninvalid_value\ncsv\nupload\n",
+        "same": true,
+        "expect": true
+      },
+      {
+        "label": "different URL, raw_message and SQLSTATE",
+        "key": "import\ninvalid_value\ncsv\nupload\n",
+        "same": true,
+        "expect": true
+      },
+      {
+        "label": "different reason",
+        "key": "import\nread_failed\ncsv\nupload\n",
+        "same": false,
+        "expect": false
+      },
+      {
+        "label": "different format",
+        "key": "import\ninvalid_value\nxlsx\nupload\n",
+        "same": false,
+        "expect": false
+      },
+      {
+        "label": "different input kind",
+        "key": "import\ninvalid_value\ncsv\nurl\n",
+        "same": false,
+        "expect": false
+      },
+      {
+        "label": "different scenario id",
+        "key": "import\ninvalid_value\ncsv\nscenario\njp.fgd_admin",
+        "same": false,
+        "expect": false
+      },
+      {
+        "label": "a custom pack scenario has no id",
+        "key": "import\ninvalid_value\ncsv\nscenario\n",
+        "same": false,
+        "expect": false
+      }
+    ]
+  },
+  "sql_states": [
+    {
+      "code": "22P02",
+      "user_sql": true
+    },
+    {
+      "code": "23505",
+      "user_sql": true
+    },
+    {
+      "code": "23502",
+      "user_sql": true
+    },
+    {
+      "code": "42601",
+      "user_sql": true
+    },
+    {
+      "code": "42P01",
+      "user_sql": true
+    },
+    {
+      "code": "42501",
+      "user_sql": true
+    },
+    {
+      "code": "21000",
+      "user_sql": true
+    },
+    {
+      "code": "2F005",
+      "user_sql": true
+    },
+    {
+      "code": "3F000",
+      "user_sql": true
+    },
+    {
+      "code": "P0001",
+      "user_sql": true
+    },
+    {
+      "code": "57014",
+      "user_sql": true
+    },
+    {
+      "code": "40P01",
+      "user_sql": true
+    },
+    {
+      "code": "55P03",
+      "user_sql": true
+    },
+    {
+      "code": "XX000",
+      "user_sql": false
+    },
+    {
+      "code": "08006",
+      "user_sql": false
+    },
+    {
+      "code": "53300",
+      "user_sql": false
+    },
+    {
+      "code": "57P01",
+      "user_sql": false
+    },
+    {
+      "code": "58030",
+      "user_sql": false
+    },
+    {
+      "code": "0A000",
+      "user_sql": false
+    },
+    {
+      "code": "25P02",
+      "user_sql": false
+    }
+  ],
+  "not_sql": [
+    {
+      "sqlstate": null,
+      "user_sql": false
+    },
+    {
+      "sqlstate": null,
+      "user_sql": false
+    },
+    {
+      "sqlstate": null,
+      "user_sql": false
+    },
+    {
+      "sqlstate": null,
+      "user_sql": false
+    },
+    {
+      "sqlstate": null,
+      "user_sql": false
+    }
+  ]
+}

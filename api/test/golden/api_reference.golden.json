@@ -1,0 +1,452 @@
+{
+  "routes": {
+    "GET /auth/me": {
+      "fn": "auth.get_me",
+      "write": false,
+      "readOnly": false,
+      "role": "user",
+      "allowGuest": true,
+      "enableSubPath": false
+    },
+    "GET /auth/roles": {
+      "fn": "auth.get_roles",
+      "write": false,
+      "readOnly": false,
+      "role": "user",
+      "allowGuest": false,
+      "enableSubPath": false
+    },
+    "GET /system/map": {
+      "fn": "system.get_map",
+      "write": false,
+      "readOnly": false,
+      "role": "user",
+      "allowGuest": false,
+      "enableSubPath": false
+    },
+    "GET /tables": {
+      "fn": "tables.get_index",
+      "write": false,
+      "readOnly": false,
+      "role": "user",
+      "allowGuest": false,
+      "enableSubPath": true
+    },
+    "POST /tables/scan": {
+      "fn": "tables.post_scan",
+      "write": true,
+      "readOnly": false,
+      "role": "user",
+      "allowGuest": false,
+      "enableSubPath": false
+    },
+    "GET /tables/:uid": {
+      "fn": "tables.get_index",
+      "write": false,
+      "readOnly": false,
+      "role": "user",
+      "allowGuest": false,
+      "enableSubPath": true
+    },
+    "PUT /tables/:uid": {
+      "fn": "tables.put_index",
+      "write": true,
+      "readOnly": false,
+      "role": "user",
+      "allowGuest": false,
+      "enableSubPath": false
+    },
+    "GET /tables/:uid/rows": {
+      "fn": "tables.get_index",
+      "write": false,
+      "readOnly": false,
+      "role": "user",
+      "allowGuest": false,
+      "enableSubPath": true
+    },
+    "GET /tables/:uid/rows/:key": {
+      "fn": "tables.get_index",
+      "write": false,
+      "readOnly": false,
+      "role": "user",
+      "allowGuest": false,
+      "enableSubPath": true
+    },
+    "GET /tables/:uid/rows/:key/geom/:column": {
+      "fn": "tables.get_index",
+      "write": false,
+      "readOnly": false,
+      "role": "user",
+      "allowGuest": false,
+      "enableSubPath": true
+    },
+    "POST /tables/:uid/rows": {
+      "fn": "tables.post_index",
+      "write": true,
+      "readOnly": false,
+      "role": "user",
+      "allowGuest": false,
+      "enableSubPath": true
+    },
+    "GET /tables/:uid/refresh": {
+      "fn": "tables.get_index",
+      "write": false,
+      "readOnly": false,
+      "role": "user",
+      "allowGuest": false,
+      "enableSubPath": true
+    },
+    "POST /tables/:uid/refresh": {
+      "fn": "tables.post_index",
+      "write": true,
+      "readOnly": false,
+      "role": "user",
+      "allowGuest": false,
+      "enableSubPath": true
+    },
+    "POST /queries/run": {
+      "fn": "queries.post_run",
+      "write": false,
+      "readOnly": true,
+      "role": "user",
+      "allowGuest": false,
+      "enableSubPath": false
+    },
+    "POST /queries/parse": {
+      "fn": "queries.post_parse",
+      "write": false,
+      "readOnly": true,
+      "role": "user",
+      "allowGuest": false,
+      "enableSubPath": false
+    },
+    "POST /queries/layer": {
+      "fn": "queries.post_layer",
+      "write": true,
+      "readOnly": false,
+      "role": "user",
+      "allowGuest": false,
+      "enableSubPath": false
+    },
+    "GET /layers": {
+      "fn": "layers.get_index",
+      "write": false,
+      "readOnly": false,
+      "role": "user",
+      "allowGuest": false,
+      "enableSubPath": true
+    },
+    "GET /layers/:uid": {
+      "fn": "layers.get_index",
+      "write": false,
+      "readOnly": false,
+      "role": "user",
+      "allowGuest": false,
+      "enableSubPath": true
+    },
+    "GET /layers/:uid/columns": {
+      "fn": "layers.get_index",
+      "write": false,
+      "readOnly": false,
+      "role": "user",
+      "allowGuest": false,
+      "enableSubPath": true
+    },
+    "POST /layers": {
+      "fn": "layers.post_index",
+      "write": true,
+      "readOnly": false,
+      "role": "user",
+      "allowGuest": false,
+      "enableSubPath": true
+    },
+    "POST /layers/:uid/duplicate": {
+      "fn": "layers.post_index",
+      "write": true,
+      "readOnly": false,
+      "role": "user",
+      "allowGuest": false,
+      "enableSubPath": true
+    },
+    "PUT /layers/:uid": {
+      "fn": "layers.put_index",
+      "write": true,
+      "readOnly": false,
+      "role": "user",
+      "allowGuest": false,
+      "enableSubPath": true
+    },
+    "DELETE /layers/:uid": {
+      "fn": "layers.delete_index",
+      "write": true,
+      "readOnly": false,
+      "role": "user",
+      "allowGuest": false,
+      "enableSubPath": true
+    },
+    "GET /layers/:uid/share": {
+      "fn": "layers.get_index",
+      "write": false,
+      "readOnly": false,
+      "role": "user",
+      "allowGuest": false,
+      "enableSubPath": true
+    },
+    "GET /layers/:uid/share/public": {
+      "fn": "layers.get_index",
+      "write": false,
+      "readOnly": false,
+      "role": "user",
+      "allowGuest": false,
+      "enableSubPath": true
+    },
+    "GET /maps": {
+      "fn": "maps.get_index",
+      "write": false,
+      "readOnly": false,
+      "role": "user",
+      "allowGuest": false,
+      "enableSubPath": true
+    },
+    "GET /maps/:uid": {
+      "fn": "maps.get_index",
+      "write": false,
+      "readOnly": false,
+      "role": "user",
+      "allowGuest": false,
+      "enableSubPath": true
+    },
+    "POST /maps": {
+      "fn": "maps.post_index",
+      "write": true,
+      "readOnly": false,
+      "role": "user",
+      "allowGuest": false,
+      "enableSubPath": true
+    },
+    "PUT /maps/:uid": {
+      "fn": "maps.put_index",
+      "write": true,
+      "readOnly": false,
+      "role": "user",
+      "allowGuest": false,
+      "enableSubPath": true
+    },
+    "DELETE /maps/:uid": {
+      "fn": "maps.delete_index",
+      "write": true,
+      "readOnly": false,
+      "role": "user",
+      "allowGuest": false,
+      "enableSubPath": true
+    },
+    "GET /maps/:uid/share": {
+      "fn": "maps.get_index",
+      "write": false,
+      "readOnly": false,
+      "role": "user",
+      "allowGuest": false,
+      "enableSubPath": true
+    },
+    "GET /maps/:uid/share/public": {
+      "fn": "maps.get_index",
+      "write": false,
+      "readOnly": false,
+      "role": "user",
+      "allowGuest": false,
+      "enableSubPath": true
+    },
+    "GET /shares/users": {
+      "fn": "shares.get_users",
+      "write": false,
+      "readOnly": false,
+      "role": "user",
+      "allowGuest": false,
+      "enableSubPath": false
+    },
+    "GET /rasters": {
+      "fn": "rasters.get_index",
+      "write": false,
+      "readOnly": false,
+      "role": "user",
+      "allowGuest": false,
+      "enableSubPath": false
+    },
+    "POST /imports": {
+      "fn": "imports.post_index",
+      "write": true,
+      "readOnly": false,
+      "role": "user",
+      "allowGuest": false,
+      "enableSubPath": false
+    },
+    "GET /imports": {
+      "fn": "imports.get_index",
+      "write": false,
+      "readOnly": false,
+      "role": "user",
+      "allowGuest": false,
+      "enableSubPath": false
+    },
+    "GET /imports/:id": {
+      "fn": "imports.get_index",
+      "write": false,
+      "readOnly": false,
+      "role": "user",
+      "allowGuest": false,
+      "enableSubPath": false
+    },
+    "DELETE /imports/:id": {
+      "fn": "imports.delete_index",
+      "write": true,
+      "readOnly": false,
+      "role": "user",
+      "allowGuest": false,
+      "enableSubPath": false
+    },
+    "GET /imports/targets": {
+      "fn": "imports.get_targets",
+      "write": false,
+      "readOnly": false,
+      "role": "user",
+      "allowGuest": false,
+      "enableSubPath": false
+    },
+    "GET /imports/plan_schema": {
+      "fn": "imports.get_plan_schema",
+      "write": false,
+      "readOnly": false,
+      "role": "user",
+      "allowGuest": false,
+      "enableSubPath": false
+    },
+    "POST /imports/inspect": {
+      "fn": "imports.post_inspect",
+      "write": false,
+      "readOnly": true,
+      "role": "user",
+      "allowGuest": false,
+      "enableSubPath": false
+    },
+    "POST /imports/try_date_format": {
+      "fn": "imports.post_try_date_format",
+      "write": false,
+      "readOnly": true,
+      "role": "user",
+      "allowGuest": false,
+      "enableSubPath": false
+    },
+    "GET /imports/schedules": {
+      "fn": "imports.get_schedules",
+      "write": false,
+      "readOnly": false,
+      "role": "user",
+      "allowGuest": false,
+      "enableSubPath": true
+    },
+    "GET /imports/schedules/:id": {
+      "fn": "imports.get_schedules",
+      "write": false,
+      "readOnly": false,
+      "role": "user",
+      "allowGuest": false,
+      "enableSubPath": true
+    },
+    "POST /imports/schedules": {
+      "fn": "imports.post_schedules",
+      "write": true,
+      "readOnly": false,
+      "role": "user",
+      "allowGuest": false,
+      "enableSubPath": true
+    },
+    "PUT /imports/schedules/:id": {
+      "fn": "imports.put_schedules",
+      "write": true,
+      "readOnly": false,
+      "role": "user",
+      "allowGuest": false,
+      "enableSubPath": true
+    },
+    "DELETE /imports/schedules/:id": {
+      "fn": "imports.delete_schedules",
+      "write": true,
+      "readOnly": false,
+      "role": "user",
+      "allowGuest": false,
+      "enableSubPath": true
+    },
+    "POST /imports/schedules/:id/run": {
+      "fn": "imports.post_schedules",
+      "write": true,
+      "readOnly": false,
+      "role": "user",
+      "allowGuest": false,
+      "enableSubPath": true
+    },
+    "GET /imports/schedules/:id/runs": {
+      "fn": "imports.get_schedules",
+      "write": false,
+      "readOnly": false,
+      "role": "user",
+      "allowGuest": false,
+      "enableSubPath": true
+    },
+    "POST /exports": {
+      "fn": "exports.post_index",
+      "write": false,
+      "readOnly": true,
+      "role": "user",
+      "allowGuest": false,
+      "enableSubPath": true
+    },
+    "GET /exports": {
+      "fn": "exports.get_index",
+      "write": false,
+      "readOnly": false,
+      "role": "user",
+      "allowGuest": false,
+      "enableSubPath": true
+    },
+    "GET /exports/:uid": {
+      "fn": "exports.get_index",
+      "write": false,
+      "readOnly": false,
+      "role": "user",
+      "allowGuest": false,
+      "enableSubPath": true
+    },
+    "GET /exports/:uid/file": {
+      "fn": "exports.get_index",
+      "write": false,
+      "readOnly": false,
+      "role": "user",
+      "allowGuest": false,
+      "enableSubPath": true
+    },
+    "DELETE /exports/:uid": {
+      "fn": "exports.delete_index",
+      "write": true,
+      "readOnly": false,
+      "role": "user",
+      "allowGuest": false,
+      "enableSubPath": true
+    },
+    "POST /tile_tokens": {
+      "fn": "tile_tokens.post_index",
+      "write": false,
+      "readOnly": true,
+      "role": "user",
+      "allowGuest": false,
+      "enableSubPath": false
+    },
+    "PUT /ai/drafts/:uid": {
+      "fn": "ai.put_drafts",
+      "write": false,
+      "readOnly": true,
+      "role": "user",
+      "allowGuest": false,
+      "enableSubPath": true
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "00 no auth.yaml (the local-admin row exists)": {
+    "user": {
+      "role": "guest",
+      "uid": null,
+      "noAuth": null,
+      "provider": null,
+      "passwordChangeRequired": null
+    },
+    "GET /tables": 401
+  },
+  "00b type: none, the local-admin row does not exist yet": {
+    "user": {
+      "role": "guest",
+      "uid": null,
+      "noAuth": null,
+      "provider": null,
+      "passwordChangeRequired": null
+    },
+    "GET /tables": 401
+  },
+  "01 type: none": {
+    "user": {
+      "role": "admin",
+      "uid": "local-admin",
+      "noAuth": true,
+      "provider": "local-admin",
+      "passwordChangeRequired": null
+    },
+    "GET /tables": 200,
+    "GET /users (admin)": 200,
+    "a request with Authorization is a guest": {
+      "role": "guest",
+      "uid": null,
+      "noAuth": null,
+      "provider": null,
+      "passwordChangeRequired": null
+    },
+    "GET /tables (with Authorization)": 401
+  },
+  "02 after changing to type: password": {
+    "user": {
+      "role": "guest",
+      "uid": null,
+      "noAuth": null,
+      "provider": null,
+      "passwordChangeRequired": null
+    },
+    "GET /tables": 401
+  },
+  "03 after returning to type: none": {
+    "user": {
+      "role": "admin",
+      "uid": "local-admin",
+      "noAuth": true,
+      "provider": "local-admin",
+      "passwordChangeRequired": null
+    }
+  }
+}

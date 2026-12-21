@@ -1,0 +1,58 @@
+# secrets
+.env
+.env.*
+
+# dependencies
+node_modules/
+
+# build outputs
+dist/
+# Source maps that the build moves outside dist (api, tile-server, webui)
+sourcemaps/
+build/
+*.tsbuildinfo
+
+# OS / editor
+.DS_Store
+*.swp
+.idea/
+.vscode/settings.json
+.claude/
+
+# kazamap-specific
+shared/plugins.gen.ts
+# Guarded copies of the packs' shared/ (made by plugin-api/gen.mjs)
+shared/plugins.guarded/
+INITIAL_ADMIN_CREDENTIALS.txt
+stack/data/
+stack/config/api/auth.yaml
+
+# sample / example files are always tracked
+!*.sample
+!*.example
+
+
+# Backups before rewriting settings and temporary files while writing (Put in shared/helpers/config.ts)
+*.yaml.bak
+*.yaml.*.tmp
+
+# Local-only notes such as test accounts for the dev environment
+*.local.txt
+
+# Language and region packs live in separate repositories and are cloned into plugins/<directory>/.
+# Japan: kazamap-plugin-jp in plugins/all_jp (bundles jp, ja_jp and jp_crs as submodules). US: kazamap-plugin-us in plugins/us_all
+/plugins/*
+!/plugins/.gitkeep
+!/plugins/.dockerignore
+
+# Lock that runs the golden tests one at a time, and the run records (api/test/golden/common.ts)
+api/test/golden/.golden.lock
+api/test/golden/.golden.runs.jsonl
+# Actual output when a golden test does not match (for comparison; not committed)
+api/test/golden/*.golden.actual.json
+# Import reports (geocode_unmatched.csv etc.). Without IMPORT_REPORT_DIR they are written under the api cwd
+# (dev bind-mounts api, so they land in the repo)
+api/import-reports/
+
+# Local settings of Codex (they contain the MCP API key)
+/.codex/

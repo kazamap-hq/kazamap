@@ -1,0 +1,3553 @@
+{
+  "01 create a table layer": {
+    "response": {
+      "status": 200,
+      "uid": "<layer1>",
+      "name": "Trees",
+      "source": {
+        "kind": "table",
+        "table_uid": "<golden_ly.trees>",
+        "geom_column": "geom",
+        "filter": null
+      },
+      "origin": "table_map",
+      "style": {
+        "type": "kazamap",
+        "style": {
+          "version": 1,
+          "layers": [
+            {
+              "id": "pt",
+              "type": "circle",
+              "radius": 4,
+              "color": [
+                "match",
+                [
+                  "get",
+                  "name"
+                ],
+                "t1",
+                "#ff0000",
+                "#00ff00"
+              ]
+            }
+          ]
+        }
+      },
+      "color": "#ff0000",
+      "layer_id": "<layer1>",
+      "tile_url": "/tiles/<layer1>/{z}/{x}/{y}.pbf?v=0",
+      "source_layer": "<layer1>",
+      "label_columns": null,
+      "tile_columns": null,
+      "key_property": "__kazamap_key",
+      "key_kind": "primary",
+      "geom_column": "geom",
+      "geom_type": "Point",
+      "srid": 4326,
+      "table": {
+        "uid": "<golden_ly.trees>",
+        "table_schema": "golden_ly",
+        "table_name": "trees",
+        "status": "ok"
+      },
+      "tags": [],
+      "auto_seed": null,
+      "auto_pmtiles": null,
+      "simplify": {
+        "setting": null,
+        "effective": "default"
+      },
+      "overview": {
+        "setting": null,
+        "levels": null
+      },
+      "rebuild_failed_at": null,
+      "role_reselect_required": false,
+      "cover": null,
+      "visibility": null,
+      "access": "owner",
+      "owner_name": null,
+      "created_user_uid": "<me>",
+      "created_at": "<time>",
+      "updated_at": "<time>"
+    },
+    "sent to tile-server": [
+      {
+        "method": "POST",
+        "path": "/layers",
+        "body": {
+          "layer_id": "<layer1>",
+          "sql": "SELECT pg_catalog.json_build_array((t.\"id\")::text)::text AS __kazamap_key, t.\"geom\", t.\"id\", t.\"name\", t.\"height\", t.\"doc\"\nFROM \"golden_ly\".\"trees\" AS t",
+          "search_path": [],
+          "values": [],
+          "geom_column": "geom",
+          "cache_mode": "direct",
+          "auto_seed_max_zoom": null,
+          "auto_seed_raster": null,
+          "auto_pmtiles": null,
+          "simplify": null,
+          "columns": null,
+          "tags": [
+            "kazamap:map_layer",
+            "kazamap:table:<golden_ly.trees>"
+          ],
+          "pg_role": "kazamap_app",
+          "style": {
+            "version": 8,
+            "glyphs": "/fonts/{fontstack}/{range}.pbf",
+            "sources": {
+              "kz-<layer1>": {
+                "type": "vector",
+                "tiles": [
+                  "/tiles/<layer1>/{z}/{x}/{y}.pbf"
+                ]
+              }
+            },
+            "layers": [
+              {
+                "id": "kz-<layer1>-circle",
+                "type": "circle",
+                "source": "kz-<layer1>",
+                "source-layer": "<layer1>",
+                "paint": {
+                  "circle-radius": 4,
+                  "circle-color": [
+                    "match",
+                    [
+                      "get",
+                      "name"
+                    ],
+                    "t1",
+                    "#ff0000",
+                    "#00ff00"
+                  ]
+                },
+                "metadata": {
+                  "kazamap:layer": {
+                    "uid": "<layer1>",
+                    "name": "Trees",
+                    "sublayer": 0,
+                    "sublayer_id": "pt"
+                  }
+                }
+              }
+            ]
+          },
+          "label_columns": null
+        }
+      }
+    ],
+    "result of the SQL sent (other geometry columns and the __kazamap_key column are dropped)": {
+      "columns": [
+        "__kazamap_key",
+        "geom",
+        "id",
+        "name",
+        "height",
+        "doc"
+      ],
+      "rows": 20
+    },
+    "map_layers": [
+      {
+        "name": "Trees",
+        "source_kind": "table",
+        "has_hash": true,
+        "query": null,
+        "geom_column": {
+          "geom_column": "geom",
+          "geom_type": "Point",
+          "geom_srid": 4326
+        },
+        "color": "#ff0000",
+        "properties": {
+          "source": "table_map",
+          "key_kind": "primary",
+          "table": {
+            "schema": "golden_ly",
+            "name": "trees"
+          }
+        },
+        "created_user_uid": "<me>",
+        "updated_user_uid": "<me>"
+      }
+    ]
+  },
+  "02 other ways to create": {
+    "filter and second geometry column (no style)": {
+      "response": {
+        "status": 200,
+        "uid": "<layer2>",
+        "name": "Tall trees",
+        "source": {
+          "kind": "table",
+          "table_uid": "<golden_ly.trees>",
+          "geom_column": "geom_m",
+          "filter": [
+            {
+              "column": "height",
+              "op": "ge",
+              "value": "15"
+            }
+          ]
+        },
+        "origin": "table_map",
+        "style": null,
+        "color": null,
+        "layer_id": "<layer2>",
+        "tile_url": "/tiles/<layer2>/{z}/{x}/{y}.pbf?v=0",
+        "source_layer": "<layer2>",
+        "label_columns": null,
+        "tile_columns": null,
+        "key_property": "__kazamap_key",
+        "key_kind": "primary",
+        "geom_column": "geom_m",
+        "geom_type": "Point",
+        "srid": 3857,
+        "table": {
+          "uid": "<golden_ly.trees>",
+          "table_schema": "golden_ly",
+          "table_name": "trees",
+          "status": "ok"
+        },
+        "tags": [],
+        "auto_seed": null,
+        "auto_pmtiles": null,
+        "simplify": {
+          "setting": null,
+          "effective": "default"
+        },
+        "overview": {
+          "setting": null,
+          "levels": null
+        },
+        "rebuild_failed_at": null,
+        "role_reselect_required": false,
+        "cover": null,
+        "visibility": null,
+        "access": "owner",
+        "owner_name": null,
+        "created_user_uid": "<me>",
+        "created_at": "<time>",
+        "updated_at": "<time>"
+      },
+      "sent": {
+        "method": "POST",
+        "path": "/layers",
+        "body": {
+          "layer_id": "<layer2>",
+          "sql": "SELECT pg_catalog.json_build_array((t.\"id\")::text)::text AS __kazamap_key, t.\"geom_m\", t.\"id\", t.\"name\", t.\"height\", t.\"doc\"\nFROM \"golden_ly\".\"trees\" AS t\nWHERE t.\"height\" >= $1",
+          "search_path": [],
+          "values": [
+            "15"
+          ],
+          "geom_column": "geom_m",
+          "cache_mode": "direct",
+          "auto_seed_max_zoom": null,
+          "auto_seed_raster": null,
+          "auto_pmtiles": null,
+          "simplify": null,
+          "columns": null,
+          "tags": [
+            "kazamap:map_layer",
+            "kazamap:table:<golden_ly.trees>"
+          ],
+          "pg_role": "kazamap_app",
+          "style": {
+            "version": 8,
+            "glyphs": "/fonts/{fontstack}/{range}.pbf",
+            "sources": {
+              "kz-<layer2>": {
+                "type": "vector",
+                "tiles": [
+                  "/tiles/<layer2>/{z}/{x}/{y}.pbf"
+                ]
+              }
+            },
+            "layers": [
+              {
+                "id": "kz-<layer2>-circle",
+                "type": "circle",
+                "source": "kz-<layer2>",
+                "source-layer": "<layer2>",
+                "paint": {
+                  "circle-radius": 4,
+                  "circle-color": "#F28E2B",
+                  "circle-opacity": 1,
+                  "circle-stroke-width": 1,
+                  "circle-stroke-color": "#ffffff",
+                  "circle-stroke-opacity": 1
+                },
+                "metadata": {
+                  "kazamap:layer": {
+                    "uid": "<layer2>",
+                    "name": "Tall trees",
+                    "sublayer": 0,
+                    "sublayer_id": "circle"
+                  }
+                }
+              }
+            ]
+          },
+          "label_columns": null
+        }
+      },
+      "ran": {
+        "columns": [
+          "__kazamap_key",
+          "geom_m",
+          "id",
+          "name",
+          "height",
+          "doc"
+        ],
+        "rows": 11
+      }
+    },
+    "column-level GRANT (unreadable columns are dropped)": {
+      "response": {
+        "status": 200,
+        "source": {
+          "kind": "table",
+          "table_uid": "<golden_ly.colgrant>",
+          "geom_column": "geom",
+          "filter": null
+        }
+      },
+      "ran": {
+        "columns": [
+          "__kazamap_key",
+          "geom",
+          "id",
+          "pub"
+        ],
+        "rows": 1
+      }
+    },
+    "query layer": {
+      "response": {
+        "status": 200,
+        "uid": "<layer4>",
+        "name": "Query",
+        "source": {
+          "kind": "query",
+          "sql": "SELECT id, name, geom, geom_m FROM golden_ly.trees WHERE id <= 5",
+          "geom_column": "geom",
+          "table_uid": "<golden_ly.trees>",
+          "search_path": [
+            "public"
+          ]
+        },
+        "origin": "query_tab",
+        "style": null,
+        "color": null,
+        "layer_id": "<layer4>",
+        "tile_url": "/tiles/<layer4>/{z}/{x}/{y}.pbf?v=0",
+        "source_layer": "<layer4>",
+        "label_columns": null,
+        "tile_columns": null,
+        "key_property": null,
+        "key_kind": null,
+        "geom_column": "geom",
+        "geom_type": null,
+        "srid": 4326,
+        "table": {
+          "uid": "<golden_ly.trees>",
+          "table_schema": "golden_ly",
+          "table_name": "trees",
+          "status": "ok"
+        },
+        "tags": [],
+        "auto_seed": {
+          "max_zoom": null,
+          "raster": null,
+          "server": {
+            "effective_max_zoom": null,
+            "strategy": null,
+            "last": null,
+            "raster_last": null
+          }
+        },
+        "auto_pmtiles": {
+          "setting": null,
+          "server": {
+            "strategy": null,
+            "last": null,
+            "latest": null,
+            "raster_last": null,
+            "raster_latest": null
+          }
+        },
+        "simplify": {
+          "setting": null,
+          "effective": "default"
+        },
+        "overview": {
+          "setting": null,
+          "levels": null
+        },
+        "rebuild_failed_at": null,
+        "role_reselect_required": false,
+        "cover": null,
+        "visibility": null,
+        "access": "owner",
+        "owner_name": null,
+        "created_user_uid": "<me>",
+        "created_at": "<time>",
+        "updated_at": "<time>"
+      },
+      "sent": {
+        "method": "POST",
+        "path": "/layers",
+        "body": {
+          "layer_id": "<layer4>",
+          "sql": "SELECT q.\"c1\" AS \"id\", q.\"c2\" AS \"name\", q.\"c3\" AS \"geom\" FROM (\nSELECT id, name, geom, geom_m FROM golden_ly.trees WHERE id <= 5\n) AS q(\"c1\", \"c2\", \"c3\", \"c4\")",
+          "search_path": [
+            "public"
+          ],
+          "values": [],
+          "geom_column": "geom",
+          "cache_mode": "auto",
+          "auto_seed_max_zoom": null,
+          "auto_seed_raster": null,
+          "auto_pmtiles": null,
+          "simplify": null,
+          "columns": null,
+          "tags": [
+            "kazamap:map_layer",
+            "kazamap:table:<golden_ly.trees>"
+          ],
+          "pg_role": "kazamap_app",
+          "style": {
+            "version": 8,
+            "glyphs": "/fonts/{fontstack}/{range}.pbf",
+            "sources": {
+              "kz-<layer4>": {
+                "type": "vector",
+                "tiles": [
+                  "/tiles/<layer4>/{z}/{x}/{y}.pbf"
+                ]
+              }
+            },
+            "layers": [
+              {
+                "id": "kz-<layer4>-fill",
+                "type": "fill",
+                "source": "kz-<layer4>",
+                "source-layer": "<layer4>",
+                "filter": [
+                  "in",
+                  [
+                    "geometry-type"
+                  ],
+                  [
+                    "literal",
+                    [
+                      "Polygon",
+                      "MultiPolygon"
+                    ]
+                  ]
+                ],
+                "paint": {
+                  "fill-opacity": 0.25,
+                  "fill-color": "#F28E2B"
+                },
+                "metadata": {
+                  "kazamap:layer": {
+                    "uid": "<layer4>",
+                    "name": "Query",
+                    "sublayer": 0,
+                    "sublayer_id": "fill"
+                  }
+                }
+              },
+              {
+                "id": "kz-<layer4>-line",
+                "type": "line",
+                "source": "kz-<layer4>",
+                "source-layer": "<layer4>",
+                "filter": [
+                  "in",
+                  [
+                    "geometry-type"
+                  ],
+                  [
+                    "literal",
+                    [
+                      "Polygon",
+                      "MultiPolygon"
+                    ]
+                  ]
+                ],
+                "paint": {
+                  "line-opacity": 1,
+                  "line-color": "#F28E2B",
+                  "line-width": 1.25
+                },
+                "metadata": {
+                  "kazamap:layer": {
+                    "uid": "<layer4>",
+                    "name": "Query",
+                    "sublayer": 1,
+                    "sublayer_id": "outline"
+                  }
+                }
+              },
+              {
+                "id": "kz-<layer4>-line-2",
+                "type": "line",
+                "source": "kz-<layer4>",
+                "source-layer": "<layer4>",
+                "filter": [
+                  "in",
+                  [
+                    "geometry-type"
+                  ],
+                  [
+                    "literal",
+                    [
+                      "LineString",
+                      "MultiLineString"
+                    ]
+                  ]
+                ],
+                "paint": {
+                  "line-opacity": 1,
+                  "line-color": "#F28E2B",
+                  "line-width": 2
+                },
+                "metadata": {
+                  "kazamap:layer": {
+                    "uid": "<layer4>",
+                    "name": "Query",
+                    "sublayer": 2,
+                    "sublayer_id": "line"
+                  }
+                }
+              },
+              {
+                "id": "kz-<layer4>-circle",
+                "type": "circle",
+                "source": "kz-<layer4>",
+                "source-layer": "<layer4>",
+                "filter": [
+                  "in",
+                  [
+                    "geometry-type"
+                  ],
+                  [
+                    "literal",
+                    [
+                      "Point",
+                      "MultiPoint"
+                    ]
+                  ]
+                ],
+                "paint": {
+                  "circle-radius": 4,
+                  "circle-color": "#F28E2B",
+                  "circle-opacity": 1,
+                  "circle-stroke-width": 1,
+                  "circle-stroke-color": "#ffffff",
+                  "circle-stroke-opacity": 1
+                },
+                "metadata": {
+                  "kazamap:layer": {
+                    "uid": "<layer4>",
+                    "name": "Query",
+                    "sublayer": 3,
+                    "sublayer_id": "circle"
+                  }
+                }
+              }
+            ]
+          },
+          "label_columns": null
+        }
+      },
+      "ran": {
+        "columns": [
+          "id",
+          "name",
+          "geom"
+        ],
+        "rows": 5
+      }
+    }
+  },
+  "03 cannot create": {
+    "no name": {
+      "status": 400,
+      "reason": "invalid_name"
+    },
+    "wrong source shape": {
+      "status": 400,
+      "reason": "invalid_source"
+    },
+    "not a geometry column": {
+      "status": 400,
+      "reason": "invalid_geom_column"
+    },
+    "invisible table": {
+      "status": 404,
+      "reason": null
+    },
+    "wrong style shape": {
+      "status": 400,
+      "reason": "invalid_style"
+    },
+    "style fails validation (with position)": {
+      "status": 400,
+      "reason": "invalid_style",
+      "detail": [
+        {
+          "layer": 0,
+          "path": [
+            "color"
+          ],
+          "code": "spec",
+          "message": "color expected, number found"
+        },
+        {
+          "layer": 1,
+          "path": [],
+          "code": "spec",
+          "message": "duplicate layer id \"a\", previously used at line undefined"
+        },
+        {
+          "layer": 2,
+          "path": [
+            "type"
+          ],
+          "code": "unknown_type",
+          "message": "unknown layer type \"nope\""
+        }
+      ]
+    },
+    "wrong origin": {
+      "status": 400,
+      "reason": "invalid_body"
+    },
+    "wrong geometry column of the query": {
+      "status": 400,
+      "reason": "invalid_geom_column"
+    },
+    "nothing sent to tile-server": []
+  },
+  "04 list and single get": {
+    "own list (newest first)": [
+      {
+        "name": "Query",
+        "kind": "query",
+        "color": null,
+        "tile_url": "/tiles/<layer4>/{z}/{x}/{y}.pbf?v=0",
+        "table": {
+          "uid": "<golden_ly.trees>",
+          "table_schema": "golden_ly",
+          "table_name": "trees",
+          "status": "ok"
+        }
+      },
+      {
+        "name": "Column GRANT",
+        "kind": "table",
+        "color": null,
+        "tile_url": "/tiles/<layer3>/{z}/{x}/{y}.pbf?v=0",
+        "table": {
+          "uid": "<golden_ly.colgrant>",
+          "table_schema": "golden_ly",
+          "table_name": "colgrant",
+          "status": "ok"
+        }
+      },
+      {
+        "name": "Tall trees",
+        "kind": "table",
+        "color": null,
+        "tile_url": "/tiles/<layer2>/{z}/{x}/{y}.pbf?v=0",
+        "table": {
+          "uid": "<golden_ly.trees>",
+          "table_schema": "golden_ly",
+          "table_name": "trees",
+          "status": "ok"
+        }
+      },
+      {
+        "name": "Trees",
+        "kind": "table",
+        "color": "#ff0000",
+        "tile_url": "/tiles/<layer1>/{z}/{x}/{y}.pbf?v=0",
+        "table": {
+          "uid": "<golden_ly.trees>",
+          "table_schema": "golden_ly",
+          "table_name": "trees",
+          "status": "ok"
+        }
+      }
+    ],
+    "one item": {
+      "status": 200,
+      "uid": "<layer1>",
+      "name": "Trees",
+      "source": {
+        "kind": "table",
+        "table_uid": "<golden_ly.trees>",
+        "geom_column": "geom",
+        "filter": null
+      },
+      "origin": "table_map",
+      "style": {
+        "type": "kazamap",
+        "style": {
+          "version": 1,
+          "layers": [
+            {
+              "id": "pt",
+              "type": "circle",
+              "radius": 4,
+              "color": [
+                "match",
+                [
+                  "get",
+                  "name"
+                ],
+                "t1",
+                "#ff0000",
+                "#00ff00"
+              ]
+            }
+          ]
+        }
+      },
+      "color": "#ff0000",
+      "layer_id": "<layer1>",
+      "tile_url": "/tiles/<layer1>/{z}/{x}/{y}.pbf?v=0",
+      "source_layer": "<layer1>",
+      "label_columns": null,
+      "tile_columns": null,
+      "key_property": "__kazamap_key",
+      "key_kind": "primary",
+      "geom_column": "geom",
+      "geom_type": "Point",
+      "srid": 4326,
+      "table": {
+        "uid": "<golden_ly.trees>",
+        "table_schema": "golden_ly",
+        "table_name": "trees",
+        "status": "ok"
+      },
+      "tags": [],
+      "auto_seed": null,
+      "auto_pmtiles": null,
+      "simplify": {
+        "setting": null,
+        "effective": "default"
+      },
+      "overview": {
+        "setting": null,
+        "levels": null
+      },
+      "rebuild_failed_at": null,
+      "role_reselect_required": false,
+      "cover": null,
+      "visibility": null,
+      "access": "owner",
+      "owner_name": null,
+      "created_user_uid": "<me>",
+      "created_at": "<time>",
+      "updated_at": "<time>",
+      "used_in_maps": 0
+    },
+    "404 for another user": {
+      "status": 404,
+      "reason": null
+    },
+    "not in another user's list": 0,
+    "admin can see one item": "Trees",
+    "admin's list has only its own": 0,
+    "old path GET /queries/layers (QueryLayer shape)": [
+      {
+        "uid": "<layer4>",
+        "name": "Query",
+        "layer_id": "<layer4>",
+        "tile_url": "/tiles/<layer4>/{z}/{x}/{y}.pbf?v=0",
+        "source_layer": "<layer4>",
+        "geom_column": "geom",
+        "srid": 4326
+      },
+      {
+        "uid": "<layer3>",
+        "name": "Column GRANT",
+        "layer_id": "<layer3>",
+        "tile_url": "/tiles/<layer3>/{z}/{x}/{y}.pbf?v=0",
+        "source_layer": "<layer3>",
+        "geom_column": "geom",
+        "srid": 4326
+      },
+      {
+        "uid": "<layer2>",
+        "name": "Tall trees",
+        "layer_id": "<layer2>",
+        "tile_url": "/tiles/<layer2>/{z}/{x}/{y}.pbf?v=0",
+        "source_layer": "<layer2>",
+        "geom_column": "geom_m",
+        "srid": 3857
+      },
+      {
+        "uid": "<layer1>",
+        "name": "Trees",
+        "layer_id": "<layer1>",
+        "tile_url": "/tiles/<layer1>/{z}/{x}/{y}.pbf?v=0",
+        "source_layer": "<layer1>",
+        "geom_column": "geom",
+        "srid": 4326
+      }
+    ]
+  },
+  "05 style and name-only updates (tile-server is not called)": {
+    "style": {
+      "status": 200,
+      "style": {
+        "type": "kazamap",
+        "style": {
+          "version": 1,
+          "layers": [
+            {
+              "id": "pt",
+              "type": "circle",
+              "radius": 6,
+              "color": "#123456"
+            }
+          ]
+        }
+      },
+      "color": "#123456",
+      "tile_url": "/tiles/<layer1>/{z}/{x}/{y}.pbf?v=0"
+    },
+    "name": {
+      "status": 200,
+      "name": "Trees (renamed)",
+      "tile_url": "/tiles/<layer1>/{z}/{x}/{y}.pbf?v=0"
+    },
+    "nothing changes (no version added)": {
+      "status": 200,
+      "updated_at_same": true
+    },
+    "version count": 2,
+    "sent to tile-server": [
+      {
+        "method": "PATCH",
+        "path": "/layers/<layer1>",
+        "body": {
+          "style": {
+            "version": 8,
+            "glyphs": "/fonts/{fontstack}/{range}.pbf",
+            "sources": {
+              "kz-<layer1>": {
+                "type": "vector",
+                "tiles": [
+                  "/tiles/<layer1>/{z}/{x}/{y}.pbf"
+                ]
+              }
+            },
+            "layers": [
+              {
+                "id": "kz-<layer1>-circle",
+                "type": "circle",
+                "source": "kz-<layer1>",
+                "source-layer": "<layer1>",
+                "paint": {
+                  "circle-radius": 6,
+                  "circle-color": "#123456"
+                },
+                "metadata": {
+                  "kazamap:layer": {
+                    "uid": "<layer1>",
+                    "name": "Trees",
+                    "sublayer": 0,
+                    "sublayer_id": "pt"
+                  }
+                }
+              }
+            ]
+          },
+          "label_columns": null
+        }
+      }
+    ],
+    "stale base_created_at -> 409": {
+      "status": 409,
+      "reason": "conflict"
+    },
+    "no base_created_at -> 400": {
+      "status": 400,
+      "reason": "invalid_body"
+    },
+    "another user -> 404": {
+      "status": 404,
+      "reason": null
+    },
+    "style fails validation -> 400": {
+      "status": 400,
+      "reason": "invalid_style",
+      "detail": [
+        {
+          "layer": 0,
+          "path": [
+            "radius"
+          ],
+          "code": "spec",
+          "message": "number expected, string found"
+        }
+      ]
+    }
+  },
+  "06 data swap (the URL stays, only ?v= changes)": {
+    "add a filter": {
+      "status": 200,
+      "source": {
+        "kind": "table",
+        "table_uid": "<golden_ly.trees>",
+        "geom_column": "geom",
+        "filter": [
+          {
+            "column": "id",
+            "op": "le",
+            "value": "3"
+          }
+        ]
+      },
+      "style": {
+        "type": "kazamap",
+        "style": {
+          "version": 1,
+          "layers": [
+            {
+              "id": "pt",
+              "type": "circle",
+              "radius": 6,
+              "color": "#123456"
+            }
+          ]
+        }
+      },
+      "tile_url": "/tiles/<layer1>/{z}/{x}/{y}.pbf?v=1"
+    },
+    "switch to a query": {
+      "status": 200,
+      "source": {
+        "kind": "query",
+        "sql": "SELECT id, geom FROM golden_ly.trees",
+        "geom_column": "geom",
+        "table_uid": null,
+        "search_path": [
+          "public"
+        ]
+      },
+      "key_property": null,
+      "tile_url": "/tiles/<layer1>/{z}/{x}/{y}.pbf?v=2"
+    },
+    "same before ?v= in the URL": [
+      true,
+      true
+    ],
+    "?v=": [
+      "0",
+      "1",
+      "2"
+    ],
+    "sent to tile-server (PATCH and bump_cache_buster)": [
+      {
+        "method": "PATCH",
+        "path": "/layers/<layer1>",
+        "body": {
+          "sql": "SELECT pg_catalog.json_build_array((t.\"id\")::text)::text AS __kazamap_key, t.\"geom\", t.\"id\", t.\"name\", t.\"height\", t.\"doc\"\nFROM \"golden_ly\".\"trees\" AS t\nWHERE t.\"id\" <= $1",
+          "search_path": [],
+          "values": [
+            "3"
+          ],
+          "geom_column": "geom",
+          "cache_mode": "direct",
+          "auto_seed_max_zoom": null,
+          "auto_seed_raster": null,
+          "auto_pmtiles": null,
+          "simplify": null,
+          "columns": null,
+          "tags": [
+            "kazamap:map_layer",
+            "kazamap:table:<golden_ly.trees>"
+          ],
+          "pg_role": "kazamap_app",
+          "style": {
+            "version": 8,
+            "glyphs": "/fonts/{fontstack}/{range}.pbf",
+            "sources": {
+              "kz-<layer1>": {
+                "type": "vector",
+                "tiles": [
+                  "/tiles/<layer1>/{z}/{x}/{y}.pbf"
+                ]
+              }
+            },
+            "layers": [
+              {
+                "id": "kz-<layer1>-circle",
+                "type": "circle",
+                "source": "kz-<layer1>",
+                "source-layer": "<layer1>",
+                "paint": {
+                  "circle-radius": 6,
+                  "circle-color": "#123456"
+                },
+                "metadata": {
+                  "kazamap:layer": {
+                    "uid": "<layer1>",
+                    "name": "Trees (renamed)",
+                    "sublayer": 0,
+                    "sublayer_id": "pt"
+                  }
+                }
+              }
+            ]
+          },
+          "label_columns": null,
+          "bump_cache_buster": true
+        }
+      },
+      {
+        "method": "PATCH",
+        "path": "/layers/<layer1>",
+        "body": {
+          "style": {
+            "version": 8,
+            "glyphs": "/fonts/{fontstack}/{range}.pbf",
+            "sources": {
+              "kz-<layer1>": {
+                "type": "vector",
+                "tiles": [
+                  "/tiles/<layer1>/{z}/{x}/{y}.pbf"
+                ]
+              }
+            },
+            "layers": [
+              {
+                "id": "kz-<layer1>-circle",
+                "type": "circle",
+                "source": "kz-<layer1>",
+                "source-layer": "<layer1>",
+                "paint": {
+                  "circle-radius": 6,
+                  "circle-color": "#123456"
+                },
+                "metadata": {
+                  "kazamap:layer": {
+                    "uid": "<layer1>",
+                    "name": "Trees (renamed)",
+                    "sublayer": 0,
+                    "sublayer_id": "pt"
+                  }
+                }
+              }
+            ]
+          },
+          "label_columns": null
+        }
+      },
+      {
+        "method": "PATCH",
+        "path": "/layers/<layer1>",
+        "body": {
+          "sql": "SELECT q.\"c1\" AS \"id\", q.\"c2\" AS \"geom\" FROM (\nSELECT id, geom FROM golden_ly.trees\n) AS q(\"c1\", \"c2\")",
+          "search_path": [
+            "public"
+          ],
+          "values": [],
+          "geom_column": "geom",
+          "cache_mode": "auto",
+          "auto_seed_max_zoom": null,
+          "auto_seed_raster": null,
+          "auto_pmtiles": null,
+          "simplify": null,
+          "columns": null,
+          "tags": [
+            "kazamap:map_layer"
+          ],
+          "pg_role": "kazamap_app",
+          "style": {
+            "version": 8,
+            "glyphs": "/fonts/{fontstack}/{range}.pbf",
+            "sources": {
+              "kz-<layer1>": {
+                "type": "vector",
+                "tiles": [
+                  "/tiles/<layer1>/{z}/{x}/{y}.pbf"
+                ]
+              }
+            },
+            "layers": [
+              {
+                "id": "kz-<layer1>-circle",
+                "type": "circle",
+                "source": "kz-<layer1>",
+                "source-layer": "<layer1>",
+                "paint": {
+                  "circle-radius": 6,
+                  "circle-color": "#123456"
+                },
+                "metadata": {
+                  "kazamap:layer": {
+                    "uid": "<layer1>",
+                    "name": "Trees (renamed)",
+                    "sublayer": 0,
+                    "sublayer_id": "pt"
+                  }
+                }
+              }
+            ]
+          },
+          "label_columns": null,
+          "bump_cache_buster": true
+        }
+      },
+      {
+        "method": "PATCH",
+        "path": "/layers/<layer1>",
+        "body": {
+          "style": {
+            "version": 8,
+            "glyphs": "/fonts/{fontstack}/{range}.pbf",
+            "sources": {
+              "kz-<layer1>": {
+                "type": "vector",
+                "tiles": [
+                  "/tiles/<layer1>/{z}/{x}/{y}.pbf"
+                ]
+              }
+            },
+            "layers": [
+              {
+                "id": "kz-<layer1>-circle",
+                "type": "circle",
+                "source": "kz-<layer1>",
+                "source-layer": "<layer1>",
+                "paint": {
+                  "circle-radius": 6,
+                  "circle-color": "#123456"
+                },
+                "metadata": {
+                  "kazamap:layer": {
+                    "uid": "<layer1>",
+                    "name": "Trees (renamed)",
+                    "sublayer": 0,
+                    "sublayer_id": "pt"
+                  }
+                }
+              }
+            ]
+          },
+          "label_columns": null
+        }
+      }
+    ],
+    "result of the swapped SQL": [
+      {
+        "columns": [
+          "__kazamap_key",
+          "geom",
+          "id",
+          "name",
+          "height",
+          "doc"
+        ],
+        "rows": 3
+      },
+      {
+        "columns": [
+          "id",
+          "geom"
+        ],
+        "rows": 20
+      }
+    ]
+  },
+  "07 tile-server fails -> 502, no version added": {
+    "response": {
+      "status": 502,
+      "reason": "tile_server_error"
+    },
+    "version count difference": 0
+  },
+  "08 update by admin": {
+    "created_user_uid in the response (the owner)": "<me>",
+    "live": [
+      {
+        "created_user_uid": "<me>",
+        "updated_user_uid": "<admin>"
+      }
+    ],
+    "stays in the owner's list": true
+  },
+  "09 data swap by admin runs with the owner's privileges": {
+    "response": 200,
+    "pg_role at tile-server (the owner's)": "golden_reader",
+    "columns of the swapped SQL (no secret)": {
+      "columns": [
+        "__kazamap_key",
+        "geom",
+        "id",
+        "pub"
+      ],
+      "rows": 1
+    },
+    "column list admin sees (owner's privileges; no secret)": [
+      "id",
+      "pub"
+    ],
+    "409 if the owner is gone": {
+      "status": 409,
+      "reason": "owner_unavailable"
+    },
+    "a name-only change works even without the owner": 200
+  },
+  "10 initial view extent": {
+    "table (3857 column)": {
+      "status": 200,
+      "extent": [
+        [
+          139.01,
+          35,
+          139.2,
+          35
+        ]
+      ]
+    },
+    "Query": {
+      "status": 200,
+      "extent": [
+        [
+          139.01,
+          35,
+          139.05,
+          35
+        ]
+      ]
+    },
+    "query (SRID 0 only -> null)": {
+      "status": 200,
+      "extent": null
+    },
+    "admin (owner's privileges)": {
+      "status": 200,
+      "extent": [
+        [
+          139.01,
+          35,
+          139.05,
+          35
+        ]
+      ]
+    },
+    "404 for others": {
+      "status": 404,
+      "reason": null
+    },
+    "unknown uid -> 404": {
+      "status": 404,
+      "reason": null
+    }
+  },
+  "11 tags": {
+    "set (trim whitespace, drop duplicates)": [
+      "Trees",
+      "Parks"
+    ],
+    "same tags add no version": 0,
+    "response for the same tags": [
+      "Trees",
+      "Parks"
+    ],
+    "a copy carries it over": [
+      "Trees",
+      "Parks"
+    ],
+    "sent to tile-server (only the POST for the copy)": [
+      "POST"
+    ],
+    "not a string -> 400": {
+      "status": 400,
+      "reason": "invalid_tags"
+    },
+    "empty -> 400": {
+      "status": 400,
+      "reason": "invalid_tags"
+    },
+    "too long -> 400": {
+      "status": 400,
+      "reason": "invalid_tags"
+    },
+    "clear with an empty array": []
+  },
+  "09 state of the source table": {
+    "renamed, before rescan -> untracked": "untracked",
+    "column added -> changed": "changed",
+    "rebuild with PUT (same name)": {
+      "status": 200,
+      "table": {
+        "uid": "<golden_ly.grow>",
+        "table_schema": "golden_ly",
+        "table_name": "grow",
+        "status": "ok"
+      },
+      "tile_url": "/tiles/<layer7>/{z}/{x}/{y}.pbf?v=1"
+    },
+    "sent by the rebuild": [
+      {
+        "method": "PATCH",
+        "path": "/layers/<layer7>",
+        "body": {
+          "sql": "SELECT pg_catalog.json_build_array((t.\"id\")::text)::text AS __kazamap_key, t.\"geom\", t.\"id\", t.\"kind\"\nFROM \"golden_ly\".\"grow\" AS t",
+          "search_path": [],
+          "values": [],
+          "geom_column": "geom",
+          "cache_mode": "direct",
+          "auto_seed_max_zoom": null,
+          "auto_seed_raster": null,
+          "auto_pmtiles": null,
+          "simplify": null,
+          "columns": null,
+          "tags": [
+            "kazamap:map_layer",
+            "kazamap:table:<golden_ly.grow>"
+          ],
+          "pg_role": "kazamap_app",
+          "style": {
+            "version": 8,
+            "glyphs": "/fonts/{fontstack}/{range}.pbf",
+            "sources": {
+              "kz-<layer7>": {
+                "type": "vector",
+                "tiles": [
+                  "/tiles/<layer7>/{z}/{x}/{y}.pbf"
+                ]
+              }
+            },
+            "layers": [
+              {
+                "id": "kz-<layer7>-circle",
+                "type": "circle",
+                "source": "kz-<layer7>",
+                "source-layer": "<layer7>",
+                "paint": {
+                  "circle-radius": 4,
+                  "circle-color": "#F28E2B",
+                  "circle-opacity": 1,
+                  "circle-stroke-width": 1,
+                  "circle-stroke-color": "#ffffff",
+                  "circle-stroke-opacity": 1
+                },
+                "metadata": {
+                  "kazamap:layer": {
+                    "uid": "<layer7>",
+                    "name": "grow",
+                    "sublayer": 0,
+                    "sublayer_id": "circle"
+                  }
+                }
+              }
+            ]
+          },
+          "label_columns": null,
+          "bump_cache_buster": true
+        }
+      },
+      {
+        "method": "PATCH",
+        "path": "/layers/<layer7>",
+        "body": {
+          "style": {
+            "version": 8,
+            "glyphs": "/fonts/{fontstack}/{range}.pbf",
+            "sources": {
+              "kz-<layer7>": {
+                "type": "vector",
+                "tiles": [
+                  "/tiles/<layer7>/{z}/{x}/{y}.pbf"
+                ]
+              }
+            },
+            "layers": [
+              {
+                "id": "kz-<layer7>-circle",
+                "type": "circle",
+                "source": "kz-<layer7>",
+                "source-layer": "<layer7>",
+                "paint": {
+                  "circle-radius": 4,
+                  "circle-color": "#F28E2B",
+                  "circle-opacity": 1,
+                  "circle-stroke-width": 1,
+                  "circle-stroke-color": "#ffffff",
+                  "circle-stroke-opacity": 1
+                },
+                "metadata": {
+                  "kazamap:layer": {
+                    "uid": "<layer7>",
+                    "name": "grow",
+                    "sublayer": 0,
+                    "sublayer_id": "circle"
+                  }
+                }
+              }
+            ]
+          },
+          "label_columns": null
+        }
+      }
+    ],
+    "result of the rebuilt SQL (kind is added)": {
+      "columns": [
+        "__kazamap_key",
+        "geom",
+        "id",
+        "kind"
+      ],
+      "rows": 1
+    },
+    "renamed, after rescan -> changed (different name)": {
+      "uid": "<golden_ly.moved>",
+      "table_schema": "golden_ly",
+      "table_name": "moved",
+      "status": "changed"
+    },
+    "dropped -> deleted": "deleted",
+    "style can be saved even for a dropped table": 200,
+    "creating from a dropped table -> 410": {
+      "status": 410,
+      "reason": "table_deleted"
+    }
+  },
+  "10 duplicate": {
+    "table layer (name gets a copy suffix)": {
+      "status": 200,
+      "name": "Tall trees (copy)",
+      "origin": "duplicate",
+      "source": {
+        "kind": "table",
+        "table_uid": "<golden_ly.trees>",
+        "geom_column": "geom_m",
+        "filter": [
+          {
+            "column": "height",
+            "op": "ge",
+            "value": "15"
+          }
+        ]
+      },
+      "new_uid": true
+    },
+    "query layer (the geometry column is looked up by its saved name)": {
+      "status": 200,
+      "name": "Query copy",
+      "source": {
+        "kind": "query",
+        "sql": "SELECT id, name, geom, geom_m FROM golden_ly.trees WHERE id <= 5",
+        "geom_column": "geom",
+        "table_uid": "<golden_ly.trees>",
+        "search_path": [
+          "public"
+        ]
+      }
+    },
+    "sent to tile-server (POST with the new uid)": [
+      {
+        "method": "POST",
+        "path": "/layers",
+        "body": {
+          "layer_id": "<layer10>",
+          "sql": "SELECT pg_catalog.json_build_array((t.\"id\")::text)::text AS __kazamap_key, t.\"geom_m\", t.\"id\", t.\"name\", t.\"height\", t.\"doc\"\nFROM \"golden_ly\".\"trees\" AS t\nWHERE t.\"height\" >= $1",
+          "search_path": [],
+          "values": [
+            "15"
+          ],
+          "geom_column": "geom_m",
+          "cache_mode": "direct",
+          "auto_seed_max_zoom": null,
+          "auto_seed_raster": null,
+          "auto_pmtiles": null,
+          "simplify": null,
+          "columns": null,
+          "tags": [
+            "kazamap:map_layer",
+            "kazamap:table:<golden_ly.trees>"
+          ],
+          "pg_role": "kazamap_app",
+          "style": {
+            "version": 8,
+            "glyphs": "/fonts/{fontstack}/{range}.pbf",
+            "sources": {
+              "kz-<layer10>": {
+                "type": "vector",
+                "tiles": [
+                  "/tiles/<layer10>/{z}/{x}/{y}.pbf"
+                ]
+              }
+            },
+            "layers": [
+              {
+                "id": "kz-<layer10>-circle",
+                "type": "circle",
+                "source": "kz-<layer10>",
+                "source-layer": "<layer10>",
+                "paint": {
+                  "circle-radius": 4,
+                  "circle-color": "#F28E2B",
+                  "circle-opacity": 1,
+                  "circle-stroke-width": 1,
+                  "circle-stroke-color": "#ffffff",
+                  "circle-stroke-opacity": 1
+                },
+                "metadata": {
+                  "kazamap:layer": {
+                    "uid": "<layer10>",
+                    "name": "Tall trees (copy)",
+                    "sublayer": 0,
+                    "sublayer_id": "circle"
+                  }
+                }
+              }
+            ]
+          },
+          "label_columns": null
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/layers",
+        "body": {
+          "layer_id": "<layer11>",
+          "sql": "SELECT q.\"c1\" AS \"id\", q.\"c2\" AS \"name\", q.\"c3\" AS \"geom\" FROM (\nSELECT id, name, geom, geom_m FROM golden_ly.trees WHERE id <= 5\n) AS q(\"c1\", \"c2\", \"c3\", \"c4\")",
+          "search_path": [
+            "public"
+          ],
+          "values": [],
+          "geom_column": "geom",
+          "cache_mode": "auto",
+          "auto_seed_max_zoom": null,
+          "auto_seed_raster": null,
+          "auto_pmtiles": null,
+          "simplify": null,
+          "columns": null,
+          "tags": [
+            "kazamap:map_layer",
+            "kazamap:table:<golden_ly.trees>"
+          ],
+          "pg_role": "kazamap_app",
+          "style": {
+            "version": 8,
+            "glyphs": "/fonts/{fontstack}/{range}.pbf",
+            "sources": {
+              "kz-<layer11>": {
+                "type": "vector",
+                "tiles": [
+                  "/tiles/<layer11>/{z}/{x}/{y}.pbf"
+                ]
+              }
+            },
+            "layers": [
+              {
+                "id": "kz-<layer11>-fill",
+                "type": "fill",
+                "source": "kz-<layer11>",
+                "source-layer": "<layer11>",
+                "filter": [
+                  "in",
+                  [
+                    "geometry-type"
+                  ],
+                  [
+                    "literal",
+                    [
+                      "Polygon",
+                      "MultiPolygon"
+                    ]
+                  ]
+                ],
+                "paint": {
+                  "fill-opacity": 0.25,
+                  "fill-color": "#F28E2B"
+                },
+                "metadata": {
+                  "kazamap:layer": {
+                    "uid": "<layer11>",
+                    "name": "Query copy",
+                    "sublayer": 0,
+                    "sublayer_id": "fill"
+                  }
+                }
+              },
+              {
+                "id": "kz-<layer11>-line",
+                "type": "line",
+                "source": "kz-<layer11>",
+                "source-layer": "<layer11>",
+                "filter": [
+                  "in",
+                  [
+                    "geometry-type"
+                  ],
+                  [
+                    "literal",
+                    [
+                      "Polygon",
+                      "MultiPolygon"
+                    ]
+                  ]
+                ],
+                "paint": {
+                  "line-opacity": 1,
+                  "line-color": "#F28E2B",
+                  "line-width": 1.25
+                },
+                "metadata": {
+                  "kazamap:layer": {
+                    "uid": "<layer11>",
+                    "name": "Query copy",
+                    "sublayer": 1,
+                    "sublayer_id": "outline"
+                  }
+                }
+              },
+              {
+                "id": "kz-<layer11>-line-2",
+                "type": "line",
+                "source": "kz-<layer11>",
+                "source-layer": "<layer11>",
+                "filter": [
+                  "in",
+                  [
+                    "geometry-type"
+                  ],
+                  [
+                    "literal",
+                    [
+                      "LineString",
+                      "MultiLineString"
+                    ]
+                  ]
+                ],
+                "paint": {
+                  "line-opacity": 1,
+                  "line-color": "#F28E2B",
+                  "line-width": 2
+                },
+                "metadata": {
+                  "kazamap:layer": {
+                    "uid": "<layer11>",
+                    "name": "Query copy",
+                    "sublayer": 2,
+                    "sublayer_id": "line"
+                  }
+                }
+              },
+              {
+                "id": "kz-<layer11>-circle",
+                "type": "circle",
+                "source": "kz-<layer11>",
+                "source-layer": "<layer11>",
+                "filter": [
+                  "in",
+                  [
+                    "geometry-type"
+                  ],
+                  [
+                    "literal",
+                    [
+                      "Point",
+                      "MultiPoint"
+                    ]
+                  ]
+                ],
+                "paint": {
+                  "circle-radius": 4,
+                  "circle-color": "#F28E2B",
+                  "circle-opacity": 1,
+                  "circle-stroke-width": 1,
+                  "circle-stroke-color": "#ffffff",
+                  "circle-stroke-opacity": 1
+                },
+                "metadata": {
+                  "kazamap:layer": {
+                    "uid": "<layer11>",
+                    "name": "Query copy",
+                    "sublayer": 3,
+                    "sublayer_id": "circle"
+                  }
+                }
+              }
+            ]
+          },
+          "label_columns": null
+        }
+      }
+    ],
+    "another user -> 404": {
+      "status": 404,
+      "reason": null
+    },
+    "unknown subpath -> 404": {
+      "status": 404,
+      "reason": null
+    }
+  },
+  "11 delete": {
+    "response": {
+      "status": 200,
+      "uid": "<layer10>",
+      "deleted_at": "<time>"
+    },
+    "sent to tile-server": [
+      {
+        "method": "DELETE",
+        "path": "/layers/<layer10>",
+        "body": null
+      }
+    ],
+    "no longer visible": {
+      "status": 404,
+      "reason": null
+    },
+    "not in the list either": false,
+    "again -> 404": {
+      "status": 404,
+      "reason": null
+    },
+    "another user -> 404": {
+      "status": 404,
+      "reason": null
+    },
+    "versions remain (soft delete)": 2
+  },
+  "13 search_path": {
+    "create with the chosen path (unqualified names)": {
+      "status": 200,
+      "source": {
+        "kind": "query",
+        "sql": "SELECT id, name, geom FROM trees WHERE id <= 3",
+        "geom_column": "geom",
+        "table_uid": null,
+        "search_path": [
+          "golden_ly"
+        ]
+      }
+    },
+    "sent to tile-server": [
+      {
+        "method": "POST",
+        "path": "/layers",
+        "body": {
+          "layer_id": "<layer12>",
+          "sql": "SELECT q.\"c1\" AS \"id\", q.\"c2\" AS \"name\", q.\"c3\" AS \"geom\" FROM (\nSELECT id, name, geom FROM trees WHERE id <= 3\n) AS q(\"c1\", \"c2\", \"c3\")",
+          "search_path": [
+            "golden_ly"
+          ],
+          "values": [],
+          "geom_column": "geom",
+          "cache_mode": "auto",
+          "auto_seed_max_zoom": null,
+          "auto_seed_raster": null,
+          "auto_pmtiles": null,
+          "simplify": null,
+          "columns": null,
+          "tags": [
+            "kazamap:map_layer"
+          ],
+          "pg_role": "kazamap_app",
+          "style": {
+            "version": 8,
+            "glyphs": "/fonts/{fontstack}/{range}.pbf",
+            "sources": {
+              "kz-<layer12>": {
+                "type": "vector",
+                "tiles": [
+                  "/tiles/<layer12>/{z}/{x}/{y}.pbf"
+                ]
+              }
+            },
+            "layers": [
+              {
+                "id": "kz-<layer12>-fill",
+                "type": "fill",
+                "source": "kz-<layer12>",
+                "source-layer": "<layer12>",
+                "filter": [
+                  "in",
+                  [
+                    "geometry-type"
+                  ],
+                  [
+                    "literal",
+                    [
+                      "Polygon",
+                      "MultiPolygon"
+                    ]
+                  ]
+                ],
+                "paint": {
+                  "fill-opacity": 0.25,
+                  "fill-color": "#F28E2B"
+                },
+                "metadata": {
+                  "kazamap:layer": {
+                    "uid": "<layer12>",
+                    "name": "search_path",
+                    "sublayer": 0,
+                    "sublayer_id": "fill"
+                  }
+                }
+              },
+              {
+                "id": "kz-<layer12>-line",
+                "type": "line",
+                "source": "kz-<layer12>",
+                "source-layer": "<layer12>",
+                "filter": [
+                  "in",
+                  [
+                    "geometry-type"
+                  ],
+                  [
+                    "literal",
+                    [
+                      "Polygon",
+                      "MultiPolygon"
+                    ]
+                  ]
+                ],
+                "paint": {
+                  "line-opacity": 1,
+                  "line-color": "#F28E2B",
+                  "line-width": 1.25
+                },
+                "metadata": {
+                  "kazamap:layer": {
+                    "uid": "<layer12>",
+                    "name": "search_path",
+                    "sublayer": 1,
+                    "sublayer_id": "outline"
+                  }
+                }
+              },
+              {
+                "id": "kz-<layer12>-line-2",
+                "type": "line",
+                "source": "kz-<layer12>",
+                "source-layer": "<layer12>",
+                "filter": [
+                  "in",
+                  [
+                    "geometry-type"
+                  ],
+                  [
+                    "literal",
+                    [
+                      "LineString",
+                      "MultiLineString"
+                    ]
+                  ]
+                ],
+                "paint": {
+                  "line-opacity": 1,
+                  "line-color": "#F28E2B",
+                  "line-width": 2
+                },
+                "metadata": {
+                  "kazamap:layer": {
+                    "uid": "<layer12>",
+                    "name": "search_path",
+                    "sublayer": 2,
+                    "sublayer_id": "line"
+                  }
+                }
+              },
+              {
+                "id": "kz-<layer12>-circle",
+                "type": "circle",
+                "source": "kz-<layer12>",
+                "source-layer": "<layer12>",
+                "filter": [
+                  "in",
+                  [
+                    "geometry-type"
+                  ],
+                  [
+                    "literal",
+                    [
+                      "Point",
+                      "MultiPoint"
+                    ]
+                  ]
+                ],
+                "paint": {
+                  "circle-radius": 4,
+                  "circle-color": "#F28E2B",
+                  "circle-opacity": 1,
+                  "circle-stroke-width": 1,
+                  "circle-stroke-color": "#ffffff",
+                  "circle-stroke-opacity": 1
+                },
+                "metadata": {
+                  "kazamap:layer": {
+                    "uid": "<layer12>",
+                    "name": "search_path",
+                    "sublayer": 3,
+                    "sublayer_id": "circle"
+                  }
+                }
+              }
+            ]
+          },
+          "label_columns": null
+        }
+      }
+    ],
+    "the column list is also read with the saved path": {
+      "status": 200,
+      "names": [
+        "id",
+        "name"
+      ]
+    },
+    "the initial view extent too": {
+      "status": 200,
+      "has_extent": true
+    },
+    "a name-only update keeps the search path": [
+      "golden_ly"
+    ],
+    "a copy carries the search path over": {
+      "status": 200,
+      "search_path": [
+        "golden_ly"
+      ]
+    },
+    "search_path sent to tile-server for the copy": [
+      [
+        "golden_ly"
+      ]
+    ],
+    "SQL swap without a path -> resolved default": [
+      "public"
+    ],
+    "switch to a table layer -> absent from the response source": {
+      "kind": "table",
+      "table_uid": "<golden_ly.trees>",
+      "geom_column": "geom",
+      "filter": null
+    },
+    "search_path sent to tile-server on swap (query -> table is an empty path = pg_catalog only)": [
+      [
+        "public"
+      ],
+      []
+    ],
+    "layer from before saving (null)": null,
+    "its column list (read with the connection default)": 200,
+    "its copy saves the resolved default": [
+      "public"
+    ],
+    "wrong shape -> 400 invalid_source": {
+      "status": 400,
+      "reason": "invalid_source"
+    }
+  },
+  "14 auto seed zoom": {
+    "create with it on a query layer": {
+      "status": 200,
+      "auto_seed": {
+        "max_zoom": 12,
+        "raster": null,
+        "server": {
+          "effective_max_zoom": 12,
+          "strategy": null,
+          "last": null,
+          "raster_last": null
+        }
+      }
+    },
+    "auto_seed_max_zoom sent to tile-server": [
+      12
+    ],
+    "saved in properties": 12,
+    "default for a table layer is null": null,
+    "change only the zoom": {
+      "status": 200,
+      "auto_seed": {
+        "max_zoom": 8,
+        "raster": null,
+        "server": {
+          "effective_max_zoom": 8,
+          "strategy": null,
+          "last": null,
+          "raster_last": null
+        }
+      },
+      "tile_url": "/tiles/<layer16>/{z}/{x}/{y}.pbf?v=0"
+    },
+    "settings-only PATCH (no rebuild, no bump)": [
+      {
+        "method": "PATCH",
+        "path": "/layers/<layer16>",
+        "body": {
+          "auto_seed_max_zoom": 8
+        }
+      }
+    ],
+    "adds a version": 1,
+    "same value sends nothing": {
+      "status": 200,
+      "sent": []
+    },
+    "a name-only update keeps the value": 8,
+    "false (off)": {
+      "response": false,
+      "saved": false
+    },
+    "a copy carries it over": false,
+    "null (default) is removed from properties": {
+      "response": null,
+      "saved": null
+    },
+    "sent for false and null": [
+      {
+        "method": "PATCH",
+        "path": "/layers/<layer16>",
+        "body": {
+          "auto_seed_max_zoom": false
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/layers",
+        "body": {
+          "layer_id": "<layer17>",
+          "sql": "SELECT q.\"c1\" AS \"id\", q.\"c2\" AS \"geom\" FROM (\nSELECT id, geom FROM golden_ly.trees\n) AS q(\"c1\", \"c2\")",
+          "search_path": [
+            "public"
+          ],
+          "values": [],
+          "geom_column": "geom",
+          "cache_mode": "auto",
+          "auto_seed_max_zoom": false,
+          "auto_seed_raster": null,
+          "auto_pmtiles": null,
+          "simplify": null,
+          "columns": null,
+          "tags": [
+            "kazamap:map_layer"
+          ],
+          "pg_role": "kazamap_app",
+          "style": {
+            "version": 8,
+            "glyphs": "/fonts/{fontstack}/{range}.pbf",
+            "sources": {
+              "kz-<layer17>": {
+                "type": "vector",
+                "tiles": [
+                  "/tiles/<layer17>/{z}/{x}/{y}.pbf"
+                ]
+              }
+            },
+            "layers": [
+              {
+                "id": "kz-<layer17>-fill",
+                "type": "fill",
+                "source": "kz-<layer17>",
+                "source-layer": "<layer17>",
+                "filter": [
+                  "in",
+                  [
+                    "geometry-type"
+                  ],
+                  [
+                    "literal",
+                    [
+                      "Polygon",
+                      "MultiPolygon"
+                    ]
+                  ]
+                ],
+                "paint": {
+                  "fill-opacity": 0.25,
+                  "fill-color": "#F28E2B"
+                },
+                "metadata": {
+                  "kazamap:layer": {
+                    "uid": "<layer17>",
+                    "name": "Auto seed (name only) (copy)",
+                    "sublayer": 0,
+                    "sublayer_id": "fill"
+                  }
+                }
+              },
+              {
+                "id": "kz-<layer17>-line",
+                "type": "line",
+                "source": "kz-<layer17>",
+                "source-layer": "<layer17>",
+                "filter": [
+                  "in",
+                  [
+                    "geometry-type"
+                  ],
+                  [
+                    "literal",
+                    [
+                      "Polygon",
+                      "MultiPolygon"
+                    ]
+                  ]
+                ],
+                "paint": {
+                  "line-opacity": 1,
+                  "line-color": "#F28E2B",
+                  "line-width": 1.25
+                },
+                "metadata": {
+                  "kazamap:layer": {
+                    "uid": "<layer17>",
+                    "name": "Auto seed (name only) (copy)",
+                    "sublayer": 1,
+                    "sublayer_id": "outline"
+                  }
+                }
+              },
+              {
+                "id": "kz-<layer17>-line-2",
+                "type": "line",
+                "source": "kz-<layer17>",
+                "source-layer": "<layer17>",
+                "filter": [
+                  "in",
+                  [
+                    "geometry-type"
+                  ],
+                  [
+                    "literal",
+                    [
+                      "LineString",
+                      "MultiLineString"
+                    ]
+                  ]
+                ],
+                "paint": {
+                  "line-opacity": 1,
+                  "line-color": "#F28E2B",
+                  "line-width": 2
+                },
+                "metadata": {
+                  "kazamap:layer": {
+                    "uid": "<layer17>",
+                    "name": "Auto seed (name only) (copy)",
+                    "sublayer": 2,
+                    "sublayer_id": "line"
+                  }
+                }
+              },
+              {
+                "id": "kz-<layer17>-circle",
+                "type": "circle",
+                "source": "kz-<layer17>",
+                "source-layer": "<layer17>",
+                "filter": [
+                  "in",
+                  [
+                    "geometry-type"
+                  ],
+                  [
+                    "literal",
+                    [
+                      "Point",
+                      "MultiPoint"
+                    ]
+                  ]
+                ],
+                "paint": {
+                  "circle-radius": 4,
+                  "circle-color": "#F28E2B",
+                  "circle-opacity": 1,
+                  "circle-stroke-width": 1,
+                  "circle-stroke-color": "#ffffff",
+                  "circle-stroke-opacity": 1
+                },
+                "metadata": {
+                  "kazamap:layer": {
+                    "uid": "<layer17>",
+                    "name": "Auto seed (name only) (copy)",
+                    "sublayer": 3,
+                    "sublayer_id": "circle"
+                  }
+                }
+              }
+            ]
+          },
+          "label_columns": null
+        }
+      },
+      {
+        "method": "PATCH",
+        "path": "/layers/<layer16>",
+        "body": {
+          "auto_seed_max_zoom": null
+        }
+      }
+    ],
+    "a SQL swap also sends the saved value (with bump)": {
+      "max_zoom": 10,
+      "sent": [
+        {
+          "method": "PATCH",
+          "auto_seed_max_zoom": 10,
+          "bump_cache_buster": true
+        },
+        {
+          "method": "PATCH"
+        }
+      ]
+    },
+    "switching to a table clears it": {
+      "auto_seed": null,
+      "sent": [
+        {
+          "method": "PATCH",
+          "auto_seed_max_zoom": null
+        },
+        {
+          "method": "PATCH"
+        }
+      ],
+      "saved": null
+    },
+    "setting it on a table layer -> 400": {
+      "status": 400,
+      "reason": "invalid_auto_seed"
+    },
+    "null on a table layer is accepted (no change)": 200,
+    "creating a table layer with it -> 400": {
+      "status": 400,
+      "reason": "invalid_auto_seed"
+    },
+    "out of range (25) -> 400": {
+      "status": 400,
+      "reason": "invalid_auto_seed"
+    },
+    "not an integer -> 400": {
+      "status": 400,
+      "reason": "invalid_auto_seed"
+    },
+    "true -> 400": {
+      "status": 400,
+      "reason": "invalid_auto_seed"
+    }
+  },
+  "15 automatic PMTiles re-export": {
+    "right after creation (off)": {
+      "status": 200,
+      "auto_pmtiles": {
+        "setting": null,
+        "server": {
+          "strategy": null,
+          "last": null,
+          "latest": null,
+          "raster_last": null,
+          "raster_latest": null
+        }
+      }
+    },
+    "table layer is null": null,
+    "a user without export permission creates with it -> 403 (nothing sent)": {
+      "response": {
+        "status": 403,
+        "reason": "export_forbidden"
+      },
+      "sent": []
+    },
+    "a user without export permission sets it -> 403": {
+      "status": 403,
+      "reason": "export_forbidden"
+    },
+    "admin sets it": {
+      "response": {
+        "status": 200,
+        "auto_pmtiles": {
+          "setting": {
+            "max_zoom": 10,
+            "destination": null
+          },
+          "server": {
+            "strategy": null,
+            "last": null,
+            "latest": null,
+            "raster_last": null,
+            "raster_latest": null
+          }
+        }
+      },
+      "sent": [
+        {
+          "method": "PATCH",
+          "body": {
+            "auto_pmtiles": {
+              "max_zoom": 10,
+              "destination": null
+            }
+          }
+        }
+      ],
+      "saved": {
+        "max_zoom": 10,
+        "destination": null
+      }
+    },
+    "same value sends nothing": {
+      "status": 200,
+      "sent": []
+    },
+    "destination": {
+      "download -> 400": {
+        "status": 400,
+        "reason": "destination_not_found"
+      },
+      "not registered -> 400": {
+        "status": 400,
+        "reason": "destination_not_found"
+      },
+      "not allowed by access -> 403": {
+        "status": 403,
+        "reason": "destination_forbidden"
+      }
+    },
+    "change the destination (dir)": {
+      "auto_pmtiles": {
+        "max_zoom": 12,
+        "destination": "pub_dir"
+      },
+      "sent": [
+        {
+          "method": "PATCH",
+          "body": {
+            "auto_pmtiles": {
+              "max_zoom": 12,
+              "destination": "pub_dir"
+            }
+          }
+        }
+      ]
+    },
+    "a name-only update by an owner without permission keeps the value (not checked)": {
+      "status": 200,
+      "setting": {
+        "max_zoom": 12,
+        "destination": "pub_dir"
+      },
+      "sent": []
+    },
+    "a SQL swap also sends the saved value (with bump)": [
+      {
+        "method": "PATCH",
+        "body": {
+          "auto_pmtiles": {
+            "max_zoom": 12,
+            "destination": "pub_dir"
+          },
+          "bump_cache_buster": true
+        }
+      },
+      {
+        "method": "PATCH",
+        "body": {
+          "style": {
+            "version": 8,
+            "glyphs": "/fonts/{fontstack}/{range}.pbf",
+            "sources": {
+              "kz-<layer18>": {
+                "type": "vector",
+                "tiles": [
+                  "/tiles/<layer18>/{z}/{x}/{y}.pbf"
+                ]
+              }
+            },
+            "layers": [
+              {
+                "id": "kz-<layer18>-fill",
+                "type": "fill",
+                "source": "kz-<layer18>",
+                "source-layer": "<layer18>",
+                "filter": [
+                  "in",
+                  [
+                    "geometry-type"
+                  ],
+                  [
+                    "literal",
+                    [
+                      "Polygon",
+                      "MultiPolygon"
+                    ]
+                  ]
+                ],
+                "paint": {
+                  "fill-opacity": 0.25,
+                  "fill-color": "#F28E2B"
+                },
+                "metadata": {
+                  "kazamap:layer": {
+                    "uid": "<layer18>",
+                    "name": "Auto export (name only)",
+                    "sublayer": 0,
+                    "sublayer_id": "fill"
+                  }
+                }
+              },
+              {
+                "id": "kz-<layer18>-line",
+                "type": "line",
+                "source": "kz-<layer18>",
+                "source-layer": "<layer18>",
+                "filter": [
+                  "in",
+                  [
+                    "geometry-type"
+                  ],
+                  [
+                    "literal",
+                    [
+                      "Polygon",
+                      "MultiPolygon"
+                    ]
+                  ]
+                ],
+                "paint": {
+                  "line-opacity": 1,
+                  "line-color": "#F28E2B",
+                  "line-width": 1.25
+                },
+                "metadata": {
+                  "kazamap:layer": {
+                    "uid": "<layer18>",
+                    "name": "Auto export (name only)",
+                    "sublayer": 1,
+                    "sublayer_id": "outline"
+                  }
+                }
+              },
+              {
+                "id": "kz-<layer18>-line-2",
+                "type": "line",
+                "source": "kz-<layer18>",
+                "source-layer": "<layer18>",
+                "filter": [
+                  "in",
+                  [
+                    "geometry-type"
+                  ],
+                  [
+                    "literal",
+                    [
+                      "LineString",
+                      "MultiLineString"
+                    ]
+                  ]
+                ],
+                "paint": {
+                  "line-opacity": 1,
+                  "line-color": "#F28E2B",
+                  "line-width": 2
+                },
+                "metadata": {
+                  "kazamap:layer": {
+                    "uid": "<layer18>",
+                    "name": "Auto export (name only)",
+                    "sublayer": 2,
+                    "sublayer_id": "line"
+                  }
+                }
+              },
+              {
+                "id": "kz-<layer18>-circle",
+                "type": "circle",
+                "source": "kz-<layer18>",
+                "source-layer": "<layer18>",
+                "filter": [
+                  "in",
+                  [
+                    "geometry-type"
+                  ],
+                  [
+                    "literal",
+                    [
+                      "Point",
+                      "MultiPoint"
+                    ]
+                  ]
+                ],
+                "paint": {
+                  "circle-radius": 4,
+                  "circle-color": "#F28E2B",
+                  "circle-opacity": 1,
+                  "circle-stroke-width": 1,
+                  "circle-stroke-color": "#ffffff",
+                  "circle-stroke-opacity": 1
+                },
+                "metadata": {
+                  "kazamap:layer": {
+                    "uid": "<layer18>",
+                    "name": "Auto export (name only)",
+                    "sublayer": 3,
+                    "sublayer_id": "circle"
+                  }
+                }
+              }
+            ]
+          },
+          "label_columns": null
+        }
+      }
+    ],
+    "still set, an owner without permission swaps the SQL -> 403 (nothing sent)": {
+      "response": {
+        "status": 403,
+        "reason": "auto_pmtiles_forbidden"
+      },
+      "sent": []
+    },
+    "still set, an owner without permission re-records the role -> 403": {
+      "status": 403,
+      "reason": "auto_pmtiles_forbidden"
+    },
+    "the SQL can be swapped together with turning it off": {
+      "status": 200,
+      "setting": null,
+      "sent": [
+        {
+          "method": "PATCH",
+          "body": {
+            "auto_pmtiles": null,
+            "bump_cache_buster": true
+          }
+        },
+        {
+          "method": "PATCH",
+          "body": {
+            "style": {
+              "version": 8,
+              "glyphs": "/fonts/{fontstack}/{range}.pbf",
+              "sources": {
+                "kz-<layer18>": {
+                  "type": "vector",
+                  "tiles": [
+                    "/tiles/<layer18>/{z}/{x}/{y}.pbf"
+                  ]
+                }
+              },
+              "layers": [
+                {
+                  "id": "kz-<layer18>-fill",
+                  "type": "fill",
+                  "source": "kz-<layer18>",
+                  "source-layer": "<layer18>",
+                  "filter": [
+                    "in",
+                    [
+                      "geometry-type"
+                    ],
+                    [
+                      "literal",
+                      [
+                        "Polygon",
+                        "MultiPolygon"
+                      ]
+                    ]
+                  ],
+                  "paint": {
+                    "fill-opacity": 0.25,
+                    "fill-color": "#F28E2B"
+                  },
+                  "metadata": {
+                    "kazamap:layer": {
+                      "uid": "<layer18>",
+                      "name": "Auto export (name only)",
+                      "sublayer": 0,
+                      "sublayer_id": "fill"
+                    }
+                  }
+                },
+                {
+                  "id": "kz-<layer18>-line",
+                  "type": "line",
+                  "source": "kz-<layer18>",
+                  "source-layer": "<layer18>",
+                  "filter": [
+                    "in",
+                    [
+                      "geometry-type"
+                    ],
+                    [
+                      "literal",
+                      [
+                        "Polygon",
+                        "MultiPolygon"
+                      ]
+                    ]
+                  ],
+                  "paint": {
+                    "line-opacity": 1,
+                    "line-color": "#F28E2B",
+                    "line-width": 1.25
+                  },
+                  "metadata": {
+                    "kazamap:layer": {
+                      "uid": "<layer18>",
+                      "name": "Auto export (name only)",
+                      "sublayer": 1,
+                      "sublayer_id": "outline"
+                    }
+                  }
+                },
+                {
+                  "id": "kz-<layer18>-line-2",
+                  "type": "line",
+                  "source": "kz-<layer18>",
+                  "source-layer": "<layer18>",
+                  "filter": [
+                    "in",
+                    [
+                      "geometry-type"
+                    ],
+                    [
+                      "literal",
+                      [
+                        "LineString",
+                        "MultiLineString"
+                      ]
+                    ]
+                  ],
+                  "paint": {
+                    "line-opacity": 1,
+                    "line-color": "#F28E2B",
+                    "line-width": 2
+                  },
+                  "metadata": {
+                    "kazamap:layer": {
+                      "uid": "<layer18>",
+                      "name": "Auto export (name only)",
+                      "sublayer": 2,
+                      "sublayer_id": "line"
+                    }
+                  }
+                },
+                {
+                  "id": "kz-<layer18>-circle",
+                  "type": "circle",
+                  "source": "kz-<layer18>",
+                  "source-layer": "<layer18>",
+                  "filter": [
+                    "in",
+                    [
+                      "geometry-type"
+                    ],
+                    [
+                      "literal",
+                      [
+                        "Point",
+                        "MultiPoint"
+                      ]
+                    ]
+                  ],
+                  "paint": {
+                    "circle-radius": 4,
+                    "circle-color": "#F28E2B",
+                    "circle-opacity": 1,
+                    "circle-stroke-width": 1,
+                    "circle-stroke-color": "#ffffff",
+                    "circle-stroke-opacity": 1
+                  },
+                  "metadata": {
+                    "kazamap:layer": {
+                      "uid": "<layer18>",
+                      "name": "Auto export (name only)",
+                      "sublayer": 3,
+                      "sublayer_id": "circle"
+                    }
+                  }
+                }
+              ]
+            },
+            "label_columns": null
+          }
+        }
+      ]
+    },
+    "empty destination string -> 400": {
+      "status": 400,
+      "reason": "invalid_auto_pmtiles"
+    },
+    "a copy does not carry it over": null,
+    "turning it off needs no permission": {
+      "status": 200,
+      "setting": null,
+      "sent": [
+        {
+          "method": "PATCH",
+          "body": {
+            "auto_pmtiles": null
+          }
+        }
+      ],
+      "saved": null
+    },
+    "switching to a table clears it": {
+      "auto_pmtiles": null,
+      "sent": [
+        {
+          "method": "PATCH",
+          "body": {
+            "auto_pmtiles": null,
+            "bump_cache_buster": true
+          }
+        },
+        {
+          "method": "PATCH",
+          "body": {
+            "style": {
+              "version": 8,
+              "glyphs": "/fonts/{fontstack}/{range}.pbf",
+              "sources": {
+                "kz-<layer18>": {
+                  "type": "vector",
+                  "tiles": [
+                    "/tiles/<layer18>/{z}/{x}/{y}.pbf"
+                  ]
+                }
+              },
+              "layers": [
+                {
+                  "id": "kz-<layer18>-circle",
+                  "type": "circle",
+                  "source": "kz-<layer18>",
+                  "source-layer": "<layer18>",
+                  "paint": {
+                    "circle-radius": 4,
+                    "circle-color": "#F28E2B",
+                    "circle-opacity": 1,
+                    "circle-stroke-width": 1,
+                    "circle-stroke-color": "#ffffff",
+                    "circle-stroke-opacity": 1
+                  },
+                  "metadata": {
+                    "kazamap:layer": {
+                      "uid": "<layer18>",
+                      "name": "Auto export (name only)",
+                      "sublayer": 0,
+                      "sublayer_id": "circle"
+                    }
+                  }
+                }
+              ]
+            },
+            "label_columns": null
+          }
+        }
+      ],
+      "saved": null
+    },
+    "setting it on a table layer -> 400": {
+      "status": 400,
+      "reason": "invalid_auto_pmtiles"
+    },
+    "out of range (25) -> 400": {
+      "status": 400,
+      "reason": "invalid_auto_pmtiles"
+    },
+    "unknown key -> 400": {
+      "status": 400,
+      "reason": "invalid_auto_pmtiles"
+    },
+    "destination is not a string -> 400": {
+      "status": 400,
+      "reason": "invalid_auto_pmtiles"
+    },
+    "a bare number -> 400": {
+      "status": 400,
+      "reason": "invalid_auto_pmtiles"
+    }
+  },
+  "16 simplification mode": {
+    "create with coverage (table layer)": {
+      "status": 200,
+      "simplify": {
+        "setting": "coverage",
+        "effective": "coverage"
+      },
+      "tile_url": "/tiles/<layer20>/{z}/{x}/{y}.pbf?v=0",
+      "sent": [
+        {
+          "method": "POST",
+          "simplify": "coverage",
+          "sql": true
+        }
+      ],
+      "saved": "coverage"
+    },
+    "create with the default": {
+      "setting": null,
+      "effective": "default"
+    },
+    "same value sends nothing": {
+      "status": 200,
+      "sent": []
+    },
+    "a name-only update keeps the value (nothing sent)": {
+      "simplify": {
+        "setting": "coverage",
+        "effective": "coverage"
+      },
+      "sent": []
+    },
+    "a copy carries it over": {
+      "setting": "coverage",
+      "effective": "coverage"
+    },
+    "back to the default (settings only sent; cache_buster goes up)": {
+      "simplify": {
+        "setting": null,
+        "effective": "default"
+      },
+      "tile_url": "/tiles/<layer20>/{z}/{x}/{y}.pbf?v=1",
+      "sent": [
+        {
+          "method": "PATCH",
+          "simplify": null,
+          "sql": false
+        }
+      ],
+      "saved": null
+    },
+    "back to coverage": {
+      "simplify": {
+        "setting": "coverage",
+        "effective": "coverage"
+      },
+      "tile_url": "/tiles/<layer20>/{z}/{x}/{y}.pbf?v=2",
+      "sent": [
+        {
+          "method": "PATCH",
+          "simplify": "coverage",
+          "sql": false
+        }
+      ]
+    },
+    "kept when switching to a query (sent along with the data swap)": {
+      "simplify": {
+        "setting": "coverage",
+        "effective": "coverage"
+      },
+      "sent": [
+        {
+          "method": "PATCH",
+          "simplify": "coverage",
+          "sql": true,
+          "bump_cache_buster": true
+        },
+        {
+          "method": "PATCH",
+          "sql": false
+        }
+      ],
+      "saved": "coverage"
+    },
+    "unknown value -> 400": {
+      "status": 400,
+      "reason": "invalid_simplify"
+    },
+    "unknown value on create -> 400": {
+      "status": 400,
+      "reason": "invalid_simplify"
+    }
+  },
+  "17 zoom simplification tiers": {
+    "build at startup (two layers that need a tier but have none: an auto query estimated at 60k rows, and an on table)": {
+      "sent": [
+        {
+          "method": "POST",
+          "path": "/layers",
+          "layer_id": "<layer23>-ov0",
+          "cache_mode": "cache",
+          "mode": "async",
+          "tags": [
+            "kazamap:map_layer",
+            "kazamap:map_layer_overview",
+            "kazamap:table:<golden_ly.trees>",
+            "kazamap:map_layer_overview:<golden_ly.trees>"
+          ]
+        },
+        {
+          "method": "POST",
+          "path": "/layers",
+          "layer_id": "<layer23>-ov1",
+          "cache_mode": "cache",
+          "mode": "async",
+          "tags": [
+            "kazamap:map_layer",
+            "kazamap:map_layer_overview",
+            "kazamap:table:<golden_ly.trees>",
+            "kazamap:map_layer_overview:<golden_ly.trees>"
+          ]
+        },
+        {
+          "method": "PATCH",
+          "path": "/layers/<layer23>"
+        },
+        {
+          "method": "POST",
+          "path": "/layers",
+          "layer_id": "<layer27>-ov0",
+          "cache_mode": "cache",
+          "mode": "async",
+          "tags": [
+            "kazamap:map_layer",
+            "kazamap:map_layer_overview"
+          ]
+        },
+        {
+          "method": "POST",
+          "path": "/layers",
+          "layer_id": "<layer27>-ov1",
+          "cache_mode": "cache",
+          "mode": "async",
+          "tags": [
+            "kazamap:map_layer",
+            "kazamap:map_layer_overview"
+          ]
+        }
+      ],
+      "overview": {
+        "setting": null,
+        "levels": [
+          {
+            "layer_id": "<layer27>-ov0",
+            "tile_url": "/tiles/<layer27>-ov0/{z}/{x}/{y}.pbf?v=0",
+            "source_layer": "<layer27>-ov0",
+            "minzoom": 0,
+            "maxzoom": 7,
+            "ready": true,
+            "building": false
+          },
+          {
+            "layer_id": "<layer27>-ov1",
+            "tile_url": "/tiles/<layer27>-ov1/{z}/{x}/{y}.pbf?v=0",
+            "source_layer": "<layer27>-ov1",
+            "minzoom": 7,
+            "maxzoom": 10,
+            "ready": true,
+            "building": false
+          }
+        ]
+      }
+    },
+    "build at startup, second time (already exist, nothing sent)": [],
+    "create with on (table, with filter)": {
+      "status": 200,
+      "overview": {
+        "setting": "on",
+        "levels": [
+          {
+            "layer_id": "<layer23>-ov0",
+            "tile_url": "/tiles/<layer23>-ov0/{z}/{x}/{y}.pbf?v=0",
+            "source_layer": "<layer23>-ov0",
+            "minzoom": 0,
+            "maxzoom": 7,
+            "ready": true,
+            "building": false
+          },
+          {
+            "layer_id": "<layer23>-ov1",
+            "tile_url": "/tiles/<layer23>-ov1/{z}/{x}/{y}.pbf?v=0",
+            "source_layer": "<layer23>-ov1",
+            "minzoom": 7,
+            "maxzoom": 10,
+            "ready": true,
+            "building": false
+          }
+        ]
+      },
+      "sent": [
+        {
+          "method": "POST",
+          "path": "/layers",
+          "layer_id": "<layer23>",
+          "cache_mode": "direct",
+          "tags": [
+            "kazamap:map_layer",
+            "kazamap:table:<golden_ly.trees>"
+          ]
+        },
+        {
+          "method": "POST",
+          "path": "/layers",
+          "layer_id": "<layer23>-ov0",
+          "cache_mode": "cache",
+          "mode": "async",
+          "tags": [
+            "kazamap:map_layer",
+            "kazamap:map_layer_overview",
+            "kazamap:table:<golden_ly.trees>",
+            "kazamap:map_layer_overview:<golden_ly.trees>"
+          ]
+        },
+        {
+          "method": "POST",
+          "path": "/layers",
+          "layer_id": "<layer23>-ov1",
+          "cache_mode": "cache",
+          "mode": "async",
+          "tags": [
+            "kazamap:map_layer",
+            "kazamap:map_layer_overview",
+            "kazamap:table:<golden_ly.trees>",
+            "kazamap:map_layer_overview:<golden_ly.trees>"
+          ]
+        },
+        {
+          "method": "PATCH",
+          "path": "/layers/<layer23>"
+        }
+      ],
+      "sql": [
+        {
+          "columns": [
+            "__kazamap_count",
+            "geom"
+          ],
+          "rows": 3
+        },
+        {
+          "columns": [
+            "__kazamap_count",
+            "geom"
+          ],
+          "rows": 10
+        }
+      ]
+    },
+    "create with auto (query, estimated 60k rows)": {
+      "status": 200,
+      "overview": {
+        "setting": null,
+        "levels": [
+          {
+            "layer_id": "<layer24>-ov0",
+            "tile_url": "/tiles/<layer24>-ov0/{z}/{x}/{y}.pbf?v=0",
+            "source_layer": "<layer24>-ov0",
+            "minzoom": 0,
+            "maxzoom": 7,
+            "ready": true,
+            "building": false
+          },
+          {
+            "layer_id": "<layer24>-ov1",
+            "tile_url": "/tiles/<layer24>-ov1/{z}/{x}/{y}.pbf?v=0",
+            "source_layer": "<layer24>-ov1",
+            "minzoom": 7,
+            "maxzoom": 10,
+            "ready": true,
+            "building": false
+          }
+        ]
+      },
+      "sent": [
+        {
+          "method": "POST",
+          "path": "/layers",
+          "layer_id": "<layer24>",
+          "cache_mode": "auto",
+          "tags": [
+            "kazamap:map_layer"
+          ]
+        },
+        {
+          "method": "POST",
+          "path": "/layers",
+          "layer_id": "<layer24>-ov0",
+          "cache_mode": "cache",
+          "mode": "async",
+          "tags": [
+            "kazamap:map_layer",
+            "kazamap:map_layer_overview"
+          ]
+        },
+        {
+          "method": "POST",
+          "path": "/layers",
+          "layer_id": "<layer24>-ov1",
+          "cache_mode": "cache",
+          "mode": "async",
+          "tags": [
+            "kazamap:map_layer",
+            "kazamap:map_layer_overview"
+          ]
+        },
+        {
+          "method": "PATCH",
+          "path": "/layers/<layer24>"
+        }
+      ],
+      "sql": [
+        {
+          "columns": [
+            "__kazamap_count",
+            "geom"
+          ],
+          "rows": 6
+        },
+        {
+          "columns": [
+            "__kazamap_count",
+            "geom"
+          ],
+          "rows": 20
+        }
+      ]
+    },
+    "create with auto (few rows = no tier, nothing sent)": {
+      "status": 200,
+      "overview": {
+        "setting": null,
+        "levels": null
+      },
+      "sent": [
+        {
+          "method": "POST",
+          "path": "/layers",
+          "layer_id": "<layer25>",
+          "cache_mode": "direct",
+          "tags": [
+            "kazamap:map_layer",
+            "kazamap:table:<golden_ly.trees>"
+          ]
+        }
+      ]
+    },
+    "swap the data (tier is rebuilt too)": {
+      "status": 200,
+      "overview": {
+        "setting": "on",
+        "levels": [
+          {
+            "layer_id": "<layer23>-ov0",
+            "tile_url": "/tiles/<layer23>-ov0/{z}/{x}/{y}.pbf?v=1",
+            "source_layer": "<layer23>-ov0",
+            "minzoom": 0,
+            "maxzoom": 7,
+            "ready": true,
+            "building": false
+          },
+          {
+            "layer_id": "<layer23>-ov1",
+            "tile_url": "/tiles/<layer23>-ov1/{z}/{x}/{y}.pbf?v=1",
+            "source_layer": "<layer23>-ov1",
+            "minzoom": 7,
+            "maxzoom": 10,
+            "ready": true,
+            "building": false
+          }
+        ]
+      },
+      "sent": [
+        {
+          "method": "PATCH",
+          "path": "/layers/<layer23>",
+          "cache_mode": "direct",
+          "tags": [
+            "kazamap:map_layer",
+            "kazamap:table:<golden_ly.trees>"
+          ],
+          "bump_cache_buster": true
+        },
+        {
+          "method": "POST",
+          "path": "/layers",
+          "layer_id": "<layer23>-ov0",
+          "cache_mode": "cache",
+          "mode": "async",
+          "tags": [
+            "kazamap:map_layer",
+            "kazamap:map_layer_overview",
+            "kazamap:table:<golden_ly.trees>",
+            "kazamap:map_layer_overview:<golden_ly.trees>"
+          ]
+        },
+        {
+          "method": "PATCH",
+          "path": "/layers/<layer23>-ov0",
+          "mode": "async",
+          "bump_cache_buster": true
+        },
+        {
+          "method": "POST",
+          "path": "/layers",
+          "layer_id": "<layer23>-ov1",
+          "cache_mode": "cache",
+          "mode": "async",
+          "tags": [
+            "kazamap:map_layer",
+            "kazamap:map_layer_overview",
+            "kazamap:table:<golden_ly.trees>",
+            "kazamap:map_layer_overview:<golden_ly.trees>"
+          ]
+        },
+        {
+          "method": "PATCH",
+          "path": "/layers/<layer23>-ov1",
+          "mode": "async",
+          "bump_cache_buster": true
+        },
+        {
+          "method": "PATCH",
+          "path": "/layers/<layer23>"
+        }
+      ]
+    },
+    "turn off (tier is removed)": {
+      "status": 200,
+      "overview": {
+        "setting": "off",
+        "levels": null
+      },
+      "sent": [
+        {
+          "method": "DELETE",
+          "path": "/layers/<layer23>-ov0"
+        },
+        {
+          "method": "DELETE",
+          "path": "/layers/<layer23>-ov1"
+        },
+        {
+          "method": "PATCH",
+          "path": "/layers/<layer23>"
+        }
+      ],
+      "saved": "off"
+    },
+    "back on (built from the saved source)": {
+      "status": 200,
+      "overview": {
+        "setting": "on",
+        "levels": [
+          {
+            "layer_id": "<layer23>-ov0",
+            "tile_url": "/tiles/<layer23>-ov0/{z}/{x}/{y}.pbf?v=0",
+            "source_layer": "<layer23>-ov0",
+            "minzoom": 0,
+            "maxzoom": 7,
+            "ready": true,
+            "building": false
+          },
+          {
+            "layer_id": "<layer23>-ov1",
+            "tile_url": "/tiles/<layer23>-ov1/{z}/{x}/{y}.pbf?v=0",
+            "source_layer": "<layer23>-ov1",
+            "minzoom": 7,
+            "maxzoom": 10,
+            "ready": true,
+            "building": false
+          }
+        ]
+      },
+      "sent": [
+        {
+          "method": "POST",
+          "path": "/layers",
+          "layer_id": "<layer23>-ov0",
+          "cache_mode": "cache",
+          "mode": "async",
+          "tags": [
+            "kazamap:map_layer",
+            "kazamap:map_layer_overview",
+            "kazamap:table:<golden_ly.trees>",
+            "kazamap:map_layer_overview:<golden_ly.trees>"
+          ]
+        },
+        {
+          "method": "POST",
+          "path": "/layers",
+          "layer_id": "<layer23>-ov1",
+          "cache_mode": "cache",
+          "mode": "async",
+          "tags": [
+            "kazamap:map_layer",
+            "kazamap:map_layer_overview",
+            "kazamap:table:<golden_ly.trees>",
+            "kazamap:map_layer_overview:<golden_ly.trees>"
+          ]
+        },
+        {
+          "method": "PATCH",
+          "path": "/layers/<layer23>"
+        }
+      ]
+    },
+    "back to auto (no tier, nothing sent)": {
+      "status": 200,
+      "overview": {
+        "setting": null,
+        "levels": null
+      },
+      "sent": []
+    },
+    "a copy carries it over": {
+      "status": 200,
+      "overview": {
+        "setting": "on",
+        "levels": [
+          {
+            "layer_id": "<layer26>-ov0",
+            "tile_url": "/tiles/<layer26>-ov0/{z}/{x}/{y}.pbf?v=0",
+            "source_layer": "<layer26>-ov0",
+            "minzoom": 0,
+            "maxzoom": 7,
+            "ready": true,
+            "building": false
+          },
+          {
+            "layer_id": "<layer26>-ov1",
+            "tile_url": "/tiles/<layer26>-ov1/{z}/{x}/{y}.pbf?v=0",
+            "source_layer": "<layer26>-ov1",
+            "minzoom": 7,
+            "maxzoom": 10,
+            "ready": true,
+            "building": false
+          }
+        ]
+      },
+      "sent": [
+        {
+          "method": "POST",
+          "path": "/layers",
+          "layer_id": "<layer26>",
+          "cache_mode": "direct",
+          "tags": [
+            "kazamap:map_layer",
+            "kazamap:table:<golden_ly.trees>"
+          ]
+        },
+        {
+          "method": "POST",
+          "path": "/layers",
+          "layer_id": "<layer26>-ov0",
+          "cache_mode": "cache",
+          "mode": "async",
+          "tags": [
+            "kazamap:map_layer",
+            "kazamap:map_layer_overview",
+            "kazamap:table:<golden_ly.trees>",
+            "kazamap:map_layer_overview:<golden_ly.trees>"
+          ]
+        },
+        {
+          "method": "POST",
+          "path": "/layers",
+          "layer_id": "<layer26>-ov1",
+          "cache_mode": "cache",
+          "mode": "async",
+          "tags": [
+            "kazamap:map_layer",
+            "kazamap:map_layer_overview",
+            "kazamap:table:<golden_ly.trees>",
+            "kazamap:map_layer_overview:<golden_ly.trees>"
+          ]
+        },
+        {
+          "method": "PATCH",
+          "path": "/layers/<layer26>"
+        }
+      ]
+    },
+    "deleting also removes the tier": {
+      "status": 200,
+      "sent": [
+        {
+          "method": "DELETE",
+          "path": "/layers/<layer26>"
+        },
+        {
+          "method": "DELETE",
+          "path": "/layers/<layer26>-ov0"
+        },
+        {
+          "method": "DELETE",
+          "path": "/layers/<layer26>-ov1"
+        }
+      ]
+    },
+    "unknown value -> 400": {
+      "status": 400,
+      "reason": "invalid_overview"
+    },
+    "unknown value on create -> 400": {
+      "status": 400,
+      "reason": "invalid_overview"
+    }
+  },
+  "12 no tile-server": {
+    "create -> 503": {
+      "status": 503,
+      "reason": "tile_server_unavailable"
+    },
+    "read -> URL without ?v=": "/tiles/<layer2>/{z}/{x}/{y}.pbf"
+  },
+  "18 initial view extent crossing the antimeridian": {
+    "query (crossing the antimeridian -> 2 boxes)": {
+      "status": 200,
+      "extent": [
+        [
+          174,
+          52.1,
+          180,
+          52.6
+        ],
+        [
+          -180,
+          52.1,
+          -174,
+          52.6
+        ]
+      ]
+    },
+    "query (near both longitude 0 and +-180 -> 1 box)": {
+      "status": 200,
+      "extent": [
+        [
+          -179,
+          0,
+          179,
+          0
+        ]
+      ]
+    }
+  },
+  "19 from the map drawer": {
+    "duplicate with a style passed": {
+      "status": 200,
+      "name": "With a fixed style",
+      "style": {
+        "type": "kazamap",
+        "style": {
+          "version": 1,
+          "layers": [
+            {
+              "id": "pt",
+              "type": "circle",
+              "radius": 3,
+              "color": "#0000ff"
+            }
+          ]
+        }
+      },
+      "color": "#0000ff"
+    },
+    "duplicate with a style that fails validation -> 400": {
+      "status": 400,
+      "reason": "invalid_style",
+      "detail": [
+        {
+          "layer": 0,
+          "path": [
+            "radius"
+          ],
+          "code": "spec",
+          "message": "number expected, string found"
+        }
+      ]
+    },
+    "used_in_maps (counts other users' maps too; deleted maps are not counted)": 2,
+    "used_in_maps (one)": 1,
+    "used_in_maps (none)": 0,
+    "not in the list": false
+  },
+  "20 maps that contain this layer": {
+    "owner (own maps by name, most recently updated first; other users' maps as a count only; deleted maps not counted)": {
+      "status": 200,
+      "maps": [
+        {
+          "uid": "MAP-USED-000000007",
+          "name": "Own map (style is null)",
+          "own_style": false
+        },
+        {
+          "uid": "MAP-USED-000000005",
+          "name": "Own map (same value as the layer)",
+          "own_style": false
+        },
+        {
+          "uid": "MAP-USED-000000004",
+          "name": "Own map (this map's style)",
+          "own_style": true
+        },
+        {
+          "uid": "MAP-USED-000000001",
+          "name": "MAP-USED-000000001",
+          "own_style": false
+        }
+      ],
+      "others": {
+        "count": 2,
+        "own_style": 1
+      }
+    },
+    "one item": {
+      "status": 200,
+      "maps": [
+        {
+          "uid": "MAP-USED-000000001",
+          "name": "MAP-USED-000000001",
+          "own_style": false
+        }
+      ],
+      "others": {
+        "count": 0,
+        "own_style": 0
+      }
+    },
+    "none": {
+      "status": 200,
+      "maps": [],
+      "others": {
+        "count": 0,
+        "own_style": 0
+      }
+    },
+    "admin (no own maps; everything is a count of other users' maps)": {
+      "status": 200,
+      "maps": [],
+      "others": {
+        "count": 6,
+        "own_style": 2
+      }
+    },
+    "not the owner -> 403 not_owner": {
+      "status": 403,
+      "reason": "not_owner"
+    },
+    "no such layer -> 404": {
+      "status": 404,
+      "reason": null
+    },
+    "extra path segments -> 404": {
+      "status": 404,
+      "reason": null
+    },
+    "matches the used_in_maps count": 6
+  }
+}

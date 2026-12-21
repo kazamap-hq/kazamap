@@ -1,0 +1,819 @@
+{
+  "01 Plan": {
+    "table (defaults: auto, band 1, columns world_mesh / value / src_no, 256 vertices, COG also created)": {
+      "ok": true,
+      "plan": {
+        "version": 1,
+        "source": {
+          "type": "upload",
+          "filename": "a.tif"
+        },
+        "kind": "raster",
+        "format": "geotiff",
+        "name": "a.tif",
+        "srid": null,
+        "resampling": "auto",
+        "cog": true,
+        "table": {
+          "target": {
+            "schema": "golden_rm",
+            "create_schema": false,
+            "table": "t",
+            "if_exists": "error"
+          },
+          "level": 3,
+          "method": "auto",
+          "band": 1,
+          "max_vertices": 256,
+          "code_column": "world_mesh",
+          "value_column": "value",
+          "part_column": "src_no"
+        }
+      }
+    },
+    "table only (cog: false), polygonize": {
+      "ok": true,
+      "plan": {
+        "version": 1,
+        "source": {
+          "type": "upload",
+          "filename": "a.tif"
+        },
+        "kind": "raster",
+        "format": "geotiff",
+        "srid": null,
+        "resampling": "auto",
+        "cog": false,
+        "table": {
+          "target": {
+            "schema": "golden_rm",
+            "create_schema": false,
+            "table": "t",
+            "if_exists": "error"
+          },
+          "level": 2,
+          "method": "polygonize",
+          "band": 1,
+          "max_vertices": 64,
+          "code_column": "world_mesh",
+          "value_column": "value",
+          "part_column": "src_no"
+        }
+      }
+    },
+    "rejected: cog: false without a table": {
+      "ok": false,
+      "issues": [
+        {
+          "path": [
+            "cog"
+          ],
+          "reason": "not_applicable"
+        }
+      ]
+    },
+    "rejected: level 7": {
+      "ok": false,
+      "issues": [
+        {
+          "path": [
+            "table",
+            "level"
+          ],
+          "reason": "too_big"
+        }
+      ]
+    },
+    "rejected: unknown aggregation method": {
+      "ok": false,
+      "issues": [
+        {
+          "path": [
+            "table",
+            "method"
+          ],
+          "reason": "invalid_value"
+        }
+      ]
+    },
+    "rejected: the value column is geom (overlaps the geometry column)": {
+      "ok": false,
+      "issues": [
+        {
+          "path": [
+            "table",
+            "value_column"
+          ],
+          "reason": "duplicate_column"
+        }
+      ]
+    },
+    "rejected: the code column starts with kz_": {
+      "ok": false,
+      "issues": [
+        {
+          "path": [
+            "table",
+            "code_column"
+          ],
+          "reason": "reserved_column"
+        }
+      ]
+    },
+    "rejected: with polygonize, the number column overlaps the value column": {
+      "ok": false,
+      "issues": [
+        {
+          "path": [
+            "table",
+            "part_column"
+          ],
+          "reason": "duplicate_column"
+        }
+      ]
+    },
+    "with mean, the number column is not checked (not used)": true,
+    "rejected: a schema name that cannot be created": {
+      "ok": false,
+      "issues": [
+        {
+          "path": [
+            "target",
+            "schema"
+          ],
+          "reason": "reserved_schema"
+        }
+      ]
+    },
+    "with cog: false, name is not needed": true,
+    "rejected: a COG is created but there is no name": {
+      "ok": false,
+      "issues": [
+        {
+          "path": [
+            "name"
+          ],
+          "reason": "required"
+        }
+      ]
+    }
+  },
+  "02 rules": {
+    "grid aligned to the mesh": {
+      "A (aligns exactly to level 3)": {
+        "extent": [
+          139.75,
+          35.625,
+          139.9,
+          35.7
+        ],
+        "cols": 12,
+        "rows": 9
+      },
+      "rounded outward (level 3)": {
+        "extent": [
+          139.7,
+          35.6,
+          139.7125,
+          35.61666666666667
+        ],
+        "cols": 1,
+        "rows": 2
+      },
+      "crossing the equator and the prime meridian (level 1)": {
+        "extent": [
+          -1,
+          -0.6666666666666666,
+          1,
+          0.6666666666666666
+        ],
+        "cols": 2,
+        "rows": 2
+      },
+      "around 100 degrees in the south-west (level 2)": {
+        "extent": [
+          -100.25,
+          -33.416666666666664,
+          -99.875,
+          -33.25
+        ],
+        "cols": 3,
+        "rows": 2
+      },
+      "stopped at the edge of the world (level 1)": {
+        "extent": [
+          179,
+          89.33333333333333,
+          180,
+          90
+        ],
+        "cols": 1,
+        "rows": 1
+      },
+      "width 0 gives null": null,
+      "level 7 gives null": null,
+      "expanded by one mesh outward (RasterTableGrid; A is 14 x 11)": [
+        {
+          "extent": [
+            139.7375,
+            35.61666666666667,
+            139.9125,
+            35.708333333333336
+          ],
+          "cols": 14,
+          "rows": 11
+        }
+      ],
+      "stopped at the edge of the world even when expanded": [
+        {
+          "extent": [
+            178,
+            88.66666666666667,
+            180,
+            90
+          ],
+          "cols": 2,
+          "rows": 2
+        }
+      ],
+      "a range crossing the antimeridian is handled per box (stops at +-180 even when expanded)": [
+        {
+          "extent": [
+            178,
+            50,
+            180,
+            52.666666666666664
+          ],
+          "cols": 2,
+          "rows": 4
+        },
+        {
+          "extent": [
+            -180,
+            50,
+            -178,
+            52.666666666666664
+          ],
+          "cols": 2,
+          "rows": 4
+        }
+      ]
+    },
+    "aggregation with auto": {
+      "Byte (classification)": "mode",
+      "Int16": "mode",
+      "palette": "mode",
+      "Float32": "mean",
+      "a specified value is used as is": "sum"
+    }
+  },
+  "03 mean and sum (aligned raster)": {
+    "mean (auto; mean because it is Float32)": {
+      "status": "succeeded",
+      "target": {
+        "schema": "golden_rm",
+        "table": "a_mean"
+      },
+      "row_count": 107,
+      "has_table": true,
+      "has_raster": false,
+      "summary": {
+        "columns": [
+          {
+            "name": "world_mesh",
+            "type": "text"
+          },
+          {
+            "name": "value",
+            "type": "double precision"
+          }
+        ],
+        "geometry": {
+          "column": "geom",
+          "geom_type": "Polygon",
+          "srid": 4326
+        },
+        "null_geometry_rows": 0,
+        "raster_table": {
+          "method": "mean",
+          "estimated_rows": 154,
+          "rows": 107,
+          "plan": {
+            "version": 1,
+            "source": {
+              "type": "upload",
+              "filename": "raster_mesh_values.csv"
+            },
+            "target": {
+              "schema": "golden_rm",
+              "create_schema": false,
+              "table": "a_mean",
+              "if_exists": "error"
+            },
+            "kind": "table",
+            "format": "csv",
+            "header_rows": 1,
+            "columns": [
+              {
+                "source": "wm_code",
+                "name": "world_mesh",
+                "type": "text",
+                "include": true,
+                "normalize": []
+              },
+              {
+                "source": "wm_value",
+                "name": "value",
+                "type": "double precision",
+                "include": true,
+                "normalize": []
+              }
+            ],
+            "geometry": {
+              "type": "grid",
+              "source": "wm_code",
+              "grid": "global.world_mesh",
+              "column": "geom"
+            },
+            "transform": {
+              "sql": "WITH kz_cells AS (SELECT kz_global_wm_code_at(CAST(\"X\" AS DOUBLE), CAST(\"Y\" AS DOUBLE), 3) AS wm_code, CAST(\"Z\" AS DOUBLE) AS wm_value\n                    FROM source WHERE NOT isnan(CAST(\"Z\" AS DOUBLE))), kz_footprint AS (SELECT ST_ConvexHull(ST_GeomFromText('MULTIPOINT((139.75 35.7),(139.759375 35.7),(139.76875 35.7),(139.778125 35.7),(139.7875 35.7),(139.796875 35.7),(139.80625 35.7),(139.815625 35.7),(139.825 35.7),(139.834375 35.7),(139.84375 35.7),(139.853125 35.7),(139.8625 35.7),(139.871875 35.7),(139.88125 35.7),(139.890625 35.7),(139.9 35.7),(139.9 35.6953125),(139.9 35.690625),(139.9 35.6859375),(139.9 35.68125),(139.9 35.6765625),(139.9 35.671875),(139.9 35.6671875),(139.9 35.6625),(139.9 35.6578125),(139.9 35.653125),(139.9 35.6484375),(139.9 35.64375),(139.9 35.6390625),(139.9 35.634375),(139.9 35.6296875),(139.9 35.625),(139.890625 35.625),(139.88125 35.625),(139.871875 35.625),(139.8625 35.625),(139.853125 35.625),(139.84375 35.625),(139.834375 35.625),(139.825 35.625),(139.815625 35.625),(139.80625 35.625),(139.796875 35.625),(139.7875 35.625),(139.778125 35.625),(139.76875 35.625),(139.759375 35.625),(139.75 35.625),(139.75 35.6296875),(139.75 35.634375),(139.75 35.6390625),(139.75 35.64375),(139.75 35.6484375),(139.75 35.653125),(139.75 35.6578125),(139.75 35.6625),(139.75 35.6671875),(139.75 35.671875),(139.75 35.6765625),(139.75 35.68125),(139.75 35.6859375),(139.75 35.690625),(139.75 35.6953125))')) AS g)\n                    SELECT wm_code, wm_value FROM kz_cells, kz_footprint WHERE ST_Intersects(kz_footprint.g, kz_global_wm_polygon(wm_code)) AND NOT ST_Touches(kz_footprint.g, kz_global_wm_polygon(wm_code))"
+            },
+            "table_mode": "plain"
+          }
+        }
+      },
+      "table_columns": [
+        "kz_uid character",
+        "world_mesh text",
+        "value double precision",
+        "geom geometry"
+      ],
+      "properties.split": [
+        {
+          "grid": "global.world_mesh",
+          "level": 3,
+          "raster": {
+            "band": 1,
+            "method": "mean"
+          },
+          "code_column": "world_mesh",
+          "part_column": null,
+          "max_vertices": null
+        }
+      ]
+    },
+    "mean rows": {
+      "row count": 107,
+      "estimate (expanded by one mesh, 14 x 11)": 154,
+      "duplicate codes": 0,
+      "rows whose shape differs from the mesh": 0,
+      "SRID and type": [
+        "4326 POLYGON"
+      ],
+      "codes without an expected answer": 0,
+      "rows with different values": 0,
+      "codes in the expected answer but not in the rows": 0,
+      "mesh with one NoData pixel (mean of 8 pixels)": {
+        "code": "2053393695",
+        "value": 488.625,
+        "expected": 488.625
+      }
+    },
+    "sum (renaming the columns)": {
+      "status": "succeeded",
+      "target": {
+        "schema": "golden_rm",
+        "table": "a_sum"
+      },
+      "row_count": 107,
+      "has_table": true,
+      "has_raster": false,
+      "summary": {
+        "columns": [
+          {
+            "name": "mesh",
+            "type": "text"
+          },
+          {
+            "name": "total",
+            "type": "double precision"
+          }
+        ],
+        "geometry": {
+          "column": "geom",
+          "geom_type": "Polygon",
+          "srid": 4326
+        },
+        "null_geometry_rows": 0,
+        "raster_table": {
+          "method": "sum",
+          "estimated_rows": 154,
+          "rows": 107,
+          "plan": {
+            "format": "csv",
+            "geometry": {
+              "type": "grid",
+              "source": "wm_code",
+              "grid": "global.world_mesh",
+              "column": "geom"
+            },
+            "split": null,
+            "transform": true
+          }
+        }
+      },
+      "table_columns": [
+        "kz_uid character",
+        "mesh text",
+        "total double precision",
+        "geom geometry"
+      ],
+      "properties.split": [
+        {
+          "grid": "global.world_mesh",
+          "level": 3,
+          "raster": {
+            "band": 1,
+            "method": "sum"
+          },
+          "code_column": "mesh",
+          "part_column": null,
+          "max_vertices": null
+        }
+      ]
+    },
+    "sum rows": {
+      "row count": 107,
+      "codes without an expected answer": 0,
+      "rows with different values": 0,
+      "codes in the expected answer but not in the rows": 0
+    }
+  },
+  "04 classification (polygonize and mode)": {
+    "polygonize (level 2, 32 vertices; COG too)": {
+      "status": "succeeded",
+      "target": {
+        "schema": "golden_rm",
+        "table": "b_poly"
+      },
+      "row_count": 70,
+      "has_table": true,
+      "has_raster": true,
+      "summary": {
+        "columns": [
+          {
+            "name": "value",
+            "type": "integer"
+          },
+          {
+            "name": "world_mesh",
+            "type": "text"
+          },
+          {
+            "name": "src_no",
+            "type": "bigint"
+          }
+        ],
+        "geometry": {
+          "column": "geom",
+          "geom_type": "Polygon",
+          "srid": 4326
+        },
+        "null_geometry_rows": 0,
+        "raster_table": {
+          "method": "polygonize",
+          "estimated_rows": null,
+          "rows": 70,
+          "plan": {
+            "format": "flatgeobuf",
+            "geometry": {
+              "type": "native",
+              "column": "geom",
+              "srid": null,
+              "transform_srid": null
+            },
+            "split": {
+              "level": 2,
+              "max_vertices": 32,
+              "code_column": "world_mesh",
+              "part_column": "src_no"
+            },
+            "transform": false
+          }
+        }
+      },
+      "table_columns": [
+        "kz_uid character",
+        "value integer",
+        "world_mesh text",
+        "src_no bigint",
+        "geom geometry"
+      ],
+      "properties.split": [
+        {
+          "grid": "global.world_mesh",
+          "level": 2,
+          "raster": {
+            "band": 1,
+            "method": "polygonize"
+          },
+          "code_column": "world_mesh",
+          "part_column": "src_no",
+          "max_vertices": 32
+        }
+      ]
+    },
+    "polygonize rows": {
+      "meshes": [
+        "20533935",
+        "20533936",
+        "20533945",
+        "20533946"
+      ],
+      "rows that stick out of the mesh": 0,
+      "per value (area is the number of pixels)": [
+        {
+          "value": 1,
+          "rows": 18,
+          "polygons": 14,
+          "pixels": 10359,
+          "max_points": 7
+        },
+        {
+          "value": 2,
+          "rows": 17,
+          "polygons": 14,
+          "pixels": 10032,
+          "max_points": 5
+        },
+        {
+          "value": 3,
+          "rows": 18,
+          "polygons": 13,
+          "pixels": 9792,
+          "max_points": 5
+        },
+        {
+          "value": 4,
+          "rows": 17,
+          "polygons": 13,
+          "pixels": 9792,
+          "max_points": 5
+        }
+      ],
+      "number of pixels excluding NoData": 39975,
+      "total area (number of pixels)": 39975,
+      "shapes merged per src_no": {
+        "n": 54,
+        "not_polygon": 0
+      }
+    },
+    "mode (auto; mode because it is Byte; level 3)": {
+      "status": "succeeded",
+      "target": {
+        "schema": "golden_rm",
+        "table": "b_mode"
+      },
+      "row_count": 126,
+      "has_table": true,
+      "has_raster": false,
+      "summary": {
+        "columns": [
+          {
+            "name": "world_mesh",
+            "type": "text"
+          },
+          {
+            "name": "value",
+            "type": "integer"
+          }
+        ],
+        "geometry": {
+          "column": "geom",
+          "geom_type": "Polygon",
+          "srid": 4326
+        },
+        "null_geometry_rows": 0,
+        "raster_table": {
+          "method": "mode",
+          "estimated_rows": 176,
+          "rows": 126,
+          "plan": {
+            "format": "csv",
+            "geometry": {
+              "type": "grid",
+              "source": "wm_code",
+              "grid": "global.world_mesh",
+              "column": "geom"
+            },
+            "split": null,
+            "transform": true
+          }
+        }
+      },
+      "table_columns": [
+        "kz_uid character",
+        "world_mesh text",
+        "value integer",
+        "geom geometry"
+      ],
+      "properties.split": [
+        {
+          "grid": "global.world_mesh",
+          "level": 3,
+          "raster": {
+            "band": 1,
+            "method": "mode"
+          },
+          "code_column": "world_mesh",
+          "part_column": null,
+          "max_vertices": null
+        }
+      ]
+    },
+    "mode rows": {
+      "row count": 126,
+      "estimate (the extra mesh expanded outward is NaN and gives no row)": 176,
+      "values": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "rows whose shape differs from the mesh": 0
+    }
+  },
+  "05 continuous values (UTM)": {
+    "level 3": {
+      "status": "succeeded",
+      "properties.split": [
+        {
+          "grid": "global.world_mesh",
+          "level": 3,
+          "raster": {
+            "band": 1,
+            "method": "mean"
+          },
+          "code_column": "world_mesh",
+          "part_column": null,
+          "max_vertices": null
+        }
+      ],
+      "row count": 98,
+      "estimate": 143,
+      "duplicate codes": 0,
+      "code digits": [
+        10
+      ],
+      "rows whose shape differs from the mesh": 0,
+      "within the value range": true
+    },
+    "level 6": {
+      "status": "succeeded",
+      "properties.split": [
+        {
+          "grid": "global.world_mesh",
+          "level": 6,
+          "raster": {
+            "band": 1,
+            "method": "mean"
+          },
+          "code_column": "world_mesh",
+          "part_column": null,
+          "max_vertices": null
+        }
+      ],
+      "row count": 5097,
+      "estimate": 5494,
+      "duplicate codes": 0,
+      "code digits": [
+        13
+      ],
+      "rows whose shape differs from the mesh": 0,
+      "within the value range": true
+    }
+  },
+  "06 failures and re-import": {
+    "failure: polygonize of a decimal band": {
+      "status": "failed",
+      "reason": "unsupported_raster",
+      "message": "polygonize needs an integer band (band 1 is Float32)"
+    },
+    "failure: a band that does not exist": {
+      "status": "failed",
+      "reason": "invalid_plan",
+      "message": "band 2 is not in the raster (1 bands)"
+    },
+    "rejected at intake: the table already exists (if_exists: error)": {
+      "status": 409,
+      "reason": "table_exists"
+    },
+    "rejected at intake: a role that cannot write": {
+      "status": 403,
+      "reason": "forbidden_schema"
+    },
+    "re-import (replace the mean table with mode)": {
+      "status": "succeeded",
+      "target": {
+        "schema": "golden_rm",
+        "table": "a_mean"
+      },
+      "row_count": 107,
+      "has_table": true,
+      "has_raster": false,
+      "summary": {
+        "columns": [
+          {
+            "name": "world_mesh",
+            "type": "text"
+          },
+          {
+            "name": "value",
+            "type": "double precision"
+          }
+        ],
+        "geometry": {
+          "column": "geom",
+          "geom_type": "Polygon",
+          "srid": 4326
+        },
+        "null_geometry_rows": 0,
+        "raster_table": {
+          "method": "mode",
+          "estimated_rows": 154,
+          "rows": 107,
+          "plan": {
+            "format": "csv",
+            "geometry": {
+              "type": "grid",
+              "source": "wm_code",
+              "grid": "global.world_mesh",
+              "column": "geom"
+            },
+            "split": null,
+            "transform": true
+          }
+        }
+      },
+      "table_columns": [
+        "kz_uid character",
+        "world_mesh text",
+        "value double precision",
+        "geom geometry"
+      ],
+      "properties.split": [
+        {
+          "grid": "global.world_mesh",
+          "level": 3,
+          "raster": {
+            "band": 1,
+            "method": "mode"
+          },
+          "code_column": "world_mesh",
+          "part_column": null,
+          "max_vertices": null
+        }
+      ]
+    }
+  },
+  "07 alpha": {
+    "mean": {
+      "status": "succeeded",
+      "row count (2 x 3 meshes in the east half)": 6,
+      "values": [
+        5
+      ]
+    },
+    "polygonize": {
+      "status": "succeeded",
+      "westernmost longitude (east half only)": 139.775,
+      "total area (number of pixels)": 54
+    }
+  },
+  "08 COG when the table fails": {
+    "intake": 202,
+    "import (the table was created before writing)": {
+      "status": "failed",
+      "reason": "table_exists",
+      "raster_uid": null
+    },
+    "COGs in the ledger do not increase": 0,
+    "files in the storage do not increase either": 0
+  },
+  "09 crossing the antimeridian (3832)": {
+    "status": "succeeded",
+    "row count (8 columns x 7 rows plus 7 rows in the column outside the west)": 63,
+    "estimate (sum of the grids per box)": 99,
+    "rows in the eastern hemisphere": 35,
+    "rows in the western hemisphere": 28,
+    "longitude range": {
+      "east_side_west": 179.375,
+      "west_side_east": -179.5
+    },
+    "duplicate codes": 0,
+    "rows whose shape differs from the mesh": 0,
+    "values": [
+      7
+    ]
+  }
+}

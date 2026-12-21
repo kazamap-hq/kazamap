@@ -1,0 +1,7 @@
+# Excluded from the packs build context (additional_contexts.plugins in compose, docker build --build-context plugins=plugins).
+# Packs are cloned from separate repositories, so the .git (history) and local node_modules of each pack stay out of the image.
+# When KAZAMAP_PLUGINS_DIR points elsewhere, put the same file there too
+**/.git
+**/node_modules
+**/.DS_Store
+**/*.golden.actual.json

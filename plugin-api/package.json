@@ -1,0 +1,12 @@
+{
+  "name": "kazamap-plugin-api",
+  "version": "1.0.0",
+  "description": "The contract for kazamap region packs (types and constants), the checker and the contract test harness",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "types": "index.ts",
+  "scripts": {
+    "lint:comments": "eslint ."
+  }
+}

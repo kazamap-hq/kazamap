@@ -1,0 +1,238 @@
+{
+  "01 tokens that pass": {
+    "first time (auto-registered)": {
+      "status": 200,
+      "role": "user",
+      "uid": true,
+      "isApi": false
+    },
+    "second time (same user)": {
+      "status": 200,
+      "role": "user",
+      "uid": true,
+      "isApi": false
+    },
+    "email claim is not a string (registered without using it)": {
+      "status": 200,
+      "role": "user",
+      "uid": true,
+      "isApi": false
+    }
+  },
+  "02 tokens that do not pass (guest)": {
+    "another IdP (its own key and JWKS)": {
+      "status": 200,
+      "role": "guest",
+      "uid": false,
+      "isApi": false
+    },
+    "the api does not fetch from another IdP": true,
+    "only iss is genuine, the key is different": {
+      "status": 200,
+      "role": "guest",
+      "uid": false,
+      "isApi": false
+    },
+    "different audience": {
+      "status": 200,
+      "role": "guest",
+      "uid": false,
+      "isApi": false
+    },
+    "expired": {
+      "status": 200,
+      "role": "guest",
+      "uid": false,
+      "isApi": false
+    },
+    "signing algorithm the IdP does not advertise (the JWKS has the key)": {
+      "status": 200,
+      "role": "guest",
+      "uid": false,
+      "isApi": false
+    },
+    "no sub": {
+      "status": 200,
+      "role": "guest",
+      "uid": false,
+      "isApi": false
+    },
+    "string that is not a JWT": {
+      "status": 200,
+      "role": "guest",
+      "uid": false,
+      "isApi": false
+    }
+  },
+  "03 auth.yaml is password": {
+    "a valid token is not used": {
+      "status": 200,
+      "role": "guest",
+      "uid": false,
+      "isApi": false
+    }
+  },
+  "04 back to oidc": {
+    "passes again": {
+      "status": 200,
+      "role": "user",
+      "uid": true,
+      "isApi": false
+    }
+  },
+  "05 require_mfa": {
+    "no amr": {
+      "status": 200,
+      "role": "guest",
+      "uid": false,
+      "isApi": false
+    },
+    "amr is only pwd": {
+      "status": 200,
+      "role": "guest",
+      "uid": false,
+      "isApi": false
+    },
+    "amr is not an array": {
+      "status": 200,
+      "role": "guest",
+      "uid": false,
+      "isApi": false
+    },
+    "amr has otp": {
+      "status": 200,
+      "role": "user",
+      "uid": true,
+      "isApi": false
+    },
+    "amr has mfa": {
+      "status": 200,
+      "role": "user",
+      "uid": true,
+      "isApi": false
+    }
+  },
+  "06 require_mfa is the string false": {
+    "passes without amr": {
+      "status": 200,
+      "role": "user",
+      "uid": true,
+      "isApi": false
+    }
+  },
+  "07 require_acr": {
+    "no acr": {
+      "status": 200,
+      "role": "guest",
+      "uid": false,
+      "isApi": false
+    },
+    "different acr": {
+      "status": 200,
+      "role": "guest",
+      "uid": false,
+      "isApi": false
+    },
+    "same acr": {
+      "status": 200,
+      "role": "user",
+      "uid": true,
+      "isApi": false
+    }
+  },
+  "08 max_age_seconds": {
+    "no auth_time": {
+      "status": 200,
+      "role": "guest",
+      "uid": false,
+      "isApi": false
+    },
+    "auth_time is old": {
+      "status": 200,
+      "role": "guest",
+      "uid": false,
+      "isApi": false
+    },
+    "auth_time is a string": {
+      "status": 200,
+      "role": "guest",
+      "uid": false,
+      "isApi": false
+    },
+    "auth_time is within range": {
+      "status": 200,
+      "role": "user",
+      "uid": true,
+      "isApi": false
+    }
+  },
+  "08b disabled user": {
+    "disable": true,
+    "disabled user": 403,
+    "re-enable": true,
+    "re-enabled user": {
+      "status": 200,
+      "role": "user",
+      "uid": true,
+      "isApi": false
+    }
+  },
+  "09 registered users": [
+    {
+      "subject": "gold-bjwt-acr-ok",
+      "provider_is_issuer": true,
+      "email": "acr-ok@example.jp",
+      "display_name": "acr-ok",
+      "role": "user",
+      "versions": 1
+    },
+    {
+      "subject": "gold-bjwt-age-ok",
+      "provider_is_issuer": true,
+      "email": "age-ok@example.jp",
+      "display_name": "age-ok",
+      "role": "user",
+      "versions": 1
+    },
+    {
+      "subject": "gold-bjwt-mfa-ok",
+      "provider_is_issuer": true,
+      "email": "mfa-ok@example.jp",
+      "display_name": "mfa-ok",
+      "role": "user",
+      "versions": 1
+    },
+    {
+      "subject": "gold-bjwt-odd",
+      "provider_is_issuer": true,
+      "email": null,
+      "display_name": null,
+      "role": "user",
+      "versions": 1
+    },
+    {
+      "subject": "gold-bjwt-ok",
+      "provider_is_issuer": true,
+      "email": "ok@example.jp",
+      "display_name": "ok",
+      "role": "user",
+      "versions": 3
+    },
+    {
+      "subject": "gold-bjwt-ok",
+      "provider_is_issuer": true,
+      "email": "ok@example.jp",
+      "display_name": "ok",
+      "role": "user",
+      "versions": 3
+    },
+    {
+      "subject": "gold-bjwt-ok",
+      "provider_is_issuer": true,
+      "email": "ok@example.jp",
+      "display_name": "ok",
+      "role": "user",
+      "versions": 3
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+# Keeps the build without region packs (core only) working.
+# Empties plugins/ (same as pointing KAZAMAP_PLUGINS_DIR to an empty directory) and runs types, lint, the web UI build, the core golden tests
+# and the api and web UI image builds. Anything Japan-specific left in the core fails here.
+# The main golden tests (npm run test:golden) expect no packs. Golden tests with jp run locally with plugins/all_jp/test/golden/run.sh
+name: core
+
+# Runs only when started by hand until release (golden tests run locally).
+# TODO: rebuild the CI once the public environment and the country or region pack repositories exist.
+# (Original triggers to restore: push on branches: [main] and pull_request)
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: core-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  core:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    services:
+      # Matches the default connection of the golden tests (api/test/golden/common.ts, imports.ts)
+      db:
+        image: imresamu/postgis:17-3.6-trixie  # same as db in stack/docker-compose.yaml (GEOS 3.12 or later)
+        env:
+          POSTGRES_USER: kazamap
+          POSTGRES_PASSWORD: kazamap_init
+          POSTGRES_DB: postgres
+        ports: ["5433:5432"]
+        options: >-
+          --health-cmd "pg_isready -U kazamap"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+      redis:
+        image: valkey/valkey:9-alpine
+        ports: ["6380:6379"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Empty plugins/ (default core build)
+        run: |
+          find plugins -mindepth 1 -maxdepth 1 -type d -exec rm -rf {} +
+          ls -A plugins
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            shared/package-lock.json
+            api/package-lock.json
+            webui/package-lock.json
+
+      # Raster import (gdalinfo / gdal_translate). Same as base in api/Dockerfile
+      - name: GDAL
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends gdal-bin
+
+      - name: npm ci
+        run: |
+          # ESLint and the local comment rule (tools/eslint-plugin-kazamap) are installed at the root
+          npm ci
+          (cd shared && npm ci)
+          (cd api && npm ci)
+          # migrate_su_user in the golden tests runs the tile-server migrate (npx tsx src/migrate.ts)
+          (cd tile-server && npm ci)
+          (cd webui && npm ci)
+
+      - name: plugins.gen.ts (no packs)
+        run: node plugin-api/gen.mjs
+
+      - name: Types
+        run: |
+          (cd api && npx tsc --noEmit)
+          (cd api && npm run plugin:typecheck)
+          (cd webui && npm run typecheck)
+          (cd webui && npm run lint)
+
+      - name: Comments in English
+        run: |
+          npm run lint:comments
+          npm run lint:comments:other
+
+      - name: Build webui
+        working-directory: webui
+        run: npm run build
+
+      - name: Golden tests (core)
+        working-directory: api
+        run: |
+          node bin/install_duckdb_extensions.mjs duckdb_extensions
+          npm run golden:bootstrap
+          npm run test:golden
+
+      - name: Golden test diffs
+        if: failure()
+        run: |
+          for f in api/test/golden/*.actual.json; do
+            [ -e "$f" ] || continue
+            echo "::group::$f"
+            diff "${f%.actual.json}.json" "$f" || true
+            echo "::endgroup::"
+          done
+
+      # Images (plugins is a named build context, same as additional_contexts in compose)
+      - name: Build images (no packs)
+        run: |
+          docker build -f api/Dockerfile --build-context plugins=plugins -t kazamap-api:core .
+          docker build -f webui/Dockerfile --build-context plugins=plugins -t kazamap-webui:core .
+          docker image ls --format '{{.Repository}}:{{.Tag}} {{.Size}}' | grep ':core'

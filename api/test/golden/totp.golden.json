@@ -1,0 +1,59 @@
+{
+  "01 base32 (RFC 4648)": {
+    "write": [
+      "",
+      "MY",
+      "MZXQ",
+      "MZXW6",
+      "MZXW6YQ",
+      "MZXW6YTB",
+      "MZXW6YTBOI"
+    ],
+    "read": [
+      "",
+      "f",
+      "fo",
+      "foo",
+      "foob",
+      "fooba",
+      "foobar"
+    ],
+    "lowercase, spaces and = are allowed": "foobar",
+    "invalid characters": [
+      null,
+      null
+    ]
+  },
+  "02 RFC 6238 Appendix B (SHA-1, 8 digits)": {
+    "59": "94287082",
+    "1111111109": "07081804",
+    "1111111111": "14050471",
+    "1234567890": "89005924",
+    "2000000000": "69279037",
+    "20000000000": "65353130"
+  },
+  "03 verification (returns the difference between the matching step and the current step)": {
+    "-2 steps": null,
+    "-1 steps": -1,
+    "0 steps": 0,
+    "1 steps": 1,
+    "2 steps": null
+  },
+  "04 shapes that fail": {
+    "5 digits": null,
+    "7 digits": null,
+    "non-digits": null,
+    "empty": null,
+    "secret is not base32": null,
+    "secret is empty": null
+  },
+  "05 generated secret": {
+    "length (20 bytes -> 32 characters)": 32,
+    "base32": true,
+    "differs each time": true
+  },
+  "06 URL": {
+    "with host": "otpauth://totp/kazamap:admin%40map.example.jp%3A8443?secret=GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ&issuer=kazamap&algorithm=SHA1&digits=6&period=30",
+    "without host": "otpauth://totp/kazamap:admin?secret=GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ&issuer=kazamap&algorithm=SHA1&digits=6&period=30"
+  }
+}

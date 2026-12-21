@@ -1,0 +1,27 @@
+{
+  "01 column privileges": {
+    "kazamap_app (all columns; geometry columns are not included)": [
+      {
+        "label": "語G所有者",
+        "name": "owner_name"
+      },
+      {
+        "label": "語G樹高",
+        "name": "tree_height"
+      },
+      {
+        "label": "語G秘密",
+        "name": "secret_code"
+      }
+    ],
+    "golden_reader (display names of unreadable columns and tables are not included)": [
+      {
+        "label": "語G樹高",
+        "name": "tree_height"
+      }
+    ]
+  },
+  "02 REVOKE after the scan": {
+    "golden_reader": []
+  }
+}

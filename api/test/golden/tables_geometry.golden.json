@@ -1,0 +1,959 @@
+{
+  "guess": {
+    "xy_names": {
+      "type": "xy",
+      "x": "X座標",
+      "y": "Y座標",
+      "by": "name",
+      "lonlat": false
+    },
+    "lonlat_japanese": null,
+    "lonlat_pairs": {
+      "type": "xy",
+      "x": "start_lng",
+      "y": "start_lat",
+      "by": "name",
+      "lonlat": true
+    },
+    "camel": {
+      "type": "xy",
+      "x": "siteLongitude",
+      "y": "siteLatitude",
+      "by": "name",
+      "lonlat": true
+    },
+    "by_range": null,
+    "by_range_outside": null,
+    "not_numeric": null,
+    "ewkt": {
+      "type": "wkt",
+      "source": "wkt",
+      "srid": 6677
+    },
+    "ewkb": {
+      "type": "wkb",
+      "source": "w",
+      "srid": 4326
+    },
+    "wkb_blob": {
+      "type": "wkb",
+      "source": "w",
+      "srid": null
+    },
+    "geojson": {
+      "type": "geojson",
+      "source": "g",
+      "srid": null
+    },
+    "wkt_over_xy": {
+      "type": "wkt",
+      "source": "shape",
+      "srid": null
+    },
+    "none": null
+  },
+  "hints": {
+    "filename": {
+      "srids": [],
+      "zones": [],
+      "datum": null,
+      "subdivisions": []
+    },
+    "zone_ascii": {
+      "srids": [],
+      "zones": [],
+      "datum": null,
+      "subdivisions": []
+    },
+    "roman": {
+      "srids": [],
+      "zones": [],
+      "datum": null,
+      "subdivisions": []
+    },
+    "prj": {
+      "srids": [
+        6677
+      ],
+      "zones": [],
+      "datum": null,
+      "subdivisions": []
+    },
+    "tokyo_datum": {
+      "srids": [],
+      "zones": [],
+      "datum": null,
+      "subdivisions": []
+    },
+    "no_zone": {
+      "srids": [],
+      "zones": [],
+      "datum": null,
+      "subdivisions": []
+    },
+    "romaji": {
+      "srids": [],
+      "zones": [],
+      "datum": null,
+      "subdivisions": []
+    },
+    "romaji_not": {
+      "srids": [],
+      "zones": [],
+      "datum": null,
+      "subdivisions": []
+    },
+    "merged": {
+      "srids": [],
+      "zones": [],
+      "datum": null,
+      "subdivisions": []
+    }
+  },
+  "describe": [
+    {
+      "srid": 4326,
+      "kind": "geographic",
+      "datum": "wgs84",
+      "zone": null
+    },
+    {
+      "srid": 6668
+    },
+    {
+      "srid": 4301
+    },
+    {
+      "srid": 6677
+    },
+    {
+      "srid": 2451
+    },
+    {
+      "srid": 30169
+    },
+    {
+      "srid": 6690
+    },
+    {
+      "srid": 3857,
+      "kind": "webmercator",
+      "datum": "wgs84",
+      "zone": null
+    },
+    {
+      "srid": 32654
+    }
+  ],
+  "scoring": {
+    "plane_tokyo": {
+      "ambiguous": true,
+      "estimated": false,
+      "top": [
+        {
+          "key": "3857",
+          "score": 1,
+          "variant_of": null,
+          "reasons": [
+            "in_region"
+          ]
+        }
+      ]
+    },
+    "plane_swapped": {
+      "ambiguous": true,
+      "estimated": false,
+      "top": [
+        {
+          "key": "3857",
+          "score": 1,
+          "variant_of": null,
+          "reasons": [
+            "in_region"
+          ]
+        }
+      ]
+    },
+    "plane_saitama": {
+      "ambiguous": true,
+      "estimated": false,
+      "top": [
+        {
+          "key": "3857",
+          "score": 1,
+          "variant_of": null,
+          "reasons": [
+            "in_region"
+          ]
+        }
+      ]
+    },
+    "plane_hint": {
+      "ambiguous": true,
+      "estimated": false,
+      "top": [
+        {
+          "key": "3857",
+          "score": 1,
+          "variant_of": null,
+          "reasons": [
+            "in_region"
+          ]
+        }
+      ]
+    },
+    "plane_prj": {
+      "ambiguous": true,
+      "estimated": false,
+      "top": [
+        {
+          "key": "3857",
+          "score": 1,
+          "variant_of": null,
+          "reasons": [
+            "in_region"
+          ]
+        }
+      ]
+    },
+    "lonlat_named": {
+      "ambiguous": false,
+      "estimated": false,
+      "top": [
+        {
+          "key": "4326",
+          "score": 1,
+          "variant_of": null,
+          "reasons": [
+            "in_region"
+          ]
+        }
+      ]
+    },
+    "lonlat_reversed": {
+      "ambiguous": false,
+      "estimated": false,
+      "top": [
+        {
+          "key": "4326:swap",
+          "score": 1,
+          "variant_of": null,
+          "reasons": [
+            "in_region"
+          ]
+        }
+      ]
+    },
+    "lonlat_tokyo": {
+      "ambiguous": false,
+      "estimated": false,
+      "top": [
+        {
+          "key": "4326",
+          "score": 1,
+          "variant_of": null,
+          "reasons": [
+            "in_region"
+          ]
+        }
+      ]
+    },
+    "outside": {
+      "ambiguous": false,
+      "estimated": false,
+      "top": [
+        {
+          "key": "4326",
+          "score": 1,
+          "variant_of": null,
+          "reasons": [
+            "in_region"
+          ]
+        },
+        {
+          "key": "4326:swap",
+          "score": 0.5,
+          "variant_of": null,
+          "reasons": [
+            "in_region",
+            "name_order"
+          ]
+        }
+      ]
+    },
+    "plane_nearby": {
+      "ambiguous": true,
+      "estimated": false,
+      "top": [
+        {
+          "key": "3857",
+          "score": 0.5,
+          "variant_of": null,
+          "reasons": [
+            "in_region",
+            "far_others"
+          ]
+        }
+      ]
+    },
+    "plane_nearby_fixed_axes": {
+      "ambiguous": true,
+      "estimated": false,
+      "top": [
+        {
+          "key": "3857",
+          "score": 0.5,
+          "variant_of": null,
+          "reasons": [
+            "in_region",
+            "far_others"
+          ]
+        }
+      ]
+    },
+    "plane_saitama_fixed_axes": {
+      "ambiguous": true,
+      "estimated": false,
+      "top": [
+        {
+          "key": "3857",
+          "score": 1,
+          "variant_of": null,
+          "reasons": [
+            "in_region"
+          ]
+        }
+      ]
+    },
+    "plane_hint_fixed_axes": {
+      "ambiguous": true,
+      "estimated": false,
+      "top": [
+        {
+          "key": "3857",
+          "score": 1,
+          "variant_of": null,
+          "reasons": [
+            "in_region"
+          ]
+        }
+      ]
+    },
+    "plane_tokyo_fixed_axes": {
+      "ambiguous": true,
+      "estimated": false,
+      "top": [
+        {
+          "key": "3857",
+          "score": 1,
+          "variant_of": null,
+          "reasons": [
+            "in_region"
+          ]
+        }
+      ]
+    }
+  },
+  "read": {
+    "wkb_hex": {
+      "geometry": {
+        "column": "geom",
+        "geomType": "Point",
+        "srid": 4326
+      },
+      "rows": 3,
+      "null_geometry_rows": 2
+    },
+    "geojson": {
+      "geometry": {
+        "column": "geom",
+        "geomType": "Point",
+        "srid": 4326
+      },
+      "rows": 3,
+      "null_geometry_rows": 2
+    }
+  },
+  "geometry": {
+    "validation": {
+      "none": {
+        "ok": false,
+        "issues": [
+          {
+            "path": [
+              "geometry",
+              "type"
+            ],
+            "code": "custom",
+            "reason": "unsupported_geometry",
+            "message": "a geometry that cannot be added later"
+          }
+        ]
+      },
+      "mesh": {
+        "ok": false,
+        "issues": [
+          {
+            "path": [
+              "geometry",
+              "grid"
+            ],
+            "code": "custom",
+            "reason": "plugin_required",
+            "message": "not in this build (needs a region pack)"
+          },
+          {
+            "path": [
+              "geometry",
+              "type"
+            ],
+            "code": "custom",
+            "reason": "unsupported_geometry",
+            "message": "a geometry that cannot be added later"
+          }
+        ]
+      },
+      "native_without_srid": {
+        "ok": false,
+        "issues": [
+          {
+            "path": [
+              "geometry",
+              "srid"
+            ],
+            "code": "custom",
+            "reason": "srid_required",
+            "message": "SRID is required"
+          }
+        ]
+      },
+      "reserved": {
+        "ok": false,
+        "issues": [
+          {
+            "path": [
+              "geometry",
+              "column"
+            ],
+            "code": "custom",
+            "reason": "reserved_column",
+            "message": "names starting with kz_ cannot be used"
+          }
+        ]
+      }
+    },
+    "sample": {
+      "status": 200,
+      "columns": [
+        {
+          "name": "kz_uid",
+          "type": "character(19)",
+          "geometry": null
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "geometry": null
+        },
+        {
+          "name": "geom",
+          "type": "geometry(Point)",
+          "geometry": {
+            "geom_type": "Point",
+            "srid": 0
+          }
+        }
+      ],
+      "values": [
+        [
+          "GOLD-GEOM-ROW0001",
+          "a",
+          "POINT(-5000 -35000)"
+        ],
+        [
+          "GOLD-GEOM-ROW0002",
+          "b",
+          null
+        ]
+      ]
+    },
+    "not_imported": {
+      "status": 403,
+      "reason": "not_imported"
+    },
+    "invalid_request": {
+      "status": 400,
+      "reason": "invalid_request",
+      "detail": [
+        "plugin_required",
+        "unsupported_geometry"
+      ]
+    },
+    "column_not_found": {
+      "status": 400,
+      "reason": "column_not_found"
+    },
+    "reserved_source": {
+      "status": 400,
+      "reason": "column_not_found"
+    },
+    "permission_denied": {
+      "status": 403,
+      "reason": "permission_denied"
+    },
+    "xy": {
+      "status": 200,
+      "table_uid": true,
+      "live_uid": null,
+      "column": "geom",
+      "geom_type": "Point",
+      "srid": 6677,
+      "row_count": 4,
+      "null_geometry_rows": 2
+    },
+    "column_exists": {
+      "status": 409,
+      "reason": "column_exists"
+    },
+    "wkt": {
+      "status": 200,
+      "table_uid": true,
+      "live_uid": null,
+      "column": "geom_wkt",
+      "geom_type": "Point",
+      "srid": 4326,
+      "row_count": 4,
+      "null_geometry_rows": 2
+    },
+    "geojson": {
+      "status": 200,
+      "table_uid": true,
+      "live_uid": null,
+      "column": "geom_gj",
+      "geom_type": "Geometry",
+      "srid": 4326,
+      "row_count": 4,
+      "null_geometry_rows": 2
+    },
+    "wkb_hex": {
+      "status": 200,
+      "table_uid": true,
+      "live_uid": null,
+      "column": "geom_wkbhex",
+      "geom_type": "Point",
+      "srid": 4326,
+      "row_count": 4,
+      "null_geometry_rows": 3
+    },
+    "wkb_bytea": {
+      "status": 200,
+      "table_uid": true,
+      "live_uid": null,
+      "column": "geom_wkbbin",
+      "geom_type": "Point",
+      "srid": 4326,
+      "row_count": 4,
+      "null_geometry_rows": 3
+    },
+    "pts_columns": [
+      "kz_uid character(19)",
+      "name text",
+      "x text",
+      "y double precision",
+      "wkt text",
+      "gj text",
+      "wkbhex text",
+      "wkbbin bytea",
+      "geom geometry(Point,6677)",
+      "geom_wkt geometry(Point,4326)",
+      "geom_gj geometry(Geometry,4326)",
+      "geom_wkbhex geometry(Point,4326)",
+      "geom_wkbbin geometry(Point,4326)"
+    ],
+    "pts_values": {
+      "geom": [
+        {
+          "kz_uid": "GOLD-GEOM-ROW0001  ",
+          "g": "POINT(-5000 -35000)",
+          "srid": 6677
+        },
+        {
+          "kz_uid": "GOLD-GEOM-ROW0002  ",
+          "g": "POINT(-6000 -34500)",
+          "srid": 6677
+        },
+        {
+          "kz_uid": "GOLD-GEOM-ROW0003  ",
+          "g": null,
+          "srid": null
+        },
+        {
+          "kz_uid": "GOLD-GEOM-ROW0004  ",
+          "g": null,
+          "srid": null
+        }
+      ],
+      "geom_wkt": [
+        {
+          "kz_uid": "GOLD-GEOM-ROW0001  ",
+          "g": "POINT(139.767 35.681)",
+          "srid": 4326
+        },
+        {
+          "kz_uid": "GOLD-GEOM-ROW0002  ",
+          "g": "POINT(139.752 35.685)",
+          "srid": 4326
+        },
+        {
+          "kz_uid": "GOLD-GEOM-ROW0003  ",
+          "g": null,
+          "srid": null
+        },
+        {
+          "kz_uid": "GOLD-GEOM-ROW0004  ",
+          "g": null,
+          "srid": null
+        }
+      ],
+      "geom_gj": [
+        {
+          "kz_uid": "GOLD-GEOM-ROW0001  ",
+          "g": "POINT(139.767 35.681)",
+          "srid": 4326
+        },
+        {
+          "kz_uid": "GOLD-GEOM-ROW0002  ",
+          "g": "LINESTRING(139.75 35.68,139.76 35.69)",
+          "srid": 4326
+        },
+        {
+          "kz_uid": "GOLD-GEOM-ROW0003  ",
+          "g": null,
+          "srid": null
+        },
+        {
+          "kz_uid": "GOLD-GEOM-ROW0004  ",
+          "g": null,
+          "srid": null
+        }
+      ],
+      "geom_wkbhex": [
+        {
+          "kz_uid": "GOLD-GEOM-ROW0001  ",
+          "g": "POINT(139.841 35.6782)",
+          "srid": 4326
+        },
+        {
+          "kz_uid": "GOLD-GEOM-ROW0002  ",
+          "g": null,
+          "srid": null
+        },
+        {
+          "kz_uid": "GOLD-GEOM-ROW0003  ",
+          "g": null,
+          "srid": null
+        },
+        {
+          "kz_uid": "GOLD-GEOM-ROW0004  ",
+          "g": null,
+          "srid": null
+        }
+      ],
+      "geom_wkbbin": [
+        {
+          "kz_uid": "GOLD-GEOM-ROW0001  ",
+          "g": "POINT(139.841 35.6782)",
+          "srid": 4326
+        },
+        {
+          "kz_uid": "GOLD-GEOM-ROW0002  ",
+          "g": null,
+          "srid": null
+        },
+        {
+          "kz_uid": "GOLD-GEOM-ROW0003  ",
+          "g": null,
+          "srid": null
+        },
+        {
+          "kz_uid": "GOLD-GEOM-ROW0004  ",
+          "g": null,
+          "srid": null
+        }
+      ]
+    },
+    "pts_info": {
+      "status": "ready",
+      "type": "kazamap",
+      "geom_columns": [
+        {
+          "name": "geom",
+          "geom_type": "Point",
+          "srid": 6677,
+          "dims": 2,
+          "srid_sampled": false
+        },
+        {
+          "name": "geom_wkt",
+          "geom_type": "Point",
+          "srid": 4326,
+          "dims": 2,
+          "srid_sampled": false
+        },
+        {
+          "name": "geom_gj",
+          "geom_type": "Geometry",
+          "srid": 4326,
+          "dims": 2,
+          "srid_sampled": false
+        },
+        {
+          "name": "geom_wkbhex",
+          "geom_type": "Point",
+          "srid": 4326,
+          "dims": 2,
+          "srid_sampled": false
+        },
+        {
+          "name": "geom_wkbbin",
+          "geom_type": "Point",
+          "srid": 4326,
+          "dims": 2,
+          "srid_sampled": false
+        }
+      ],
+      "has_live": false
+    },
+    "geocode_without_import": {
+      "status": 400,
+      "reason": "invalid_request",
+      "detail": [
+        "plugin_required"
+      ]
+    },
+    "broken": {
+      "status": 422,
+      "reason": "invalid_value"
+    },
+    "broken_columns": [
+      "kz_uid character(19)",
+      "wkt text"
+    ],
+    "native_wrong_column": {
+      "status": 400,
+      "reason": "geometry_not_found"
+    },
+    "nosrid_info_before": {
+      "status": "unknown_srid",
+      "type": "kazamap",
+      "geom_columns": [
+        {
+          "name": "geom",
+          "geom_type": "Point",
+          "srid": 0,
+          "dims": 2,
+          "srid_sampled": false
+        }
+      ],
+      "has_live": false
+    },
+    "native": {
+      "status": 200,
+      "table_uid": true,
+      "live_uid": null,
+      "column": "geom",
+      "geom_type": "Point",
+      "srid": 6677,
+      "row_count": 2,
+      "null_geometry_rows": 1
+    },
+    "native_again": {
+      "status": 409,
+      "reason": "srid_known"
+    },
+    "nosrid_columns": [
+      "kz_uid character(19)",
+      "name text",
+      "geom geometry(Point,6677)"
+    ],
+    "nosrid_values": [
+      {
+        "kz_uid": "GOLD-GEOM-ROW0001  ",
+        "g": "POINT(-5000 -35000)",
+        "srid": 6677
+      },
+      {
+        "kz_uid": "GOLD-GEOM-ROW0002  ",
+        "g": null,
+        "srid": null
+      }
+    ],
+    "nosrid_info_after": {
+      "status": "ready",
+      "type": "kazamap",
+      "geom_columns": [
+        {
+          "name": "geom",
+          "geom_type": "Point",
+          "srid": 6677,
+          "dims": 2,
+          "srid_sampled": false
+        }
+      ],
+      "has_live": false
+    },
+    "append": {
+      "status": 200,
+      "table_uid": true,
+      "live_uid": true,
+      "column": "geom",
+      "geom_type": "Point",
+      "srid": 4326,
+      "row_count": 3,
+      "null_geometry_rows": 0
+    },
+    "append_base_columns": [
+      "kz_id character(19)",
+      "kz_uid character(19)",
+      "kz_created_at timestamp with time zone",
+      "kz_deleted_at timestamp with time zone",
+      "kz_created_user_uid character(19)",
+      "name text",
+      "lon text",
+      "lat text",
+      "geom geometry(Point,4326)"
+    ],
+    "append_live_columns": [
+      "kz_id character(19)",
+      "kz_uid character(19)",
+      "kz_created_at timestamp with time zone",
+      "kz_updated_at timestamp with time zone",
+      "kz_created_user_uid character(19)",
+      "name text",
+      "lon text",
+      "lat text",
+      "geom geometry(Point,4326)"
+    ],
+    "append_base_values": [
+      {
+        "kz_id": "GOLD-GEOM-VER00001 ",
+        "name": "旧",
+        "g": "POINT(139.7 35.6)"
+      },
+      {
+        "kz_id": "GOLD-GEOM-VER00002 ",
+        "name": "新",
+        "g": "POINT(139.767 35.681)"
+      },
+      {
+        "kz_id": "GOLD-GEOM-VER00003 ",
+        "name": "別",
+        "g": "POINT(139.752 35.685)"
+      }
+    ],
+    "append_live_values": [
+      {
+        "kz_uid": "GOLD-GEOM-ROW0001  ",
+        "name": "新",
+        "g": "POINT(139.767 35.681)"
+      },
+      {
+        "kz_uid": "GOLD-GEOM-ROW0002  ",
+        "name": "別",
+        "g": "POINT(139.752 35.685)"
+      }
+    ],
+    "append_live_acl": [
+      {
+        "privilege_type": "DELETE",
+        "grantee": "golden_gowner"
+      },
+      {
+        "privilege_type": "INSERT",
+        "grantee": "golden_gowner"
+      },
+      {
+        "privilege_type": "MAINTAIN",
+        "grantee": "golden_gowner"
+      },
+      {
+        "privilege_type": "REFERENCES",
+        "grantee": "golden_gowner"
+      },
+      {
+        "privilege_type": "SELECT",
+        "grantee": "golden_gowner"
+      },
+      {
+        "privilege_type": "TRIGGER",
+        "grantee": "golden_gowner"
+      },
+      {
+        "privilege_type": "TRUNCATE",
+        "grantee": "golden_gowner"
+      },
+      {
+        "privilege_type": "UPDATE",
+        "grantee": "golden_gowner"
+      },
+      {
+        "privilege_type": "SELECT",
+        "grantee": "golden_greader"
+      },
+      {
+        "privilege_type": "SELECT",
+        "grantee": "kazamap_app"
+      }
+    ],
+    "append_live_comment": "最新版",
+    "append_live_indexes": [
+      "CREATE INDEX ON golden_g.logs_live USING gist (geom)",
+      "CREATE UNIQUE INDEX ON golden_g.logs_live USING btree (kz_uid)"
+    ],
+    "append_info": {
+      "base": {
+        "status": "ready",
+        "type": "kazamap",
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Point",
+            "srid": 4326,
+            "dims": 2,
+            "srid_sampled": false
+          }
+        ],
+        "has_live": true
+      },
+      "live": {
+        "status": "ready",
+        "type": "kazamap",
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Point",
+            "srid": 4326,
+            "dims": 2,
+            "srid_sampled": false
+          }
+        ],
+        "has_live": false
+      }
+    },
+    "has_dependents": {
+      "status": 409,
+      "reason": "has_dependents"
+    },
+    "has_dependents_columns": [
+      "kz_id character(19)",
+      "kz_uid character(19)",
+      "kz_created_at timestamp with time zone",
+      "kz_deleted_at timestamp with time zone",
+      "kz_created_user_uid character(19)",
+      "name text",
+      "lon text",
+      "lat text",
+      "geom geometry(Point,4326)"
+    ]
+  }
+}

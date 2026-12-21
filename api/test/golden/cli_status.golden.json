@@ -1,0 +1,437 @@
+{
+  "status: everything reachable (no mail)": {
+    "exit": 0,
+    "status": "ok",
+    "checked_at": "<time>",
+    "has_process": false,
+    "db": {
+      "ok": true,
+      "latency_ms": "<n>",
+      "version": {
+        "status": "ok",
+        "same": true
+      }
+    },
+    "redis": {
+      "ok": true,
+      "latency_ms": "<n>"
+    },
+    "mail": null,
+    "queues": [
+      "ingest",
+      "data_export",
+      "generated_basemap",
+      "geocode_places"
+    ],
+    "queue_fields": [
+      "waiting:number,active:number,delayed:number,prioritized:number,paused:number,failed:number,completed:number,oldest_waiting_sec:number|null,stalled:boolean"
+    ],
+    "tile_server": {
+      "ok": true,
+      "latency_ms": "<n>",
+      "http_status": 200,
+      "status": "ok",
+      "detail_status": "ok"
+    },
+    "auth": "password",
+    "first_admin_waiting": null,
+    "problems": []
+  },
+  "status: sends the api key to tile-server as a Bearer token": "Bearer golden-tile-key",
+  "status: tile-server is degraded": {
+    "exit": 1,
+    "status": "degraded",
+    "checked_at": "<time>",
+    "has_process": false,
+    "db": {
+      "ok": true,
+      "latency_ms": "<n>",
+      "version": {
+        "status": "ok",
+        "same": true
+      }
+    },
+    "redis": {
+      "ok": true,
+      "latency_ms": "<n>"
+    },
+    "mail": null,
+    "queues": [
+      "ingest",
+      "data_export",
+      "generated_basemap",
+      "geocode_places"
+    ],
+    "queue_fields": [
+      "waiting:number,active:number,delayed:number,prioritized:number,paused:number,failed:number,completed:number,oldest_waiting_sec:number|null,stalled:boolean"
+    ],
+    "tile_server": {
+      "ok": true,
+      "latency_ms": "<n>",
+      "http_status": 200,
+      "status": "degraded",
+      "detail_status": "degraded"
+    },
+    "auth": "password",
+    "first_admin_waiting": null,
+    "problems": [
+      "tile-server: degraded"
+    ]
+  },
+  "status: tile-server returns 401": {
+    "exit": 1,
+    "status": "degraded",
+    "checked_at": "<time>",
+    "has_process": false,
+    "db": {
+      "ok": true,
+      "latency_ms": "<n>",
+      "version": {
+        "status": "ok",
+        "same": true
+      }
+    },
+    "redis": {
+      "ok": true,
+      "latency_ms": "<n>"
+    },
+    "mail": null,
+    "queues": [
+      "ingest",
+      "data_export",
+      "generated_basemap",
+      "geocode_places"
+    ],
+    "queue_fields": [
+      "waiting:number,active:number,delayed:number,prioritized:number,paused:number,failed:number,completed:number,oldest_waiting_sec:number|null,stalled:boolean"
+    ],
+    "tile_server": {
+      "ok": false,
+      "latency_ms": null,
+      "error": "UNAUTHORIZED",
+      "http_status": 401
+    },
+    "auth": "password",
+    "first_admin_waiting": null,
+    "problems": [
+      "tile-server: unreachable (UNAUTHORIZED)"
+    ]
+  },
+  "status: tile-server is down": {
+    "exit": 1,
+    "status": "degraded",
+    "checked_at": "<time>",
+    "has_process": false,
+    "db": {
+      "ok": true,
+      "latency_ms": "<n>",
+      "version": {
+        "status": "ok",
+        "same": true
+      }
+    },
+    "redis": {
+      "ok": true,
+      "latency_ms": "<n>"
+    },
+    "mail": null,
+    "queues": [
+      "ingest",
+      "data_export",
+      "generated_basemap",
+      "geocode_places"
+    ],
+    "queue_fields": [
+      "waiting:number,active:number,delayed:number,prioritized:number,paused:number,failed:number,completed:number,oldest_waiting_sec:number|null,stalled:boolean"
+    ],
+    "tile_server": {
+      "ok": false,
+      "latency_ms": null,
+      "error": "ECONNREFUSED"
+    },
+    "auth": "password",
+    "first_admin_waiting": null,
+    "problems": [
+      "tile-server: unreachable (ECONNREFUSED)"
+    ]
+  },
+  "status: tile-server is unknown": {
+    "exit": 0,
+    "status": "ok",
+    "checked_at": "<time>",
+    "has_process": false,
+    "db": {
+      "ok": true,
+      "latency_ms": "<n>",
+      "version": {
+        "status": "ok",
+        "same": true
+      }
+    },
+    "redis": {
+      "ok": true,
+      "latency_ms": "<n>"
+    },
+    "mail": null,
+    "queues": [
+      "ingest",
+      "data_export",
+      "generated_basemap",
+      "geocode_places"
+    ],
+    "queue_fields": [
+      "waiting:number,active:number,delayed:number,prioritized:number,paused:number,failed:number,completed:number,oldest_waiting_sec:number|null,stalled:boolean"
+    ],
+    "tile_server": null,
+    "auth": "password",
+    "first_admin_waiting": null,
+    "problems": []
+  },
+  "status: the mail destination is unreachable (nothing is sent)": {
+    "exit": 1,
+    "status": "degraded",
+    "checked_at": "<time>",
+    "has_process": false,
+    "db": {
+      "ok": true,
+      "latency_ms": "<n>",
+      "version": {
+        "status": "ok",
+        "same": true
+      }
+    },
+    "redis": {
+      "ok": true,
+      "latency_ms": "<n>"
+    },
+    "mail": {
+      "ok": false,
+      "latency_ms": null,
+      "error": "MAIL_CONNECT_ERROR"
+    },
+    "queues": [
+      "ingest",
+      "data_export",
+      "generated_basemap",
+      "geocode_places"
+    ],
+    "queue_fields": [
+      "waiting:number,active:number,delayed:number,prioritized:number,paused:number,failed:number,completed:number,oldest_waiting_sec:number|null,stalled:boolean"
+    ],
+    "tile_server": {
+      "ok": true,
+      "latency_ms": "<n>",
+      "http_status": 200,
+      "status": "ok",
+      "detail_status": "ok"
+    },
+    "auth": "password",
+    "first_admin_waiting": null,
+    "problems": [
+      "mail: MAIL_CONNECT_ERROR"
+    ]
+  },
+  "status: Redis is unreachable": {
+    "exit": 1,
+    "status": "degraded",
+    "checked_at": "<time>",
+    "has_process": false,
+    "db": {
+      "ok": true,
+      "latency_ms": "<n>",
+      "version": {
+        "status": "ok",
+        "same": true
+      }
+    },
+    "redis": {
+      "ok": false,
+      "latency_ms": null,
+      "error": "TIMEOUT"
+    },
+    "mail": null,
+    "queues": null,
+    "queue_fields": null,
+    "tile_server": {
+      "ok": true,
+      "latency_ms": "<n>",
+      "http_status": 200,
+      "status": "ok",
+      "detail_status": "ok"
+    },
+    "auth": "password",
+    "first_admin_waiting": null,
+    "problems": [
+      "redis: unreachable (TIMEOUT)"
+    ]
+  },
+  "status: display": {
+    "exit": 0,
+    "lines": [
+      "status:         ok (checked at <time>)",
+      "build:          -",
+      "db:             ok <n> ms, version ok (db <v>, api <v>)",
+      "redis:          ok <n> ms",
+      "mail:           - (no mail in app.yaml)",
+      "tile-server:    ok <n> ms, status ok",
+      "                details: kazamap-tile status (in the tile-server container)",
+      "auth:           password",
+      "queues:",
+      "  ingest              waiting <n>, active <n>, delayed <n>, prioritized <n>, paused <n>, failed <n>, completed <n>",
+      "  data_export         waiting <n>, active <n>, delayed <n>, prioritized <n>, paused <n>, failed <n>, completed <n>",
+      "  generated_basemap   waiting <n>, active <n>, delayed <n>, prioritized <n>, paused <n>, failed <n>, completed <n>",
+      "  geocode_places      waiting <n>, active <n>, delayed <n>, prioritized <n>, paused <n>, failed <n>, completed <n>"
+    ]
+  },
+  "status: argument error": {
+    "exit": 1,
+    "lines": [
+      "[kazamap] Unexpected argument 'extra'. This command does not take positional arguments",
+      "Usage:"
+    ]
+  },
+  "migrate: migrate stops on bad arguments": {
+    "exit": 1,
+    "audit": [
+      "[CLI_AUDIT] {\"cli\":\"kazamap\",\"command\":\"migrate\",\"su_user\":false}"
+    ],
+    "migrate_rejected": true
+  },
+  "healthz: before the check": {
+    "statusCode": 200,
+    "keys": [
+      "result",
+      "status"
+    ],
+    "status": "unknown",
+    "result": true
+  },
+  "healthz: anyone": {
+    "statusCode": 200,
+    "keys": [
+      "result",
+      "status"
+    ],
+    "status": "ok",
+    "result": true
+  },
+  "healthz: detail, no token configured": {
+    "statusCode": 401,
+    "keys": null
+  },
+  "healthz: detail, no token": {
+    "statusCode": 401,
+    "keys": null
+  },
+  "healthz: detail, wrong token": {
+    "statusCode": 401,
+    "keys": null
+  },
+  "healthz: detail, monitoring token (status.token in app.yaml)": {
+    "statusCode": 200,
+    "keys": [
+      "result",
+      "status",
+      "checked_at",
+      "process",
+      "db",
+      "redis",
+      "mail",
+      "queues",
+      "tile_server",
+      "problems"
+    ],
+    "status": "ok",
+    "result": true
+  },
+  "healthz: detail=true is also detailed": {
+    "statusCode": 200,
+    "keys": [
+      "result",
+      "status",
+      "checked_at",
+      "process",
+      "db",
+      "redis",
+      "mail",
+      "queues",
+      "tile_server",
+      "problems"
+    ],
+    "status": "ok",
+    "result": true
+  },
+  "healthz: detail, ${KZ_ENV_...} token": {
+    "statusCode": 200,
+    "keys": [
+      "result",
+      "status",
+      "checked_at",
+      "process",
+      "db",
+      "redis",
+      "mail",
+      "queues",
+      "tile_server",
+      "problems"
+    ],
+    "status": "ok",
+    "result": true
+  },
+  "healthz: detail, a short token written by hand does not work": {
+    "statusCode": 401,
+    "keys": null
+  },
+  "app.yaml validation: status.token": {
+    "16 characters or more": true,
+    "short": "invalid_parameter",
+    "environment variable reference": true,
+    "not a string": "invalid_parameter"
+  },
+  "secrets table: status.token is masked": {
+    "status": {
+      "token": {
+        "$secret": "status.token"
+      }
+    }
+  },
+  "number of mail checks (ok; number of VerifyMail calls)": {
+    "1st time": [
+      true,
+      1
+    ],
+    "2nd time (within the interval) gives the previous result": [
+      true,
+      1
+    ],
+    "inProcess: false, as the CLI does, always checks": [
+      true,
+      2
+    ],
+    "checks again when the config changes": [
+      true,
+      3
+    ]
+  },
+  "GET /system/status endpoint settings": {
+    "role": "admin"
+  },
+  "GET /system/status contents": {
+    "statusCode": 200,
+    "keys": [
+      "result",
+      "rows"
+    ],
+    "rows_keys": [
+      "status",
+      "checked_at",
+      "process",
+      "db",
+      "redis",
+      "mail",
+      "queues",
+      "tile_server",
+      "problems"
+    ]
+  }
+}

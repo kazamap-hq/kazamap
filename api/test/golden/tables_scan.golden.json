@@ -1,0 +1,8552 @@
+{
+  "01 new (kazamap system schema, extension objects and partition children are excluded)": {
+    "scan_as": "kazamap_app",
+    "result": [
+      {
+        "added": 13,
+        "updated": 0,
+        "removed": 0,
+        "unchanged": 0
+      }
+    ],
+    "live": [
+      {
+        "uid": "golden_a.multi_geom",
+        "table": "golden_a.multi_geom",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner",
+          "golden_writer",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner",
+          "golden_writer"
+        ],
+        "geom_columns": [
+          {
+            "name": "g1",
+            "geom_type": "PolygonZ",
+            "srid": 4326,
+            "dims": 3,
+            "srid_sampled": false
+          },
+          {
+            "name": "g2",
+            "geom_type": "LineString",
+            "srid": 3857,
+            "dims": 2,
+            "srid_sampled": false
+          },
+          {
+            "name": "g3",
+            "geom_type": "PointZM",
+            "srid": 6668,
+            "dims": 4,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "g1",
+            "geometry(PolygonZ,4326)",
+            false
+          ],
+          [
+            "g2",
+            "geometry(LineString,3857)",
+            false
+          ],
+          [
+            "g3",
+            "geometry(PointZM,6668)",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.mv_nosrid",
+        "table": "golden_a.mv_nosrid",
+        "type": "external",
+        "table_type": "mview",
+        "oid_matches_catalog": true,
+        "primary_columns": null,
+        "is_writable": false,
+        "status": "srid_sampled",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Geometry",
+            "srid": 6668,
+            "dims": null,
+            "srid_sampled": true
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            false
+          ],
+          [
+            "geom",
+            "geometry",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.nopk",
+        "table": "golden_a.nopk",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": null,
+        "is_writable": false,
+        "status": "no_primary_key",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "a",
+            "integer",
+            false
+          ],
+          [
+            "b",
+            "text",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.nosrid",
+        "table": "golden_a.nosrid",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "srid_sampled",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Geometry",
+            "srid": 6668,
+            "dims": null,
+            "srid_sampled": true
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "geom",
+            "geometry",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.nosrid_empty",
+        "table": "golden_a.nosrid_empty",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "unknown_srid",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Point",
+            "srid": 0,
+            "dims": 2,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "geom",
+            "geometry(Point)",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.part",
+        "table": "golden_a.part",
+        "type": "external",
+        "table_type": "partitioned",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id",
+          "d"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "d",
+            "date",
+            true
+          ],
+          [
+            "val",
+            "text",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.points",
+        "table": "golden_a.points",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner",
+          "golden_reader",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Point",
+            "srid": 4326,
+            "dims": 2,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true,
+            [
+              "golden_colreader"
+            ]
+          ],
+          [
+            "name",
+            "text",
+            false,
+            "name",
+            [
+              "golden_colreader"
+            ],
+            [
+              "golden_colreader"
+            ]
+          ],
+          [
+            "geom",
+            "geometry(Point,4326)",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.pub",
+        "table": "golden_a.pub",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_colreader",
+          "golden_owner",
+          "golden_reader",
+          "golden_writer",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.rls_geom",
+        "table": "golden_a.rls_geom",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "unknown_srid",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Geometry",
+            "srid": 0,
+            "dims": null,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "geom",
+            "geometry",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.uniq",
+        "table": "golden_a.uniq",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "code"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "code",
+            "text",
+            true
+          ],
+          [
+            "opt",
+            "text",
+            false
+          ],
+          [
+            "v",
+            "integer",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.v_points",
+        "table": "golden_a.v_points",
+        "type": "external",
+        "table_type": "view",
+        "oid_matches_catalog": true,
+        "primary_columns": null,
+        "is_writable": false,
+        "status": "unknown_srid",
+        "read_roles": [
+          "golden_owner",
+          "golden_reader",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Geometry",
+            "srid": 0,
+            "dims": null,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            false
+          ],
+          [
+            "name",
+            "text",
+            false
+          ],
+          [
+            "geom",
+            "geometry",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_b.other",
+        "table": "golden_b.other",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner",
+          "golden_reader",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_hidden.h",
+        "table": "golden_hidden.h",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ]
+        ],
+        "versions": 1
+      }
+    ]
+  },
+  "02 unchanged (second scan)": {
+    "scan_as": "kazamap_app",
+    "result": [
+      {
+        "added": 0,
+        "updated": 0,
+        "removed": 0,
+        "unchanged": 13
+      }
+    ],
+    "live": [
+      {
+        "uid": "golden_a.multi_geom",
+        "table": "golden_a.multi_geom",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner",
+          "golden_writer",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner",
+          "golden_writer"
+        ],
+        "geom_columns": [
+          {
+            "name": "g1",
+            "geom_type": "PolygonZ",
+            "srid": 4326,
+            "dims": 3,
+            "srid_sampled": false
+          },
+          {
+            "name": "g2",
+            "geom_type": "LineString",
+            "srid": 3857,
+            "dims": 2,
+            "srid_sampled": false
+          },
+          {
+            "name": "g3",
+            "geom_type": "PointZM",
+            "srid": 6668,
+            "dims": 4,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "g1",
+            "geometry(PolygonZ,4326)",
+            false
+          ],
+          [
+            "g2",
+            "geometry(LineString,3857)",
+            false
+          ],
+          [
+            "g3",
+            "geometry(PointZM,6668)",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.mv_nosrid",
+        "table": "golden_a.mv_nosrid",
+        "type": "external",
+        "table_type": "mview",
+        "oid_matches_catalog": true,
+        "primary_columns": null,
+        "is_writable": false,
+        "status": "srid_sampled",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Geometry",
+            "srid": 6668,
+            "dims": null,
+            "srid_sampled": true
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            false
+          ],
+          [
+            "geom",
+            "geometry",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.nopk",
+        "table": "golden_a.nopk",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": null,
+        "is_writable": false,
+        "status": "no_primary_key",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "a",
+            "integer",
+            false
+          ],
+          [
+            "b",
+            "text",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.nosrid",
+        "table": "golden_a.nosrid",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "srid_sampled",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Geometry",
+            "srid": 6668,
+            "dims": null,
+            "srid_sampled": true
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "geom",
+            "geometry",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.nosrid_empty",
+        "table": "golden_a.nosrid_empty",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "unknown_srid",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Point",
+            "srid": 0,
+            "dims": 2,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "geom",
+            "geometry(Point)",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.part",
+        "table": "golden_a.part",
+        "type": "external",
+        "table_type": "partitioned",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id",
+          "d"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "d",
+            "date",
+            true
+          ],
+          [
+            "val",
+            "text",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.points",
+        "table": "golden_a.points",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner",
+          "golden_reader",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Point",
+            "srid": 4326,
+            "dims": 2,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true,
+            [
+              "golden_colreader"
+            ]
+          ],
+          [
+            "name",
+            "text",
+            false,
+            "name",
+            [
+              "golden_colreader"
+            ],
+            [
+              "golden_colreader"
+            ]
+          ],
+          [
+            "geom",
+            "geometry(Point,4326)",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.pub",
+        "table": "golden_a.pub",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_colreader",
+          "golden_owner",
+          "golden_reader",
+          "golden_writer",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.rls_geom",
+        "table": "golden_a.rls_geom",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "unknown_srid",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Geometry",
+            "srid": 0,
+            "dims": null,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "geom",
+            "geometry",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.uniq",
+        "table": "golden_a.uniq",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "code"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "code",
+            "text",
+            true
+          ],
+          [
+            "opt",
+            "text",
+            false
+          ],
+          [
+            "v",
+            "integer",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.v_points",
+        "table": "golden_a.v_points",
+        "type": "external",
+        "table_type": "view",
+        "oid_matches_catalog": true,
+        "primary_columns": null,
+        "is_writable": false,
+        "status": "unknown_srid",
+        "read_roles": [
+          "golden_owner",
+          "golden_reader",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Geometry",
+            "srid": 0,
+            "dims": null,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            false
+          ],
+          [
+            "name",
+            "text",
+            false
+          ],
+          [
+            "geom",
+            "geometry",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_b.other",
+        "table": "golden_b.other",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner",
+          "golden_reader",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_hidden.h",
+        "table": "golden_hidden.h",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ]
+        ],
+        "versions": 1
+      }
+    ]
+  },
+  "03 structure change (column added)": {
+    "scan_as": "kazamap_app",
+    "result": [
+      {
+        "added": 0,
+        "updated": 1,
+        "removed": 0,
+        "unchanged": 12
+      }
+    ],
+    "live": [
+      {
+        "uid": "golden_a.multi_geom",
+        "table": "golden_a.multi_geom",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner",
+          "golden_writer",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner",
+          "golden_writer"
+        ],
+        "geom_columns": [
+          {
+            "name": "g1",
+            "geom_type": "PolygonZ",
+            "srid": 4326,
+            "dims": 3,
+            "srid_sampled": false
+          },
+          {
+            "name": "g2",
+            "geom_type": "LineString",
+            "srid": 3857,
+            "dims": 2,
+            "srid_sampled": false
+          },
+          {
+            "name": "g3",
+            "geom_type": "PointZM",
+            "srid": 6668,
+            "dims": 4,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "g1",
+            "geometry(PolygonZ,4326)",
+            false
+          ],
+          [
+            "g2",
+            "geometry(LineString,3857)",
+            false
+          ],
+          [
+            "g3",
+            "geometry(PointZM,6668)",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.mv_nosrid",
+        "table": "golden_a.mv_nosrid",
+        "type": "external",
+        "table_type": "mview",
+        "oid_matches_catalog": true,
+        "primary_columns": null,
+        "is_writable": false,
+        "status": "srid_sampled",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Geometry",
+            "srid": 6668,
+            "dims": null,
+            "srid_sampled": true
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            false
+          ],
+          [
+            "geom",
+            "geometry",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.nopk",
+        "table": "golden_a.nopk",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": null,
+        "is_writable": false,
+        "status": "no_primary_key",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "a",
+            "integer",
+            false
+          ],
+          [
+            "b",
+            "text",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.nosrid",
+        "table": "golden_a.nosrid",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "srid_sampled",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Geometry",
+            "srid": 6668,
+            "dims": null,
+            "srid_sampled": true
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "geom",
+            "geometry",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.nosrid_empty",
+        "table": "golden_a.nosrid_empty",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "unknown_srid",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Point",
+            "srid": 0,
+            "dims": 2,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "geom",
+            "geometry(Point)",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.part",
+        "table": "golden_a.part",
+        "type": "external",
+        "table_type": "partitioned",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id",
+          "d"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "d",
+            "date",
+            true
+          ],
+          [
+            "val",
+            "text",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.points",
+        "table": "golden_a.points",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner",
+          "golden_reader",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Point",
+            "srid": 4326,
+            "dims": 2,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true,
+            [
+              "golden_colreader"
+            ]
+          ],
+          [
+            "name",
+            "text",
+            false,
+            "name",
+            [
+              "golden_colreader"
+            ],
+            [
+              "golden_colreader"
+            ]
+          ],
+          [
+            "geom",
+            "geometry(Point,4326)",
+            false
+          ],
+          [
+            "memo",
+            "text",
+            false
+          ]
+        ],
+        "versions": 2
+      },
+      {
+        "uid": "golden_a.pub",
+        "table": "golden_a.pub",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_colreader",
+          "golden_owner",
+          "golden_reader",
+          "golden_writer",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.rls_geom",
+        "table": "golden_a.rls_geom",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "unknown_srid",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Geometry",
+            "srid": 0,
+            "dims": null,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "geom",
+            "geometry",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.uniq",
+        "table": "golden_a.uniq",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "code"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "code",
+            "text",
+            true
+          ],
+          [
+            "opt",
+            "text",
+            false
+          ],
+          [
+            "v",
+            "integer",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.v_points",
+        "table": "golden_a.v_points",
+        "type": "external",
+        "table_type": "view",
+        "oid_matches_catalog": true,
+        "primary_columns": null,
+        "is_writable": false,
+        "status": "unknown_srid",
+        "read_roles": [
+          "golden_owner",
+          "golden_reader",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Geometry",
+            "srid": 0,
+            "dims": null,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            false
+          ],
+          [
+            "name",
+            "text",
+            false
+          ],
+          [
+            "geom",
+            "geometry",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_b.other",
+        "table": "golden_b.other",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner",
+          "golden_reader",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_hidden.h",
+        "table": "golden_hidden.h",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ]
+        ],
+        "versions": 1
+      }
+    ]
+  },
+  "04 ACL change (GRANT)": {
+    "scan_as": "kazamap_app",
+    "result": [
+      {
+        "added": 0,
+        "updated": 1,
+        "removed": 0,
+        "unchanged": 12
+      }
+    ],
+    "live": [
+      {
+        "uid": "golden_a.multi_geom",
+        "table": "golden_a.multi_geom",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner",
+          "golden_writer",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner",
+          "golden_writer"
+        ],
+        "geom_columns": [
+          {
+            "name": "g1",
+            "geom_type": "PolygonZ",
+            "srid": 4326,
+            "dims": 3,
+            "srid_sampled": false
+          },
+          {
+            "name": "g2",
+            "geom_type": "LineString",
+            "srid": 3857,
+            "dims": 2,
+            "srid_sampled": false
+          },
+          {
+            "name": "g3",
+            "geom_type": "PointZM",
+            "srid": 6668,
+            "dims": 4,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "g1",
+            "geometry(PolygonZ,4326)",
+            false
+          ],
+          [
+            "g2",
+            "geometry(LineString,3857)",
+            false
+          ],
+          [
+            "g3",
+            "geometry(PointZM,6668)",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.mv_nosrid",
+        "table": "golden_a.mv_nosrid",
+        "type": "external",
+        "table_type": "mview",
+        "oid_matches_catalog": true,
+        "primary_columns": null,
+        "is_writable": false,
+        "status": "srid_sampled",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Geometry",
+            "srid": 6668,
+            "dims": null,
+            "srid_sampled": true
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            false
+          ],
+          [
+            "geom",
+            "geometry",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.nopk",
+        "table": "golden_a.nopk",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": null,
+        "is_writable": false,
+        "status": "no_primary_key",
+        "read_roles": [
+          "golden_owner",
+          "golden_reader",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "a",
+            "integer",
+            false
+          ],
+          [
+            "b",
+            "text",
+            false
+          ]
+        ],
+        "versions": 2
+      },
+      {
+        "uid": "golden_a.nosrid",
+        "table": "golden_a.nosrid",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "srid_sampled",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Geometry",
+            "srid": 6668,
+            "dims": null,
+            "srid_sampled": true
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "geom",
+            "geometry",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.nosrid_empty",
+        "table": "golden_a.nosrid_empty",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "unknown_srid",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Point",
+            "srid": 0,
+            "dims": 2,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "geom",
+            "geometry(Point)",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.part",
+        "table": "golden_a.part",
+        "type": "external",
+        "table_type": "partitioned",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id",
+          "d"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "d",
+            "date",
+            true
+          ],
+          [
+            "val",
+            "text",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.points",
+        "table": "golden_a.points",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner",
+          "golden_reader",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Point",
+            "srid": 4326,
+            "dims": 2,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true,
+            [
+              "golden_colreader"
+            ]
+          ],
+          [
+            "name",
+            "text",
+            false,
+            "name",
+            [
+              "golden_colreader"
+            ],
+            [
+              "golden_colreader"
+            ]
+          ],
+          [
+            "geom",
+            "geometry(Point,4326)",
+            false
+          ],
+          [
+            "memo",
+            "text",
+            false
+          ]
+        ],
+        "versions": 2
+      },
+      {
+        "uid": "golden_a.pub",
+        "table": "golden_a.pub",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_colreader",
+          "golden_owner",
+          "golden_reader",
+          "golden_writer",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.rls_geom",
+        "table": "golden_a.rls_geom",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "unknown_srid",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Geometry",
+            "srid": 0,
+            "dims": null,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "geom",
+            "geometry",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.uniq",
+        "table": "golden_a.uniq",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "code"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "code",
+            "text",
+            true
+          ],
+          [
+            "opt",
+            "text",
+            false
+          ],
+          [
+            "v",
+            "integer",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.v_points",
+        "table": "golden_a.v_points",
+        "type": "external",
+        "table_type": "view",
+        "oid_matches_catalog": true,
+        "primary_columns": null,
+        "is_writable": false,
+        "status": "unknown_srid",
+        "read_roles": [
+          "golden_owner",
+          "golden_reader",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Geometry",
+            "srid": 0,
+            "dims": null,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            false
+          ],
+          [
+            "name",
+            "text",
+            false
+          ],
+          [
+            "geom",
+            "geometry",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_b.other",
+        "table": "golden_b.other",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner",
+          "golden_reader",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_hidden.h",
+        "table": "golden_hidden.h",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ]
+        ],
+        "versions": 1
+      }
+    ]
+  },
+  "05 rename": {
+    "scan_as": "kazamap_app",
+    "result": [
+      {
+        "added": 0,
+        "updated": 1,
+        "removed": 0,
+        "unchanged": 12
+      }
+    ],
+    "live": [
+      {
+        "uid": "golden_a.multi_geom",
+        "table": "golden_a.multi_geom",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner",
+          "golden_writer",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner",
+          "golden_writer"
+        ],
+        "geom_columns": [
+          {
+            "name": "g1",
+            "geom_type": "PolygonZ",
+            "srid": 4326,
+            "dims": 3,
+            "srid_sampled": false
+          },
+          {
+            "name": "g2",
+            "geom_type": "LineString",
+            "srid": 3857,
+            "dims": 2,
+            "srid_sampled": false
+          },
+          {
+            "name": "g3",
+            "geom_type": "PointZM",
+            "srid": 6668,
+            "dims": 4,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "g1",
+            "geometry(PolygonZ,4326)",
+            false
+          ],
+          [
+            "g2",
+            "geometry(LineString,3857)",
+            false
+          ],
+          [
+            "g3",
+            "geometry(PointZM,6668)",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.mv_nosrid",
+        "table": "golden_a.mv_nosrid",
+        "type": "external",
+        "table_type": "mview",
+        "oid_matches_catalog": true,
+        "primary_columns": null,
+        "is_writable": false,
+        "status": "srid_sampled",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Geometry",
+            "srid": 6668,
+            "dims": null,
+            "srid_sampled": true
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            false
+          ],
+          [
+            "geom",
+            "geometry",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.nopk",
+        "table": "golden_a.nopk",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": null,
+        "is_writable": false,
+        "status": "no_primary_key",
+        "read_roles": [
+          "golden_owner",
+          "golden_reader",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "a",
+            "integer",
+            false
+          ],
+          [
+            "b",
+            "text",
+            false
+          ]
+        ],
+        "versions": 2
+      },
+      {
+        "uid": "golden_a.nosrid",
+        "table": "golden_a.nosrid",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "srid_sampled",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Geometry",
+            "srid": 6668,
+            "dims": null,
+            "srid_sampled": true
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "geom",
+            "geometry",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.nosrid_empty",
+        "table": "golden_a.nosrid_empty",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "unknown_srid",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Point",
+            "srid": 0,
+            "dims": 2,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "geom",
+            "geometry(Point)",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.part",
+        "table": "golden_a.part",
+        "type": "external",
+        "table_type": "partitioned",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id",
+          "d"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "d",
+            "date",
+            true
+          ],
+          [
+            "val",
+            "text",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.points",
+        "table": "golden_a.points",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner",
+          "golden_reader",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Point",
+            "srid": 4326,
+            "dims": 2,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true,
+            [
+              "golden_colreader"
+            ]
+          ],
+          [
+            "name",
+            "text",
+            false,
+            "name",
+            [
+              "golden_colreader"
+            ],
+            [
+              "golden_colreader"
+            ]
+          ],
+          [
+            "geom",
+            "geometry(Point,4326)",
+            false
+          ],
+          [
+            "memo",
+            "text",
+            false
+          ]
+        ],
+        "versions": 2
+      },
+      {
+        "uid": "golden_a.pub",
+        "table": "golden_a.pub",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_colreader",
+          "golden_owner",
+          "golden_reader",
+          "golden_writer",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.rls_geom",
+        "table": "golden_a.rls_geom",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "unknown_srid",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Geometry",
+            "srid": 0,
+            "dims": null,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "geom",
+            "geometry",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.uniq",
+        "table": "golden_a.uniq2",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "code"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "code",
+            "text",
+            true
+          ],
+          [
+            "opt",
+            "text",
+            false
+          ],
+          [
+            "v",
+            "integer",
+            false
+          ]
+        ],
+        "versions": 2
+      },
+      {
+        "uid": "golden_a.v_points",
+        "table": "golden_a.v_points",
+        "type": "external",
+        "table_type": "view",
+        "oid_matches_catalog": true,
+        "primary_columns": null,
+        "is_writable": false,
+        "status": "unknown_srid",
+        "read_roles": [
+          "golden_owner",
+          "golden_reader",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Geometry",
+            "srid": 0,
+            "dims": null,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            false
+          ],
+          [
+            "name",
+            "text",
+            false
+          ],
+          [
+            "geom",
+            "geometry",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_b.other",
+        "table": "golden_b.other",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner",
+          "golden_reader",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_hidden.h",
+        "table": "golden_hidden.h",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ]
+        ],
+        "versions": 1
+      }
+    ]
+  },
+  "06 schema move": {
+    "scan_as": "kazamap_app",
+    "result": [
+      {
+        "added": 0,
+        "updated": 1,
+        "removed": 0,
+        "unchanged": 12
+      }
+    ],
+    "live": [
+      {
+        "uid": "golden_a.multi_geom",
+        "table": "golden_a.multi_geom",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner",
+          "golden_writer",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner",
+          "golden_writer"
+        ],
+        "geom_columns": [
+          {
+            "name": "g1",
+            "geom_type": "PolygonZ",
+            "srid": 4326,
+            "dims": 3,
+            "srid_sampled": false
+          },
+          {
+            "name": "g2",
+            "geom_type": "LineString",
+            "srid": 3857,
+            "dims": 2,
+            "srid_sampled": false
+          },
+          {
+            "name": "g3",
+            "geom_type": "PointZM",
+            "srid": 6668,
+            "dims": 4,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "g1",
+            "geometry(PolygonZ,4326)",
+            false
+          ],
+          [
+            "g2",
+            "geometry(LineString,3857)",
+            false
+          ],
+          [
+            "g3",
+            "geometry(PointZM,6668)",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.mv_nosrid",
+        "table": "golden_a.mv_nosrid",
+        "type": "external",
+        "table_type": "mview",
+        "oid_matches_catalog": true,
+        "primary_columns": null,
+        "is_writable": false,
+        "status": "srid_sampled",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Geometry",
+            "srid": 6668,
+            "dims": null,
+            "srid_sampled": true
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            false
+          ],
+          [
+            "geom",
+            "geometry",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.nopk",
+        "table": "golden_a.nopk",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": null,
+        "is_writable": false,
+        "status": "no_primary_key",
+        "read_roles": [
+          "golden_owner",
+          "golden_reader",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "a",
+            "integer",
+            false
+          ],
+          [
+            "b",
+            "text",
+            false
+          ]
+        ],
+        "versions": 2
+      },
+      {
+        "uid": "golden_a.nosrid",
+        "table": "golden_a.nosrid",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "srid_sampled",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Geometry",
+            "srid": 6668,
+            "dims": null,
+            "srid_sampled": true
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "geom",
+            "geometry",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.nosrid_empty",
+        "table": "golden_a.nosrid_empty",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "unknown_srid",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Point",
+            "srid": 0,
+            "dims": 2,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "geom",
+            "geometry(Point)",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.part",
+        "table": "golden_a.part",
+        "type": "external",
+        "table_type": "partitioned",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id",
+          "d"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "d",
+            "date",
+            true
+          ],
+          [
+            "val",
+            "text",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.points",
+        "table": "golden_a.points",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner",
+          "golden_reader",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Point",
+            "srid": 4326,
+            "dims": 2,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true,
+            [
+              "golden_colreader"
+            ]
+          ],
+          [
+            "name",
+            "text",
+            false,
+            "name",
+            [
+              "golden_colreader"
+            ],
+            [
+              "golden_colreader"
+            ]
+          ],
+          [
+            "geom",
+            "geometry(Point,4326)",
+            false
+          ],
+          [
+            "memo",
+            "text",
+            false
+          ]
+        ],
+        "versions": 2
+      },
+      {
+        "uid": "golden_a.pub",
+        "table": "golden_a.pub",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_colreader",
+          "golden_owner",
+          "golden_reader",
+          "golden_writer",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.rls_geom",
+        "table": "golden_a.rls_geom",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "unknown_srid",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Geometry",
+            "srid": 0,
+            "dims": null,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "geom",
+            "geometry",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.v_points",
+        "table": "golden_a.v_points",
+        "type": "external",
+        "table_type": "view",
+        "oid_matches_catalog": true,
+        "primary_columns": null,
+        "is_writable": false,
+        "status": "unknown_srid",
+        "read_roles": [
+          "golden_owner",
+          "golden_reader",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Geometry",
+            "srid": 0,
+            "dims": null,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            false
+          ],
+          [
+            "name",
+            "text",
+            false
+          ],
+          [
+            "geom",
+            "geometry",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_b.other",
+        "table": "golden_b.other",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner",
+          "golden_reader",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.uniq",
+        "table": "golden_b.uniq2",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "code"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "code",
+            "text",
+            true
+          ],
+          [
+            "opt",
+            "text",
+            false
+          ],
+          [
+            "v",
+            "integer",
+            false
+          ]
+        ],
+        "versions": 3
+      },
+      {
+        "uid": "golden_hidden.h",
+        "table": "golden_hidden.h",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ]
+        ],
+        "versions": 1
+      }
+    ]
+  },
+  "07 DROP and re-create with the same name (within one scan interval) -> keeps the uid, only table_oid is updated": {
+    "scan_as": "kazamap_app",
+    "result": [
+      {
+        "added": 0,
+        "updated": 1,
+        "removed": 0,
+        "unchanged": 12
+      }
+    ],
+    "live": [
+      {
+        "uid": "golden_a.multi_geom",
+        "table": "golden_a.multi_geom",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner",
+          "golden_writer",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner",
+          "golden_writer"
+        ],
+        "geom_columns": [
+          {
+            "name": "g1",
+            "geom_type": "PolygonZ",
+            "srid": 4326,
+            "dims": 3,
+            "srid_sampled": false
+          },
+          {
+            "name": "g2",
+            "geom_type": "LineString",
+            "srid": 3857,
+            "dims": 2,
+            "srid_sampled": false
+          },
+          {
+            "name": "g3",
+            "geom_type": "PointZM",
+            "srid": 6668,
+            "dims": 4,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "g1",
+            "geometry(PolygonZ,4326)",
+            false
+          ],
+          [
+            "g2",
+            "geometry(LineString,3857)",
+            false
+          ],
+          [
+            "g3",
+            "geometry(PointZM,6668)",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.mv_nosrid",
+        "table": "golden_a.mv_nosrid",
+        "type": "external",
+        "table_type": "mview",
+        "oid_matches_catalog": true,
+        "primary_columns": null,
+        "is_writable": false,
+        "status": "srid_sampled",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Geometry",
+            "srid": 6668,
+            "dims": null,
+            "srid_sampled": true
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            false
+          ],
+          [
+            "geom",
+            "geometry",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.nopk",
+        "table": "golden_a.nopk",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": null,
+        "is_writable": false,
+        "status": "no_primary_key",
+        "read_roles": [
+          "golden_owner",
+          "golden_reader",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "a",
+            "integer",
+            false
+          ],
+          [
+            "b",
+            "text",
+            false
+          ]
+        ],
+        "versions": 3
+      },
+      {
+        "uid": "golden_a.nosrid",
+        "table": "golden_a.nosrid",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "srid_sampled",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Geometry",
+            "srid": 6668,
+            "dims": null,
+            "srid_sampled": true
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "geom",
+            "geometry",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.nosrid_empty",
+        "table": "golden_a.nosrid_empty",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "unknown_srid",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Point",
+            "srid": 0,
+            "dims": 2,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "geom",
+            "geometry(Point)",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.part",
+        "table": "golden_a.part",
+        "type": "external",
+        "table_type": "partitioned",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id",
+          "d"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "d",
+            "date",
+            true
+          ],
+          [
+            "val",
+            "text",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.points",
+        "table": "golden_a.points",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner",
+          "golden_reader",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Point",
+            "srid": 4326,
+            "dims": 2,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true,
+            [
+              "golden_colreader"
+            ]
+          ],
+          [
+            "name",
+            "text",
+            false,
+            "name",
+            [
+              "golden_colreader"
+            ],
+            [
+              "golden_colreader"
+            ]
+          ],
+          [
+            "geom",
+            "geometry(Point,4326)",
+            false
+          ],
+          [
+            "memo",
+            "text",
+            false
+          ]
+        ],
+        "versions": 2
+      },
+      {
+        "uid": "golden_a.pub",
+        "table": "golden_a.pub",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_colreader",
+          "golden_owner",
+          "golden_reader",
+          "golden_writer",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.rls_geom",
+        "table": "golden_a.rls_geom",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "unknown_srid",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Geometry",
+            "srid": 0,
+            "dims": null,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "geom",
+            "geometry",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.v_points",
+        "table": "golden_a.v_points",
+        "type": "external",
+        "table_type": "view",
+        "oid_matches_catalog": true,
+        "primary_columns": null,
+        "is_writable": false,
+        "status": "unknown_srid",
+        "read_roles": [
+          "golden_owner",
+          "golden_reader",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Geometry",
+            "srid": 0,
+            "dims": null,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            false
+          ],
+          [
+            "name",
+            "text",
+            false
+          ],
+          [
+            "geom",
+            "geometry",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_b.other",
+        "table": "golden_b.other",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner",
+          "golden_reader",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.uniq",
+        "table": "golden_b.uniq2",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "code"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "code",
+            "text",
+            true
+          ],
+          [
+            "opt",
+            "text",
+            false
+          ],
+          [
+            "v",
+            "integer",
+            false
+          ]
+        ],
+        "versions": 3
+      },
+      {
+        "uid": "golden_hidden.h",
+        "table": "golden_hidden.h",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ]
+        ],
+        "versions": 1
+      }
+    ]
+  },
+  "08 disappeared": {
+    "scan_as": "kazamap_app",
+    "result": [
+      {
+        "added": 0,
+        "updated": 0,
+        "removed": 1,
+        "unchanged": 12
+      }
+    ],
+    "live": [
+      {
+        "uid": "golden_a.mv_nosrid",
+        "table": "golden_a.mv_nosrid",
+        "type": "external",
+        "table_type": "mview",
+        "oid_matches_catalog": true,
+        "primary_columns": null,
+        "is_writable": false,
+        "status": "srid_sampled",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Geometry",
+            "srid": 6668,
+            "dims": null,
+            "srid_sampled": true
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            false
+          ],
+          [
+            "geom",
+            "geometry",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.nopk",
+        "table": "golden_a.nopk",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": null,
+        "is_writable": false,
+        "status": "no_primary_key",
+        "read_roles": [
+          "golden_owner",
+          "golden_reader",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "a",
+            "integer",
+            false
+          ],
+          [
+            "b",
+            "text",
+            false
+          ]
+        ],
+        "versions": 3
+      },
+      {
+        "uid": "golden_a.nosrid",
+        "table": "golden_a.nosrid",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "srid_sampled",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Geometry",
+            "srid": 6668,
+            "dims": null,
+            "srid_sampled": true
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "geom",
+            "geometry",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.nosrid_empty",
+        "table": "golden_a.nosrid_empty",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "unknown_srid",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Point",
+            "srid": 0,
+            "dims": 2,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "geom",
+            "geometry(Point)",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.part",
+        "table": "golden_a.part",
+        "type": "external",
+        "table_type": "partitioned",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id",
+          "d"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "d",
+            "date",
+            true
+          ],
+          [
+            "val",
+            "text",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.points",
+        "table": "golden_a.points",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner",
+          "golden_reader",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Point",
+            "srid": 4326,
+            "dims": 2,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true,
+            [
+              "golden_colreader"
+            ]
+          ],
+          [
+            "name",
+            "text",
+            false,
+            "name",
+            [
+              "golden_colreader"
+            ],
+            [
+              "golden_colreader"
+            ]
+          ],
+          [
+            "geom",
+            "geometry(Point,4326)",
+            false
+          ],
+          [
+            "memo",
+            "text",
+            false
+          ]
+        ],
+        "versions": 2
+      },
+      {
+        "uid": "golden_a.pub",
+        "table": "golden_a.pub",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_colreader",
+          "golden_owner",
+          "golden_reader",
+          "golden_writer",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.rls_geom",
+        "table": "golden_a.rls_geom",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "unknown_srid",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Geometry",
+            "srid": 0,
+            "dims": null,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "geom",
+            "geometry",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.v_points",
+        "table": "golden_a.v_points",
+        "type": "external",
+        "table_type": "view",
+        "oid_matches_catalog": true,
+        "primary_columns": null,
+        "is_writable": false,
+        "status": "unknown_srid",
+        "read_roles": [
+          "golden_owner",
+          "golden_reader",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Geometry",
+            "srid": 0,
+            "dims": null,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            false
+          ],
+          [
+            "name",
+            "text",
+            false
+          ],
+          [
+            "geom",
+            "geometry",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_b.other",
+        "table": "golden_b.other",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner",
+          "golden_reader",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.uniq",
+        "table": "golden_b.uniq2",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "code"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "code",
+            "text",
+            true
+          ],
+          [
+            "opt",
+            "text",
+            false
+          ],
+          [
+            "v",
+            "integer",
+            false
+          ]
+        ],
+        "versions": 3
+      },
+      {
+        "uid": "golden_hidden.h",
+        "table": "golden_hidden.h",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ]
+        ],
+        "versions": 1
+      }
+    ]
+  },
+  "09 re-created with the same name after disappearing -> new uid": {
+    "scan_as": "kazamap_app",
+    "result": [
+      {
+        "added": 1,
+        "updated": 0,
+        "removed": 0,
+        "unchanged": 12
+      }
+    ],
+    "live": [
+      {
+        "uid": "golden_a.multi_geom#2",
+        "table": "golden_a.multi_geom",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "kazamap",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "kazamap"
+        ],
+        "geom_columns": [
+          {
+            "name": "g1",
+            "geom_type": "PolygonZ",
+            "srid": 4326,
+            "dims": 3,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "g1",
+            "geometry(PolygonZ,4326)",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.mv_nosrid",
+        "table": "golden_a.mv_nosrid",
+        "type": "external",
+        "table_type": "mview",
+        "oid_matches_catalog": true,
+        "primary_columns": null,
+        "is_writable": false,
+        "status": "srid_sampled",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Geometry",
+            "srid": 6668,
+            "dims": null,
+            "srid_sampled": true
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            false
+          ],
+          [
+            "geom",
+            "geometry",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.nopk",
+        "table": "golden_a.nopk",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": null,
+        "is_writable": false,
+        "status": "no_primary_key",
+        "read_roles": [
+          "golden_owner",
+          "golden_reader",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "a",
+            "integer",
+            false
+          ],
+          [
+            "b",
+            "text",
+            false
+          ]
+        ],
+        "versions": 3
+      },
+      {
+        "uid": "golden_a.nosrid",
+        "table": "golden_a.nosrid",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "srid_sampled",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Geometry",
+            "srid": 6668,
+            "dims": null,
+            "srid_sampled": true
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "geom",
+            "geometry",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.nosrid_empty",
+        "table": "golden_a.nosrid_empty",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "unknown_srid",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Point",
+            "srid": 0,
+            "dims": 2,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "geom",
+            "geometry(Point)",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.part",
+        "table": "golden_a.part",
+        "type": "external",
+        "table_type": "partitioned",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id",
+          "d"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "d",
+            "date",
+            true
+          ],
+          [
+            "val",
+            "text",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.points",
+        "table": "golden_a.points",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner",
+          "golden_reader",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Point",
+            "srid": 4326,
+            "dims": 2,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true,
+            [
+              "golden_colreader"
+            ]
+          ],
+          [
+            "name",
+            "text",
+            false,
+            "name",
+            [
+              "golden_colreader"
+            ],
+            [
+              "golden_colreader"
+            ]
+          ],
+          [
+            "geom",
+            "geometry(Point,4326)",
+            false
+          ],
+          [
+            "memo",
+            "text",
+            false
+          ]
+        ],
+        "versions": 2
+      },
+      {
+        "uid": "golden_a.pub",
+        "table": "golden_a.pub",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_colreader",
+          "golden_owner",
+          "golden_reader",
+          "golden_writer",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.rls_geom",
+        "table": "golden_a.rls_geom",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "unknown_srid",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Geometry",
+            "srid": 0,
+            "dims": null,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "geom",
+            "geometry",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.v_points",
+        "table": "golden_a.v_points",
+        "type": "external",
+        "table_type": "view",
+        "oid_matches_catalog": true,
+        "primary_columns": null,
+        "is_writable": false,
+        "status": "unknown_srid",
+        "read_roles": [
+          "golden_owner",
+          "golden_reader",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Geometry",
+            "srid": 0,
+            "dims": null,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            false
+          ],
+          [
+            "name",
+            "text",
+            false
+          ],
+          [
+            "geom",
+            "geometry",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_b.other",
+        "table": "golden_b.other",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner",
+          "golden_reader",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.uniq",
+        "table": "golden_b.uniq2",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "code"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "code",
+            "text",
+            true
+          ],
+          [
+            "opt",
+            "text",
+            false
+          ],
+          [
+            "v",
+            "integer",
+            false
+          ]
+        ],
+        "versions": 3
+      },
+      {
+        "uid": "golden_hidden.h",
+        "table": "golden_hidden.h",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ]
+        ],
+        "versions": 1
+      }
+    ]
+  },
+  "10 rename A to B and create a new A -> the old A keeps its uid as B, the new A is new": {
+    "scan_as": "kazamap_app",
+    "result": [
+      {
+        "added": 1,
+        "updated": 1,
+        "removed": 0,
+        "unchanged": 12
+      }
+    ],
+    "live": [
+      {
+        "uid": "golden_a.multi_geom#2",
+        "table": "golden_a.multi_geom",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "kazamap",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "kazamap"
+        ],
+        "geom_columns": [
+          {
+            "name": "g1",
+            "geom_type": "PolygonZ",
+            "srid": 4326,
+            "dims": 3,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "g1",
+            "geometry(PolygonZ,4326)",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.mv_nosrid",
+        "table": "golden_a.mv_nosrid",
+        "type": "external",
+        "table_type": "mview",
+        "oid_matches_catalog": true,
+        "primary_columns": null,
+        "is_writable": false,
+        "status": "srid_sampled",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Geometry",
+            "srid": 6668,
+            "dims": null,
+            "srid_sampled": true
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            false
+          ],
+          [
+            "geom",
+            "geometry",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.nopk",
+        "table": "golden_a.nopk",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": null,
+        "is_writable": false,
+        "status": "no_primary_key",
+        "read_roles": [
+          "golden_owner",
+          "golden_reader",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "a",
+            "integer",
+            false
+          ],
+          [
+            "b",
+            "text",
+            false
+          ]
+        ],
+        "versions": 3
+      },
+      {
+        "uid": "golden_a.nosrid",
+        "table": "golden_a.nosrid",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "srid_sampled",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Geometry",
+            "srid": 6668,
+            "dims": null,
+            "srid_sampled": true
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "geom",
+            "geometry",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.nosrid_empty",
+        "table": "golden_a.nosrid_empty",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "unknown_srid",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Point",
+            "srid": 0,
+            "dims": 2,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "geom",
+            "geometry(Point)",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.part",
+        "table": "golden_a.part",
+        "type": "external",
+        "table_type": "partitioned",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id",
+          "d"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "d",
+            "date",
+            true
+          ],
+          [
+            "val",
+            "text",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.points#2",
+        "table": "golden_a.points",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "kazamap",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "kazamap"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "label",
+            "text",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.points",
+        "table": "golden_a.points_old",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner",
+          "golden_reader",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Point",
+            "srid": 4326,
+            "dims": 2,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true,
+            [
+              "golden_colreader"
+            ]
+          ],
+          [
+            "name",
+            "text",
+            false,
+            "name",
+            [
+              "golden_colreader"
+            ],
+            [
+              "golden_colreader"
+            ]
+          ],
+          [
+            "geom",
+            "geometry(Point,4326)",
+            false
+          ],
+          [
+            "memo",
+            "text",
+            false
+          ]
+        ],
+        "versions": 3
+      },
+      {
+        "uid": "golden_a.pub",
+        "table": "golden_a.pub",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_colreader",
+          "golden_owner",
+          "golden_reader",
+          "golden_writer",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.rls_geom",
+        "table": "golden_a.rls_geom",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "unknown_srid",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Geometry",
+            "srid": 0,
+            "dims": null,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "geom",
+            "geometry",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.v_points",
+        "table": "golden_a.v_points",
+        "type": "external",
+        "table_type": "view",
+        "oid_matches_catalog": true,
+        "primary_columns": null,
+        "is_writable": false,
+        "status": "unknown_srid",
+        "read_roles": [
+          "golden_owner",
+          "golden_reader",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Geometry",
+            "srid": 0,
+            "dims": null,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            false
+          ],
+          [
+            "name",
+            "text",
+            false
+          ],
+          [
+            "geom",
+            "geometry",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_b.other",
+        "table": "golden_b.other",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner",
+          "golden_reader",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.uniq",
+        "table": "golden_b.uniq2",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "code"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "code",
+            "text",
+            true
+          ],
+          [
+            "opt",
+            "text",
+            false
+          ],
+          [
+            "v",
+            "integer",
+            false
+          ]
+        ],
+        "versions": 3
+      },
+      {
+        "uid": "golden_hidden.h",
+        "table": "golden_hidden.h",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ]
+        ],
+        "versions": 1
+      }
+    ]
+  },
+  "11 running with an invisible role does not count as disappeared": {
+    "scan_as": "golden_blind",
+    "result": [
+      {
+        "added": 0,
+        "updated": 0,
+        "removed": 0,
+        "unchanged": 1
+      }
+    ],
+    "live": [
+      {
+        "uid": "golden_a.multi_geom#2",
+        "table": "golden_a.multi_geom",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "kazamap",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "kazamap"
+        ],
+        "geom_columns": [
+          {
+            "name": "g1",
+            "geom_type": "PolygonZ",
+            "srid": 4326,
+            "dims": 3,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "g1",
+            "geometry(PolygonZ,4326)",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.mv_nosrid",
+        "table": "golden_a.mv_nosrid",
+        "type": "external",
+        "table_type": "mview",
+        "oid_matches_catalog": true,
+        "primary_columns": null,
+        "is_writable": false,
+        "status": "srid_sampled",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Geometry",
+            "srid": 6668,
+            "dims": null,
+            "srid_sampled": true
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            false
+          ],
+          [
+            "geom",
+            "geometry",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.nopk",
+        "table": "golden_a.nopk",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": null,
+        "is_writable": false,
+        "status": "no_primary_key",
+        "read_roles": [
+          "golden_owner",
+          "golden_reader",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "a",
+            "integer",
+            false
+          ],
+          [
+            "b",
+            "text",
+            false
+          ]
+        ],
+        "versions": 3
+      },
+      {
+        "uid": "golden_a.nosrid",
+        "table": "golden_a.nosrid",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "srid_sampled",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Geometry",
+            "srid": 6668,
+            "dims": null,
+            "srid_sampled": true
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "geom",
+            "geometry",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.nosrid_empty",
+        "table": "golden_a.nosrid_empty",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "unknown_srid",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Point",
+            "srid": 0,
+            "dims": 2,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "geom",
+            "geometry(Point)",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.part",
+        "table": "golden_a.part",
+        "type": "external",
+        "table_type": "partitioned",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id",
+          "d"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "d",
+            "date",
+            true
+          ],
+          [
+            "val",
+            "text",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.points#2",
+        "table": "golden_a.points",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "kazamap",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "kazamap"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "label",
+            "text",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.points",
+        "table": "golden_a.points_old",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner",
+          "golden_reader",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Point",
+            "srid": 4326,
+            "dims": 2,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true,
+            [
+              "golden_colreader"
+            ]
+          ],
+          [
+            "name",
+            "text",
+            false,
+            "name",
+            [
+              "golden_colreader"
+            ],
+            [
+              "golden_colreader"
+            ]
+          ],
+          [
+            "geom",
+            "geometry(Point,4326)",
+            false
+          ],
+          [
+            "memo",
+            "text",
+            false
+          ]
+        ],
+        "versions": 3
+      },
+      {
+        "uid": "golden_a.pub",
+        "table": "golden_a.pub",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_colreader",
+          "golden_owner",
+          "golden_reader",
+          "golden_writer",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.rls_geom",
+        "table": "golden_a.rls_geom",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "unknown_srid",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Geometry",
+            "srid": 0,
+            "dims": null,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "geom",
+            "geometry",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.v_points",
+        "table": "golden_a.v_points",
+        "type": "external",
+        "table_type": "view",
+        "oid_matches_catalog": true,
+        "primary_columns": null,
+        "is_writable": false,
+        "status": "unknown_srid",
+        "read_roles": [
+          "golden_owner",
+          "golden_reader",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Geometry",
+            "srid": 0,
+            "dims": null,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            false
+          ],
+          [
+            "name",
+            "text",
+            false
+          ],
+          [
+            "geom",
+            "geometry",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_b.other",
+        "table": "golden_b.other",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner",
+          "golden_reader",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.uniq",
+        "table": "golden_b.uniq2",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "code"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "code",
+            "text",
+            true
+          ],
+          [
+            "opt",
+            "text",
+            false
+          ],
+          [
+            "v",
+            "integer",
+            false
+          ]
+        ],
+        "versions": 3
+      },
+      {
+        "uid": "golden_hidden.h",
+        "table": "golden_hidden.h",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ]
+        ],
+        "versions": 1
+      }
+    ]
+  },
+  "12 filtered by effective role: golden_writer can see secret": {
+    "scan_as": "golden_writer",
+    "result": [
+      {
+        "added": 1,
+        "updated": 0,
+        "removed": 0,
+        "unchanged": 1
+      }
+    ],
+    "live": [
+      {
+        "uid": "golden_a.multi_geom#2",
+        "table": "golden_a.multi_geom",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "kazamap",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "kazamap"
+        ],
+        "geom_columns": [
+          {
+            "name": "g1",
+            "geom_type": "PolygonZ",
+            "srid": 4326,
+            "dims": 3,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "g1",
+            "geometry(PolygonZ,4326)",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.mv_nosrid",
+        "table": "golden_a.mv_nosrid",
+        "type": "external",
+        "table_type": "mview",
+        "oid_matches_catalog": true,
+        "primary_columns": null,
+        "is_writable": false,
+        "status": "srid_sampled",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Geometry",
+            "srid": 6668,
+            "dims": null,
+            "srid_sampled": true
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            false
+          ],
+          [
+            "geom",
+            "geometry",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.nopk",
+        "table": "golden_a.nopk",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": null,
+        "is_writable": false,
+        "status": "no_primary_key",
+        "read_roles": [
+          "golden_owner",
+          "golden_reader",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "a",
+            "integer",
+            false
+          ],
+          [
+            "b",
+            "text",
+            false
+          ]
+        ],
+        "versions": 3
+      },
+      {
+        "uid": "golden_a.nosrid",
+        "table": "golden_a.nosrid",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "srid_sampled",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Geometry",
+            "srid": 6668,
+            "dims": null,
+            "srid_sampled": true
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "geom",
+            "geometry",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.nosrid_empty",
+        "table": "golden_a.nosrid_empty",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "unknown_srid",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Point",
+            "srid": 0,
+            "dims": 2,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "geom",
+            "geometry(Point)",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.part",
+        "table": "golden_a.part",
+        "type": "external",
+        "table_type": "partitioned",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id",
+          "d"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "d",
+            "date",
+            true
+          ],
+          [
+            "val",
+            "text",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.points#2",
+        "table": "golden_a.points",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "kazamap",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "kazamap"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "label",
+            "text",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.points",
+        "table": "golden_a.points_old",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner",
+          "golden_reader",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Point",
+            "srid": 4326,
+            "dims": 2,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true,
+            [
+              "golden_colreader"
+            ]
+          ],
+          [
+            "name",
+            "text",
+            false,
+            "name",
+            [
+              "golden_colreader"
+            ],
+            [
+              "golden_colreader"
+            ]
+          ],
+          [
+            "geom",
+            "geometry(Point,4326)",
+            false
+          ],
+          [
+            "memo",
+            "text",
+            false
+          ]
+        ],
+        "versions": 3
+      },
+      {
+        "uid": "golden_a.pub",
+        "table": "golden_a.pub",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_colreader",
+          "golden_owner",
+          "golden_reader",
+          "golden_writer",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.rls_geom",
+        "table": "golden_a.rls_geom",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "unknown_srid",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Geometry",
+            "srid": 0,
+            "dims": null,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "geom",
+            "geometry",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.secret",
+        "table": "golden_a.secret",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner",
+          "golden_writer"
+        ],
+        "write_roles": [
+          "golden_owner",
+          "golden_writer"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "body",
+            "text",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.v_points",
+        "table": "golden_a.v_points",
+        "type": "external",
+        "table_type": "view",
+        "oid_matches_catalog": true,
+        "primary_columns": null,
+        "is_writable": false,
+        "status": "unknown_srid",
+        "read_roles": [
+          "golden_owner",
+          "golden_reader",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Geometry",
+            "srid": 0,
+            "dims": null,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            false
+          ],
+          [
+            "name",
+            "text",
+            false
+          ],
+          [
+            "geom",
+            "geometry",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_b.other",
+        "table": "golden_b.other",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner",
+          "golden_reader",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.uniq",
+        "table": "golden_b.uniq2",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "code"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "code",
+            "text",
+            true
+          ],
+          [
+            "opt",
+            "text",
+            false
+          ],
+          [
+            "v",
+            "integer",
+            false
+          ]
+        ],
+        "versions": 3
+      },
+      {
+        "uid": "golden_hidden.h",
+        "table": "golden_hidden.h",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ]
+        ],
+        "versions": 1
+      }
+    ]
+  },
+  "13 back to kazamap_app: secret is invisible but does not count as disappeared": {
+    "scan_as": "kazamap_app",
+    "result": [
+      {
+        "added": 0,
+        "updated": 0,
+        "removed": 0,
+        "unchanged": 14
+      }
+    ],
+    "live": [
+      {
+        "uid": "golden_a.multi_geom#2",
+        "table": "golden_a.multi_geom",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "kazamap",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "kazamap"
+        ],
+        "geom_columns": [
+          {
+            "name": "g1",
+            "geom_type": "PolygonZ",
+            "srid": 4326,
+            "dims": 3,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "g1",
+            "geometry(PolygonZ,4326)",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.mv_nosrid",
+        "table": "golden_a.mv_nosrid",
+        "type": "external",
+        "table_type": "mview",
+        "oid_matches_catalog": true,
+        "primary_columns": null,
+        "is_writable": false,
+        "status": "srid_sampled",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Geometry",
+            "srid": 6668,
+            "dims": null,
+            "srid_sampled": true
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            false
+          ],
+          [
+            "geom",
+            "geometry",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.nopk",
+        "table": "golden_a.nopk",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": null,
+        "is_writable": false,
+        "status": "no_primary_key",
+        "read_roles": [
+          "golden_owner",
+          "golden_reader",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "a",
+            "integer",
+            false
+          ],
+          [
+            "b",
+            "text",
+            false
+          ]
+        ],
+        "versions": 3
+      },
+      {
+        "uid": "golden_a.nosrid",
+        "table": "golden_a.nosrid",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "srid_sampled",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Geometry",
+            "srid": 6668,
+            "dims": null,
+            "srid_sampled": true
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "geom",
+            "geometry",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.nosrid_empty",
+        "table": "golden_a.nosrid_empty",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "unknown_srid",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Point",
+            "srid": 0,
+            "dims": 2,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "geom",
+            "geometry(Point)",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.part",
+        "table": "golden_a.part",
+        "type": "external",
+        "table_type": "partitioned",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id",
+          "d"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "d",
+            "date",
+            true
+          ],
+          [
+            "val",
+            "text",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.points#2",
+        "table": "golden_a.points",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "kazamap",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "kazamap"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "label",
+            "text",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.points",
+        "table": "golden_a.points_old",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner",
+          "golden_reader",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Point",
+            "srid": 4326,
+            "dims": 2,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true,
+            [
+              "golden_colreader"
+            ]
+          ],
+          [
+            "name",
+            "text",
+            false,
+            "name",
+            [
+              "golden_colreader"
+            ],
+            [
+              "golden_colreader"
+            ]
+          ],
+          [
+            "geom",
+            "geometry(Point,4326)",
+            false
+          ],
+          [
+            "memo",
+            "text",
+            false
+          ]
+        ],
+        "versions": 3
+      },
+      {
+        "uid": "golden_a.pub",
+        "table": "golden_a.pub",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_colreader",
+          "golden_owner",
+          "golden_reader",
+          "golden_writer",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.rls_geom",
+        "table": "golden_a.rls_geom",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "unknown_srid",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Geometry",
+            "srid": 0,
+            "dims": null,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "geom",
+            "geometry",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.secret",
+        "table": "golden_a.secret",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner",
+          "golden_writer"
+        ],
+        "write_roles": [
+          "golden_owner",
+          "golden_writer"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "body",
+            "text",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.v_points",
+        "table": "golden_a.v_points",
+        "type": "external",
+        "table_type": "view",
+        "oid_matches_catalog": true,
+        "primary_columns": null,
+        "is_writable": false,
+        "status": "unknown_srid",
+        "read_roles": [
+          "golden_owner",
+          "golden_reader",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Geometry",
+            "srid": 0,
+            "dims": null,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            false
+          ],
+          [
+            "name",
+            "text",
+            false
+          ],
+          [
+            "geom",
+            "geometry",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_b.other",
+        "table": "golden_b.other",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner",
+          "golden_reader",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.uniq",
+        "table": "golden_b.uniq2",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "code"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "code",
+            "text",
+            true
+          ],
+          [
+            "opt",
+            "text",
+            false
+          ],
+          [
+            "v",
+            "integer",
+            false
+          ]
+        ],
+        "versions": 3
+      },
+      {
+        "uid": "golden_hidden.h",
+        "table": "golden_hidden.h",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ]
+        ],
+        "versions": 1
+      }
+    ]
+  },
+  "14 DROPping a table that became invisible counts as disappeared (judged by pg_class)": {
+    "scan_as": "kazamap_app",
+    "result": [
+      {
+        "added": 0,
+        "updated": 0,
+        "removed": 1,
+        "unchanged": 14
+      }
+    ],
+    "live": [
+      {
+        "uid": "golden_a.multi_geom#2",
+        "table": "golden_a.multi_geom",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "kazamap",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "kazamap"
+        ],
+        "geom_columns": [
+          {
+            "name": "g1",
+            "geom_type": "PolygonZ",
+            "srid": 4326,
+            "dims": 3,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "g1",
+            "geometry(PolygonZ,4326)",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.mv_nosrid",
+        "table": "golden_a.mv_nosrid",
+        "type": "external",
+        "table_type": "mview",
+        "oid_matches_catalog": true,
+        "primary_columns": null,
+        "is_writable": false,
+        "status": "srid_sampled",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Geometry",
+            "srid": 6668,
+            "dims": null,
+            "srid_sampled": true
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            false
+          ],
+          [
+            "geom",
+            "geometry",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.nopk",
+        "table": "golden_a.nopk",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": null,
+        "is_writable": false,
+        "status": "no_primary_key",
+        "read_roles": [
+          "golden_owner",
+          "golden_reader",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "a",
+            "integer",
+            false
+          ],
+          [
+            "b",
+            "text",
+            false
+          ]
+        ],
+        "versions": 3
+      },
+      {
+        "uid": "golden_a.nosrid",
+        "table": "golden_a.nosrid",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "srid_sampled",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Geometry",
+            "srid": 6668,
+            "dims": null,
+            "srid_sampled": true
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "geom",
+            "geometry",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.nosrid_empty",
+        "table": "golden_a.nosrid_empty",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "unknown_srid",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Point",
+            "srid": 0,
+            "dims": 2,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "geom",
+            "geometry(Point)",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.part",
+        "table": "golden_a.part",
+        "type": "external",
+        "table_type": "partitioned",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id",
+          "d"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "d",
+            "date",
+            true
+          ],
+          [
+            "val",
+            "text",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.points#2",
+        "table": "golden_a.points",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "kazamap",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "kazamap"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "label",
+            "text",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.points",
+        "table": "golden_a.points_old",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner",
+          "golden_reader",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Point",
+            "srid": 4326,
+            "dims": 2,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true,
+            [
+              "golden_colreader"
+            ]
+          ],
+          [
+            "name",
+            "text",
+            false,
+            "name",
+            [
+              "golden_colreader"
+            ],
+            [
+              "golden_colreader"
+            ]
+          ],
+          [
+            "geom",
+            "geometry(Point,4326)",
+            false
+          ],
+          [
+            "memo",
+            "text",
+            false
+          ]
+        ],
+        "versions": 3
+      },
+      {
+        "uid": "golden_a.pub",
+        "table": "golden_a.pub",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_colreader",
+          "golden_owner",
+          "golden_reader",
+          "golden_writer",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.rls_geom",
+        "table": "golden_a.rls_geom",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "unknown_srid",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Geometry",
+            "srid": 0,
+            "dims": null,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "geom",
+            "geometry",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.v_points",
+        "table": "golden_a.v_points",
+        "type": "external",
+        "table_type": "view",
+        "oid_matches_catalog": true,
+        "primary_columns": null,
+        "is_writable": false,
+        "status": "unknown_srid",
+        "read_roles": [
+          "golden_owner",
+          "golden_reader",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Geometry",
+            "srid": 0,
+            "dims": null,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            false
+          ],
+          [
+            "name",
+            "text",
+            false
+          ],
+          [
+            "geom",
+            "geometry",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_b.other",
+        "table": "golden_b.other",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner",
+          "golden_reader",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.uniq",
+        "table": "golden_b.uniq2",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "code"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "code",
+            "text",
+            true
+          ],
+          [
+            "opt",
+            "text",
+            false
+          ],
+          [
+            "v",
+            "integer",
+            false
+          ]
+        ],
+        "versions": 3
+      },
+      {
+        "uid": "golden_hidden.h",
+        "table": "golden_hidden.h",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ]
+        ],
+        "versions": 1
+      }
+    ]
+  },
+  "15 when a column whose type has no SRID gets filled, the sampling result changes and it counts as a structure change": {
+    "scan_as": "kazamap_app",
+    "result": [
+      {
+        "added": 0,
+        "updated": 1,
+        "removed": 0,
+        "unchanged": 13
+      }
+    ],
+    "live": [
+      {
+        "uid": "golden_a.multi_geom#2",
+        "table": "golden_a.multi_geom",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "kazamap",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "kazamap"
+        ],
+        "geom_columns": [
+          {
+            "name": "g1",
+            "geom_type": "PolygonZ",
+            "srid": 4326,
+            "dims": 3,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "g1",
+            "geometry(PolygonZ,4326)",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.mv_nosrid",
+        "table": "golden_a.mv_nosrid",
+        "type": "external",
+        "table_type": "mview",
+        "oid_matches_catalog": true,
+        "primary_columns": null,
+        "is_writable": false,
+        "status": "srid_sampled",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Geometry",
+            "srid": 6668,
+            "dims": null,
+            "srid_sampled": true
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            false
+          ],
+          [
+            "geom",
+            "geometry",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.nopk",
+        "table": "golden_a.nopk",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": null,
+        "is_writable": false,
+        "status": "no_primary_key",
+        "read_roles": [
+          "golden_owner",
+          "golden_reader",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "a",
+            "integer",
+            false
+          ],
+          [
+            "b",
+            "text",
+            false
+          ]
+        ],
+        "versions": 3
+      },
+      {
+        "uid": "golden_a.nosrid",
+        "table": "golden_a.nosrid",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "srid_sampled",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Geometry",
+            "srid": 6668,
+            "dims": null,
+            "srid_sampled": true
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "geom",
+            "geometry",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.nosrid_empty",
+        "table": "golden_a.nosrid_empty",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "srid_sampled",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Point",
+            "srid": 3857,
+            "dims": 2,
+            "srid_sampled": true
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "geom",
+            "geometry(Point)",
+            false
+          ]
+        ],
+        "versions": 2
+      },
+      {
+        "uid": "golden_a.part",
+        "table": "golden_a.part",
+        "type": "external",
+        "table_type": "partitioned",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id",
+          "d"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "d",
+            "date",
+            true
+          ],
+          [
+            "val",
+            "text",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.points#2",
+        "table": "golden_a.points",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "kazamap",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "kazamap"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "label",
+            "text",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.points",
+        "table": "golden_a.points_old",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner",
+          "golden_reader",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Point",
+            "srid": 4326,
+            "dims": 2,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true,
+            [
+              "golden_colreader"
+            ]
+          ],
+          [
+            "name",
+            "text",
+            false,
+            "name",
+            [
+              "golden_colreader"
+            ],
+            [
+              "golden_colreader"
+            ]
+          ],
+          [
+            "geom",
+            "geometry(Point,4326)",
+            false
+          ],
+          [
+            "memo",
+            "text",
+            false
+          ]
+        ],
+        "versions": 3
+      },
+      {
+        "uid": "golden_a.pub",
+        "table": "golden_a.pub",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_colreader",
+          "golden_owner",
+          "golden_reader",
+          "golden_writer",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.rls_geom",
+        "table": "golden_a.rls_geom",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "unknown_srid",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Geometry",
+            "srid": 0,
+            "dims": null,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ],
+          [
+            "geom",
+            "geometry",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.v_points",
+        "table": "golden_a.v_points",
+        "type": "external",
+        "table_type": "view",
+        "oid_matches_catalog": true,
+        "primary_columns": null,
+        "is_writable": false,
+        "status": "unknown_srid",
+        "read_roles": [
+          "golden_owner",
+          "golden_reader",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": [
+          {
+            "name": "geom",
+            "geom_type": "Geometry",
+            "srid": 0,
+            "dims": null,
+            "srid_sampled": false
+          }
+        ],
+        "columns": [
+          [
+            "id",
+            "integer",
+            false
+          ],
+          [
+            "name",
+            "text",
+            false
+          ],
+          [
+            "geom",
+            "geometry",
+            false
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_b.other",
+        "table": "golden_b.other",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner",
+          "golden_reader",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ]
+        ],
+        "versions": 1
+      },
+      {
+        "uid": "golden_a.uniq",
+        "table": "golden_b.uniq2",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "code"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner",
+          "kazamap_app"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "code",
+            "text",
+            true
+          ],
+          [
+            "opt",
+            "text",
+            false
+          ],
+          [
+            "v",
+            "integer",
+            false
+          ]
+        ],
+        "versions": 3
+      },
+      {
+        "uid": "golden_hidden.h",
+        "table": "golden_hidden.h",
+        "type": "external",
+        "table_type": "table",
+        "oid_matches_catalog": true,
+        "primary_columns": [
+          "id"
+        ],
+        "is_writable": true,
+        "status": "ready",
+        "read_roles": [
+          "golden_owner"
+        ],
+        "write_roles": [
+          "golden_owner"
+        ],
+        "geom_columns": null,
+        "columns": [
+          [
+            "id",
+            "integer",
+            true
+          ]
+        ],
+        "versions": 1
+      }
+    ]
+  },
+  "90 concurrent run (409 while locked)": {
+    "statusCode": 409,
+    "body": {
+      "result": false,
+      "rows": [],
+      "position": "TABLES_SCAN",
+      "reason": "scan_running"
+    }
+  },
+  "89 exclusion of a shared schema (golden_b treated as system_schema)": {
+    "prefix = 'uniq' (only golden_b.uniq2 excluded; not treated as disappeared)": {
+      "added": 0,
+      "updated": 0,
+      "removed": 0,
+      "unchanged": 13
+    },
+    "prefix = '' (golden_b excluded together with the schema)": {
+      "added": 0,
+      "updated": 0,
+      "removed": 0,
+      "unchanged": 12
+    }
+  },
+  "91 transaction settings": {
+    "locked": true,
+    "statement_timeout": "2min",
+    "lock_timeout": "4s",
+    "idle_in_transaction_session_timeout": "1min",
+    "client_connection_check_interval": "5s",
+    "application_name": "kazamap:scan:GOLD-TEST-USER-0001",
+    "advisory_locks": 1
+  },
+  "92 restored after ROLLBACK": {
+    "lock_timeout": "0",
+    "application_name": ""
+  },
+  "93 GET /tables": {
+    "kazamap_app": [
+      "golden_a.multi_geom",
+      "golden_a.mv_nosrid",
+      "golden_a.nopk",
+      "golden_a.nosrid",
+      "golden_a.nosrid_empty",
+      "golden_a.part",
+      "golden_a.points",
+      "golden_a.points_old",
+      "golden_a.pub",
+      "golden_a.rls_geom",
+      "golden_a.v_points",
+      "golden_b.other",
+      "golden_b.uniq2"
+    ],
+    "golden_reader": [
+      "golden_a.nopk",
+      "golden_a.points_old",
+      "golden_a.pub",
+      "golden_a.v_points",
+      "golden_b.other"
+    ],
+    "golden_member": [
+      "golden_a.nopk",
+      "golden_a.points_old",
+      "golden_a.pub",
+      "golden_a.v_points",
+      "golden_b.other"
+    ],
+    "golden_writer": [
+      "golden_a.pub"
+    ],
+    "golden_colreader": [
+      "golden_a.pub"
+    ],
+    "golden_blind": [],
+    "kazamap": [
+      "golden_a.multi_geom",
+      "golden_a.mv_nosrid",
+      "golden_a.nopk",
+      "golden_a.nosrid",
+      "golden_a.nosrid_empty",
+      "golden_a.part",
+      "golden_a.points",
+      "golden_a.points_old",
+      "golden_a.pub",
+      "golden_a.rls_geom",
+      "golden_a.v_points",
+      "golden_b.other",
+      "golden_b.uniq2",
+      "golden_hidden.h"
+    ]
+  },
+  "93b reltuples of GET /tables": {
+    "golden_a.part": 300,
+    "golden_a.points": null,
+    "golden_a.v_points": null
+  },
+  "94 GET /tables/:uid": {
+    "points_old as golden_reader": {
+      "statusCode": 200,
+      "uid": "golden_a.points",
+      "created_user_uid": "GOLD-TEST-USER-0001",
+      "updated_user_uid": "GOLD-TEST-USER-0001",
+      "properties": null,
+      "tags": null,
+      "type": "external",
+      "table_type": "table",
+      "table_schema": "golden_a",
+      "table_name": "points_old",
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "not_null": true,
+          "default": null,
+          "comment": null,
+          "attnum": 1,
+          "read_roles": [
+            "golden_colreader"
+          ],
+          "write_roles": null,
+          "display_name": null,
+          "display_name_source": null,
+          "description": null
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "not_null": false,
+          "default": null,
+          "comment": "name",
+          "attnum": 2,
+          "read_roles": [
+            "golden_colreader"
+          ],
+          "write_roles": [
+            "golden_colreader"
+          ],
+          "display_name": null,
+          "display_name_source": null,
+          "description": "name"
+        },
+        {
+          "name": "geom",
+          "type": "geometry(Point,4326)",
+          "not_null": false,
+          "default": null,
+          "comment": null,
+          "attnum": 3,
+          "read_roles": null,
+          "write_roles": null,
+          "display_name": null,
+          "display_name_source": null,
+          "description": null
+        },
+        {
+          "name": "memo",
+          "type": "text",
+          "not_null": false,
+          "default": null,
+          "comment": null,
+          "attnum": 4,
+          "read_roles": null,
+          "write_roles": null,
+          "display_name": null,
+          "display_name_source": null,
+          "description": null
+        }
+      ],
+      "primary_columns": [
+        "id"
+      ],
+      "geom_columns": [
+        {
+          "name": "geom",
+          "geom_type": "Point",
+          "srid": 4326,
+          "dims": 2,
+          "srid_sampled": false
+        }
+      ],
+      "is_writable": true,
+      "has_live": null,
+      "live_uid": null,
+      "is_hidden": false,
+      "read_roles": [
+        "golden_owner",
+        "golden_reader",
+        "kazamap_app"
+      ],
+      "write_roles": [
+        "golden_owner"
+      ],
+      "status": "ready",
+      "comment": null,
+      "schema_comment": null,
+      "effective_role": "golden_reader",
+      "privileges": {
+        "select": true,
+        "insert": false,
+        "update": false,
+        "delete": false
+      },
+      "column_privileges": [
+        {
+          "name": "id",
+          "select": true,
+          "insert": false,
+          "update": false
+        },
+        {
+          "name": "name",
+          "select": true,
+          "insert": false,
+          "update": false
+        },
+        {
+          "name": "geom",
+          "select": true,
+          "insert": false,
+          "update": false
+        },
+        {
+          "name": "memo",
+          "select": true,
+          "insert": false,
+          "update": false
+        }
+      ],
+      "reltuples": 0,
+      "primary_kind": "primary_key",
+      "conflict_keys": [
+        [
+          "id"
+        ]
+      ],
+      "generated_columns": null,
+      "before_insert_trigger": false,
+      "refresh": null,
+      "append_edit": null,
+      "append_history": null,
+      "display_name": null,
+      "display_name_source": null,
+      "display_group": null,
+      "display_group_source": null,
+      "description": null,
+      "can_edit_meta": false
+    },
+    "points_old as golden_colreader (a column-only GRANT is not listed -> 404)": {
+      "statusCode": 404
+    },
+    "part as kazamap_app (reltuples is the sum of the leaves)": {
+      "statusCode": 200,
+      "uid": "golden_a.part",
+      "created_user_uid": "GOLD-TEST-USER-0001",
+      "updated_user_uid": "GOLD-TEST-USER-0001",
+      "properties": null,
+      "tags": null,
+      "type": "external",
+      "table_type": "partitioned",
+      "table_schema": "golden_a",
+      "table_name": "part",
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "not_null": true,
+          "default": null,
+          "comment": null,
+          "attnum": 1,
+          "read_roles": null,
+          "write_roles": null,
+          "display_name": null,
+          "display_name_source": null,
+          "description": null
+        },
+        {
+          "name": "d",
+          "type": "date",
+          "not_null": true,
+          "default": null,
+          "comment": null,
+          "attnum": 2,
+          "read_roles": null,
+          "write_roles": null,
+          "display_name": null,
+          "display_name_source": null,
+          "description": null
+        },
+        {
+          "name": "val",
+          "type": "text",
+          "not_null": false,
+          "default": null,
+          "comment": null,
+          "attnum": 3,
+          "read_roles": null,
+          "write_roles": null,
+          "display_name": null,
+          "display_name_source": null,
+          "description": null
+        }
+      ],
+      "primary_columns": [
+        "id",
+        "d"
+      ],
+      "geom_columns": null,
+      "is_writable": true,
+      "has_live": null,
+      "live_uid": null,
+      "is_hidden": false,
+      "read_roles": [
+        "golden_owner",
+        "kazamap_app"
+      ],
+      "write_roles": [
+        "golden_owner"
+      ],
+      "status": "ready",
+      "comment": null,
+      "schema_comment": null,
+      "effective_role": null,
+      "privileges": {
+        "select": true,
+        "insert": false,
+        "update": false,
+        "delete": false
+      },
+      "column_privileges": [
+        {
+          "name": "id",
+          "select": true,
+          "insert": false,
+          "update": false
+        },
+        {
+          "name": "d",
+          "select": true,
+          "insert": false,
+          "update": false
+        },
+        {
+          "name": "val",
+          "select": true,
+          "insert": false,
+          "update": false
+        }
+      ],
+      "reltuples": 300,
+      "primary_kind": "primary_key",
+      "conflict_keys": [
+        [
+          "id",
+          "d"
+        ]
+      ],
+      "generated_columns": null,
+      "before_insert_trigger": false,
+      "refresh": null,
+      "append_edit": null,
+      "append_history": null,
+      "display_name": null,
+      "display_name_source": null,
+      "display_group": null,
+      "display_group_source": null,
+      "description": null,
+      "can_edit_meta": false
+    },
+    "multi_geom (uid that has disappeared) -> 404": {
+      "statusCode": 404
+    }
+  }
+}

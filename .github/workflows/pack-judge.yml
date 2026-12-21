@@ -1,0 +1,190 @@
+# Checks a region pack repository (reusable workflow). The .github/workflows/check.yml of the pack repository
+# (template: plugin-api/template/.github/workflows/check.yml) calls this workflow pinned by SHA. Does nothing in the core (workflow_call only).
+#
+# SECURITY (pack review): the code of the PR is kept apart from the checking code. The checking code (plugin-api/, lock files) comes from this
+# repository at kazamap-ref (the caller passes the same SHA as in uses:); only the pack directory is taken from the PR. A PR that rewrites check.yml
+# can skip the check, but that is a change under .github/, so the gate (review.yml of the template, plugin-api/ci/gate.mjs) does not trust the artifact
+# and sets L4. When changing: take everything but the pack directory from kazamap-ref.
+#
+# Jobs:
+#   judge     checks the pack of the PR before its code runs (check.ts loads only packs that passed the code check, through the guarded copy).
+#             Puts the result in the artifact pack-judge (the gate and the AI first-pass review accept only this artifact). contents: read, no secrets
+#   contract  only when the check passed: contract tests (the code of the PR runs). Puts no artifact: a job that ran PR code
+#             could tamper with artifacts, so only the judge artifact is trusted
+name: pack-judge
+
+on:
+  workflow_call:
+    inputs:
+      kazamap-repository:
+        description: Core repository (owner/name)
+        type: string
+        default: kazamap-hq/kazamap
+      kazamap-ref:
+        description: Core version (the same 40-character SHA as in uses:)
+        type: string
+        required: true
+      contract-pg:
+        description: Use PG in the contract tests (compares the PG expression of code keys with the JS version; region packs)
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  judge:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    outputs:
+      pack-id: ${{ steps.pack.outputs.id }}
+    steps:
+      - name: Core version format
+        env:
+          REF: ${{ inputs.kazamap-ref }}
+        run: |
+          # SECURITY (pack review): only a SHA is accepted. A branch name would look as if the PR author could choose another core version
+          printf '%s' "$REF" | grep -Eq '^[0-9a-f]{40}$' || { echo "::error::kazamap-ref must be a 40-character SHA"; exit 1; }
+
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          repository: ${{ inputs.kazamap-repository }}
+          ref: ${{ inputs.kazamap-ref }}
+          path: kazamap
+          persist-credentials: false
+
+      # The version of the PR (on push, that version). --base uses the target branch, so fetch the full history
+      # (a shallow clone cannot read the base and gives L4)
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          path: pack
+          fetch-depth: 0
+          persist-credentials: false
+
+      # Pack id (read as manifest data; no code runs). The pack goes into the directory named by the id
+      # (gen.mjs and check.ts require the id and the directory name to match)
+      - name: Pack id
+        id: pack
+        run: |
+          id=$(jq -r '.id // empty' pack/kazamap-plugin.json)
+          # SECURITY (pack review): not grep, which passes when any one of several lines matches (an id=us after a newline could replace the output).
+          # In bash =~, ^ and $ match the start and end of the whole string
+          [[ "$id" =~ ^[a-z][a-z0-9_]{0,31}$ && "$id" != *$'\n'* ]] || { echo "::error::cannot read the id in kazamap-plugin.json"; exit 1; }
+          # SECURITY (pack review): mv moves into the destination if it already exists (with the id all_jp the check would read the core's all_jp,
+          # not the content of the PR)
+          [ ! -e "kazamap/plugins/$id" ] || { echo "::error::pack id $id already exists in the core plugins/"; exit 1; }
+          mv pack "kazamap/plugins/$id"
+          printf 'id=%s\n' "$id" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+
+      # Dependencies come from the core lock files (packs have no package.json dependencies; check.ts checks this)
+      - name: npm ci
+        working-directory: kazamap
+        run: |
+          (cd shared && npm ci)
+          (cd api && npm ci)
+
+      - name: plugins.gen.ts (no packs), DuckDB extensions
+        working-directory: kazamap/api
+        run: |
+          node ../plugin-api/gen.mjs --none
+          node bin/install_duckdb_extensions.mjs duckdb_extensions
+
+      # Check (as an official pack). On a PR, compare with the target branch and report the review level (--base). The result goes to the artifact
+      - name: Check
+        id: judge
+        working-directory: kazamap/api
+        env:
+          PACK_ID: ${{ steps.pack.outputs.id }}
+          BASE_REF: ${{ github.base_ref }}
+          PR: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          out="$RUNNER_TEMP/pack-judge"
+          mkdir -p "$out"
+          base=()
+          if [ -n "$BASE_REF" ]; then base=(--base "origin/$BASE_REF"); fi
+          status=0
+          npx tsx ../plugin-api/check.ts "../plugins/$PACK_ID" --official "${base[@]}" --json "$out/check.json" | tee "$out/summary.md" || status=1
+          # SECURITY (AI review): the diff passed to the AI first-pass review, as data. The body and comments of the PR are not passed
+          if [ -n "$BASE_REF" ]; then git -C "../plugins/$PACK_ID" diff --no-color "origin/$BASE_REF...HEAD" > "$out/diff.patch" || true; fi
+          jq -n --arg pack "$PACK_ID" --arg pr "$PR" --arg head "$HEAD_SHA" --arg base "$BASE_REF" --argjson ok "$([ $status = 0 ] && echo true || echo false)" \
+            '{ pack: $pack, pr: ($pr | if . == "" then null else tonumber end), headSha: $head, baseRef: (if $base == "" then null else $base end), passed: $ok }' > "$out/meta.json"
+          cat "$out/summary.md" >> "$GITHUB_STEP_SUMMARY"
+          exit $status
+
+      # Upload the artifact even if the check fails (the gate sees that it failed and reports failure)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always() && steps.pack.outputs.id != ''
+        with:
+          name: pack-judge
+          path: ${{ runner.temp }}/pack-judge/
+          retention-days: 30
+          if-no-files-found: error
+
+  contract:
+    needs: judge
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    services:
+      # Compares the PG expression of code keys (keySql) with the JS version. Only SELECTs the expression (no PostGIS needed)
+      db:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: kazamap
+          POSTGRES_PASSWORD: kazamap
+          POSTGRES_DB: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U kazamap"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      KAZAMAP_CONTRACT_PG_URL: postgres://kazamap:kazamap@localhost:5432/postgres
+      PACK_ID: ${{ needs.judge.outputs.pack-id }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          repository: ${{ inputs.kazamap-repository }}
+          ref: ${{ inputs.kazamap-ref }}
+          path: kazamap
+          persist-credentials: false
+
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          path: kazamap/plugins/${{ needs.judge.outputs.pack-id }}
+          persist-credentials: false
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+
+      - name: npm ci
+        working-directory: kazamap
+        run: |
+          (cd shared && npm ci)
+          (cd api && npm ci)
+
+      # This version passed the check, so it is named by id to include it (before signing; allowed as unsigned)
+      - name: plugins.gen.ts, DuckDB extensions, types
+        working-directory: kazamap/api
+        run: |
+          KAZAMAP_PLUGINS=$PACK_ID KAZAMAP_PLUGINS_UNSIGNED=$PACK_ID node ../plugin-api/gen.mjs
+          node bin/install_duckdb_extensions.mjs duckdb_extensions
+          npm run plugin:typecheck
+
+      - name: Contract tests
+        working-directory: kazamap/api
+        env:
+          PG_FLAG: ${{ inputs.contract-pg && '--require-pg' || '' }}
+        run: npx tsx ../plugin-api/harness/run.ts "../plugins/$PACK_ID" $PG_FLAG
+
+      - name: Contract test diffs
+        if: failure()
+        run: diff "kazamap/plugins/$PACK_ID/test/contract.golden.json" "kazamap/plugins/$PACK_ID/test/contract.golden.actual.json" || true

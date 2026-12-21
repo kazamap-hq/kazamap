@@ -1,0 +1,114 @@
+# Official review signature. If the version in main's kazamap-plugin.json has no signed release yet (tag v<version>), issues a signature
+# and attaches it to a release (kazamap-plugin.sig and a zip of the pack with the signature).
+#   - Separate from the judging job (check): never runs PR code, only reads files and computes the hash. Only this job holds the key (KMS)
+#   - Checks that every commit since the previous signature came from a PR that passed the gate (kazamap/risk) (plugin-api/ci/sign_gate.mjs)
+#   - The environment sign (required reviewers = the core reviewers; main only) holds the variables AWS_ROLE_ARN (a role allowed only KMS Sign
+#     and GetPublicKey; OIDC sub limited to repo:<org>/<repo>:environment:sign), AWS_REGION, KMS_KEY_ID and KAZAMAP_SIGNING_KID
+# SECURITY (pack signatures): when changing, keep the key in this job only and keep sign_gate.mjs before signing.
+# To update the core version, set KAZAMAP_REF to the same SHA as uses in check.yml
+name: sign
+
+on:
+  push:
+    branches: [main]
+    paths: [kazamap-plugin.json]
+  workflow_dispatch:
+
+concurrency:
+  group: sign
+  cancel-in-progress: false
+
+permissions: {}
+
+env:
+  KAZAMAP_REPOSITORY: kazamap-hq/kazamap
+  KAZAMAP_REF: "0000000000000000000000000000000000000000"
+
+jobs:
+  sign:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: sign
+    permissions:
+      contents: write
+      pull-requests: read
+      checks: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          path: pack
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Version and tag
+        id: ver
+        working-directory: pack
+        run: |
+          id=$(jq -r .id kazamap-plugin.json)
+          version=$(jq -r .version kazamap-plugin.json)
+          # grep passes if any one of several lines matches, so check with bash =~ (the whole string) and a newline check
+          [[ "$id" =~ ^[a-z][a-z0-9_]{0,31}$ && "$id" != *$'\n'* ]] || { echo "::error::bad id"; exit 1; }
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ && "$version" != *$'\n'* ]] || { echo "::error::bad version"; exit 1; }
+          if git rev-parse -q --verify "refs/tags/v$version" >/dev/null; then echo "v$version is already signed"; echo "skip=1" >> "$GITHUB_OUTPUT"; exit 0; fi
+          prev=$(git tag --list 'v*' --sort=-v:refname --merged HEAD | head -1)
+          { echo "id=$id"; echo "version=$version"; echo "prev=$prev"; echo "skip=0"; } >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        if: steps.ver.outputs.skip == '0'
+        with:
+          repository: ${{ env.KAZAMAP_REPOSITORY }}
+          ref: ${{ env.KAZAMAP_REF }}
+          path: kazamap
+          sparse-checkout: plugin-api
+          persist-credentials: false
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        if: steps.ver.outputs.skip == '0'
+        with:
+          node-version: 24
+
+      - name: Check that PRs since the last signature passed the gate
+        if: steps.ver.outputs.skip == '0'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PREV: ${{ steps.ver.outputs.prev }}
+        run: node kazamap/plugin-api/ci/sign_gate.mjs "$GITHUB_SHA" "$PREV"
+
+      - uses: aws-actions/configure-aws-credentials@61815dcd50bd041e203e49132bacad1fd04d2708 # v5.1.1
+        if: steps.ver.outputs.skip == '0'
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      # The pack is signed inside a directory named by its id (the signature's id, the manifest's id and the directory name must match). .git is not in contentHash
+      - name: Sign
+        if: steps.ver.outputs.skip == '0'
+        env:
+          ID: ${{ steps.ver.outputs.id }}
+          VERSION: ${{ steps.ver.outputs.version }}
+          KMS_KEY_ID: ${{ vars.KMS_KEY_ID }}
+          KID: ${{ vars.KAZAMAP_SIGNING_KID }}
+        run: |
+          out="$RUNNER_TEMP/release"
+          mkdir -p "$out/$ID"
+          git -C pack archive --format=tar HEAD | tar -x -C "$out/$ID"
+          node kazamap/plugin-api/sign.mjs sign "$out/$ID" --kid "$KID" --kms-key "$KMS_KEY_ID"
+          # Verify with the KMS public key (and with the core's trust.json too, if it has this kid)
+          x=$(node kazamap/plugin-api/sign.mjs public-key --kms-key "$KMS_KEY_ID")
+          node kazamap/plugin-api/sign.mjs verify "$out/$ID" --public-key "$KID=$x"
+          if jq -e --arg k "$KID" '.keys[$k]' kazamap/plugin-api/trust.json >/dev/null; then node kazamap/plugin-api/sign.mjs verify "$out/$ID"; fi
+          cp "$out/$ID/kazamap-plugin.sig" "$out/kazamap-plugin.sig"
+          (cd "$out" && zip -qr "$ID-$VERSION.zip" "$ID")
+
+      - name: Release
+        if: steps.ver.outputs.skip == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ID: ${{ steps.ver.outputs.id }}
+          VERSION: ${{ steps.ver.outputs.version }}
+        run: |
+          gh release create "v$VERSION" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "$ID $VERSION" \
+            --notes "Signed by the kazamap official review (kazamap-plugin.sig). Put the signature next to kazamap-plugin.json, or use the zip." \
+            "$RUNNER_TEMP/release/kazamap-plugin.sig" "$RUNNER_TEMP/release/$ID-$VERSION.zip"

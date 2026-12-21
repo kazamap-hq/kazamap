@@ -1,0 +1,76 @@
+{
+  "01 without a context, default": {
+    "CurrentTenant": "default",
+    "connected to": {
+      "db": "kazamap_golden",
+      "usr": "kazamap_app",
+      "tz": "UTC",
+      "sp": "pg_catalog, pg_temp"
+    },
+    "expansion of $T{}": "\"kazamap\".\"layers\"",
+    "pool max": 2
+  },
+  "02 RunInTenant(b)": {
+    "CurrentTenant": "b",
+    "connected to": {
+      "db": "golden_dbt_b",
+      "usr": "golden_dbt_b",
+      "tz": "Asia/Tokyo",
+      "sp": "pg_catalog, pg_temp"
+    },
+    "expansion of $T{}": "\"dbt_sys\".\"p_layers\"",
+    "pool max": 3
+  },
+  "02 RunInTenant(default)": {
+    "CurrentTenant": "default",
+    "connected to": "kazamap_golden"
+  },
+  "03 the context continues": {
+    "after setTimeout": "golden_dbt_b",
+    "inside setImmediate": "golden_dbt_b"
+  },
+  "03 run side by side": [
+    "default=kazamap_golden",
+    "b=golden_dbt_b",
+    "default=kazamap_golden",
+    "b=golden_dbt_b",
+    "default=kazamap_golden",
+    "b=golden_dbt_b"
+  ],
+  "04 unknown tenant, re-registering": {
+    "RunInTenant(nope)": "throws unknown_tenant",
+    "RegisterTenant(default)": "throws tenant_already_registered",
+    "RegisterTenant(b) again": "throws tenant_already_registered"
+  },
+  "05 generations are per tenant": {
+    "default pool (before recreating)": null,
+    "b pool (remains)": 3,
+    "default job": {
+      "DbSwitchedSinceStart": true,
+      "borrow": "throws db_switched"
+    },
+    "b job": {
+      "DbSwitchedSinceStart": false,
+      "borrow": "golden_dbt_b"
+    }
+  },
+  "06 BusyDbSessions": {
+    "from default": [],
+    "from b": [
+      "b/main"
+    ]
+  },
+  "07 RequireTenantContext": {
+    "CurrentTenant": null,
+    "Query without a context": "throws tenant_context_missing",
+    "expansion of $T{} without a context": "throws tenant_context_missing",
+    "RunInDbGeneration without a context": "throws tenant_context_missing",
+    "expansion of SQL without $T{} and without a context (does not touch the DB)": "SELECT 1",
+    "inside RunInTenant(default)": "kazamap_golden",
+    "inside RunInTenant(b)": "golden_dbt_b"
+  },
+  "08 Close": {
+    "default pool": null,
+    "b pool": null
+  }
+}

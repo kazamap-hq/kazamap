@@ -1,0 +1,548 @@
+{
+  "build": [
+    {
+      "label": "default (empty tile_server) -> reuses the api db and drops the api-only keys",
+      "tile_server": {
+        "db": {
+          "host": "db",
+          "user": "kazamap",
+          "password": "kazamap_init",
+          "su_user": "kazamap",
+          "su_password": "kazamap_init",
+          "port": 5432,
+          "database": "kazamap"
+        }
+      },
+      "body_unchanged": true
+    },
+    {
+      "label": "no tile_server",
+      "tile_server": {
+        "db": {
+          "host": "db",
+          "user": "kazamap",
+          "password": "kazamap_init",
+          "su_user": "kazamap",
+          "su_password": "kazamap_init",
+          "port": 5432,
+          "database": "kazamap"
+        }
+      },
+      "body_unchanged": true
+    },
+    {
+      "label": "a different DB specified",
+      "tile_server": {
+        "db": {
+          "host": "tile-db",
+          "user": "tile",
+          "database": "tiles",
+          "system_schema": "tiles"
+        }
+      },
+      "body_unchanged": true
+    },
+    {
+      "label": "keys other than db (redis) are kept, db is reused",
+      "tile_server": {
+        "redis": {
+          "host": "redis-tile2"
+        },
+        "db": {
+          "host": "db",
+          "user": "kazamap",
+          "password": "kazamap_init",
+          "su_user": "kazamap",
+          "su_password": "kazamap_init",
+          "port": 5432,
+          "database": "kazamap"
+        }
+      },
+      "body_unchanged": true
+    },
+    {
+      "label": "admin user and app user split -> tile's owner role is the api's owner role + _tile",
+      "tile_server": {
+        "db": {
+          "host": "byo-db",
+          "user": "kz_app",
+          "password": "apppw",
+          "su_user": "byo_admin",
+          "su_password": "adminpw",
+          "port": 5432,
+          "database": "gis",
+          "system_role": "kazamap_ab12cd_tile"
+        }
+      },
+      "body_unchanged": true
+    },
+    {
+      "label": "split with system_role written -> that + _tile",
+      "tile_server": {
+        "db": {
+          "host": "byo-db",
+          "user": "kz_app",
+          "password": "apppw",
+          "su_user": "byo_admin",
+          "su_password": "adminpw",
+          "port": 5432,
+          "database": "gis",
+          "system_role": "kz_owner_tile"
+        }
+      },
+      "body_unchanged": true
+    }
+  ],
+  "check": [
+    {
+      "label": "all sections missing",
+      "result": {
+        "app": "NOT_DEFINED",
+        "auth": "NOT_DEFINED",
+        "db": "NOT_DEFINED",
+        "redis": "NOT_DEFINED",
+        "tile_server": true,
+        "mail": true,
+        "ai": true,
+        "error_report": true
+      }
+    },
+    {
+      "label": "no su_user in db, no host in redis",
+      "result": {
+        "app": true,
+        "auth": true,
+        "db": "invalid_parameter",
+        "redis": "invalid_parameter",
+        "tile_server": true,
+        "mail": true,
+        "ai": true,
+        "error_report": true
+      }
+    },
+    {
+      "label": "no cors in app, unknown auth type",
+      "result": {
+        "app": "invalid_parameter",
+        "auth": "invalid_parameter",
+        "db": "NOT_DEFINED",
+        "redis": "NOT_DEFINED",
+        "tile_server": true,
+        "mail": true,
+        "ai": true,
+        "error_report": true
+      }
+    },
+    {
+      "label": "admin user and app user split, public -> db_system_schema_public",
+      "result": {
+        "app": true,
+        "auth": true,
+        "db": "db_system_schema_public",
+        "redis": "NOT_DEFINED",
+        "tile_server": true,
+        "mail": true,
+        "ai": true,
+        "error_report": true
+      }
+    },
+    {
+      "label": "public is rejected even when not split (also in upper case) -> db_system_schema_public",
+      "result": {
+        "app": true,
+        "auth": true,
+        "db": "db_system_schema_public",
+        "redis": "NOT_DEFINED",
+        "tile_server": true,
+        "mail": true,
+        "ai": true,
+        "error_report": true
+      }
+    },
+    {
+      "label": "no system_schema -> invalid_parameter (does not default to public)",
+      "result": {
+        "app": true,
+        "auth": true,
+        "db": "invalid_parameter",
+        "redis": "NOT_DEFINED",
+        "tile_server": true,
+        "mail": true,
+        "ai": true,
+        "error_report": true
+      }
+    },
+    {
+      "label": "$user -> db_system_schema_reserved (special in search_path)",
+      "result": {
+        "app": true,
+        "auth": true,
+        "db": "db_system_schema_reserved",
+        "redis": "NOT_DEFINED",
+        "tile_server": true,
+        "mail": true,
+        "ai": true,
+        "error_report": true
+      }
+    },
+    {
+      "label": "name starting with pg_ (also in upper case) -> db_system_schema_reserved",
+      "result": {
+        "app": true,
+        "auth": true,
+        "db": "db_system_schema_reserved",
+        "redis": "NOT_DEFINED",
+        "tile_server": true,
+        "mail": true,
+        "ai": true,
+        "error_report": true
+      }
+    },
+    {
+      "label": "with tile-server: tile's system_schema starts with pg_ -> db_system_schema_reserved",
+      "result": {
+        "app": true,
+        "auth": true,
+        "db": "NOT_DEFINED",
+        "redis": "NOT_DEFINED",
+        "tile_server": "db_system_schema_reserved",
+        "mail": true,
+        "ai": true,
+        "error_report": true
+      }
+    },
+    {
+      "label": "with tile-server: tile's system_schema is public -> db_system_schema_public",
+      "result": {
+        "app": true,
+        "auth": true,
+        "db": "NOT_DEFINED",
+        "redis": "NOT_DEFINED",
+        "tile_server": "db_system_schema_public",
+        "mail": true,
+        "ai": true,
+        "error_report": true
+      }
+    },
+    {
+      "label": "system_role without splitting -> db_owner_role_needs_separate_user (there would be no way to upgrade)",
+      "result": {
+        "app": true,
+        "auth": true,
+        "db": "db_owner_role_needs_separate_user",
+        "redis": "NOT_DEFINED",
+        "tile_server": true,
+        "mail": true,
+        "ai": true,
+        "error_report": true
+      }
+    },
+    {
+      "label": "oidc without client_secret",
+      "result": {
+        "app": true,
+        "auth": "invalid_parameter",
+        "db": "NOT_DEFINED",
+        "redis": "NOT_DEFINED",
+        "tile_server": true,
+        "mail": true,
+        "ai": true,
+        "error_report": true
+      }
+    },
+    {
+      "label": "with tile-server: a different DB without database",
+      "result": {
+        "app": true,
+        "auth": true,
+        "db": "NOT_DEFINED",
+        "redis": "NOT_DEFINED",
+        "tile_server": "invalid_parameter",
+        "mail": true,
+        "ai": true,
+        "error_report": true
+      }
+    },
+    {
+      "label": "with tile-server: reuses the api db -> true without connecting tile (checking db is enough)",
+      "result": {
+        "app": true,
+        "auth": true,
+        "db": "invalid_parameter",
+        "redis": "NOT_DEFINED",
+        "tile_server": true,
+        "mail": true,
+        "ai": true,
+        "error_report": true
+      }
+    },
+    {
+      "label": "no tile-server (empty TILE_SERVER_INTERNAL_URL): tile_server is not checked",
+      "result": {
+        "app": true,
+        "auth": true,
+        "db": "NOT_DEFINED",
+        "redis": "NOT_DEFINED",
+        "tile_server": true,
+        "mail": true,
+        "ai": true,
+        "error_report": true
+      }
+    }
+  ],
+  "ownerRole": [
+    {
+      "label": "bundled (user = su_user)",
+      "role": null
+    },
+    {
+      "label": "split, schema with a hash",
+      "role": "kazamap_ab12cd"
+    },
+    {
+      "label": "split, system_role written",
+      "role": "kz_owner"
+    },
+    {
+      "label": "split, public",
+      "role": null
+    },
+    {
+      "label": "split, no system_schema (default public)",
+      "role": null
+    },
+    {
+      "label": "no su_user",
+      "role": null
+    }
+  ],
+  "aiBuild": [
+    {
+      "label": "folds the body's ai into app's ai",
+      "app_ai": {
+        "provider": "ollama",
+        "model": "qwen2.5:7b"
+      },
+      "ai": {
+        "provider": "ollama",
+        "model": "qwen2.5:7b"
+      },
+      "body_unchanged": true
+    },
+    {
+      "label": "the body's ai takes precedence over the ai in app's YAML",
+      "app_ai": {
+        "provider": "ollama",
+        "model": "qwen2.5:7b"
+      },
+      "ai": {
+        "provider": "ollama",
+        "model": "qwen2.5:7b"
+      },
+      "body_unchanged": true
+    },
+    {
+      "label": "if the body's ai is empty, checks the ai in app's YAML",
+      "app_ai": {
+        "provider": "openai",
+        "model": "x"
+      },
+      "ai": {
+        "provider": "openai",
+        "model": "x"
+      },
+      "body_unchanged": true
+    },
+    {
+      "label": "no app -> checks the body's ai",
+      "app_ai": null,
+      "ai": {
+        "provider": "ollama",
+        "model": "qwen2.5:7b"
+      },
+      "body_unchanged": true
+    }
+  ],
+  "aiCheck": [
+    {
+      "label": "no ai -> true",
+      "ai": true
+    },
+    {
+      "label": "only user_key and draft (no provider) -> true",
+      "ai": true
+    },
+    {
+      "label": "anthropic, key from an environment variable, model omitted -> true",
+      "ai": true
+    },
+    {
+      "label": "ollama passes without a key",
+      "ai": true
+    },
+    {
+      "label": "misspelled provider -> invalid_parameter",
+      "ai": "invalid_parameter"
+    },
+    {
+      "label": "wrong effort -> invalid_parameter",
+      "ai": "invalid_parameter"
+    },
+    {
+      "label": "wrong access -> invalid_parameter (does not fall back to user)",
+      "ai": "invalid_parameter"
+    },
+    {
+      "label": "access is __proto__ -> invalid_parameter",
+      "ai": "invalid_parameter"
+    },
+    {
+      "label": "wrong user_key.access -> invalid_parameter",
+      "ai": "invalid_parameter"
+    },
+    {
+      "label": "draft.ttl_days is 0 -> invalid_parameter",
+      "ai": "invalid_parameter"
+    },
+    {
+      "label": "one of auto_translate omitted -> true",
+      "ai": true
+    },
+    {
+      "label": "auto_translate is not a boolean -> invalid_parameter",
+      "ai": "invalid_parameter"
+    },
+    {
+      "label": "auto_translate is not an object -> invalid_parameter",
+      "ai": "invalid_parameter"
+    },
+    {
+      "label": "timeout_sec is a string -> invalid_parameter",
+      "ai": "invalid_parameter"
+    },
+    {
+      "label": "base_url is not http(s) -> invalid_parameter",
+      "ai": "invalid_parameter"
+    },
+    {
+      "label": "openai without model -> AI_MODEL_REQUIRED",
+      "ai": "AI_MODEL_REQUIRED"
+    },
+    {
+      "label": "anthropic without a key -> AI_KEY_REQUIRED",
+      "ai": "AI_KEY_REQUIRED"
+    },
+    {
+      "label": "the key's environment variable is missing -> AI_ENV_NOT_SET",
+      "ai": "AI_ENV_NOT_SET"
+    },
+    {
+      "label": "names not starting with KZ_ENV_ are not expanded -> AI_ENV_NOT_SET",
+      "ai": "AI_ENV_NOT_SET"
+    },
+    {
+      "label": "also checks the ai written directly in app's YAML -> invalid_parameter",
+      "ai": "invalid_parameter"
+    },
+    {
+      "label": "simple mode: plaintext key -> true",
+      "ai": true
+    },
+    {
+      "label": "strict mode: plaintext key -> true (written as ciphertext)",
+      "ai": true
+    },
+    {
+      "label": "strict mode: name mixed with text -> true",
+      "ai": true
+    },
+    {
+      "label": "strict mode: environment variable only -> true",
+      "ai": true
+    },
+    {
+      "label": "strict mode: plaintext key even without provider -> true",
+      "ai": true
+    },
+    {
+      "label": "strict mode: ollama without a key -> true",
+      "ai": true
+    }
+  ],
+  "aiResolve": [
+    {
+      "label": "none",
+      "result": "NOT_DEFINED"
+    },
+    {
+      "label": "anthropic defaults (model, effort, access, timeout)",
+      "result": {
+        "provider": "anthropic",
+        "model": "claude-opus-5-5",
+        "apiKey": "<key>",
+        "baseUrl": null,
+        "access": "user",
+        "timeoutMs": 120000,
+        "effort": "medium"
+      }
+    },
+    {
+      "label": "ollama default base_url",
+      "result": {
+        "provider": "ollama",
+        "model": "qwen2.5:7b",
+        "apiKey": null,
+        "baseUrl": "http://localhost:11434/v1",
+        "access": "user",
+        "timeoutMs": 120000,
+        "effort": "medium"
+      }
+    },
+    {
+      "label": "whitespace around model is dropped; whitespace only is the same as none",
+      "result": "AI_MODEL_REQUIRED"
+    },
+    {
+      "label": "expands the environment variable in base_url",
+      "result": {
+        "provider": "openai",
+        "model": "x",
+        "apiKey": "<key>",
+        "baseUrl": "http://gpu01:11434/v1",
+        "access": "user",
+        "timeoutMs": 120000,
+        "effort": "medium"
+      }
+    }
+  ],
+  "publicUrlCheck": [
+    {
+      "label": "first time, none -> PUBLIC_URL_REQUIRED",
+      "app": "PUBLIC_URL_REQUIRED"
+    },
+    {
+      "label": "first time, empty -> PUBLIC_URL_REQUIRED",
+      "app": "PUBLIC_URL_REQUIRED"
+    },
+    {
+      "label": "first time, origin -> true",
+      "app": true
+    },
+    {
+      "label": "first time, ${KZ_ENV_PUBLIC_URL} -> true",
+      "app": true
+    },
+    {
+      "label": "first time, with a path -> invalid_parameter",
+      "app": "invalid_parameter"
+    },
+    {
+      "label": "later save, none -> true",
+      "app": true
+    },
+    {
+      "label": "later save, another KZ_ENV_ -> invalid_parameter",
+      "app": "invalid_parameter"
+    }
+  ]
+}

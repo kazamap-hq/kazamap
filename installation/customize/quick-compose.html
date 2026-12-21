@@ -1,0 +1,843 @@
+<!doctype html>
+<!--
+  kazamap configuration builder (quick-compose). Builds the .env and docker-compose.override.yml to put in stack/ from the chosen items.
+  Self-contained in one page (works when opened with file://). Input is sent nowhere (secrets are also generated in the browser with crypto.getRandomValues).
+
+  This is the source of truth. The part of the body between the begin and end markers (the quick-compose marker comments) is copied into site/{ja,en}/start/compose/index.html of the website.
+  The copying is left to AI (steps are in "Copying the page to the website" in installation/customize/README.md).
+  After a change, run node installation/customize/check.mjs to check variable names, compose combinations and the website copies.
+  Outside the markers (the :root colors below, the body font, the language and theme switch) exists only for opening with file://; on the website site.css and site.js take over.
+-->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>quick-compose — kazamap</title>
+<style>
+  /* Base for opening over file:// (same variable names as the website's site.css). Rules inside the page use only var(--…) */
+  :root {
+    --font-sans: "Outfit", "M PLUS Rounded 1c", "Hiragino Sans", system-ui, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --bg: #f6f8f7; --surface: #ffffff; --subtle: #edf2ef; --text: #15201b; --text-2: #43524a; --muted: #66766e;
+    --border: #e1e8e4; --border-strong: #c8d4cd; --primary: #1b5e45; --primary-hover: #144a36; --on-primary: #ffffff;
+    --primary-soft: #e3efe9; --code-bg: #1c2622; --code-text: #e5ede8;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f1412; --surface: #161e1a; --subtle: #1f2a24; --text: #e9f1ec; --text-2: #b5c5bd; --muted: #84978d;
+      --border: #26352d; --border-strong: #354a40; --primary: #7cc9a3; --primary-hover: #9ad8b8; --on-primary: #06281a;
+      --primary-soft: #1c3a2d; --code-bg: #0b0f0d;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0f1412; --surface: #161e1a; --subtle: #1f2a24; --text: #e9f1ec; --text-2: #b5c5bd; --muted: #84978d;
+    --border: #26352d; --border-strong: #354a40; --primary: #7cc9a3; --primary-hover: #9ad8b8; --on-primary: #06281a;
+    --primary-soft: #1c3a2d; --code-bg: #0b0f0d;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-sans); line-height: 1.7; }
+  .standalone-bar { display: flex; gap: 8px; justify-content: flex-end; align-items: center; padding: 10px 16px; border-bottom: 1px solid var(--border); background: var(--surface); }
+  .standalone-bar .brand { margin-right: auto; font-weight: 800; letter-spacing: .02em; }
+  .standalone-bar button { font: inherit; font-size: 13px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--border-strong); background: transparent; color: var(--text); cursor: pointer; }
+  .standalone-main { max-width: 1240px; margin: 0 auto; padding: 24px 16px 64px; }
+</style>
+</head>
+<body>
+<div class="standalone-bar">
+  <span class="brand">kazamap</span>
+  <button type="button" id="lang-toggle">English</button>
+  <button type="button" id="theme-toggle" aria-label="theme">◐</button>
+</div>
+<main class="standalone-main">
+
+<!-- quick-compose:begin -->
+<style>
+  .qc { --qc-warn: #9a5b00; --qc-warn-soft: #fbf0dc; font-size: 15px; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .qc { --qc-warn: #f0b860; --qc-warn-soft: #3a2c14; } }
+  :root[data-theme="dark"] .qc { --qc-warn: #f0b860; --qc-warn-soft: #3a2c14; }
+  .qc [hidden] { display: none !important; }
+  .qc h2 { font-size: 26px; margin: 0 0 4px; }
+  .qc .qc-lead { color: var(--text-2); margin: 0 0 20px; }
+  .qc .qc-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+  @media (max-width: 960px) { .qc .qc-grid { grid-template-columns: minmax(0, 1fr); } }
+  .qc .qc-form { display: grid; gap: 16px; }
+  .qc fieldset { margin: 0; padding: 16px 16px 8px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); min-width: 0; }
+  .qc legend { padding: 0 6px; font-weight: 700; }
+  .qc .qc-sec-note { margin: -4px 0 10px; color: var(--muted); font-size: 13px; }
+  .qc .qc-field { padding: 8px 0 10px; border-top: 1px dashed var(--border); }
+  .qc .qc-field:first-of-type { border-top: 0; }
+  .qc .qc-label { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; font-weight: 500; }
+  .qc .qc-name { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+  .qc .qc-control { display: flex; gap: 8px; margin-top: 4px; flex-wrap: wrap; }
+  .qc input[type=text], .qc input[type=number], .qc select { flex: 1 1 200px; min-width: 0; font: inherit; font-size: 14px; padding: 6px 10px; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--bg); color: var(--text); }
+  .qc input.qc-mono { font-family: var(--font-mono); font-size: 13px; }
+  .qc .qc-radios { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 4px; }
+  .qc .qc-radios label, .qc .qc-check { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+  .qc .qc-hint { margin: 4px 0 0; color: var(--text-2); font-size: 13px; }
+  .qc .qc-def { color: var(--muted); font-size: 12px; }
+  .qc .qc-warn { margin: 6px 0 0; padding: 4px 10px; border-radius: 6px; background: var(--qc-warn-soft); color: var(--qc-warn); font-size: 13px; }
+  .qc .qc-warn::before { content: "⚠ "; }
+  .qc button { font: inherit; font-size: 13px; padding: 5px 12px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); cursor: pointer; white-space: nowrap; }
+  .qc button:hover { border-color: var(--primary); }
+  .qc button.qc-primary { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+  .qc details.qc-detail { margin: 8px 0 6px; border-top: 1px solid var(--border); padding-top: 6px; }
+  .qc details.qc-detail > summary { cursor: pointer; color: var(--primary); font-size: 14px; }
+  .qc .qc-out { position: sticky; top: 16px; display: grid; gap: 16px; }
+  @media (max-width: 960px) { .qc .qc-out { position: static; } }
+  .qc .qc-file { border: 1px solid var(--border); border-radius: 12px; background: var(--surface); overflow: hidden; }
+  .qc .qc-file-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 12px; border-bottom: 1px solid var(--border); }
+  .qc .qc-file-head strong { font-family: var(--font-mono); font-size: 14px; margin-right: auto; }
+  .qc .qc-tabs { display: inline-flex; border: 1px solid var(--border-strong); border-radius: 8px; overflow: hidden; }
+  .qc .qc-tabs button { border: 0; border-radius: 0; }
+  .qc .qc-tabs button[aria-pressed="true"] { background: var(--primary-soft); color: var(--text); font-weight: 700; }
+  .qc pre { margin: 0; padding: 12px 14px; background: var(--code-bg); color: var(--code-text); font-family: var(--font-mono); font-size: 12.5px; line-height: 1.6; overflow: auto; max-height: 46vh; white-space: pre; }
+  .qc .qc-none { padding: 12px 14px; color: var(--text-2); font-size: 14px; }
+  .qc .qc-steps { margin-top: 24px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); padding: 14px 16px 4px; }
+  .qc .qc-steps-head { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-bottom: 10px; }
+  .qc .qc-steps h3 { font-size: 18px; margin: 0; }
+  .qc .qc-steps-head .qc-tabs { display: flex; flex-wrap: wrap; max-width: 100%; }
+  .qc .qc-steps ol { margin: 0; padding-left: 1.4em; font-size: 14px; max-width: 960px; }
+  .qc .qc-steps ol > li { margin: 0 0 16px; }
+  .qc .qc-steps ul { margin: 2px 0 0; padding-left: 1.2em; }
+  .qc .qc-step-t { font-weight: 700; }
+  .qc .qc-step-b { margin: 2px 0 4px; color: var(--text-2); }
+  .qc .qc-steps a { color: var(--primary); }
+  .qc .qc-steps code, .qc .qc-hint code { font-family: var(--font-mono); font-size: 12.5px; background: var(--subtle); padding: 0 4px; border-radius: 4px; }
+  .qc .qc-cmd { display: flex; gap: 8px; align-items: center; margin: 4px 0; }
+  .qc .qc-cmd code { flex: 1 1 auto; min-width: 0; display: block; overflow-x: auto; white-space: pre; padding: 6px 10px; border-radius: 8px; background: var(--code-bg); color: var(--code-text); }
+  .qc .qc-copied { color: var(--primary); font-size: 12px; }
+  .qc .qc-warn-sum { padding: 8px 12px; border: 0; border-radius: 8px; background: var(--qc-warn-soft); color: var(--qc-warn); font: inherit; font-size: 13px; text-align: left; cursor: pointer; }
+</style>
+
+<section class="qc" id="quick-compose" aria-labelledby="qc-title">
+  <h2 id="qc-title" data-t="title"></h2>
+  <p class="qc-lead" data-t="lead"></p>
+  <noscript><p>JavaScript を有効にしてください。 / Please enable JavaScript.</p></noscript>
+  <div class="qc-grid">
+    <form class="qc-form" id="qc-form" autocomplete="off" onsubmit="return false"></form>
+    <div class="qc-out">
+      <button type="button" class="qc-warn-sum" id="qc-warn-sum" hidden></button>
+      <div class="qc-file">
+        <div class="qc-file-head">
+          <strong>.env</strong>
+          <span class="qc-tabs" data-file="env"></span>
+          <button type="button" class="qc-primary" data-copy="env"></button>
+          <span class="qc-copied" data-copied="env" aria-live="polite"></span>
+        </div>
+        <pre id="qc-out-env"></pre>
+      </div>
+      <div class="qc-file">
+        <div class="qc-file-head">
+          <strong>docker-compose.override.yml</strong>
+          <span class="qc-tabs" data-file="override"></span>
+          <button type="button" class="qc-primary" data-copy="override"></button>
+          <span class="qc-copied" data-copied="override" aria-live="polite"></span>
+        </div>
+        <pre id="qc-out-override"></pre>
+        <div class="qc-none" id="qc-out-override-none" hidden></div>
+      </div>
+    </div>
+  </div>
+  <div class="qc-steps">
+    <div class="qc-steps-head">
+      <h3 data-t="stepsTitle"></h3>
+      <span class="qc-tabs" id="qc-os" role="group"></span>
+    </div>
+    <ol id="qc-steps"></ol>
+  </div>
+</section>
+
+<!--
+  Item table. The check (installation/customize/check.mjs: variable names exist in compose and the code) reads this JSON too.
+  to: env = .env only (the main compose takes it as ${NAME}) / tile, render, api = the value goes in .env and NAME: ${NAME} is added to
+  that service's environment in the override (names the main compose does not pass).
+  emptyIsValue: an empty value means something (compose takes it as ${NAME-default}). genOnLoad: generate a value with gen when the page opens.
+  initByLang: initial value per page language (def stays the compose default; reapplied on a language switch if untouched).
+-->
+<script type="application/json" id="qc-items">
+{
+  "sections": [
+    { "id": "required", "title": { "ja": "必須", "en": "Required" } },
+    { "id": "network", "title": { "ja": "ポートと公開の範囲", "en": "Ports and exposure" } },
+    { "id": "db", "title": { "ja": "データベース", "en": "Database" } },
+    { "id": "raster", "title": { "ja": "ラスタタイル（render）", "en": "Raster tiles (render)" } },
+    { "id": "tile", "title": { "ja": "タイルサーバ（tile）と Redis", "en": "Tile server (tile) and Redis" } },
+    { "id": "packs", "title": { "ja": "言語・地域のパック", "en": "Language and region packs" },
+      "note": { "ja": "kazamap の本体は世界向け・英語で、パック無しで動く。国・地域（公開データ・背景地図・測地系）や画面の言語（日本語など）はパックで追加する。パックはビルドのときにイメージに入る。変えたら docker compose up -d --build。", "en": "kazamap itself is global and in English, and runs without packs. Packs add a country or region (public data, basemaps, coordinate systems) or a language of the screens (Japanese, for example). Packs are built into the images. After changing them, run docker compose up -d --build." } },
+    { "id": "webui", "title": { "ja": "画面とログイン", "en": "Web UI and sign-in" } },
+    { "id": "secrets", "title": { "ja": "設定の秘密", "en": "Configuration secrets" },
+      "note": { "ja": "値はこのページに入れず、サーバの .env で埋める。", "en": "Don't type values here; fill them in .env on the server." } }
+  ],
+  "items": [
+    { "section": "required", "env": "TILE_SERVER_API_KEY", "kind": "secret", "gen": "hex32", "genOnLoad": true, "def": "", "to": "env", "always": true, "check": "apiKey",
+      "label": { "ja": "api と tile-server の間の合言葉", "en": "Shared key between api and tile-server" },
+      "hint": { "ja": "開いたときにブラウザの中で作った値（openssl rand -hex 32 と同じ強さ）。", "en": "Generated in your browser when the page opened (as strong as openssl rand -hex 32)." } },
+
+    { "section": "network", "env": "WEBUI_PORT", "kind": "port", "def": "8080", "to": "env",
+      "label": { "ja": "画面のポート", "en": "Web UI port" },
+      "hint": { "ja": "ブラウザで開くポート。ほかと重なると起動しない。", "en": "The port you open in the browser. Startup fails if it clashes." } },
+    { "section": "network", "env": "API_PORT", "kind": "port", "def": "3000", "to": "env",
+      "label": { "ja": "api のポート", "en": "api port" } },
+    { "section": "network", "env": "TILE_PORT", "kind": "port", "def": "3030", "to": "env",
+      "label": { "ja": "tile-server のポート", "en": "tile-server port" } },
+    { "section": "network", "env": "BUILTIN_DB_PORT", "kind": "port", "def": "5433", "to": "env", "when": { "db_mode": "builtin" },
+      "label": { "ja": "同梱の DB のポート（ホスト側）", "en": "Bundled DB port (host side)" },
+      "hint": { "ja": "psql・QGIS から直接つなぐときのポート。", "en": "For connecting directly from psql or QGIS." } },
+    { "section": "network", "env": "API_BIND_ADDRESS", "kind": "bind", "def": "127.0.0.1", "to": "env", "check": "bind",
+      "label": { "ja": "api を出すアドレス", "en": "Address api is bound to" },
+      "hint": { "ja": "別のホストから直接届かせるときだけ変える。", "en": "Change only to reach it directly from another host." } },
+    { "section": "network", "env": "TILE_BIND_ADDRESS", "kind": "bind", "def": "127.0.0.1", "to": "env", "check": "bind",
+      "label": { "ja": "tile-server を出すアドレス", "en": "Address tile-server is bound to" },
+      "hint": { "ja": "tile-server を単体で外に出すとき（CDN の元など）だけ変える。", "en": "Change only to expose tile-server on its own (e.g. as a CDN origin)." } },
+    { "section": "network", "env": "BUILTIN_DB_BIND_ADDRESS", "kind": "bind", "def": "127.0.0.1", "to": "env", "check": "bind", "when": { "db_mode": "builtin" },
+      "label": { "ja": "同梱の DB を出すアドレス", "en": "Address the bundled DB is bound to" },
+      "hint": { "ja": "ほかのホストから繋ぐときだけ変える。", "en": "Change only to connect from other hosts." } },
+
+    { "section": "db", "id": "db_mode", "kind": "choice", "def": "builtin",
+      "label": { "ja": "使う DB", "en": "Database to use" },
+      "options": [
+        { "v": "builtin", "ja": "同梱の PostGIS（おすすめ）", "en": "Bundled PostGIS (recommended)" },
+        { "v": "byo", "ja": "既存の DB（RDS など。BYO）", "en": "Existing DB (RDS etc., BYO)" } ],
+      "hint": { "ja": "BYO の接続先はセットアップの画面で入れる。", "en": "The BYO connection is entered in the setup screen." } },
+    { "section": "db", "env": "BUILTIN_DB_INITIAL_PASSWORD", "kind": "secret", "gen": "hex16", "def": "kazamap_init", "to": "env", "when": { "db_mode": "builtin" },
+      "label": { "ja": "同梱の DB の初期のパスワード", "en": "Initial password of the bundled DB" },
+      "hint": { "ja": "DB を初めて作るときだけ効く。", "en": "Only used when the DB is first created." } },
+
+    { "section": "raster", "id": "render_mode", "kind": "choice", "def": "on",
+      "label": { "ja": "ラスタタイル（.png・.webp）", "en": "Raster tiles (.png, .webp)" },
+      "options": [
+        { "v": "on", "ja": "描く（render を起動する）", "en": "Render (start render)" },
+        { "v": "off", "ja": "描かない（MVT だけ）", "en": "Don't render (MVT only)" } ],
+      "hint": { "ja": "イメージは約 550 MB、メモリは 1 スレッド 300〜700 MB。描かないとラスタの URL は 501 を返す。", "en": "The image is about 550 MB; 300–700 MB of memory per thread. Without it, raster URLs return 501." } },
+    { "section": "raster", "env": "RENDER_THREADS", "kind": "int", "def": "", "placeholder": { "ja": "CPU 数（最大 4）", "en": "CPU count (max 4)" }, "to": "env", "when": { "render_mode": "on" }, "check": "renderMem",
+      "label": { "ja": "同時に描く枚数", "en": "Tiles rendered at once" } },
+    { "section": "raster", "env": "RENDER_MAX_RSS_MB", "kind": "int", "def": "0", "to": "env", "detail": true, "when": { "render_mode": "on" },
+      "label": { "ja": "作り直すメモリの目安（MB）", "en": "Memory threshold for recreating (MB)" },
+      "hint": { "ja": "超えたら renderer を作り直す。0 は見ない。", "en": "Recreate the renderer when exceeded. 0 means don't check." } },
+    { "section": "raster", "env": "RENDER_RECREATE_EVERY", "kind": "int", "def": "500", "to": "render", "detail": true, "when": { "render_mode": "on" },
+      "label": { "ja": "renderer を作り直す枚数", "en": "Recreate the renderer every N tiles" },
+      "hint": { "ja": "描いた枚数ごとに renderer を作り直してメモリを戻す。", "en": "Recreates the renderer after this many tiles to release memory." } },
+    { "section": "raster", "env": "RENDER_STYLES_PER_THREAD", "kind": "int", "def": "8", "to": "render", "detail": true, "when": { "render_mode": "on" },
+      "label": { "ja": "スレッドごとに持つスタイルの数", "en": "Styles kept per thread" },
+      "hint": { "ja": "読み込んだスタイルを使い回す数。増やすとメモリが増える。", "en": "How many loaded styles are reused. More means more memory." } },
+
+    { "section": "tile", "id": "redis_mode", "kind": "choice", "def": "bundled",
+      "label": { "ja": "tile-server の Redis", "en": "Redis for tile-server" },
+      "options": [
+        { "v": "bundled", "ja": "同梱の Valkey（redis-tile）", "en": "Bundled Valkey (redis-tile)" },
+        { "v": "external", "ja": "外の Redis（ElastiCache など）", "en": "External Redis (ElastiCache etc.)" } ],
+      "hint": { "ja": "api の Redis はセットアップの画面で入れる。", "en": "api's Redis is set in the setup screen." } },
+    { "section": "tile", "env": "REDIS_URL", "kind": "text", "def": "redis://redis-tile:6379", "to": "env", "always": true, "when": { "redis_mode": "external" }, "check": "redisUrl",
+      "label": { "ja": "外の Redis の URL", "en": "External Redis URL" },
+      "hint": { "ja": "TLS（転送中の暗号化）は rediss://。", "en": "Use rediss:// for TLS (in-transit encryption)." } },
+    { "section": "tile", "env": "TILE_SERVER_SYSTEM_SCHEMA", "kind": "text", "def": "kazamap_tile", "to": "env", "detail": true,
+      "label": { "ja": "tile-server の管理スキーマ", "en": "tile-server system schema" },
+      "hint": { "ja": "tile-server が自分の表を置くスキーマ。api と tile の両方に渡る。", "en": "Schema where tile-server keeps its own tables. Passed to both api and tile." } },
+    { "section": "tile", "env": "LOCAL_CACHE_MAX_BYTES", "kind": "bytes", "def": "536870912", "to": "tile", "detail": true,
+      "label": { "ja": "ディスクのタイルキャッシュの上限（バイト）", "en": "Disk tile cache limit (bytes)" },
+      "hint": { "ja": "超えたら使われていない順に消す。seed で生成する量もこの上限で見る。既定 512 MiB。", "en": "Least recently used tiles are removed when exceeded. Seeding is also checked against it. Default 512 MiB." } },
+    { "section": "tile", "env": "MEMORY_CACHE_MAX_BYTES", "kind": "bytes", "def": "0", "to": "tile", "detail": true,
+      "label": { "ja": "メモリのタイルキャッシュの上限（バイト）", "en": "In-memory tile cache limit (bytes)" },
+      "hint": { "ja": "ディスクの手前に置く LRU。0 で無効。", "en": "An LRU in front of the disk cache. 0 disables it." } },
+    { "section": "tile", "env": "TILE_STATEMENT_TIMEOUT_MS", "kind": "int", "def": "", "placeholder": { "ja": "無し（重くても出す）", "en": "None (always render)" }, "to": "tile", "detail": true,
+      "label": { "ja": "タイル 1 枚の生成の上限（ミリ秒）", "en": "Per-tile query time limit (ms)" },
+      "hint": { "ja": "既定は無し。入れると、重いタイルは時間内に出ずエラーになる。", "en": "None by default. If set, heavy tiles fail instead of rendering slowly." } },
+    { "section": "tile", "env": "TILE_PREFETCH_ENABLED", "kind": "select", "def": "true", "to": "tile", "detail": true,
+      "options": [ { "v": "true", "ja": "する", "en": "on" }, { "v": "false", "ja": "しない", "en": "off" } ],
+      "label": { "ja": "隣のタイルの先読み", "en": "Prefetch neighbouring tiles" },
+      "hint": { "ja": "読まれたタイルの隣を先に作っておく。", "en": "Builds tiles next to the requested ones ahead of time." } },
+    { "section": "tile", "env": "TILE_PREFETCH_CONCURRENCY", "kind": "int", "def": "2", "to": "tile", "detail": true,
+      "label": { "ja": "先読みの同時数", "en": "Prefetch concurrency" },
+      "hint": { "ja": "先読みが同時に使う DB の接続の数。", "en": "DB connections prefetching uses at once." } },
+    { "section": "tile", "env": "TILE_AUTO_SEED_MAX_ZOOM", "kind": "int", "def": "", "placeholder": { "ja": "無し（自動 seed しない）", "en": "None (no auto seed)" }, "to": "tile", "detail": true,
+      "label": { "ja": "自動 seed の既定のズーム", "en": "Default zoom for auto seed" },
+      "hint": { "ja": "0〜24。レイヤを作り直したとき、このズームまで生成しておく。レイヤごとに変えられる。", "en": "0–24. Tiles up to this zoom are baked when a layer is rebuilt. Can be overridden per layer." } },
+    { "section": "tile", "env": "TILE_SEED_CONCURRENCY", "kind": "int", "def": "2", "to": "tile", "detail": true,
+      "label": { "ja": "seed の既定の本数", "en": "Default seed threads" },
+      "hint": { "ja": "1 本の seed の中で並べて生成する数。DB のプールが混めば減る。", "en": "Tiles baked in parallel within one seed. Reduced when the DB pool is busy." } },
+    { "section": "tile", "env": "TILE_SEED_MAX_THREADS", "kind": "int", "def": "8", "to": "tile", "detail": true,
+      "label": { "ja": "seed の本数の上限", "en": "Max seed threads" },
+      "hint": { "ja": "画面・API から指定できる本数の上限。", "en": "Upper bound for threads requested from the UI or API." } },
+    { "section": "tile", "env": "TILE_SEED_MAX_TILES", "kind": "int", "def": "200000", "to": "tile", "detail": true,
+      "label": { "ja": "seed の枚数の上限", "en": "Max tiles per seed" },
+      "hint": { "ja": "超える seed は始める前に 422 を返す。", "en": "Seeds above this are rejected with 422 before starting." } },
+    { "section": "tile", "env": "TILE_SEED_STATEMENT_TIMEOUT_MS", "kind": "int", "def": "0", "to": "tile", "detail": true,
+      "label": { "ja": "seed の問い合わせの上限（ミリ秒）", "en": "Seed query time limit (ms)" },
+      "hint": { "ja": "0 は上限なし。PMTiles の書き出しも同じ値を使う。", "en": "0 means no limit. PMTiles export uses the same value." } },
+    { "section": "tile", "env": "PMTILES_MAX_TILES", "kind": "int", "def": "200000", "to": "tile", "detail": true,
+      "label": { "ja": "PMTiles の書き出しの枚数の上限", "en": "Max tiles per PMTiles export" },
+      "hint": { "ja": "超えたら書き出さず、レイヤにエラーを残す。", "en": "Above this, nothing is written and the layer records an error." } },
+    { "section": "tile", "env": "GC_AUTO_LAYER_IDLE_DAYS", "kind": "int", "def": "7", "to": "tile", "detail": true,
+      "label": { "ja": "自動で作ったレイヤを消すまでの日数", "en": "Days before unused auto layers are removed" },
+      "hint": { "ja": "表の参照の画面などが作るレイヤ（タグ kazamap:auto）を、読まれなくなってからこの日数で消す。", "en": "Layers created automatically (tag kazamap:auto) are removed after this many days without reads." } },
+    { "section": "tile", "env": "TILE_SERVER_STATUS_TOKEN", "kind": "secret", "gen": "hex32", "def": "", "to": "tile", "detail": true,
+      "label": { "ja": "監視用のトークン", "en": "Monitoring token" },
+      "hint": { "ja": "GET /status・/healthz?detail=1 の詳細だけを見られる。管理系・レイヤには効かない。空なら合言葉（TILE_SERVER_API_KEY）だけ。", "en": "Lets monitoring read GET /status and /healthz?detail=1 only; no access to admin or layers. If empty, only TILE_SERVER_API_KEY works." } },
+
+    { "section": "packs", "env": "KAZAMAP_PLUGINS", "kind": "text", "def": "", "initByLang": { "ja": "all_jp" }, "placeholder": { "ja": "空＝置き場所にあるもの全部", "en": "empty = everything in the folder" }, "to": "env",
+      "label": { "ja": "入れるパック（カンマ区切り）", "en": "Packs to include (comma separated)" },
+      "hint": { "ja": "まとめのパックかパックの id。日本（日本語の画面）は all_jp、米国は us_all。none ならパック無し（本体だけ）。下の手順に clone のコマンドが出る。", "en": "Bundle or pack ids: all_jp for Japan (with the Japanese screens), us_all for the United States. none = no packs (the core only). The steps below show the clone commands." } },
+    { "section": "packs", "env": "KAZAMAP_PLUGINS_DIR", "kind": "text", "def": "../plugins", "to": "env",
+      "label": { "ja": "パックの置き場所", "en": "Pack folder" },
+      "hint": { "ja": "stack/ から見たパス。", "en": "Path relative to stack/." } },
+    { "section": "packs", "env": "KAZAMAP_DEFAULT_REGIONS", "kind": "text", "def": "", "to": "env",
+      "label": { "ja": "セットアップの「使う地域」の初めの選択", "en": "Initial \"regions\" choice in setup" },
+      "hint": { "ja": "空ならセットアップの画面がブラウザの言語から選ぶ（合うパックが無ければ地域なし＝世界）。ブラウザによらず決めるときだけ jp・us などを書く。", "en": "If empty, the setup screen picks from the browser language (no matching pack means no region = worldwide). Write an id like jp or us only to fix it regardless of the browser." } },
+
+    { "section": "webui", "env": "WEBUI_CSP_MODE", "kind": "select", "def": "report", "to": "env", "check": "csp",
+      "options": [
+        { "v": "report", "ja": "report（止めずに違反をコンソールに出す）", "en": "report (log violations, don't block)" },
+        { "v": "enforce", "ja": "enforce（強制）", "en": "enforce" },
+        { "v": "off", "ja": "off（CSP を付けない）", "en": "off (no CSP header)" } ],
+      "label": { "ja": "画面の CSP", "en": "Web UI CSP" } },
+    { "section": "webui", "env": "VITE_FIREBASE_API_KEY", "kind": "text", "def": "", "to": "env", "detail": true,
+      "label": { "ja": "Firebase の apiKey", "en": "Firebase apiKey" },
+      "hint": { "ja": "ログインを Firebase にするときだけ。webui のビルドで焼き込む（変えたら作り直す）。公開してよい値。", "en": "Only when sign-in uses Firebase. Baked into the webui build (rebuild after changing). Safe to publish." } },
+    { "section": "webui", "env": "VITE_FIREBASE_AUTH_DOMAIN", "kind": "text", "def": "", "placeholder": { "ja": "<project>.firebaseapp.com", "en": "<project>.firebaseapp.com" }, "to": "env", "detail": true,
+      "label": { "ja": "Firebase の authDomain", "en": "Firebase authDomain" } },
+    { "section": "webui", "env": "VITE_FIREBASE_PROJECT_ID", "kind": "text", "def": "", "to": "env", "detail": true,
+      "label": { "ja": "Firebase の projectId", "en": "Firebase projectId" },
+      "hint": { "ja": "セットアップで入れる project_id と同じにする。", "en": "Must match the project_id entered in setup." } },
+
+    { "section": "secrets", "id": "kzenv", "kind": "kzenv",
+      "label": { "ja": "env から読ませる秘密", "en": "Secrets read from env" },
+      "options": [
+        { "v": "OIDC_CLIENT_SECRET", "ja": "OIDC の client secret", "en": "OIDC client secret", "field": { "ja": "ログイン（OIDC）の「クライアントシークレット」", "en": "\"Client secret\" under sign-in (OIDC)" } },
+        { "v": "SMTP_PASSWORD", "ja": "メール（SMTP）のパスワード", "en": "Mail (SMTP) password", "field": { "ja": "メールの「パスワード」", "en": "\"Password\" under mail" } },
+        { "v": "ANTHROPIC_API_KEY", "ja": "Anthropic の API キー", "en": "Anthropic API key", "field": { "ja": "AI（Anthropic）の「API キー」", "en": "\"API key\" under AI (Anthropic)" } },
+        { "v": "OPENAI_API_KEY", "ja": "OpenAI の API キー", "en": "OpenAI API key", "field": { "ja": "AI（OpenAI）の「API キー」", "en": "\"API key\" under AI (OpenAI)" } },
+        { "v": "GEMINI_API_KEY", "ja": "Gemini の API キー", "en": "Gemini API key", "field": { "ja": "AI（Gemini）の「API キー」", "en": "\"API key\" under AI (Gemini)" } } ],
+      "hint": { "ja": "チェックした秘密は、値をサーバの .env に書き、セットアップの画面の欄には値の代わりに ${KZ_ENV_<名前>} と打つ（設定のファイルに平文で残らない）。秘密を画面にそのまま入れるならチェックは要らない。", "en": "For each checked secret, put the value in .env on the server and type ${KZ_ENV_<NAME>} into the setup screen field instead of the value (so it is not left in plain text in the configuration files). Not needed if you type secrets into the screen as they are." } },
+    { "section": "secrets", "id": "config_key_mode", "kind": "choice", "def": "auto",
+      "label": { "ja": "設定の秘密を暗号化する鍵（api）", "en": "Key that encrypts configuration secrets (api)" },
+      "options": [
+        { "v": "auto", "ja": "要るときに自動で作る（volume の key_store）", "en": "Create when needed (key_store volume)" },
+        { "v": "env", "ja": "env で渡す（KZ_CONFIG_KEY）", "en": "Pass by env (KZ_CONFIG_KEY)" },
+        { "v": "off", "ja": "自動で作らせない", "en": "Never create automatically" } ],
+      "hint": { "ja": "鍵は設定のバックアップとは別の場所に控える。", "en": "Keep the key apart from configuration backups." } },
+    { "section": "secrets", "env": "KZ_CONFIG_KEY", "kind": "secret", "gen": "b64_32", "def": "", "to": "api", "always": true, "check": "nonEmpty", "when": { "config_key_mode": "env" },
+      "label": { "ja": "鍵（32 バイトの base64）", "en": "Key (32 bytes, base64)" },
+      "hint": { "ja": "openssl rand -base64 32 と同じ形。", "en": "Same form as openssl rand -base64 32." } }
+  ]
+}
+</script>
+
+<script>
+(() => {
+  "use strict"
+  const root = document.getElementById("quick-compose")
+  if (!root) return
+  const SPEC = JSON.parse(document.getElementById("qc-items").textContent)
+
+  const T = {
+    ja: {
+      title: "構成を組み立てる",
+      lead: "項目を選ぶと、stack/ に置く .env と docker-compose.override.yml ができます。入力はこのページの外に送りません。",
+      detail: "詳細設定", gen: "作る", regen: "作り直す", copy: "コピー", copied: "コピーしました",
+      tabFile: "中身", tabCmd: "コマンド", def: "既定",
+      stepsTitle: "手順",
+      os: { linux: "Linux のサーバ", mac: "Mac", windows: "Windows", cloud: "クラウドの VM" },
+      sDocker: "Docker を入れる（Compose は v2.24 以上）",
+      sDockerLinux: "Docker Engine と Compose のプラグインを入れる（<a href=\"https://docs.docker.com/engine/install/\" target=\"_blank\" rel=\"noopener\">Docker の手順</a>）。sudo なしで使うなら docker グループに入れて、ログインし直す。",
+      sDockerCloud: "入れ方は Linux と同じ。外に開くのは画面のポート（{WEBUI_PORT}）だけにする（セキュリティグループ・ファイアウォール）。TLS は前段のロードバランサかリバースプロキシで終える（<a href=\"https://github.com/kazamap-hq/kazamap/blob/main/docs/guide/front-waf.md\" target=\"_blank\" rel=\"noopener\">前段の WAF</a>）。",
+      sDockerMac: "Docker Desktop・OrbStack・colima のどれか。Apple Silicon では同梱の DB（linux/amd64）がエミュレーションで動く。colima の CPU とメモリの値は（公開前に記入）。Homebrew の docker-compose は、<code>~/.docker/config.json</code> の <code>cliPluginsExtraDirs</code> に <code>/opt/homebrew/lib/docker/cli-plugins</code> を追加すると <code>docker compose</code> で動く。",
+      sDockerWin: "Windows の手順は（公開前に記入）。",
+      sClone: "kazamap を取ってくる",
+      sPacks: "言語・地域のパックを取ってくる（任意）",
+      sPacksNone: "パック無し（本体だけ・英語の画面）で動かす。取ってくるものは無い。",
+      sPacksAny: "パック無しでも動く。国・地域や画面の言語を追加するなら、そのパックを <code>{dir}</code> に clone する（パックの一覧は <a href=\"https://github.com/kazamap-hq/kazamap/blob/main/stack/README.md#language-and-region-packs\" target=\"_blank\" rel=\"noopener\">言語・地域のパック</a>）。",
+      sPacksDir: "パックを <code>{dir}</code> に置く（stack/ から見たパス。まとめのパックの id のディレクトリ）。",
+      sPacksPick: "<code>KAZAMAP_PLUGINS</code> に書いた id（{ids}）のディレクトリがあるかを見る。",
+      sPlace: ".env と docker-compose.override.yml を置く",
+      sPlaceBody: "上の 2 つを <code>stack/</code> に置く。「コマンド」の形なら stack/ で貼り付けて実行する。",
+      sPlaceEnvOnly: "上の .env を <code>stack/</code> に置く（override は要らない）。「コマンド」の形なら stack/ で貼り付けて実行する。",
+      sPlaceFill: "置いた .env を開き（<code>nano .env</code> など）、次の行の <code>=</code> の後に値を書く：",
+      sOpenKz: "次の欄には、値の代わりにこう打つ（.env に書いた値が使われる）：",
+      sStart: "確認して起動する",
+      sStartBody: "初めのビルドは、コンテナのイメージとパッケージを取ってくるので時間がかかる。",
+      sStartRender: "render のビルドでは MapLibre Native のコア（約 360 MB）も取る。",
+      sOpen: "ブラウザでセットアップする",
+      sOpenLocal: "<code>http://localhost:{WEBUI_PORT}</code> を開く（ほかの PC からはサーバのアドレスの {WEBUI_PORT} 番）。",
+      sOpenCloud: "前段のロードバランサ・リバースプロキシの URL を開く。前段を置く前に試すなら、SSH のポート転送で <code>http://localhost:{WEBUI_PORT}</code> を開く。",
+      laterTitle: "セットアップの画面で決めるもの：",
+      devOverride: "開発用の override（docker-compose.override.yml.example を写したもの）を置いている場合、上書きすると開発の設定が消えます。",
+      later: [
+        "DB の接続先（BYO のときは接続の URL。同梱の DB なら入力は要らない）",
+        "api の Redis の接続先",
+        "ログインの方式（ローカル・OIDC・Firebase など）",
+        "厳格モード・設定の秘密の暗号化のオンオフ",
+        "使う国・地域と言語"
+      ],
+      envHead: "# kazamap の .env（quick-compose で作った）。stack/ に置く\n# 既定のままの項目はコメントで既定を見せている（# を外して値を変えれば効く）\n# シェルに同じ名前の環境変数があると、そちらが .env より優先される",
+      ovHead: "# kazamap の docker-compose.override.yml（quick-compose で作った）。stack/ に置く\n# 本体の docker-compose.yaml と違うところだけを書いている。Docker Compose v2.24 以上",
+      ovNone: "override は要りません（選んだ項目は .env だけで効きます）。開発用の override を置いていなければ、何も置かなくて構いません。",
+      cDb: "既存の DB（BYO）を使うので、同梱の PostGIS は起動しない（--profile builtin-db を付けたときだけ動く）",
+      cRender: "ラスタタイルを描かないので、render は起動しない（--profile raster を付けたときだけ動く）",
+      cRedis: "外の Redis を使うので、同梱の redis-tile は起動しない（--profile bundled-redis を付けたときだけ動く）",
+      cDepends: "redis-tile を起動しないので、tile の depends_on を空にする（無いサービスに依存すると起動できない）",
+      cDetail: "本体の compose が渡していない変数を渡す（値は .env）",
+      cKz: "設定の秘密を env から読ませる（値は .env）",
+      envSecRequired: "必須", envSecPorts: "ポートと公開の範囲",
+      wApiKeyEmpty: "空のままだと tile-server がいつも 401 を返し、セットアップが失敗します。",
+      wApiKeyShort: "32 文字未満です。api と tile が起動時に警告を出します。",
+      wBindAll: "0.0.0.0 にすると、ほかのホストから直接届きます。前段の WAF・nginx は素通りになります。",
+      wCspOff: "CSP を付けません。画面に入り込んだスクリプトを止めるものが無くなります。",
+      wEmpty: "空です。「作る」で作るか、値を入れてください。",
+      wRedisEmpty: "外の Redis の URL を入れてください。",
+      wRedisBundled: "同梱の redis-tile を指しています。外の Redis の URL にしてください。",
+      wPortDup: "ほかの項目とポートが重なっています：",
+      wPortRange: "1〜65535 の整数にしてください。",
+      wInt: "整数にしてください。",
+      wRenderMem: "メモリの上限の目安：{n} スレッド × 700 MB ≒ {mb} MB",
+      warnSum: "注意 {n} 件",
+      fill: "値はこのページで入れず、サーバのこのファイルで入れる"
+    },
+    en: {
+      title: "Compose your setup",
+      lead: "Pick options to get the .env and docker-compose.override.yml to put in stack/. Nothing you enter leaves this page.",
+      detail: "Advanced settings", gen: "Generate", regen: "Regenerate", copy: "Copy", copied: "Copied",
+      tabFile: "File", tabCmd: "Command", def: "default",
+      stepsTitle: "Steps",
+      os: { linux: "Linux server", mac: "Mac", windows: "Windows", cloud: "Cloud VM" },
+      sDocker: "Install Docker (Compose v2.24 or later)",
+      sDockerLinux: "Install Docker Engine and the Compose plugin (<a href=\"https://docs.docker.com/engine/install/\" target=\"_blank\" rel=\"noopener\">Docker's guide</a>). To run it without sudo, add yourself to the docker group and log in again.",
+      sDockerCloud: "Install as on Linux. Open only the Web UI port ({WEBUI_PORT}) to the outside (security group / firewall). Terminate TLS at a load balancer or reverse proxy in front (<a href=\"https://github.com/kazamap-hq/kazamap/blob/main/docs/guide/front-waf.md\" target=\"_blank\" rel=\"noopener\">WAF in front</a>).",
+      sDockerMac: "Docker Desktop, OrbStack or colima. On Apple Silicon the bundled DB (linux/amd64) runs under emulation. CPU and memory for colima: (to be filled in before release). For Homebrew's docker-compose to work as <code>docker compose</code>, add <code>/opt/homebrew/lib/docker/cli-plugins</code> to <code>cliPluginsExtraDirs</code> in <code>~/.docker/config.json</code>.",
+      sDockerWin: "Windows steps: (to be filled in before release).",
+      sClone: "Get kazamap",
+      sPacks: "Get language and region packs (optional)",
+      sPacksNone: "Run without packs (the core only, English screens). There is nothing to download.",
+      sPacksAny: "kazamap runs without packs. To add a country or region or a language of the screens, clone its pack into <code>{dir}</code> (the list: <a href=\"https://github.com/kazamap-hq/kazamap/blob/main/stack/README.md#language-and-region-packs\" target=\"_blank\" rel=\"noopener\">language and region packs</a>).",
+      sPacksDir: "Put the packs in <code>{dir}</code> (relative to stack/, one folder per bundle id).",
+      sPacksPick: "Check that the folders of the ids in <code>KAZAMAP_PLUGINS</code> ({ids}) are there.",
+      sPlace: "Put .env and docker-compose.override.yml in place",
+      sPlaceBody: "Put both files above in <code>stack/</code>. With \"Command\", paste and run it in stack/.",
+      sPlaceEnvOnly: "Put the .env above in <code>stack/</code> (no override needed). With \"Command\", paste and run it in stack/.",
+      sPlaceFill: "Open the .env you placed (<code>nano .env</code> etc.) and write the value after <code>=</code> on these lines:",
+      sOpenKz: "In these fields, type the following instead of the value (the value in .env is used):",
+      sStart: "Check and start",
+      sStartBody: "The first build downloads container images and packages, so it takes a while.",
+      sStartRender: "Building render also downloads the MapLibre Native core (about 360 MB).",
+      sOpen: "Set up in the browser",
+      sOpenLocal: "Open <code>http://localhost:{WEBUI_PORT}</code> (from other PCs, port {WEBUI_PORT} on the server's address).",
+      sOpenCloud: "Open the URL of the load balancer or reverse proxy in front. To try it before that is in place, forward the port over SSH and open <code>http://localhost:{WEBUI_PORT}</code>.",
+      laterTitle: "Decided in the setup screen:",
+      devOverride: "If you already use the development override (copied from docker-compose.override.yml.example), overwriting it removes the development settings.",
+      later: [
+        "Database connection (a URL for BYO; nothing to enter for the bundled DB)",
+        "Redis connection for api",
+        "Sign-in method (local, OIDC, Firebase, ...)",
+        "Strict mode and encryption of configuration secrets",
+        "Countries or regions, and language"
+      ],
+      envHead: "# kazamap .env (made with quick-compose). Put it in stack/\n# Options left at their defaults are shown as comments (remove # and change the value to use them)\n# A shell environment variable with the same name takes precedence over .env",
+      ovHead: "# kazamap docker-compose.override.yml (made with quick-compose). Put it in stack/\n# Only the differences from the main docker-compose.yaml. Docker Compose v2.24 or later",
+      ovNone: "No override is needed (everything you chose works through .env alone). If you don't use the development override, you don't need this file.",
+      cDb: "Using an existing DB (BYO): don't start the bundled PostGIS (only runs with --profile builtin-db)",
+      cRender: "No raster tiles: don't start render (only runs with --profile raster)",
+      cRedis: "Using an external Redis: don't start the bundled redis-tile (only runs with --profile bundled-redis)",
+      cDepends: "redis-tile is not started, so clear tile's depends_on (depending on a missing service fails)",
+      cDetail: "Pass variables the main compose does not pass (values are in .env)",
+      cKz: "Let configuration read secrets from env (values are in .env)",
+      envSecRequired: "Required", envSecPorts: "Ports and exposure",
+      wApiKeyEmpty: "If left empty, tile-server always returns 401 and setup fails.",
+      wApiKeyShort: "Shorter than 32 characters. api and tile log a warning at startup.",
+      wBindAll: "0.0.0.0 makes it reachable directly from other hosts, bypassing any WAF or nginx in front.",
+      wCspOff: "No CSP header. Nothing stops scripts injected into the UI.",
+      wEmpty: "Empty. Generate one or enter a value.",
+      wRedisEmpty: "Enter the external Redis URL.",
+      wRedisBundled: "This points to the bundled redis-tile. Use your external Redis URL.",
+      wPortDup: "This port is also used by:",
+      wPortRange: "Use an integer from 1 to 65535.",
+      wInt: "Use an integer.",
+      wRenderMem: "Memory to plan for: {n} threads × 700 MB ≈ {mb} MB",
+      warnSum: "{n} warning(s)",
+      fill: "Fill in the values here on the server, not in the page"
+    }
+  }
+
+  let lang = (document.documentElement.lang || "ja").startsWith("ja") ? "ja" : "en"
+  const state = {}
+  const kzenv = new Set()
+  const touched = new Set()
+  const t = (k) => T[lang][k]
+  const L = (o) => (o ? o[lang] ?? o.ja : "")
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" })[c])
+  const keyOf = (it) => it.env || it.id
+
+  // ---- Secret generation (in the browser only) ----
+  const randomBytes = (n) => crypto.getRandomValues(new Uint8Array(n))
+  const gens = {
+    hex32: () => Array.from(randomBytes(32), (b) => b.toString(16).padStart(2, "0")).join(""),
+    hex16: () => Array.from(randomBytes(16), (b) => b.toString(16).padStart(2, "0")).join(""),
+    b64_32: () => btoa(String.fromCharCode(...randomBytes(32)))
+  }
+
+  for (const it of SPEC.items) {
+    if (it.kind !== "kzenv") state[keyOf(it)] = it.genOnLoad ? gens[it.gen]() : it.initByLang?.[lang] ?? it.def ?? ""
+  }
+
+  const visible = (it) => !it.when || Object.entries(it.when).every(([k, v]) => state[k] === v)
+  const isDefault = (it) => {
+    const v = state[keyOf(it)]
+    if (!it.emptyIsValue && v === "") return true
+    return v === (it.def ?? "")
+  }
+
+  // ---- Warnings (never block) ----
+  const isInt = (v) => /^\d+$/.test(v)
+  const warningsOf = (it) => {
+    const v = state[keyOf(it)]
+    const w = []
+    if (it.kind === "port") {
+      if (!isInt(v) || +v < 1 || +v > 65535) w.push(t("wPortRange"))
+      const dup = SPEC.items.filter((o) => o !== it && o.kind === "port" && visible(o) && state[o.env] === v).map((o) => o.env)
+      if (dup.length) w.push(`${t("wPortDup")} ${dup.join(", ")}`)
+    }
+    if ((it.kind === "int" || it.kind === "bytes") && v !== "" && !isInt(v)) w.push(t("wInt"))
+    if (it.check === "apiKey") {
+      if (v === "") w.push(t("wApiKeyEmpty"))
+      else if (v.length < 32) w.push(t("wApiKeyShort"))
+    }
+    if (it.check === "nonEmpty" && v === "") w.push(t("wEmpty"))
+    if (it.check === "bind" && v.trim() === "0.0.0.0") w.push(t("wBindAll"))
+    if (it.check === "csp" && v === "off") w.push(t("wCspOff"))
+    if (it.check === "redisUrl") {
+      if (v.trim() === "") w.push(t("wRedisEmpty"))
+      else if (v === it.def) w.push(t("wRedisBundled"))
+    }
+    return w
+  }
+  const infoOf = (it) => {
+    if (it.check === "renderMem") {
+      const n = isInt(state[it.env]) && +state[it.env] > 0 ? +state[it.env] : Math.min(4, Math.max(1, navigator.hardwareConcurrency || 4))
+      return t("wRenderMem").replace("{n}", n).replace("{mb}", (n * 700).toLocaleString())
+    }
+    return ""
+  }
+
+  // ---- Form ----
+  const form = root.querySelector("#qc-form")
+  const fieldHtml = (it) => {
+    const k = keyOf(it)
+    const id = `qc-f-${k}`
+    const name = it.env ? `<span class="qc-name">${esc(it.env)}</span>` : ""
+    const defText = it.env && it.def !== undefined && it.kind !== "secret"
+      ? `<span class="qc-def">${t("def")}: ${it.def === "" ? (L(it.placeholder) || "—") : esc(it.def)}</span>` : ""
+    let control = ""
+    if (it.kind === "choice") {
+      control = `<div class="qc-radios" role="radiogroup">${it.options.map((o) =>
+        `<label><input type="radio" name="${id}" value="${esc(o.v)}" data-k="${k}"${state[k] === o.v ? " checked" : ""}> ${esc(L(o))}</label>`).join("")}</div>`
+    } else if (it.kind === "kzenv") {
+      control = `<div class="qc-radios">${it.options.map((o) =>
+        `<label class="qc-check"><input type="checkbox" value="${esc(o.v)}" data-kz${kzenv.has(o.v) ? " checked" : ""}> ${esc(L(o))} <span class="qc-name">KZ_ENV_${esc(o.v)}</span></label>`).join("")}</div>`
+    } else if (it.kind === "select") {
+      control = `<div class="qc-control"><select id="${id}" data-k="${k}">${it.options.map((o) =>
+        `<option value="${esc(o.v)}"${state[k] === o.v ? " selected" : ""}>${esc(L(o))}</option>`).join("")}</select></div>`
+    } else {
+      const mono = ["secret", "text", "bind"].includes(it.kind) ? " qc-mono" : ""
+      const type = it.kind === "port" || it.kind === "int" || it.kind === "bytes" ? "text\" inputmode=\"numeric" : "text"
+      const ph = L(it.placeholder) || (it.kind === "secret" ? "" : it.def)
+      const gen = it.gen ? `<button type="button" data-gen="${k}">${t(state[k] ? "regen" : "gen")}</button>` : ""
+      control = `<div class="qc-control"><input type="${type}" id="${id}" class="${mono.trim()}" data-k="${k}" value="${esc(state[k])}" placeholder="${esc(ph)}" spellcheck="false">${gen}</div>`
+    }
+    const hint = it.hint ? `<p class="qc-hint">${esc(L(it.hint))}</p>` : ""
+    return `<div class="qc-field" data-item="${k}">
+      <div class="qc-label"><label for="${id}">${esc(L(it.label))}</label>${name}${defText}</div>
+      ${control}${hint}<p class="qc-hint qc-info" data-info="${k}" hidden></p><div data-warn="${k}"></div></div>`
+  }
+
+  const renderForm = () => {
+    form.innerHTML = SPEC.sections.map((sec) => {
+      const items = SPEC.items.filter((it) => it.section === sec.id)
+      const main = items.filter((it) => !it.detail).map(fieldHtml).join("")
+      const det = items.filter((it) => it.detail)
+      const detHtml = det.length
+        ? `<details class="qc-detail" data-sec="${sec.id}"><summary>${t("detail")}（${det.length}）</summary>${det.map(fieldHtml).join("")}</details>` : ""
+      const note = sec.note ? `<p class="qc-sec-note">${esc(L(sec.note))}</p>` : ""
+      return `<fieldset><legend>${esc(L(sec.title))}</legend>${note}${main}${detHtml}</fieldset>`
+    }).join("")
+    refresh()
+  }
+
+  // ---- Output ----
+  const quote = (v) => (/^[A-Za-z0-9_./:@,+=-]*$/.test(v) ? v : `'${v.replace(/'/g, "")}'`)
+
+  const buildEnv = () => {
+    const lines = [t("envHead")]
+    for (const sec of SPEC.sections) {
+      const items = SPEC.items.filter((it) => it.section === sec.id && it.env && visible(it))
+      const out = []
+      for (const it of items) {
+        const v = state[it.env]
+        if (it.always || !isDefault(it)) out.push(`${it.env}=${quote(v)}`)
+        else if (!it.detail && it.to === "env") out.push(`# ${it.env}=${it.def}`)
+      }
+      if (sec.id === "raster" && state.render_mode === "off") out.push("RENDER_URL=")
+      if (sec.id === "secrets") {
+        if (kzenv.size) out.push(`# ${t("fill")}`)
+        for (const n of kzenv) out.push(`KZ_ENV_${n}=`)
+        if (state.config_key_mode === "off") out.push("KZ_CONFIG_KEY_AUTOGEN=off")
+      }
+      if (out.length) lines.push("", `# --- ${L(sec.title)} ---`, ...out)
+    }
+    return lines.join("\n") + "\n"
+  }
+
+  const buildOverride = () => {
+    const svc = { db: [], render: [], "redis-tile": [], tile: [], api: [] }
+    if (state.db_mode === "byo") svc.db.push(`    # ${t("cDb")}`, `    profiles: ["builtin-db"]`)
+    if (state.render_mode === "off") svc.render.push(`    # ${t("cRender")}`, `    profiles: ["raster"]`)
+    if (state.redis_mode === "external") {
+      svc["redis-tile"].push(`    # ${t("cRedis")}`, `    profiles: ["bundled-redis"]`)
+      svc.tile.push(`    # ${t("cDepends")}`, `    depends_on: !reset []`)
+    }
+    const envOf = (to) => SPEC.items.filter((it) => it.to === to && visible(it) && (it.always || !isDefault(it))).map((it) => it.env)
+    for (const to of ["tile", "render"]) {
+      const names = envOf(to)
+      if (names.length) svc[to].push(`    # ${t("cDetail")}`, "    environment:", ...names.map((n) => `      ${n}: \${${n}}`))
+    }
+    const apiNames = [...envOf("api"), ...[...kzenv].map((n) => `KZ_ENV_${n}`)]
+    if (state.config_key_mode === "off") apiNames.push("KZ_CONFIG_KEY_AUTOGEN")
+    if (apiNames.length) svc.api.push(`    # ${t("cKz")}`, "    environment:", ...apiNames.map((n) => `      ${n}: \${${n}}`))
+    const body = Object.entries(svc).filter(([, l]) => l.length).map(([name, l]) => [`  ${name}:`, ...l].join("\n"))
+    if (!body.length) return ""
+    return [t("ovHead"), "services:", ...body].join("\n") + "\n"
+  }
+
+  const view = { env: "file", override: "file" }
+  const outputs = { env: "", override: "" }
+  const asCommand = (file, text) => `cat > ${file} <<'EOF'\n${text}EOF\n`
+
+  const renderOutputs = () => {
+    outputs.env = buildEnv()
+    outputs.override = buildOverride()
+    const envText = view.env === "cmd" ? asCommand(".env", outputs.env) : outputs.env
+    root.querySelector("#qc-out-env").textContent = envText
+    const ovPre = root.querySelector("#qc-out-override")
+    const ovNone = root.querySelector("#qc-out-override-none")
+    const has = outputs.override !== ""
+    ovPre.hidden = !has
+    ovNone.hidden = has
+    ovNone.textContent = t("ovNone")
+    root.querySelector("[data-copy=override]").hidden = !has
+    root.querySelector(".qc-tabs[data-file=override]").hidden = !has
+    if (has) ovPre.textContent = view.override === "cmd" ? asCommand("docker-compose.override.yml", outputs.override) : outputs.override
+  }
+
+  const refresh = () => {
+    let warnCount = 0
+    for (const it of SPEC.items) {
+      const k = keyOf(it)
+      const el = form.querySelector(`[data-item="${k}"]`)
+      if (!el) continue
+      el.hidden = !visible(it)
+      const w = visible(it) && it.kind !== "kzenv" ? warningsOf(it) : []
+      warnCount += w.length
+      el.querySelector(`[data-warn="${k}"]`).innerHTML = w.map((x) => `<p class="qc-warn">${esc(x)}</p>`).join("")
+      const info = el.querySelector(`[data-info="${k}"]`)
+      const msg = visible(it) ? infoOf(it) : ""
+      info.hidden = !msg
+      info.textContent = msg
+    }
+    const sum = root.querySelector("#qc-warn-sum")
+    sum.hidden = warnCount === 0
+    sum.textContent = t("warnSum").replace("{n}", warnCount)
+    renderOutputs()
+    renderSteps()
+  }
+
+  // ---- Steps (vary with where it runs, the packs and render) ----
+  const OSES = ["linux", "mac", "windows", "cloud"]
+  const detectOs = () => {
+    const p = (navigator.userAgentData?.platform || navigator.platform || "").toLowerCase()
+    return p.includes("mac") ? "mac" : p.includes("win") ? "windows" : "linux"
+  }
+  let os = detectOs()
+  let stepCmds = []
+
+  const buildSteps = () => {
+    const port = esc(state.WEBUI_PORT || "8080")
+    const fill = (s) => s.replaceAll("{WEBUI_PORT}", port)
+    const dir = state.KAZAMAP_PLUGINS_DIR || "../plugins"
+    const ids = state.KAZAMAP_PLUGINS.split(",").map((s) => s.trim()).filter(Boolean)
+    const clone = "git clone https://github.com/kazamap-hq/kazamap.git && cd kazamap/stack"
+    const docker = {
+      linux: [t("sDockerLinux"), ["sudo usermod -aG docker $USER", "docker compose version"]],
+      cloud: [t("sDockerCloud"), ["docker compose version"]],
+      mac: [t("sDockerMac"), ["brew install colima docker docker-compose", "docker compose version"]],
+      windows: [t("sDockerWin"), ["docker compose version"]]
+    }[os]
+    // Repositories of the official bundles (the "Language and region packs" table in stack/README.md)
+    const packRepos = { all_jp: "kazamap-plugin-jp", us_all: "kazamap-plugin-us" }
+    const none = ids.length === 1 && ids[0] === "none"
+    const packBody = none ? [t("sPacksNone")] : ids.length ? [t("sPacksDir").replace("{dir}", esc(dir))] : [t("sPacksAny").replace("{dir}", esc(dir))]
+    if (ids.length && !none) packBody.push(t("sPacksPick").replace("{ids}", ids.map((s) => `<code>${esc(s)}</code>`).join(", ")))
+    const packCmds = none ? [] : [...ids.filter((id) => Object.hasOwn(packRepos, id))
+      .map((id) => `git clone --recurse-submodules https://github.com/kazamap-hq/${packRepos[id]} ${quote(`${dir}/${id}`)}`), `ls ${quote(dir)}`]
+    const hasOv = outputs.override !== ""
+    const startBody = [t("sStartBody")]
+    if (state.render_mode === "on") startBody.push(t("sStartRender"))
+    const kzOpts = SPEC.items.find((it) => it.kind === "kzenv").options.filter((o) => kzenv.has(o.v))
+    const openCmds = os === "cloud" ? [`ssh -L ${state.WEBUI_PORT || "8080"}:localhost:${state.WEBUI_PORT || "8080"} <user>@<server>`] : []
+    return [
+      { title: t("sDocker"), body: [fill(docker[0])], cmds: docker[1] },
+      { title: t("sClone"), body: [], cmds: [clone] },
+      { title: t("sPacks"), body: packBody, cmds: packCmds },
+      { title: t("sPlace"), body: [t(hasOv ? "sPlaceBody" : "sPlaceEnvOnly")], cmds: [], note: hasOv ? t("devOverride") : "",
+        list: kzOpts.length ? [t("sPlaceFill"), kzOpts.map((o) => `<code>KZ_ENV_${esc(o.v)}=</code> — ${esc(L(o))}`)] : null },
+      { title: t("sStart"), body: startBody, cmds: ["docker compose config --quiet", "docker compose up -d --build"] },
+      { title: t("sOpen"), body: [fill(t(os === "cloud" ? "sOpenCloud" : "sOpenLocal"))], cmds: openCmds, later: true,
+        list: kzOpts.length ? [t("sOpenKz"), kzOpts.map((o) => `${esc(L(o.field))} → <code>\${KZ_ENV_${esc(o.v)}}</code>`)] : null }
+    ]
+  }
+
+  const renderSteps = () => {
+    stepCmds = []
+    root.querySelector("#qc-steps").innerHTML = buildSteps().map((s) => {
+      const body = s.body.map((b) => `<p class="qc-step-b">${b}</p>`).join("")
+      const cmds = s.cmds.map((c) => {
+        stepCmds.push(c)
+        return `<div class="qc-cmd"><code>${esc(c)}</code><button type="button" data-cmd="${stepCmds.length - 1}">${t("copy")}</button></div>`
+      }).join("")
+      const note = s.note ? `<p class="qc-hint">${esc(s.note)}</p>` : ""
+      const list = s.list ? `<p class="qc-step-b">${s.list[0]}</p><ul>${s.list[1].map((x) => `<li>${x}</li>`).join("")}</ul>` : ""
+      const later = s.later ? `<p class="qc-step-b">${esc(t("laterTitle"))}</p><ul>${t("later").map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""
+      return `<li><div class="qc-step-t">${esc(s.title)}</div>${body}${cmds}${list}${note}${later}</li>`
+    }).join("")
+    root.querySelector("#qc-os").innerHTML = OSES.map((o) =>
+      `<button type="button" data-os="${o}" aria-pressed="${os === o}">${esc(t("os")[o])}</button>`).join("")
+  }
+
+  const renderStatic = () => {
+    root.querySelectorAll("[data-t]").forEach((el) => { el.textContent = t(el.dataset.t) })
+    root.querySelectorAll(".qc-tabs").forEach((el) => {
+      const f = el.dataset.file
+      el.innerHTML = ["file", "cmd"].map((m) =>
+        `<button type="button" data-view="${f}:${m}" aria-pressed="${view[f] === m}">${t(m === "file" ? "tabFile" : "tabCmd")}</button>`).join("")
+    })
+    root.querySelectorAll("[data-copy]").forEach((el) => { el.textContent = t("copy") })
+  }
+
+  const copyText = async (text, fallbackEl) => {
+    try {
+      await navigator.clipboard.writeText(text)
+    } catch {
+      // When the clipboard is unavailable (file:// etc.), only select the text
+      const r = document.createRange()
+      r.selectNodeContents(fallbackEl)
+      getSelection().removeAllRanges()
+      getSelection().addRange(r)
+      document.execCommand("copy")
+    }
+  }
+
+  // ---- Input ----
+  const onInput = (e) => {
+    const el = e.target
+    if (el.dataset.kz !== undefined) {
+      el.checked ? kzenv.add(el.value) : kzenv.delete(el.value)
+    } else if (el.dataset.k) {
+      if (el.type === "radio" && !el.checked) return
+      state[el.dataset.k] = el.value.trim()
+      touched.add(el.dataset.k)
+    } else return
+    refresh()
+  }
+  form.addEventListener("input", onInput)
+  form.addEventListener("change", onInput)
+  form.addEventListener("click", (e) => {
+    const k = e.target.dataset?.gen
+    if (!k) return
+    const it = SPEC.items.find((x) => keyOf(x) === k)
+    state[k] = gens[it.gen]()
+    form.querySelector(`#qc-f-${k}`).value = state[k]
+    e.target.textContent = t("regen")
+    refresh()
+  })
+  root.querySelector("#qc-warn-sum").addEventListener("click", () => {
+    const p = form.querySelector(".qc-warn")
+    if (!p) return
+    p.closest("details")?.setAttribute("open", "")
+    p.closest(".qc-field").scrollIntoView({ behavior: "smooth", block: "center" })
+  })
+  root.addEventListener("click", async (e) => {
+    const v = e.target.dataset?.view
+    if (v) {
+      const [f, m] = v.split(":")
+      view[f] = m
+      renderStatic()
+      renderOutputs()
+      return
+    }
+    const o = e.target.dataset?.os
+    if (o) {
+      os = o
+      renderSteps()
+      return
+    }
+    const i = e.target.dataset?.cmd
+    if (i !== undefined) {
+      await copyText(stepCmds[+i], e.target.previousElementSibling)
+      e.target.textContent = t("copied")
+      setTimeout(() => { e.target.textContent = t("copy") }, 1600)
+      return
+    }
+    const c = e.target.dataset?.copy
+    if (c) {
+      const pre = root.querySelector(`#qc-out-${c}`)
+      await copyText(pre.textContent, pre)
+      const s = root.querySelector(`[data-copied="${c}"]`)
+      s.textContent = t("copied")
+      setTimeout(() => { s.textContent = "" }, 1600)
+    }
+  })
+
+  window.QuickCompose = {
+    setLang(l) {
+      lang = l === "en" ? "en" : "ja"
+      for (const it of SPEC.items) {
+        if (it.initByLang && !touched.has(keyOf(it))) state[keyOf(it)] = it.initByLang[lang] ?? it.def ?? ""
+      }
+      renderStatic()
+      renderForm()
+    },
+    // Entry point for the check (installation/customize/check.mjs) to build the output for each combination. Does not change the page
+    build(values, kz = []) {
+      Object.assign(state, values)
+      kzenv.clear()
+      for (const n of kz) kzenv.add(n)
+      return { env: buildEnv(), override: buildOverride() }
+    }
+  }
+  renderStatic()
+  renderForm()
+})()
+</script>
+<!-- quick-compose:end -->
+
+</main>
+<script>
+  // Language and theme switching when opened over file:// (on the website, site.js and the page language handle it)
+  (() => {
+    const html = document.documentElement
+    let lang = (navigator.language || "ja").toLowerCase().startsWith("ja") ? "ja" : "en"
+    const langBtn = document.getElementById("lang-toggle")
+    const apply = () => {
+      html.lang = lang
+      langBtn.textContent = lang === "ja" ? "English" : "日本語"
+      window.QuickCompose?.setLang(lang)
+    }
+    langBtn.addEventListener("click", () => { lang = lang === "ja" ? "en" : "ja"; apply() })
+    apply()
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+      const dark = html.dataset.theme ? html.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches
+      html.dataset.theme = dark ? "light" : "dark"
+    })
+  })()
+</script>
+</body>
+</html>

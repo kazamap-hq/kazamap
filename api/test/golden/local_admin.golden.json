@@ -1,0 +1,92 @@
+{
+  "password": [
+    {
+      "label": "none given -> generated",
+      "result": {
+        "generated": true,
+        "length": 20,
+        "base64url": true
+      }
+    },
+    {
+      "label": "literal value",
+      "result": {
+        "generated": false,
+        "password": "correct-horse-battery"
+      }
+    },
+    {
+      "label": "literal value takes precedence over the file",
+      "result": {
+        "generated": false,
+        "password": "correct-horse-battery"
+      }
+    },
+    {
+      "label": "file (trailing newline dropped)",
+      "result": {
+        "generated": false,
+        "password": "from-the-file-123"
+      }
+    },
+    {
+      "label": "file (CRLF)",
+      "result": {
+        "generated": false,
+        "password": "from-the-file-123"
+      }
+    },
+    {
+      "label": "file (inner newlines kept)",
+      "result": {
+        "generated": false,
+        "password": "line-one\nline-two"
+      }
+    },
+    {
+      "label": "empty literal value counts as none given -> generated",
+      "result": {
+        "generated": true,
+        "length": 20,
+        "base64url": true
+      }
+    },
+    {
+      "label": "literal value too short (11 characters)",
+      "result": {
+        "error": "KAZAMAP_INITIAL_ADMIN_PASSWORD must be at least 12 characters"
+      }
+    },
+    {
+      "label": "exactly 12 characters",
+      "result": {
+        "generated": false,
+        "password": "123456789012"
+      }
+    },
+    {
+      "label": "file too short (11 characters after dropping the newline)",
+      "result": {
+        "error": "KAZAMAP_INITIAL_ADMIN_PASSWORD must be at least 12 characters"
+      }
+    },
+    {
+      "label": "unreadable file",
+      "result": {
+        "error": "ENOENT"
+      }
+    }
+  ],
+  "generated_differ_each_time": true,
+  "credentials_text": [
+    "kazamap: initial server admin account (local-admin)",
+    "",
+    "Login URL:  http://localhost:8080/admin/login",
+    "Username:   admin",
+    "Password:   PASSWORD-HERE",
+    "",
+    "Save this password - it will NOT be shown again.",
+    "Delete this file after you save the password.",
+    ""
+  ]
+}

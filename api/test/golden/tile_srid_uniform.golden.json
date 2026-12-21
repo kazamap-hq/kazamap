@@ -1,0 +1,159 @@
+{
+  "00 create": {
+    "with type modifier (4326)": {
+      "status": 200
+    },
+    "computed column (ST_Centroid; no type modifier, 4326 only)": {
+      "status": 200
+    },
+    "UNION ALL (no type modifier, 4326 only)": {
+      "status": 200
+    },
+    "mixed (4326 and 3857)": {
+      "status": 200
+    },
+    "cache (not checked)": {
+      "status": 200
+    }
+  },
+  "01 srid, srid_uniform": {
+    "tsu-cache": {
+      "srid": 4326,
+      "srid_uniform": null
+    },
+    "tsu-computed": {
+      "srid": 4326,
+      "srid_uniform": true
+    },
+    "tsu-mixed": {
+      "srid": 4326,
+      "srid_uniform": false
+    },
+    "tsu-typed": {
+      "srid": 4326,
+      "srid_uniform": true
+    },
+    "tsu-union": {
+      "srid": 4326,
+      "srid_uniform": true
+    }
+  },
+  "02 tile (all rows are served regardless of srid_uniform)": {
+    "tsu-typed": [
+      "id=1",
+      "id=2"
+    ],
+    "tsu-computed": [
+      "id=1",
+      "id=2"
+    ],
+    "tsu-union": [
+      "id=1",
+      "id=2",
+      "id=11",
+      "id=12"
+    ],
+    "tsu-mixed": [
+      "id=1",
+      "id=2"
+    ],
+    "tsu-cache": [
+      "id=1",
+      "id=2"
+    ]
+  },
+  "03 PATCH that changes the SQL re-evaluates": {
+    "tsu-computed -> mixed SQL": {
+      "status": 200
+    },
+    "tsu-mixed -> uniform SQL": {
+      "status": 200
+    },
+    "srid, srid_uniform": {
+      "tsu-cache": {
+        "srid": 4326,
+        "srid_uniform": null
+      },
+      "tsu-computed": {
+        "srid": 4326,
+        "srid_uniform": false
+      },
+      "tsu-mixed": {
+        "srid": 4326,
+        "srid_uniform": true
+      },
+      "tsu-typed": {
+        "srid": 4326,
+        "srid_uniform": true
+      },
+      "tsu-union": {
+        "srid": 4326,
+        "srid_uniform": true
+      }
+    },
+    "tsu-computed tile": [
+      "id=1",
+      "id=2"
+    ],
+    "tsu-mixed tile": [
+      "id=1",
+      "id=2"
+    ]
+  },
+  "04 omit geom_column (the 3857 column first; type modifier, or a one-row st_srid if absent)": {
+    "create": {
+      "tsu-pick-typed": {
+        "status": 200
+      },
+      "tsu-pick-untyped": {
+        "status": 200
+      },
+      "tsu-pick-none": {
+        "status": 200
+      },
+      "tsu-pick-single": {
+        "status": 200
+      }
+    },
+    "geom_column, srid": {
+      "tsu-pick-none": {
+        "geom_column": "a",
+        "srid": 4326,
+        "srid_uniform": true
+      },
+      "tsu-pick-single": {
+        "geom_column": "geom",
+        "srid": 4326,
+        "srid_uniform": true
+      },
+      "tsu-pick-typed": {
+        "geom_column": "geom_wm",
+        "srid": 3857,
+        "srid_uniform": true
+      },
+      "tsu-pick-untyped": {
+        "geom_column": "geom_wm",
+        "srid": 3857,
+        "srid_uniform": true
+      }
+    },
+    "tile": {
+      "tsu-pick-typed": [
+        "geom=0101000020E61000009A9999999999B93F9A9999999999B93F id=1",
+        "geom=0101000020E61000009A9999999999C93F9A9999999999C93F id=2"
+      ],
+      "tsu-pick-untyped": [
+        "geom=0101000020E61000009A9999999999B93F9A9999999999B93F id=1",
+        "geom=0101000020E61000009A9999999999C93F9A9999999999C93F id=2"
+      ],
+      "tsu-pick-none": [
+        "b=0101000020E61000009A9999999999B93F9A9999999999B93F id=1",
+        "b=0101000020E61000009A9999999999C93F9A9999999999C93F id=2"
+      ],
+      "tsu-pick-single": [
+        "id=1",
+        "id=2"
+      ]
+    }
+  }
+}

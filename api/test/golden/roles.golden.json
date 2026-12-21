@@ -1,0 +1,407 @@
+{
+  "00 list (rows of earlier versions are [pg_role]; a user without a role is empty)": [
+    {
+      "uid": "GOLD-RO-USER-000001",
+      "pg_role": "golden_roles_r1",
+      "pg_roles": [
+        "golden_roles_r1",
+        "golden_roles_r2"
+      ]
+    },
+    {
+      "uid": "GOLD-RO-LEGACY-0001",
+      "pg_role": "golden_roles_r1",
+      "pg_roles": [
+        "golden_roles_r1"
+      ]
+    },
+    {
+      "uid": "GOLD-RO-ADMIN-00001",
+      "pg_role": null,
+      "pg_roles": []
+    }
+  ],
+  "01 changing the set and the default role: checks": {
+    "default is not in the set": {
+      "result": false,
+      "reason": "pg_role_default_not_in_set"
+    },
+    "role the connection role is not a member of": {
+      "result": false,
+      "reason": "pg_role_not_usable"
+    },
+    "starts with pg_": {
+      "result": false,
+      "reason": "pg_role_not_usable"
+    },
+    "not an array": {
+      "result": false,
+      "reason": "invalid_pg_roles"
+    },
+    "empty name": {
+      "result": false,
+      "reason": "invalid_pg_roles"
+    },
+    "nonexistent user": {
+      "status": 404
+    },
+    "unchanged": [
+      {
+        "uid": "GOLD-RO-USER-000001",
+        "pg_role": "golden_roles_r1",
+        "pg_roles": [
+          "golden_roles_r1",
+          "golden_roles_r2"
+        ]
+      },
+      {
+        "uid": "GOLD-RO-LEGACY-0001",
+        "pg_role": "golden_roles_r1",
+        "pg_roles": [
+          "golden_roles_r1"
+        ]
+      },
+      {
+        "uid": "GOLD-RO-ADMIN-00001",
+        "pg_role": null,
+        "pg_roles": []
+      }
+    ]
+  },
+  "02 adding a set to a row of an earlier version (R1, R2; default R2)": {
+    "response": {
+      "result": true
+    },
+    "list": [
+      {
+        "uid": "GOLD-RO-LEGACY-0001",
+        "pg_role": "golden_roles_r2",
+        "pg_roles": [
+          "golden_roles_r1",
+          "golden_roles_r2"
+        ]
+      }
+    ]
+  },
+  "03 after login (default role)": {
+    "GET /auth/roles": {
+      "result": true,
+      "strict": false,
+      "roles": [
+        "golden_roles_r1",
+        "golden_roles_r2"
+      ],
+      "default": "golden_roles_r1",
+      "active": "golden_roles_r1"
+    }
+  },
+  "04 choosing the current role": {
+    "choose R2": {
+      "result": true,
+      "strict": false,
+      "roles": [
+        "golden_roles_r1",
+        "golden_roles_r2"
+      ],
+      "default": "golden_roles_r1",
+      "active": "golden_roles_r2"
+    },
+    "session": {
+      "pgRole": "golden_roles_r2",
+      "activeRole": "golden_roles_r2",
+      "pgRoles": [
+        "golden_roles_r1",
+        "golden_roles_r2"
+      ]
+    },
+    "still R2 on the next request": {
+      "result": true,
+      "strict": false,
+      "roles": [
+        "golden_roles_r1",
+        "golden_roles_r2"
+      ],
+      "default": "golden_roles_r1",
+      "active": "golden_roles_r2"
+    },
+    "role not in the set": {
+      "result": false,
+      "reason": "role_not_allowed"
+    },
+    "wrong shape": {
+      "result": false,
+      "reason": "invalid_role"
+    },
+    "still R2": {
+      "pgRole": "golden_roles_r2",
+      "activeRole": "golden_roles_r2",
+      "pgRoles": [
+        "golden_roles_r1",
+        "golden_roles_r2"
+      ]
+    }
+  },
+  "05 reset to the default (null)": {
+    "response": {
+      "result": true,
+      "strict": false,
+      "roles": [
+        "golden_roles_r1",
+        "golden_roles_r2"
+      ],
+      "default": "golden_roles_r1",
+      "active": "golden_roles_r1"
+    },
+    "session": {
+      "pgRole": "golden_roles_r1",
+      "activeRole": null,
+      "pgRoles": [
+        "golden_roles_r1",
+        "golden_roles_r2"
+      ]
+    }
+  },
+  "06 the chosen role was removed from the set": {
+    "GET /auth/roles": {
+      "result": true,
+      "strict": false,
+      "roles": [
+        "golden_roles_r1"
+      ],
+      "default": "golden_roles_r1",
+      "active": "golden_roles_r1"
+    },
+    "session (the chosen role is dropped too)": {
+      "pgRole": "golden_roles_r1",
+      "activeRole": null,
+      "pgRoles": [
+        "golden_roles_r1"
+      ]
+    }
+  },
+  "06b one role in the set and no default": {
+    "GET /auth/roles": {
+      "result": true,
+      "strict": false,
+      "roles": [
+        "golden_roles_r1"
+      ],
+      "default": null,
+      "active": "golden_roles_r1"
+    },
+    "session": {
+      "pgRole": "golden_roles_r1",
+      "activeRole": null,
+      "pgRoles": [
+        "golden_roles_r1"
+      ]
+    },
+    "two roles and no default": {
+      "result": true,
+      "strict": false,
+      "roles": [
+        "golden_roles_r1",
+        "golden_roles_r2"
+      ],
+      "default": null,
+      "active": null,
+      "required": true
+    }
+  },
+  "06c two roles in the set, no default, none chosen": {
+    "not chosen": {
+      "table rows (WithUserTable)": "role_required",
+      "import (POST /imports)": "role_required",
+      "registering a scheduled import": "role_required",
+      "locating reference data": "role_required",
+      "SQL completion candidates": "role_required",
+      "query tab": "role_required",
+      "API key (a key without a role is not created)": "role_required",
+      "owner of a scheduled import (earlier version with no record)": "undefined",
+      "owner of a scheduled import (recorded role R2)": "golden_roles_r2",
+      "owner of a saved layer (earlier version with no record)": "undefined",
+      "owner of a saved layer (recorded role R2)": "golden_roles_r2",
+      "table list (count)": 0,
+      "table detail (404 even for a nonexistent table)": 404,
+      "updating metadata": 404,
+      "re-reading the DB (whole; POST /tables/scan)": "role_required",
+      "import glossary (POST /imports/glossary)": "role_required",
+      "creatable schemas (GET /system/privileges)": {
+        "schemas": [],
+        "can_create_table": false
+      },
+      "import destination candidates (creatable schemas, references)": {
+        "schemas": [],
+        "references": 0
+      },
+      "whether to hide (HidesUserTables)": {
+        "regular user who has not chosen": true,
+        "admin who has not chosen (as before)": false,
+        "regular user with an empty set (simple mode stays on the connection role)": false,
+        "regular user who chose a role": false
+      }
+    },
+    "chose R2": {
+      "GET /auth/roles": {
+        "result": true,
+        "strict": false,
+        "roles": [
+          "golden_roles_r1",
+          "golden_roles_r2"
+        ],
+        "default": null,
+        "active": "golden_roles_r2"
+      },
+      "table rows (404 because the table does not exist)": 404
+    },
+    "admin as before": {
+      "result": true,
+      "strict": false,
+      "roles": [
+        "golden_roles_r1",
+        "golden_roles_r2"
+      ],
+      "default": null,
+      "active": null
+    },
+    "one role in the set": {
+      "owner of a scheduled import (earlier version with no record)": "golden_roles_r1",
+      "owner of a saved layer (earlier version with no record)": "golden_roles_r1"
+    }
+  },
+  "07 role of an API key": {
+    "created with the current role (R1)": "golden_roles_r1",
+    "choose R2 in the body": "golden_roles_r2",
+    "role not in the set": "invalid_role",
+    "use with the R1 key": {
+      "status": 200,
+      "pgRole": "golden_roles_r1"
+    },
+    "use with the R2 key": {
+      "status": 200,
+      "pgRole": "golden_roles_r2"
+    }
+  },
+  "08 the key role was removed from the set": {
+    "R2 key": {
+      "status": 401
+    },
+    "the R1 key still works": {
+      "status": 200,
+      "pgRole": "golden_roles_r1"
+    }
+  },
+  "09 permission to write in the query tab": {
+    "no permission": {
+      "settings": {
+        "access": "admin",
+        "allowed": false
+      },
+      "run": {
+        "reason": "not_a_query"
+      }
+    },
+    "grant": {
+      "result": true
+    },
+    "writable from the next request": {
+      "settings": {
+        "access": "admin",
+        "allowed": true
+      },
+      "run": {
+        "kind": "write",
+        "command": "EXPLAIN"
+      },
+      "session": true
+    },
+    "API key needs both the owner's and the key's permission (key without permission)": {
+      "sqlWrite": true,
+      "apiKeySqlWrite": null
+    },
+    "none: cannot write even with permission": {
+      "settings": {
+        "access": "none",
+        "allowed": false
+      },
+      "run": {
+        "reason": "not_a_query"
+      }
+    },
+    "revoke": {
+      "result": true
+    },
+    "not writable from the next request": {
+      "settings": {
+        "access": "admin",
+        "allowed": false
+      },
+      "run": {
+        "reason": "not_a_query"
+      },
+      "session": null
+    }
+  },
+  "10 kazamap markers excluded from candidates": {
+    "candidates (owners of other apps are listed; owners of a differently named tile-server are not)": [
+      "golden_roles_appowner",
+      "golden_roles_r1",
+      "golden_roles_r2"
+    ],
+    "can choose the owner of another app": {
+      "result": true
+    },
+    "cannot choose the owner of a differently named tile-server": {
+      "result": false,
+      "reason": "pg_role_not_usable"
+    }
+  },
+  "11 warning about strict-mode login roles": [
+    "login role \"golden_roles_login1\" can act as \"golden_roles_su\" (a superuser, CREATEROLE or BYPASSRLS role)",
+    "login role \"golden_roles_login2\" is also a member of \"kazamap_app\" (it should be a member of its pg_role only)",
+    "login role \"golden_roles_login2\" can act as \"golden_roles_r1\" (another pg_role), \"golden_roles_su\" (a superuser, CREATEROLE or BYPASSRLS role), \"kazamap_app\" (kazamap's connection user)"
+  ],
+  "12 strict mode: roles without a login connection (not_configured, not_configured_roles)": {
+    "default (R1; has a connection)": {
+      "result": true,
+      "strict": true,
+      "roles": [
+        "golden_roles_r1",
+        "golden_roles_r2"
+      ],
+      "default": "golden_roles_r1",
+      "active": "golden_roles_r1",
+      "not_configured_roles": [
+        "golden_roles_r2"
+      ]
+    },
+    "choose R2 (no connection)": {
+      "result": true,
+      "strict": true,
+      "roles": [
+        "golden_roles_r1",
+        "golden_roles_r2"
+      ],
+      "default": "golden_roles_r1",
+      "active": "golden_roles_r2",
+      "not_configured": true,
+      "not_configured_roles": [
+        "golden_roles_r2"
+      ]
+    },
+    "R2 connection added": {
+      "result": true,
+      "strict": true,
+      "roles": [
+        "golden_roles_r1",
+        "golden_roles_r2"
+      ],
+      "default": "golden_roles_r1",
+      "active": "golden_roles_r2"
+    },
+    "whether to hide (regular user without a role, admin)": [
+      true,
+      false
+    ]
+  }
+}

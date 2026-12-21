@@ -1,0 +1,1780 @@
+{
+  "01 db_check: shape, unchanged, cannot connect": {
+    "no host": {
+      "status": "invalid_parameter"
+    },
+    "no db": {
+      "status": "invalid_parameter"
+    },
+    "ssl is a string": {
+      "status": "invalid_parameter"
+    },
+    "same as now": {
+      "status": "DB_SWITCH_NOT_CHANGED",
+      "before": {
+        "host": "<host>",
+        "port": "<port>",
+        "database": "<golden_db>",
+        "user": "golden_sw_app"
+      },
+      "after": {
+        "host": "<host>",
+        "port": "<port>",
+        "database": "<golden_db>",
+        "user": "golden_sw_app"
+      }
+    },
+    "wrong password": {
+      "status": "DB_CONNECT_ERROR",
+      "before": {
+        "host": "<host>",
+        "port": "<port>",
+        "database": "<golden_db>",
+        "user": "golden_sw_app"
+      },
+      "after": {
+        "host": "<host>",
+        "port": "<port>",
+        "database": "<golden_db>",
+        "user": "golden_sw_app"
+      }
+    }
+  },
+  "02 db_check: what is missing for a switch": {
+    "no kazamap schema (no su)": {
+      "status": "db_switch_su_required",
+      "before": {
+        "host": "<host>",
+        "port": "<port>",
+        "database": "<golden_db>",
+        "user": "golden_sw_app"
+      },
+      "after": {
+        "host": "<host>",
+        "port": "<port>",
+        "database": "golden_sw_empty",
+        "user": "golden_sw_app"
+      },
+      "version": {
+        "db": null,
+        "api": "<latest>"
+      },
+      "case": "new",
+      "installation": "other",
+      "relogin": true,
+      "su_required": true
+    },
+    "a different kazamap (the user is not an admin there)": {
+      "status": "DB_SWITCH_NO_ADMIN",
+      "before": {
+        "host": "<host>",
+        "port": "<port>",
+        "database": "<golden_db>",
+        "user": "golden_sw_app"
+      },
+      "after": {
+        "host": "<host>",
+        "port": "<port>",
+        "database": "golden_sw_copy",
+        "user": "golden_sw_app"
+      },
+      "version": {
+        "db": "<latest>",
+        "api": "<latest>"
+      },
+      "case": "other",
+      "installation": "other",
+      "relogin": true,
+      "su_required": false
+    }
+  },
+  "03 db_check: the same DB with a changed password (same)": {
+    "status": true,
+    "before": {
+      "host": "<host>",
+      "port": "<port>",
+      "database": "<golden_db>",
+      "user": "golden_sw_app"
+    },
+    "after": {
+      "host": "<host>",
+      "port": "<port>",
+      "database": "<golden_db>",
+      "user": "golden_sw_app"
+    },
+    "version": {
+      "db": "<latest>",
+      "api": "<latest>"
+    },
+    "case": "same",
+    "installation": "same",
+    "su_required": false,
+    "tile_server": {
+      "available": true,
+      "current": {
+        "host": "<host>",
+        "port": "<port>",
+        "database": "<golden_db>",
+        "user": "golden_sw_app"
+      },
+      "same_as_api": true,
+      "user_differs": false
+    },
+    "steps": [
+      "wait_jobs",
+      "replace_config",
+      "reset_pools"
+    ],
+    "running": {
+      "jobs": [],
+      "db_sessions": 1
+    },
+    "warnings": []
+  },
+  "04 db_check: placeholder password": {
+    "same destination restores the current value (previous password in db.yaml) = unchanged": {
+      "status": "DB_SWITCH_NOT_CHANGED",
+      "before": {
+        "host": "<host>",
+        "port": "<port>",
+        "database": "<golden_db>",
+        "user": "golden_sw_app"
+      },
+      "after": {
+        "host": "<host>",
+        "port": "<port>",
+        "database": "<golden_db>",
+        "user": "golden_sw_app"
+      }
+    },
+    "a changed destination requires entering it again": {
+      "status": "SECRET_REENTER_REQUIRED"
+    }
+  },
+  "05 db_switch: cannot wait, no consent": {
+    "outcome": {
+      "ok": false,
+      "status": {
+        "db": "CHECKED",
+        "jobs": "DB_SWITCH_JOBS_RUNNING"
+      },
+      "running": {
+        "jobs": [],
+        "db_sessions": 1
+      }
+    },
+    "gateway while waiting": {
+      "status": 503,
+      "body": {
+        "result": false,
+        "position": "DB_SWITCH_GATEWAY",
+        "reason": "db_switching"
+      },
+      "retry_after": "5"
+    },
+    "gateway after it ends": "next",
+    "password in db.yaml is unchanged": true
+  },
+  "06 db_switch: with consent, stops and switches (same)": {
+    "outcome": {
+      "ok": true,
+      "status": {
+        "db": "DONE",
+        "jobs": "DB_SWITCH_JOBS_STOPPED"
+      }
+    },
+    "the statement that was stopped": "57014",
+    "password in db.yaml is new": true,
+    ".bak has the previous password": true,
+    "pool": {
+      "database": "<golden_db>",
+      "user": "golden_sw_app"
+    },
+    "nothing is sent to tile-server (no change)": []
+  },
+  "07 db_check: the previous DB is unreachable (the marker cannot be verified)": {
+    "the user is an admin with the same uid": {
+      "status": true,
+      "before": {
+        "host": "<host>",
+        "port": "<port>",
+        "database": "<golden_db>",
+        "user": "golden_sw_app"
+      },
+      "after": {
+        "host": "127.0.0.1",
+        "port": "<port>",
+        "database": "<golden_db>",
+        "user": "golden_sw_app"
+      },
+      "version": {
+        "db": "<latest>",
+        "api": "<latest>"
+      },
+      "case": "same",
+      "installation": "unverified",
+      "su_required": false,
+      "tile_server": {
+        "available": true,
+        "current": {
+          "host": "<host>",
+          "port": "<port>",
+          "database": "<golden_db>",
+          "user": "golden_sw_app"
+        },
+        "same_as_api": true,
+        "user_differs": false
+      },
+      "steps": [
+        "wait_jobs",
+        "replace_config",
+        "reset_pools"
+      ],
+      "running": {
+        "jobs": [],
+        "db_sessions": 0
+      },
+      "warnings": [
+        "INSTALLATION_UNVERIFIED"
+      ]
+    },
+    "the user does not exist": {
+      "status": "DB_SWITCH_NO_ADMIN",
+      "before": {
+        "host": "<host>",
+        "port": "<port>",
+        "database": "<golden_db>",
+        "user": "golden_sw_app"
+      },
+      "after": {
+        "host": "127.0.0.1",
+        "port": "<port>",
+        "database": "<golden_db>",
+        "user": "golden_sw_app"
+      },
+      "version": {
+        "db": "<latest>",
+        "api": "<latest>"
+      },
+      "case": "same",
+      "installation": "unverified"
+    }
+  },
+  "07b db_check: passes in strict mode even when the tile-server's DB user differs": {
+    "status": true,
+    "before": {
+      "host": "<host>",
+      "port": "<port>",
+      "database": "<golden_db>",
+      "user": "golden_sw_app"
+    },
+    "after": {
+      "host": "127.0.0.1",
+      "port": "<port>",
+      "database": "<golden_db>",
+      "user": "golden_sw_app"
+    },
+    "version": {
+      "db": "<latest>",
+      "api": "<latest>"
+    },
+    "case": "same",
+    "installation": "same",
+    "su_required": false,
+    "tile_server": {
+      "available": true,
+      "current": {
+        "host": "<host>",
+        "port": "<port>",
+        "database": "<golden_db>",
+        "user": "golden_sw_tile_user"
+      },
+      "same_as_api": true,
+      "user_differs": true
+    },
+    "steps": [
+      "wait_jobs",
+      "replace_config",
+      "reset_pools"
+    ],
+    "running": {
+      "jobs": [],
+      "db_sessions": 0
+    },
+    "warnings": []
+  },
+  "08 db_check: the same kazamap with an old version (outdated)": {
+    "status": true,
+    "before": {
+      "host": "<host>",
+      "port": "<port>",
+      "database": "<golden_db>",
+      "user": "golden_sw_app"
+    },
+    "after": {
+      "host": "<host>",
+      "port": "<port>",
+      "database": "golden_sw_copy",
+      "user": "golden_sw_app"
+    },
+    "version": {
+      "db": "<previous>",
+      "api": "<latest>"
+    },
+    "case": "outdated",
+    "installation": "same",
+    "su_required": false,
+    "tile_server": {
+      "available": true,
+      "current": {
+        "host": "<host>",
+        "port": "<port>",
+        "database": "<golden_db>",
+        "user": "golden_sw_app"
+      },
+      "same_as_api": true,
+      "user_differs": false
+    },
+    "steps": [
+      "wait_jobs",
+      "migrate",
+      "tile_server",
+      "replace_config",
+      "reset_pools"
+    ],
+    "running": {
+      "jobs": [],
+      "db_sessions": 0
+    },
+    "warnings": []
+  },
+  "09 a DB that is too new or failed midway is rejected": {
+    "too new (check)": {
+      "status": "db_version_too_new",
+      "before": {
+        "host": "<host>",
+        "port": "<port>",
+        "database": "<golden_db>",
+        "user": "golden_sw_app"
+      },
+      "after": {
+        "host": "<host>",
+        "port": "<port>",
+        "database": "golden_sw_copy",
+        "user": "golden_sw_app"
+      },
+      "version": {
+        "db": "99.0.0",
+        "api": "<latest>"
+      }
+    },
+    "too new (switch)": {
+      "steps": [
+        {
+          "db": "DB_SWITCH_CHECKING"
+        },
+        {
+          "db": "db_version_too_new"
+        }
+      ],
+      "last": {
+        "event": "error",
+        "result": false
+      }
+    },
+    "failed midway": {
+      "status": "db_version_incomplete",
+      "before": {
+        "host": "<host>",
+        "port": "<port>",
+        "database": "<golden_db>",
+        "user": "golden_sw_app"
+      },
+      "after": {
+        "host": "<host>",
+        "port": "<port>",
+        "database": "golden_sw_copy",
+        "user": "golden_sw_app"
+      },
+      "version": {
+        "db": "0.0.1",
+        "api": "<latest>"
+      }
+    },
+    "db.yaml is unchanged": true
+  },
+  "10 db_check: with a split configuration an old DB needs the admin user": {
+    "no su": {
+      "status": "db_switch_su_required",
+      "before": {
+        "host": "<host>",
+        "port": "<port>",
+        "database": "<golden_db>",
+        "user": "golden_sw_app"
+      },
+      "after": {
+        "host": "<host>",
+        "port": "<port>",
+        "database": "golden_sw_copy",
+        "user": "golden_sw_app"
+      },
+      "version": {
+        "db": "<previous>",
+        "api": "<latest>"
+      },
+      "case": "outdated",
+      "installation": "same",
+      "su_required": true
+    },
+    "su is the app user": {
+      "status": "SU_USER_IS_APP_USER",
+      "before": {
+        "host": "<host>",
+        "port": "<port>",
+        "database": "<golden_db>",
+        "user": "golden_sw_app"
+      },
+      "after": {
+        "host": "<host>",
+        "port": "<port>",
+        "database": "golden_sw_copy",
+        "user": "golden_sw_app"
+      },
+      "version": {
+        "db": "<previous>",
+        "api": "<latest>"
+      },
+      "case": "outdated",
+      "installation": "same",
+      "su_required": true
+    }
+  },
+  "11 db_switch: fails at the tile-server verification": {
+    "sse": {
+      "steps": [
+        {
+          "db": "DB_SWITCH_CHECKING"
+        },
+        {
+          "db": "CHECKED"
+        },
+        {
+          "db": "CHECKED",
+          "jobs": "DB_SWITCH_WAITING_JOBS"
+        },
+        {
+          "db": "CHECKED",
+          "jobs": "DB_SWITCH_JOBS_STOPPED"
+        },
+        {
+          "db": "DB_SWITCH_MIGRATING",
+          "jobs": "DB_SWITCH_JOBS_STOPPED"
+        },
+        {
+          "db": "DB_SWITCH_VERIFYING",
+          "jobs": "DB_SWITCH_JOBS_STOPPED"
+        },
+        {
+          "db": "DB_SWITCH_VERIFYING",
+          "jobs": "DB_SWITCH_JOBS_STOPPED",
+          "tile_server": "DB_SWITCH_TILE_SERVER_SWITCHING"
+        },
+        {
+          "db": "DB_SWITCH_VERIFYING",
+          "jobs": "DB_SWITCH_JOBS_STOPPED",
+          "tile_server": "connection_error"
+        }
+      ],
+      "last": {
+        "event": "error",
+        "result": false
+      }
+    },
+    "db.yaml is unchanged": true,
+    "version of the new DB (migrate runs before the tile-server)": "ok",
+    "requests to tile-server": [
+      {
+        "method": "PUT",
+        "url": "/setup",
+        "authorized": true,
+        "db": {
+          "host": "<host>",
+          "port": "<port>",
+          "database": "golden_sw_copy",
+          "user": "golden_sw_app",
+          "password": "<new>"
+        }
+      }
+    ]
+  },
+  "12 db_switch: to the same kazamap with an old version (migrate and tile-server too)": {
+    "sse": {
+      "steps": [
+        {
+          "db": "DB_SWITCH_CHECKING"
+        },
+        {
+          "db": "CHECKED"
+        },
+        {
+          "db": "CHECKED",
+          "jobs": "DB_SWITCH_WAITING_JOBS"
+        },
+        {
+          "db": "CHECKED",
+          "jobs": "DB_SWITCH_JOBS_STOPPED"
+        },
+        {
+          "db": "DB_SWITCH_MIGRATING",
+          "jobs": "DB_SWITCH_JOBS_STOPPED"
+        },
+        {
+          "db": "DB_SWITCH_VERIFYING",
+          "jobs": "DB_SWITCH_JOBS_STOPPED"
+        },
+        {
+          "db": "DB_SWITCH_VERIFYING",
+          "jobs": "DB_SWITCH_JOBS_STOPPED",
+          "tile_server": "DB_SWITCH_TILE_SERVER_SWITCHING"
+        },
+        {
+          "db": "DB_SWITCH_VERIFYING",
+          "jobs": "DB_SWITCH_JOBS_STOPPED",
+          "tile_server": "DONE"
+        },
+        {
+          "db": "DB_SWITCH_REPLACING",
+          "jobs": "DB_SWITCH_JOBS_STOPPED",
+          "tile_server": "DONE"
+        },
+        {
+          "db": "DONE",
+          "jobs": "DB_SWITCH_JOBS_STOPPED",
+          "tile_server": "DONE"
+        }
+      ],
+      "last": {
+        "event": "done",
+        "result": true
+      }
+    },
+    "db.yaml": {
+      "database": "golden_sw_copy",
+      "user": "golden_sw_app",
+      "system_schema": "golden_sw_kz"
+    },
+    "pool": {
+      "database": "golden_sw_copy",
+      "user": "golden_sw_app"
+    },
+    "version of the new DB": "ok",
+    "requests to tile-server": [
+      {
+        "method": "PUT",
+        "url": "/setup",
+        "authorized": true,
+        "db": {
+          "host": "<host>",
+          "port": "<port>",
+          "database": "golden_sw_copy",
+          "user": "golden_sw_app",
+          "password": "<new>"
+        }
+      }
+    ],
+    "tile-server's connection target": {
+      "host": "<host>",
+      "port": "<port>",
+      "database": "golden_sw_copy",
+      "user": "golden_sw_app"
+    }
+  },
+  "13 db_switch: back to the original DB": {
+    "sse": {
+      "steps": [
+        {
+          "db": "DB_SWITCH_CHECKING"
+        },
+        {
+          "db": "CHECKED"
+        },
+        {
+          "db": "CHECKED",
+          "jobs": "DB_SWITCH_WAITING_JOBS"
+        },
+        {
+          "db": "CHECKED",
+          "jobs": "DB_SWITCH_JOBS_STOPPED"
+        },
+        {
+          "db": "DB_SWITCH_VERIFYING",
+          "jobs": "DB_SWITCH_JOBS_STOPPED"
+        },
+        {
+          "db": "DB_SWITCH_VERIFYING",
+          "jobs": "DB_SWITCH_JOBS_STOPPED",
+          "tile_server": "DB_SWITCH_TILE_SERVER_SWITCHING"
+        },
+        {
+          "db": "DB_SWITCH_VERIFYING",
+          "jobs": "DB_SWITCH_JOBS_STOPPED",
+          "tile_server": "DONE"
+        },
+        {
+          "db": "DB_SWITCH_REPLACING",
+          "jobs": "DB_SWITCH_JOBS_STOPPED",
+          "tile_server": "DONE"
+        },
+        {
+          "db": "DONE",
+          "jobs": "DB_SWITCH_JOBS_STOPPED",
+          "tile_server": "DONE"
+        }
+      ],
+      "last": {
+        "event": "done",
+        "result": true
+      }
+    },
+    "pool": {
+      "database": "<golden_db>",
+      "user": "golden_sw_app"
+    }
+  },
+  "14 db_check: a blank DB (new)": {
+    "with su": {
+      "status": true,
+      "before": {
+        "host": "<host>",
+        "port": "<port>",
+        "database": "<golden_db>",
+        "user": "golden_sw_app"
+      },
+      "after": {
+        "host": "<host>",
+        "port": "<port>",
+        "database": "golden_sw_empty",
+        "user": "golden_sw_app"
+      },
+      "version": {
+        "db": null,
+        "api": "<latest>"
+      },
+      "case": "new",
+      "installation": "other",
+      "relogin": true,
+      "su_required": true,
+      "tile_server": {
+        "available": true,
+        "current": {
+          "host": "<host>",
+          "port": "<port>",
+          "database": "<golden_db>",
+          "user": "golden_sw_app"
+        },
+        "same_as_api": true,
+        "user_differs": false,
+        "required": true
+      },
+      "steps": [
+        "wait_jobs",
+        "create_schema",
+        "migrate",
+        "create_admin",
+        "tile_server",
+        "replace_config",
+        "reset_pools",
+        "clear_sessions"
+      ],
+      "running": {
+        "jobs": [],
+        "db_sessions": 0
+      },
+      "warnings": [
+        "DB_SWITCH_METADATA_NOT_MOVED"
+      ]
+    },
+    "the owner role is the admin user itself": {
+      "status": "db_owner_role_not_allowed",
+      "before": {
+        "host": "<host>",
+        "port": "<port>",
+        "database": "<golden_db>",
+        "user": "golden_sw_app"
+      },
+      "after": {
+        "host": "<host>",
+        "port": "<port>",
+        "database": "golden_sw_empty",
+        "user": "golden_sw_app"
+      },
+      "version": {
+        "db": null,
+        "api": "<latest>"
+      },
+      "case": "new",
+      "installation": "other",
+      "relogin": true,
+      "su_required": true
+    },
+    "the app user does not exist yet (can be created)": {
+      "status": true,
+      "before": {
+        "host": "<host>",
+        "port": "<port>",
+        "database": "<golden_db>",
+        "user": "golden_sw_app"
+      },
+      "after": {
+        "host": "<host>",
+        "port": "<port>",
+        "database": "golden_sw_empty",
+        "user": "golden_sw_app2"
+      },
+      "version": {
+        "db": null,
+        "api": "<latest>"
+      },
+      "case": "new",
+      "installation": "other",
+      "relogin": true,
+      "su_required": true,
+      "tile_server": {
+        "available": true,
+        "current": {
+          "host": "<host>",
+          "port": "<port>",
+          "database": "<golden_db>",
+          "user": "golden_sw_app"
+        },
+        "same_as_api": true,
+        "user_differs": false,
+        "required": true
+      },
+      "steps": [
+        "wait_jobs",
+        "create_schema",
+        "migrate",
+        "create_admin",
+        "tile_server",
+        "replace_config",
+        "reset_pools",
+        "clear_sessions"
+      ],
+      "running": {
+        "jobs": [],
+        "db_sessions": 0
+      },
+      "warnings": [
+        "DB_SWITCH_METADATA_NOT_MOVED"
+      ]
+    },
+    "the app user does not exist yet and no su": {
+      "status": "DB_CONNECT_ERROR",
+      "before": {
+        "host": "<host>",
+        "port": "<port>",
+        "database": "<golden_db>",
+        "user": "golden_sw_app"
+      },
+      "after": {
+        "host": "<host>",
+        "port": "<port>",
+        "database": "golden_sw_empty",
+        "user": "golden_sw_app2"
+      }
+    },
+    "no role was created": true,
+    "the owner role cannot be chosen in the same kazamap": {
+      "status": "DB_SWITCH_SYSTEM_ROLE_NOT_ALLOWED",
+      "before": {
+        "host": "<host>",
+        "port": "<port>",
+        "database": "<golden_db>",
+        "user": "golden_sw_app"
+      },
+      "after": {
+        "host": "127.0.0.1",
+        "port": "<port>",
+        "database": "<golden_db>",
+        "user": "golden_sw_app"
+      },
+      "version": {
+        "db": "<latest>",
+        "api": "<latest>"
+      },
+      "case": "same",
+      "installation": "same"
+    },
+    "a non-admin": {
+      "status": "DB_SWITCH_ADMIN_NOT_FOUND",
+      "before": {
+        "host": "<host>",
+        "port": "<port>",
+        "database": "<golden_db>",
+        "user": "golden_sw_app"
+      },
+      "after": {
+        "host": "<host>",
+        "port": "<port>",
+        "database": "golden_sw_empty",
+        "user": "golden_sw_app"
+      },
+      "version": {
+        "db": null,
+        "api": "<latest>"
+      },
+      "case": "new",
+      "installation": "other",
+      "relogin": true,
+      "su_required": true
+    }
+  },
+  "15 db_switch: fails midway in new": {
+    "sse": {
+      "steps": [
+        {
+          "db": "DB_SWITCH_CHECKING"
+        },
+        {
+          "db": "CHECKED"
+        },
+        {
+          "db": "CHECKED",
+          "jobs": "DB_SWITCH_WAITING_JOBS"
+        },
+        {
+          "db": "CHECKED",
+          "jobs": "DB_SWITCH_JOBS_STOPPED"
+        },
+        {
+          "db": "DB_SWITCH_CREATING_SCHEMA",
+          "jobs": "DB_SWITCH_JOBS_STOPPED"
+        },
+        {
+          "db": "DB_SWITCH_CREATING_ADMIN",
+          "jobs": "DB_SWITCH_JOBS_STOPPED"
+        },
+        {
+          "db": "DB_SWITCH_VERIFYING",
+          "jobs": "DB_SWITCH_JOBS_STOPPED"
+        },
+        {
+          "db": "DB_SWITCH_VERIFYING",
+          "jobs": "DB_SWITCH_JOBS_STOPPED",
+          "tile_server": "DB_SWITCH_TILE_SERVER_SWITCHING"
+        },
+        {
+          "db": "DB_SWITCH_VERIFYING",
+          "jobs": "DB_SWITCH_JOBS_STOPPED",
+          "tile_server": "connection_error"
+        }
+      ],
+      "last": {
+        "event": "error",
+        "result": false
+      }
+    },
+    "db.yaml is unchanged": true,
+    "pool": {
+      "database": "<golden_db>",
+      "user": "golden_sw_app"
+    },
+    "version of the new DB": "ok",
+    "users of the new DB (the copied admin remains)": [
+      {
+        "provider": "password",
+        "subject": "golden-sw-admin@example.jp",
+        "role": "admin",
+        "same_uid": true,
+        "same_hash": true
+      }
+    ],
+    "retrying gives other (the user exists)": {
+      "status": true,
+      "before": {
+        "host": "<host>",
+        "port": "<port>",
+        "database": "<golden_db>",
+        "user": "golden_sw_app"
+      },
+      "after": {
+        "host": "<host>",
+        "port": "<port>",
+        "database": "golden_sw_empty2",
+        "user": "golden_sw_app"
+      },
+      "version": {
+        "db": "<latest>",
+        "api": "<latest>"
+      },
+      "case": "other",
+      "installation": "other",
+      "relogin": true,
+      "su_required": false,
+      "tile_server": {
+        "available": true,
+        "current": {
+          "host": "<host>",
+          "port": "<port>",
+          "database": "<golden_db>",
+          "user": "golden_sw_app"
+        },
+        "same_as_api": true,
+        "user_differs": false,
+        "required": true
+      },
+      "steps": [
+        "wait_jobs",
+        "tile_server",
+        "replace_config",
+        "reset_pools",
+        "clear_sessions"
+      ],
+      "running": {
+        "jobs": [],
+        "db_sessions": 0
+      },
+      "warnings": [
+        "DB_SWITCH_METADATA_NOT_MOVED",
+        "DB_SWITCH_TARGET_PASSWORD"
+      ]
+    },
+    "requests to tile-server": [
+      {
+        "method": "PUT",
+        "url": "/setup",
+        "authorized": true,
+        "db": {
+          "host": "<host>",
+          "port": "<port>",
+          "database": "golden_sw_empty2",
+          "user": "golden_sw_app",
+          "password": "<new>",
+          "su_user": "kazamap",
+          "su_password": "<su>",
+          "system_role": "golden_sw_owner2_tile"
+        },
+        "initialize": true
+      }
+    ]
+  },
+  "16 db_switch: the owner role is used in another database": {
+    "check": {
+      "status": "db_owner_role_not_allowed",
+      "before": {
+        "host": "<host>",
+        "port": "<port>",
+        "database": "<golden_db>",
+        "user": "golden_sw_app"
+      },
+      "after": {
+        "host": "<host>",
+        "port": "<port>",
+        "database": "golden_sw_empty",
+        "user": "golden_sw_app"
+      },
+      "version": {
+        "db": null,
+        "api": "<latest>"
+      },
+      "case": "new",
+      "installation": "other",
+      "relogin": true,
+      "su_required": true
+    },
+    "sse": {
+      "steps": [
+        {
+          "db": "DB_SWITCH_CHECKING"
+        },
+        {
+          "db": "db_owner_role_not_allowed"
+        }
+      ],
+      "last": {
+        "event": "error",
+        "result": false
+      }
+    },
+    "db.yaml is unchanged": true,
+    "version of the new DB": "uninitialized"
+  },
+  "17 db_switch: switch to a blank DB (new)": {
+    "sse": {
+      "steps": [
+        {
+          "db": "DB_SWITCH_CHECKING"
+        },
+        {
+          "db": "CHECKED"
+        },
+        {
+          "db": "CHECKED",
+          "jobs": "DB_SWITCH_WAITING_JOBS"
+        },
+        {
+          "db": "CHECKED",
+          "jobs": "DB_SWITCH_JOBS_STOPPED"
+        },
+        {
+          "db": "DB_SWITCH_CREATING_SCHEMA",
+          "jobs": "DB_SWITCH_JOBS_STOPPED"
+        },
+        {
+          "db": "DB_SWITCH_CREATING_ADMIN",
+          "jobs": "DB_SWITCH_JOBS_STOPPED"
+        },
+        {
+          "db": "DB_SWITCH_VERIFYING",
+          "jobs": "DB_SWITCH_JOBS_STOPPED"
+        },
+        {
+          "db": "DB_SWITCH_VERIFYING",
+          "jobs": "DB_SWITCH_JOBS_STOPPED",
+          "tile_server": "DB_SWITCH_TILE_SERVER_SWITCHING"
+        },
+        {
+          "db": "DB_SWITCH_VERIFYING",
+          "jobs": "DB_SWITCH_JOBS_STOPPED",
+          "tile_server": "DONE"
+        },
+        {
+          "db": "DB_SWITCH_REPLACING",
+          "jobs": "DB_SWITCH_JOBS_STOPPED",
+          "tile_server": "DONE"
+        },
+        {
+          "db": "DONE",
+          "jobs": "DB_SWITCH_JOBS_STOPPED",
+          "tile_server": "DONE"
+        }
+      ],
+      "last": {
+        "event": "done",
+        "result": true,
+        "relogin": true,
+        "local_admin_created": true
+      }
+    },
+    "db.yaml": {
+      "database": "golden_sw_empty",
+      "user": "golden_sw_app",
+      "system_schema": "golden_sw_kz",
+      "system_role": "golden_sw_owner",
+      "pool_options": {
+        "idle_timeout_sec": 600
+      }
+    },
+    ".bak has the previous connection target": "<golden_db>",
+    "pool": {
+      "database": "golden_sw_empty",
+      "user": "golden_sw_app"
+    },
+    "version of the new DB": "ok",
+    "schema owner": "golden_sw_owner",
+    "users of the new DB (the copied admin and local-admin)": [
+      {
+        "provider": "local-admin",
+        "subject": "admin",
+        "role": "admin",
+        "same_uid": false,
+        "same_hash": null
+      },
+      {
+        "provider": "password",
+        "subject": "golden-sw-admin@example.jp",
+        "role": "admin",
+        "same_uid": true,
+        "same_hash": true
+      }
+    ],
+    "the session is removed": true,
+    "can sign in as the copied admin": {
+      "result": true,
+      "reason": null,
+      "uid_same": true
+    },
+    "requests to tile-server": [
+      {
+        "method": "PUT",
+        "url": "/setup",
+        "authorized": true,
+        "db": {
+          "host": "<host>",
+          "port": "<port>",
+          "database": "golden_sw_empty",
+          "user": "golden_sw_app",
+          "password": "<new>",
+          "su_user": "kazamap",
+          "su_password": "<su>",
+          "system_role": "golden_sw_owner_tile"
+        },
+        "initialize": true
+      }
+    ]
+  },
+  "18 db_check: a different kazamap (other)": {
+    "the user does not exist": {
+      "status": "DB_SWITCH_NO_ADMIN",
+      "before": {
+        "host": "<host>",
+        "port": "<port>",
+        "database": "golden_sw_empty",
+        "user": "golden_sw_app"
+      },
+      "after": {
+        "host": "<host>",
+        "port": "<port>",
+        "database": "golden_sw_copy",
+        "user": "golden_sw_app"
+      },
+      "version": {
+        "db": "<latest>",
+        "api": "<latest>"
+      },
+      "case": "other",
+      "installation": "other",
+      "relogin": true,
+      "su_required": false
+    },
+    "the schema owner is a role that can log in": {
+      "status": "db_owner_role_not_allowed",
+      "before": {
+        "host": "<host>",
+        "port": "<port>",
+        "database": "golden_sw_empty",
+        "user": "golden_sw_app"
+      },
+      "after": {
+        "host": "<host>",
+        "port": "<port>",
+        "database": "golden_sw_copy",
+        "user": "golden_sw_app"
+      },
+      "version": {
+        "db": "<latest>",
+        "api": "<latest>"
+      },
+      "case": "other",
+      "installation": "other",
+      "relogin": true,
+      "su_required": false
+    },
+    "system_role differs from the schema owner": {
+      "status": "db_schema_owner_mismatch",
+      "before": {
+        "host": "<host>",
+        "port": "<port>",
+        "database": "golden_sw_empty",
+        "user": "golden_sw_app"
+      },
+      "after": {
+        "host": "<host>",
+        "port": "<port>",
+        "database": "golden_sw_copy",
+        "user": "golden_sw_app"
+      },
+      "version": {
+        "db": "<latest>",
+        "api": "<latest>"
+      },
+      "case": "other",
+      "installation": "other",
+      "relogin": true,
+      "su_required": false
+    },
+    "the user is an admin": {
+      "status": true,
+      "before": {
+        "host": "<host>",
+        "port": "<port>",
+        "database": "golden_sw_empty",
+        "user": "golden_sw_app"
+      },
+      "after": {
+        "host": "<host>",
+        "port": "<port>",
+        "database": "golden_sw_copy",
+        "user": "golden_sw_app"
+      },
+      "version": {
+        "db": "<latest>",
+        "api": "<latest>"
+      },
+      "case": "other",
+      "installation": "other",
+      "relogin": true,
+      "su_required": false,
+      "tile_server": {
+        "available": true,
+        "current": {
+          "host": "<host>",
+          "port": "<port>",
+          "database": "golden_sw_empty",
+          "user": "golden_sw_app"
+        },
+        "same_as_api": true,
+        "user_differs": false,
+        "required": true
+      },
+      "steps": [
+        "wait_jobs",
+        "tile_server",
+        "replace_config",
+        "reset_pools",
+        "clear_sessions"
+      ],
+      "running": {
+        "jobs": [],
+        "db_sessions": 0
+      },
+      "warnings": [
+        "DB_SWITCH_METADATA_NOT_MOVED",
+        "DB_SWITCH_TARGET_PASSWORD"
+      ]
+    }
+  },
+  "19 db_switch: switch to a different kazamap (other)": {
+    "sse": {
+      "steps": [
+        {
+          "db": "DB_SWITCH_CHECKING"
+        },
+        {
+          "db": "CHECKED"
+        },
+        {
+          "db": "CHECKED",
+          "jobs": "DB_SWITCH_WAITING_JOBS"
+        },
+        {
+          "db": "CHECKED",
+          "jobs": "DB_SWITCH_JOBS_STOPPED"
+        },
+        {
+          "db": "DB_SWITCH_VERIFYING",
+          "jobs": "DB_SWITCH_JOBS_STOPPED"
+        },
+        {
+          "db": "DB_SWITCH_VERIFYING",
+          "jobs": "DB_SWITCH_JOBS_STOPPED",
+          "tile_server": "DB_SWITCH_TILE_SERVER_SWITCHING"
+        },
+        {
+          "db": "DB_SWITCH_VERIFYING",
+          "jobs": "DB_SWITCH_JOBS_STOPPED",
+          "tile_server": "DONE"
+        },
+        {
+          "db": "DB_SWITCH_REPLACING",
+          "jobs": "DB_SWITCH_JOBS_STOPPED",
+          "tile_server": "DONE"
+        },
+        {
+          "db": "DONE",
+          "jobs": "DB_SWITCH_JOBS_STOPPED",
+          "tile_server": "DONE"
+        }
+      ],
+      "last": {
+        "event": "done",
+        "result": true,
+        "relogin": true,
+        "local_admin_created": true
+      }
+    },
+    "db.yaml (system_role is dropped to match the destination)": {
+      "database": "golden_sw_copy",
+      "system_role": null
+    },
+    "pool": {
+      "database": "golden_sw_copy",
+      "user": "golden_sw_app"
+    },
+    "the session is removed": true,
+    "requests to tile-server": [
+      {
+        "method": "PUT",
+        "url": "/setup",
+        "authorized": true,
+        "db": {
+          "host": "<host>",
+          "port": "<port>",
+          "database": "golden_sw_copy",
+          "user": "golden_sw_app",
+          "password": "<new>"
+        },
+        "initialize": true
+      }
+    ]
+  },
+  "20 db_switch: back to the original DB": {
+    "sse": {
+      "steps": [
+        {
+          "db": "DB_SWITCH_CHECKING"
+        },
+        {
+          "db": "CHECKED"
+        },
+        {
+          "db": "CHECKED",
+          "jobs": "DB_SWITCH_WAITING_JOBS"
+        },
+        {
+          "db": "CHECKED",
+          "jobs": "DB_SWITCH_JOBS_STOPPED"
+        },
+        {
+          "db": "DB_SWITCH_VERIFYING",
+          "jobs": "DB_SWITCH_JOBS_STOPPED"
+        },
+        {
+          "db": "DB_SWITCH_VERIFYING",
+          "jobs": "DB_SWITCH_JOBS_STOPPED",
+          "tile_server": "DB_SWITCH_TILE_SERVER_SWITCHING"
+        },
+        {
+          "db": "DB_SWITCH_VERIFYING",
+          "jobs": "DB_SWITCH_JOBS_STOPPED",
+          "tile_server": "DONE"
+        },
+        {
+          "db": "DB_SWITCH_REPLACING",
+          "jobs": "DB_SWITCH_JOBS_STOPPED",
+          "tile_server": "DONE"
+        },
+        {
+          "db": "DONE",
+          "jobs": "DB_SWITCH_JOBS_STOPPED",
+          "tile_server": "DONE"
+        }
+      ],
+      "last": {
+        "event": "done",
+        "result": true
+      }
+    },
+    "pool": {
+      "database": "<golden_db>",
+      "user": "golden_sw_app"
+    }
+  },
+  "21 change records (config_changes)": {
+    "original DB": [
+      {
+        "kind": "db_switch",
+        "section": "db",
+        "keys": [
+          "password"
+        ],
+        "created_user_uid": "GOLD-DBSW-ADMN-0001",
+        "db_case": "same",
+        "db_stage": "started",
+        "db_before": {
+          "host": "<host>",
+          "port": "<port>",
+          "database": "<golden_db>",
+          "user": "golden_sw_app"
+        },
+        "db_after": {
+          "host": "<host>",
+          "port": "<port>",
+          "database": "<golden_db>",
+          "user": "golden_sw_app"
+        }
+      },
+      {
+        "kind": "db_switch",
+        "section": "db",
+        "keys": [
+          "password"
+        ],
+        "created_user_uid": "GOLD-DBSW-ADMN-0001",
+        "db_case": "same",
+        "db_stage": "failed",
+        "db_before": {
+          "host": "<host>",
+          "port": "<port>",
+          "database": "<golden_db>",
+          "user": "golden_sw_app"
+        },
+        "db_after": {
+          "host": "<host>",
+          "port": "<port>",
+          "database": "<golden_db>",
+          "user": "golden_sw_app"
+        }
+      },
+      {
+        "kind": "db_switch",
+        "section": "db",
+        "keys": [
+          "password"
+        ],
+        "created_user_uid": "GOLD-DBSW-ADMN-0001",
+        "db_case": "same",
+        "db_stage": "started",
+        "db_before": {
+          "host": "<host>",
+          "port": "<port>",
+          "database": "<golden_db>",
+          "user": "golden_sw_app"
+        },
+        "db_after": {
+          "host": "<host>",
+          "port": "<port>",
+          "database": "<golden_db>",
+          "user": "golden_sw_app"
+        }
+      },
+      {
+        "kind": "db_switch",
+        "section": "db",
+        "keys": [
+          "password"
+        ],
+        "created_user_uid": "GOLD-DBSW-ADMN-0001",
+        "db_case": "same",
+        "db_stage": "done",
+        "db_before": {
+          "host": "<host>",
+          "port": "<port>",
+          "database": "<golden_db>",
+          "user": "golden_sw_app"
+        },
+        "db_after": {
+          "host": "<host>",
+          "port": "<port>",
+          "database": "<golden_db>",
+          "user": "golden_sw_app"
+        }
+      },
+      {
+        "kind": "db_switch",
+        "section": "db",
+        "keys": [
+          "database"
+        ],
+        "created_user_uid": "GOLD-DBSW-ADMN-0001",
+        "db_case": "outdated",
+        "db_stage": "started",
+        "db_before": {
+          "host": "<host>",
+          "port": "<port>",
+          "database": "<golden_db>",
+          "user": "golden_sw_app"
+        },
+        "db_after": {
+          "host": "<host>",
+          "port": "<port>",
+          "database": "golden_sw_copy",
+          "user": "golden_sw_app"
+        }
+      },
+      {
+        "kind": "db_switch",
+        "section": "db",
+        "keys": [
+          "database"
+        ],
+        "created_user_uid": "GOLD-DBSW-ADMN-0001",
+        "db_case": "outdated",
+        "db_stage": "failed",
+        "db_before": {
+          "host": "<host>",
+          "port": "<port>",
+          "database": "<golden_db>",
+          "user": "golden_sw_app"
+        },
+        "db_after": {
+          "host": "<host>",
+          "port": "<port>",
+          "database": "golden_sw_copy",
+          "user": "golden_sw_app"
+        }
+      },
+      {
+        "kind": "db_switch",
+        "section": "db",
+        "keys": [
+          "database"
+        ],
+        "created_user_uid": "GOLD-DBSW-ADMN-0001",
+        "db_case": "outdated",
+        "db_stage": "started",
+        "db_before": {
+          "host": "<host>",
+          "port": "<port>",
+          "database": "<golden_db>",
+          "user": "golden_sw_app"
+        },
+        "db_after": {
+          "host": "<host>",
+          "port": "<port>",
+          "database": "golden_sw_copy",
+          "user": "golden_sw_app"
+        }
+      },
+      {
+        "kind": "db_switch",
+        "section": "db",
+        "keys": [
+          "database"
+        ],
+        "created_user_uid": "GOLD-DBSW-ADMN-0001",
+        "db_case": "same",
+        "db_stage": "done",
+        "db_before": {
+          "host": "<host>",
+          "port": "<port>",
+          "database": "golden_sw_copy",
+          "user": "golden_sw_app"
+        },
+        "db_after": {
+          "host": "<host>",
+          "port": "<port>",
+          "database": "<golden_db>",
+          "user": "golden_sw_app"
+        }
+      },
+      {
+        "kind": "db_switch",
+        "section": "db",
+        "keys": [
+          "database",
+          "system_role"
+        ],
+        "created_user_uid": "GOLD-DBSW-ADMN-0001",
+        "db_case": "new",
+        "db_stage": "started",
+        "db_before": {
+          "host": "<host>",
+          "port": "<port>",
+          "database": "<golden_db>",
+          "user": "golden_sw_app"
+        },
+        "db_after": {
+          "host": "<host>",
+          "port": "<port>",
+          "database": "golden_sw_empty2",
+          "user": "golden_sw_app"
+        }
+      },
+      {
+        "kind": "db_switch",
+        "section": "db",
+        "keys": [
+          "database",
+          "system_role"
+        ],
+        "created_user_uid": "GOLD-DBSW-ADMN-0001",
+        "db_case": "new",
+        "db_stage": "failed",
+        "db_before": {
+          "host": "<host>",
+          "port": "<port>",
+          "database": "<golden_db>",
+          "user": "golden_sw_app"
+        },
+        "db_after": {
+          "host": "<host>",
+          "port": "<port>",
+          "database": "golden_sw_empty2",
+          "user": "golden_sw_app"
+        }
+      },
+      {
+        "kind": "db_switch",
+        "section": "db",
+        "keys": [
+          "database",
+          "system_role"
+        ],
+        "created_user_uid": "GOLD-DBSW-ADMN-0001",
+        "db_case": "new",
+        "db_stage": "started",
+        "db_before": {
+          "host": "<host>",
+          "port": "<port>",
+          "database": "<golden_db>",
+          "user": "golden_sw_app"
+        },
+        "db_after": {
+          "host": "<host>",
+          "port": "<port>",
+          "database": "golden_sw_empty",
+          "user": "golden_sw_app"
+        }
+      },
+      {
+        "kind": "db_switch",
+        "section": "db",
+        "keys": [
+          "database"
+        ],
+        "created_user_uid": "GOLD-DBSW-ADMN-0001",
+        "db_case": "same",
+        "db_stage": "done",
+        "db_before": {
+          "host": "<host>",
+          "port": "<port>",
+          "database": "golden_sw_copy",
+          "user": "golden_sw_app"
+        },
+        "db_after": {
+          "host": "<host>",
+          "port": "<port>",
+          "database": "<golden_db>",
+          "user": "golden_sw_app"
+        }
+      }
+    ],
+    "golden_sw_copy": [
+      {
+        "kind": "db_switch",
+        "section": "db",
+        "keys": [
+          "database"
+        ],
+        "created_user_uid": "GOLD-DBSW-ADMN-0001",
+        "db_case": "outdated",
+        "db_stage": "done",
+        "db_before": {
+          "host": "<host>",
+          "port": "<port>",
+          "database": "<golden_db>",
+          "user": "golden_sw_app"
+        },
+        "db_after": {
+          "host": "<host>",
+          "port": "<port>",
+          "database": "golden_sw_copy",
+          "user": "golden_sw_app"
+        }
+      },
+      {
+        "kind": "db_switch",
+        "section": "db",
+        "keys": [
+          "database"
+        ],
+        "created_user_uid": "GOLD-DBSW-ADMN-0001",
+        "db_case": "same",
+        "db_stage": "started",
+        "db_before": {
+          "host": "<host>",
+          "port": "<port>",
+          "database": "golden_sw_copy",
+          "user": "golden_sw_app"
+        },
+        "db_after": {
+          "host": "<host>",
+          "port": "<port>",
+          "database": "<golden_db>",
+          "user": "golden_sw_app"
+        }
+      },
+      {
+        "kind": "db_switch",
+        "section": "db",
+        "keys": [
+          "database",
+          "system_role"
+        ],
+        "created_user_uid": "GOLD-DBSW-ADMN-0002",
+        "db_case": "other",
+        "db_stage": "done",
+        "db_before": {
+          "host": "<host>",
+          "port": "<port>",
+          "database": "golden_sw_empty",
+          "user": "golden_sw_app"
+        },
+        "db_after": {
+          "host": "<host>",
+          "port": "<port>",
+          "database": "golden_sw_copy",
+          "user": "golden_sw_app"
+        }
+      },
+      {
+        "kind": "db_switch",
+        "section": "db",
+        "keys": [
+          "database"
+        ],
+        "created_user_uid": "GOLD-DBSW-ADMN-0001",
+        "db_case": "same",
+        "db_stage": "started",
+        "db_before": {
+          "host": "<host>",
+          "port": "<port>",
+          "database": "golden_sw_copy",
+          "user": "golden_sw_app"
+        },
+        "db_after": {
+          "host": "<host>",
+          "port": "<port>",
+          "database": "<golden_db>",
+          "user": "golden_sw_app"
+        }
+      }
+    ],
+    "golden_sw_empty": [
+      {
+        "kind": "db_switch",
+        "section": "db",
+        "keys": [
+          "database",
+          "system_role"
+        ],
+        "created_user_uid": "GOLD-DBSW-ADMN-0001",
+        "db_case": "new",
+        "db_stage": "done",
+        "db_before": {
+          "host": "<host>",
+          "port": "<port>",
+          "database": "<golden_db>",
+          "user": "golden_sw_app"
+        },
+        "db_after": {
+          "host": "<host>",
+          "port": "<port>",
+          "database": "golden_sw_empty",
+          "user": "golden_sw_app"
+        }
+      },
+      {
+        "kind": "db_switch",
+        "section": "db",
+        "keys": [
+          "database",
+          "system_role"
+        ],
+        "created_user_uid": "GOLD-DBSW-ADMN-0001",
+        "db_case": "other",
+        "db_stage": "started",
+        "db_before": {
+          "host": "<host>",
+          "port": "<port>",
+          "database": "golden_sw_empty",
+          "user": "golden_sw_app"
+        },
+        "db_after": {
+          "host": "<host>",
+          "port": "<port>",
+          "database": "golden_sw_copy",
+          "user": "golden_sw_app"
+        }
+      }
+    ]
+  },
+  "22 old and new passwords, admin user password and hashes are not exposed": {
+    "sse": [],
+    "logs": [],
+    "golden": [],
+    "tile_requests_logged": []
+  }
+}

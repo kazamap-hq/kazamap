@@ -1,0 +1,20 @@
+{
+    // Type check of plugin-api (contract, checker, harness): cd api && npx tsc -p ../plugin-api
+    // Extends no other tsconfig (webui's vite reads this file, and the container images have no api tsconfig).
+    // The node types and the api's DuckDB types the harness reads come from the api's node_modules
+    "compilerOptions": {
+        "target": "es2025",
+        "module": "esnext",
+        "moduleResolution": "bundler",
+        "strict": true,
+        "noEmit": true,
+        "esModuleInterop": true,
+        "skipLibCheck": false,
+        "forceConsistentCasingInFileNames": true,
+        "types": ["node", "geojson"],
+        "typeRoots": ["../api/node_modules/@types"],
+        "paths": { "kazamap-plugin-api": ["./index.ts"] }
+    },
+    "include": ["**/*.ts"],
+    "exclude": ["node_modules"]
+}

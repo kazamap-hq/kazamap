@@ -1,0 +1,561 @@
+{
+  "check_rows": {
+    "ok": null,
+    "not an object": "line 2: not an object",
+    "unknown key": "line 1: unknown key \"kana\"",
+    "unknown level": "line 1: unknown level \"county\"",
+    "invalid code": "line 1: invalid code \"01 \"",
+    "top level with parent": "line 1: the top level has no parent",
+    "no parent": "line 2: invalid parent",
+    "parent not above": "line 2: parent \"99\" is not in the levels above",
+    "parent in the same level": "line 3: parent \"01100\" is not in the levels above",
+    "parent in a level above the parent level": null,
+    "empty name": "line 1: invalid name",
+    "name not a string": "line 1: invalid name",
+    "invalid date": "line 1: invalid validFrom",
+    "date format": "line 1: invalid validTo",
+    "from after to": "line 1: validFrom is after validTo",
+    "versions": null,
+    "overlap": "line 3: overlaps line 2 (city 01100)",
+    "overlap open ends": "line 3: overlaps line 2 (city 01100)",
+    "zero-length version": "line 4: overlaps line 3 (city 01100)",
+    "zero-length version between": null,
+    "same code in another level": null,
+    "bbox ok": null,
+    "bbox crosses the antimeridian": null,
+    "bbox south > north": "line 1: invalid bbox",
+    "bbox east beyond 180 (crosses the antimeridian)": null,
+    "bbox out of range": "line 1: invalid bbox",
+    "bbox east wraps past the west": "line 1: invalid bbox",
+    "bbox boxes split at the antimeridian": null,
+    "bbox boxes in the other order": null,
+    "bbox one box in an array": null,
+    "bbox boxes away from the antimeridian": "line 1: invalid bbox",
+    "bbox boxes with different south": "line 1: invalid bbox",
+    "bbox boxes overlapping": "line 1: invalid bbox",
+    "bbox three boxes": "line 1: invalid bbox",
+    "bbox empty array": "line 1: invalid bbox",
+    "bbox box west > east in an array": "line 1: invalid bbox",
+    "bbox length": "line 1: invalid bbox",
+    "point": null,
+    "point NaN": "line 1: invalid point",
+    "geometry not base64": "line 1: geometry must be base64 (TWKB)",
+    "extra ok": null,
+    "extra key": "line 1: invalid extra",
+    "extra value": "line 1: invalid extra"
+  },
+  "bbox_readers_disagree": [],
+  "parse_lines": {
+    "two lines": 2,
+    "crlf": 2,
+    "no last newline": 1,
+    "empty": 0,
+    "empty line": "line 2: empty line",
+    "not json": "line 2: not JSON"
+  },
+  "registry": {
+    "ok": "ok",
+    "file outside data/": "masters.0.file: Invalid string: must match pattern /^data\\/(?:[a-z0-9_-]+\\/)*[a-z0-9_-]+\\.jsonl$/",
+    "file not jsonl": "masters.0.file: Invalid string: must match pattern /^data\\/(?:[a-z0-9_-]+\\/)*[a-z0-9_-]+\\.jsonl$/",
+    "unknown key": "masters.0: Unrecognized key: \"url\"",
+    "id outside the namespace": "\"other.area\" must start with \"zk.\"",
+    "duplicate level": "master \"zk.area\": duplicate level id",
+    "bad asOf": "masters.0.source.asOf: Invalid string: must match pattern /^\\d{4}-\\d{2}-\\d{2}$/",
+    "nameJoin ok": "ok",
+    "nameJoin bad order": "masters.0.nameJoin.en_US.order: Invalid option: expected one of \"top_down\"|\"bottom_up\"",
+    "timeZone ok": "ok",
+    "timeZone unknown": "masters.0.timeZone: unknown time zone",
+    "parentScope with extra values": "scenario \"zk.p\": scope \"city\": parentScope \"pref\" must have the codes of the same master (\"zk.area\") as its values",
+    "parentScope of another master": "scenario \"zk.p\": scope \"city\": parentScope \"pref\" must have the codes of the same master (\"zk.area\") as its values",
+    "parentScope of fixed values with bbox": "ok",
+    "parentScope of fixed values with an extra bbox": "scenario \"zk.p\": scope \"city\": parentScope \"pref\" must have the codes of the same master (\"zk.area\") as its values",
+    "parentScope of fixed values without bbox": "ok",
+    "unknown master": "scenario \"zk.p\": scope \"pref\": unknown master or level \"zk.none\" \"pref\"",
+    "unknown level": "scenario \"zk.p\": scope \"pref\": unknown master or level \"zk.area\" \"ward\"",
+    "parentScope missing": "scenario \"zk.p\": scope \"city\": parentScope must be another scope of the scenario (and the level must have a parent)",
+    "parentScope itself": "scenario \"zk.p\": scope \"city\": parentScope must be another scope of the scenario (and the level must have a parent)",
+    "parentScope on the top level": "scenario \"zk.p\": scope \"p2\": parentScope must be another scope of the scenario (and the level must have a parent)",
+    "bad value": "scenarios.0.acquire.scopes.0.list.value: Invalid string: must match pattern /^extra\\.[a-z][a-z0-9_]{0,31}$/",
+    "bad list asOf": "scenarios.0.acquire.scopes.0.list.asOf: Invalid string: must match pattern /^\\d{4}-\\d{2}-\\d{2}$/",
+    "levels ok": "ok",
+    "levels unknown": "scenario \"zk.p\": scope \"city\": unknown master or level \"zk.area\" \"county\"",
+    "levels duplicate": "scenario \"zk.p\": scope \"city\": duplicate level",
+    "levels empty": "scenarios.0.acquire.scopes.0.list.level: Too small: expected array to have >=1 items",
+    "levels with the top level and parentScope": "scenario \"zk.p\": scope \"city\": parentScope must be another scope of the scenario (and the level must have a parent)",
+    "bbox ok": "ok",
+    "bbox unknown master": "scenario \"zk.p\": scope \"pref\": bbox: unknown master or level \"zk.none\" \"pref\"",
+    "bbox unknown level": "scenario \"zk.p\": scope \"pref\": bbox: unknown master or level \"zk.area\" \"ward\"",
+    "bbox bad value": "scenarios.0.acquire.scopes.0.bbox.value: Invalid string: must match pattern /^extra\\.[a-z][a-z0-9_]{0,31}$/",
+    "bbox without values": "scenario \"zk.p\": scope \"pref\": bbox needs values (and cannot be used with list)"
+  },
+  "registry_other_pack": [],
+  "master_today": {
+    "tokyo": "2024-02-01",
+    "utc": "2024-01-31",
+    "unknown_master": "2024-01-31"
+  },
+  "sync_first": {
+    "loaded": [
+      "zm.area",
+      "zn.area"
+    ],
+    "removed": [],
+    "unchanged": [],
+    "failed": []
+  },
+  "rows_first": [
+    {
+      "master_id": "zm.area",
+      "level": "city",
+      "code": "01001",
+      "parent_code": "01",
+      "name": {
+        "ja_JP": "乙市"
+      },
+      "valid_from": "2020-01-01",
+      "valid_to": "2020-01-01",
+      "bbox": null,
+      "point": null,
+      "geom_type": null,
+      "parts": null,
+      "srid": null,
+      "area": null,
+      "extra": null
+    },
+    {
+      "master_id": "zm.area",
+      "level": "city",
+      "code": "01001",
+      "parent_code": "01",
+      "name": {
+        "ja_JP": "乙市"
+      },
+      "valid_from": "2020-01-01",
+      "valid_to": "infinity",
+      "bbox": null,
+      "point": null,
+      "geom_type": null,
+      "parts": null,
+      "srid": null,
+      "area": null,
+      "extra": null
+    },
+    {
+      "master_id": "zm.area",
+      "level": "city",
+      "code": "01001",
+      "parent_code": "01",
+      "name": {
+        "ja_JP": "乙市"
+      },
+      "valid_from": "-infinity",
+      "valid_to": "2020-01-01",
+      "bbox": null,
+      "point": null,
+      "geom_type": "MULTIPOLYGON",
+      "parts": 2,
+      "srid": 4326,
+      "area": 0.2475,
+      "extra": null
+    },
+    {
+      "master_id": "zm.area",
+      "level": "city",
+      "code": "01002",
+      "parent_code": "01",
+      "name": {
+        "ja_JP": "丙町"
+      },
+      "valid_from": "2005-04-01",
+      "valid_to": "2020-01-01",
+      "bbox": null,
+      "point": null,
+      "geom_type": null,
+      "parts": null,
+      "srid": null,
+      "area": null,
+      "extra": {
+        "lg_code": "010022"
+      }
+    },
+    {
+      "master_id": "zm.area",
+      "level": "pref",
+      "code": "01",
+      "parent_code": null,
+      "name": {
+        "en_US": "Ko",
+        "ja_JP": "甲県"
+      },
+      "valid_from": "-infinity",
+      "valid_to": "infinity",
+      "bbox": "MULTIPOLYGON(((140 40,140 41,141 41,141 40,140 40)))",
+      "point": "POINT(140.5 40.5)",
+      "geom_type": "MULTIPOLYGON",
+      "parts": 1,
+      "srid": 4326,
+      "area": 1,
+      "extra": {
+        "kana": "こうけん"
+      }
+    },
+    {
+      "master_id": "zn.area",
+      "level": "pref",
+      "code": "02",
+      "parent_code": null,
+      "name": {
+        "ja_JP": "丁県"
+      },
+      "valid_from": "-infinity",
+      "valid_to": "infinity",
+      "bbox": null,
+      "point": null,
+      "geom_type": null,
+      "parts": null,
+      "srid": null,
+      "area": null,
+      "extra": null
+    }
+  ],
+  "versions_first": [
+    {
+      "master_id": "zm.area",
+      "pack_id": "zm",
+      "pack_version": "0.0.1",
+      "sha": "3089c5a4aa76",
+      "row_count": 5
+    },
+    {
+      "master_id": "zn.area",
+      "pack_id": "zn",
+      "pack_version": "0.0.1",
+      "sha": "141c655cc3b7",
+      "row_count": 1
+    }
+  ],
+  "sync_again": {
+    "loaded": [],
+    "removed": [],
+    "unchanged": [
+      "zm.area",
+      "zn.area"
+    ],
+    "failed": []
+  },
+  "sync_changed": {
+    "loaded": [
+      "zm.area"
+    ],
+    "removed": [],
+    "unchanged": [
+      "zn.area"
+    ],
+    "failed": []
+  },
+  "rows_changed": [
+    "city 01001 [2020-01-01, 2020-01-01)",
+    "city 01001 [2020-01-01, infinity)",
+    "city 01001 [-infinity, 2020-01-01)",
+    "city 01003 [-infinity, infinity)",
+    "pref 01 [-infinity, infinity)"
+  ],
+  "sync_bad_rows": {
+    "loaded": [],
+    "removed": [],
+    "unchanged": [
+      "zn.area"
+    ],
+    "failed": [
+      {
+        "id": "zm.area",
+        "error": "line 6: parent \"99\" is not in the levels above"
+      }
+    ]
+  },
+  "sync_bad_lines": {
+    "loaded": [],
+    "removed": [],
+    "unchanged": [
+      "zn.area"
+    ],
+    "failed": [
+      {
+        "id": "zm.area",
+        "error": "line 2: empty line"
+      }
+    ]
+  },
+  "sync_no_dir": {
+    "loaded": [],
+    "removed": [],
+    "unchanged": [
+      "zn.area"
+    ],
+    "failed": [
+      {
+        "id": "zm.area",
+        "error": "the pack has no directory (plugins.gen.ts is older than the master)"
+      }
+    ]
+  },
+  "sync_missing_file": {
+    "loaded": [],
+    "removed": [],
+    "unchanged": [
+      "zn.area"
+    ],
+    "failed": [
+      {
+        "id": "zm.area",
+        "error": "file not found: data/masters/area.jsonl"
+      }
+    ]
+  },
+  "rows_kept": 5,
+  "sync_point": {
+    "error": "{\"position\":\"DB_HELPER\",\"reason\":\"query_error\",\"message\":\"Geometry type (MultiPoint) does not match column type (MultiPolygon)\",\"code\":\"22023\"}"
+  },
+  "sync_with_client": {
+    "loaded": [
+      "zn.area"
+    ],
+    "removed": [],
+    "unchanged": [
+      "zm.area"
+    ],
+    "failed": []
+  },
+  "versions_with_client": [
+    {
+      "master_id": "zm.area",
+      "pack_id": "zm",
+      "pack_version": "0.0.1",
+      "sha": "7e6bc1d78bc7",
+      "row_count": 5
+    },
+    {
+      "master_id": "zn.area",
+      "pack_id": "zn",
+      "pack_version": "0.0.1",
+      "sha": "68aedf64f507",
+      "row_count": 2
+    }
+  ],
+  "sync_keep_stale": {
+    "loaded": [],
+    "removed": [],
+    "unchanged": [
+      "zm.area"
+    ],
+    "failed": []
+  },
+  "versions_keep_stale": [
+    {
+      "master_id": "zm.area",
+      "pack_id": "zm",
+      "pack_version": "0.0.1",
+      "sha": "7e6bc1d78bc7",
+      "row_count": 5
+    },
+    {
+      "master_id": "zn.area",
+      "pack_id": "zn",
+      "pack_version": "0.0.1",
+      "sha": "68aedf64f507",
+      "row_count": 2
+    }
+  ],
+  "sync_removed": {
+    "loaded": [],
+    "removed": [
+      "zn.area"
+    ],
+    "unchanged": [
+      "zm.area"
+    ],
+    "failed": []
+  },
+  "versions_removed": [
+    {
+      "master_id": "zm.area",
+      "pack_id": "zm",
+      "pack_version": "0.0.1",
+      "sha": "7e6bc1d78bc7",
+      "row_count": 5
+    }
+  ],
+  "rows_removed": 0,
+  "sync_concurrent": [
+    {
+      "loaded": 0,
+      "unchanged": 1
+    },
+    {
+      "loaded": 1,
+      "unchanged": 0
+    }
+  ],
+  "rows_ensure": 5,
+  "versions_ensure": [
+    {
+      "master_id": "zm.area",
+      "pack_id": "zm",
+      "pack_version": "0.0.1",
+      "sha": "7e6bc1d78bc7",
+      "row_count": 5
+    },
+    {
+      "master_id": "zn.area",
+      "pack_id": "zn",
+      "pack_version": "0.0.1",
+      "sha": "68aedf64f507",
+      "row_count": 2
+    }
+  ],
+  "antimeridian_sync": {
+    "loaded": [
+      "zm.area"
+    ],
+    "removed": [
+      "zn.area"
+    ],
+    "unchanged": [],
+    "failed": []
+  },
+  "antimeridian_rows": [
+    {
+      "code": "01",
+      "type": "MULTIPOLYGON",
+      "bbox": "MULTIPOLYGON(((140 40,140 41,141 41,141 40,140 40)))"
+    },
+    {
+      "code": "02",
+      "type": "MULTIPOLYGON",
+      "bbox": "MULTIPOLYGON(((172.4 51.2,172.4 71.4,180 71.4,180 51.2,172.4 51.2)),((-180 51.2,-180 71.4,-129.9 71.4,-129.9 51.2,-180 51.2)))"
+    },
+    {
+      "code": "03",
+      "type": "MULTIPOLYGON",
+      "bbox": "MULTIPOLYGON(((172.4 51.2,172.4 71.4,180 71.4,180 51.2,172.4 51.2)),((-180 51.2,-180 71.4,-129.9 71.4,-129.9 51.2,-180 51.2)))"
+    },
+    {
+      "code": "04",
+      "type": "MULTIPOLYGON",
+      "bbox": "MULTIPOLYGON(((172.4 51.2,172.4 71.4,180 71.4,180 51.2,172.4 51.2)),((-180 51.2,-180 71.4,-129.9 71.4,-129.9 51.2,-180 51.2)))"
+    },
+    {
+      "code": "05",
+      "type": "MULTIPOLYGON",
+      "bbox": "MULTIPOLYGON(((172.4 51.2,172.4 71.4,180 71.4,180 51.2,172.4 51.2)),((-180 51.2,-180 71.4,-129.9 71.4,-129.9 51.2,-180 51.2)))"
+    },
+    {
+      "code": "06",
+      "type": "MULTIPOLYGON",
+      "bbox": "MULTIPOLYGON(((-180 51.2,-180 71.4,-129.9 71.4,-129.9 51.2,-180 51.2)))"
+    },
+    {
+      "code": "07",
+      "type": null,
+      "bbox": null
+    }
+  ],
+  "antimeridian_scope_values": [
+    {
+      "value": "01",
+      "bbox": [
+        [
+          140,
+          40,
+          141,
+          41
+        ]
+      ]
+    },
+    {
+      "value": "02",
+      "bbox": [
+        [
+          172.4,
+          51.2,
+          180,
+          71.4
+        ],
+        [
+          -180,
+          51.2,
+          -129.9,
+          71.4
+        ]
+      ]
+    },
+    {
+      "value": "03",
+      "bbox": [
+        [
+          172.4,
+          51.2,
+          180,
+          71.4
+        ],
+        [
+          -180,
+          51.2,
+          -129.9,
+          71.4
+        ]
+      ]
+    },
+    {
+      "value": "04",
+      "bbox": [
+        [
+          172.4,
+          51.2,
+          180,
+          71.4
+        ],
+        [
+          -180,
+          51.2,
+          -129.9,
+          71.4
+        ]
+      ]
+    },
+    {
+      "value": "05",
+      "bbox": [
+        [
+          172.4,
+          51.2,
+          180,
+          71.4
+        ],
+        [
+          -180,
+          51.2,
+          -129.9,
+          71.4
+        ]
+      ]
+    },
+    {
+      "value": "06",
+      "bbox": [
+        [
+          -180,
+          51.2,
+          -129.9,
+          71.4
+        ]
+      ]
+    },
+    {
+      "value": "07",
+      "bbox": null
+    }
+  ],
+  "bbox_column": "geometry(MultiPolygon,4326)",
+  "failures": []
+}

@@ -1,0 +1,26 @@
+{
+  "name": "@kazamap/mcp-server",
+  "version": "0.0.1",
+  "description": "MCP bridge for kazamap: lets a stdio-only MCP client use kazamap's remote MCP endpoint (/api/mcp) with your API key",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "kazamap-mcp": "dist/kazamap-mcp.js"
+  },
+  "scripts": {
+    "dev": "node bin/build.mjs && node dist/kazamap-mcp.js",
+    "build": "node bin/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint:comments": "eslint ."
+  },
+  "dependencies": {
+    "@modelcontextprotocol/client": "2.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.1",
+    "esbuild": "^0.28.0",
+    "tsx": "^4.21.0",
+    "typescript": "^6.0.3"
+  }
+}

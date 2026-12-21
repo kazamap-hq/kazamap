@@ -1,0 +1,336 @@
+{
+  "01 GET /connection": {
+    "user": "golden_tsw_app",
+    "target": {
+      "host": "<host>",
+      "port": "<port>",
+      "database": "<golden_db>",
+      "user": "golden_tsw_app"
+    }
+  },
+  "02 no Bearer": {
+    "PUT /setup": {
+      "status": 401
+    },
+    "POST /setup/revert": {
+      "status": 401
+    }
+  },
+  "03 PUT /setup: rejected (db.yaml is unchanged)": {
+    "wrong password": {
+      "status": 422,
+      "reason": "connection_error"
+    },
+    "DB without the tile-server schema": {
+      "status": 422,
+      "reason": "db_version_uninitialized"
+    },
+    "malformed body": {
+      "status": 422,
+      "reason": "invalid_parameter"
+    },
+    "the db.yaml password is unchanged": true,
+    "the cache remains": true
+  },
+  "04 PUT /setup: same DB with a changed password": {
+    "status": 200,
+    "revision": true,
+    "the db.yaml password is the new one": true,
+    "other keys remain": {
+      "system_schema": "golden_tsw_tile",
+      "system_role": "golden_tsw_owner",
+      "pool_options": {
+        "max_connection": 3
+      }
+    },
+    "the .bak has the previous password": true,
+    "the cache is removed (the directory remains)": {
+      "dir": true,
+      "entries": []
+    },
+    "GET /connection": {
+      "user": "golden_tsw_app",
+      "target": {
+        "host": "<host>",
+        "port": "<port>",
+        "database": "<golden_db>",
+        "user": "golden_tsw_app"
+      }
+    }
+  },
+  "05 POST /setup/revert": {
+    "wrong revision": {
+      "status": 409,
+      "reason": "revert_not_available"
+    },
+    "no revision": {
+      "status": 409,
+      "reason": "revert_not_available"
+    },
+    "same revision": {
+      "status": 200
+    },
+    "db.yaml goes back to the previous one": true,
+    "second time": {
+      "status": 409,
+      "reason": "revert_not_available"
+    }
+  },
+  "06 PUT /setup: rejected with initialize": {
+    "owner role although the roles are not split": {
+      "status": 422,
+      "reason": "db_owner_role_needs_separate_user"
+    },
+    "db.yaml is unchanged": true,
+    "nothing in the new DB": {
+      "schemas": [],
+      "versions": 0
+    }
+  },
+  "07 PUT /setup: initialize (DB without the schema)": {
+    "status": 200,
+    "reason": null,
+    "revision": true,
+    "db.yaml": {
+      "database": "golden_tsw_empty",
+      "system_schema": "golden_tsw_tile",
+      "system_role": "golden_tsw_owner2",
+      "pool_options": {
+        "max_connection": 3
+      }
+    },
+    "su is not written to db.yaml": true,
+    "schema of the new DB": {
+      "schemas": [
+        {
+          "name": "golden_tsw_tile",
+          "owner": "golden_tsw_owner2"
+        },
+        {
+          "name": "golden_tsw_tile_cache",
+          "owner": "golden_tsw_owner2"
+        }
+      ],
+      "versions": 1
+    },
+    "the cache is removed": [],
+    "GET /connection": {
+      "user": "golden_tsw_app",
+      "target": {
+        "host": "<host>",
+        "port": "<port>",
+        "database": "golden_tsw_empty",
+        "user": "golden_tsw_app"
+      }
+    },
+    "revert": {
+      "status": 200
+    },
+    "reverted db.yaml": {
+      "database": "<golden_db>",
+      "system_role": "golden_tsw_owner"
+    },
+    "what was created in the new DB remains after the revert": {
+      "schemas": [
+        {
+          "name": "golden_tsw_tile",
+          "owner": "golden_tsw_owner2"
+        },
+        {
+          "name": "golden_tsw_tile_cache",
+          "owner": "golden_tsw_owner2"
+        }
+      ],
+      "versions": 1
+    }
+  },
+  "08 PUT /setup: initialize (DB with the schema)": {
+    "status": 200,
+    "reason": null,
+    "system_role is the owner of the schema in that DB": "golden_tsw_owner2",
+    "revert": {
+      "status": 200
+    }
+  },
+  "08a POST /setup/encrypt_secrets": {
+    "no key": {
+      "status": 401
+    },
+    "with key": {
+      "status": 200,
+      "body": {
+        "status": "written",
+        "files": [
+          {
+            "file": "db.yaml",
+            "status": "rewritten"
+          },
+          {
+            "file": "redis.yaml",
+            "status": "unchanged"
+          }
+        ]
+      }
+    },
+    "encrypt_secrets": true,
+    "the db.yaml password is ciphertext": true,
+    "plaintext in db.yaml and .bak": {
+      "yaml": [],
+      "bak": []
+    },
+    "key file": "600",
+    "GET /connection (decrypts and connects)": {
+      "user": null,
+      "target": {
+        "host": "<host>",
+        "port": "<port>",
+        "database": "<golden_db>",
+        "user": "golden_tsw_app"
+      }
+    },
+    "once more": {
+      "status": 200,
+      "body": {
+        "status": "already",
+        "files": [
+          {
+            "file": "db.yaml",
+            "status": "unchanged"
+          },
+          {
+            "file": "redis.yaml",
+            "status": "unchanged"
+          }
+        ]
+      }
+    }
+  },
+  "08b PUT /setup: encrypting configuration": {
+    "there was no key before": true,
+    "status": 200,
+    "reason": null,
+    "the db.yaml password is ciphertext": true,
+    "encrypt_secrets remains": true,
+    "plaintext in db.yaml and .bak": {
+      "yaml": [],
+      "bak": []
+    },
+    "key file": "600",
+    "GET /connection (decrypts and connects)": {
+      "user": "golden_tsw_app",
+      "target": {
+        "host": "<host>",
+        "port": "<port>",
+        "database": "<golden_db>",
+        "user": "golden_tsw_app"
+      }
+    },
+    "revert": {
+      "status": 200
+    },
+    "plaintext in the reverted db.yaml": [],
+    "the reverted db.yaml password is ciphertext": true
+  },
+  "08c kazamap-tile config rekey": {
+    "before": {
+      "yaml": 1,
+      "bak": 1,
+      "key_files": [
+        "config.key"
+      ]
+    },
+    "exit": 0,
+    "replaced": true,
+    "keys in db.yaml and .bak": {
+      "yaml": [
+        "new"
+      ],
+      "bak": [
+        "new"
+      ]
+    },
+    "key file": [
+      "config.key"
+    ],
+    "GET /connection (connects with the db.yaml of the new key without a restart)": {
+      "user": "golden_tsw_app",
+      "target": {
+        "host": "<host>",
+        "port": "<port>",
+        "database": "<golden_db>",
+        "user": "golden_tsw_app"
+      }
+    },
+    "PUT /setup writes with the new key": {
+      "status": 200,
+      "yaml": [
+        "new"
+      ]
+    },
+    "--resume (does not create a key)": {
+      "exit": 0,
+      "key_files": [
+        "config.key"
+      ],
+      "yaml": [
+        "new"
+      ]
+    },
+    "without --yes (not a TTY)": 1
+  },
+  "08d PUT /setup: sql_mode and roles": {
+    "the login connection fails": {
+      "status": 422,
+      "reason": "db_role_connect_error",
+      "db.yaml": {
+        "sql_mode": null,
+        "roles": null
+      }
+    },
+    "malformed body (strict without roles)": {
+      "status": 422,
+      "reason": "db_strict_roles_required",
+      "db.yaml": {
+        "sql_mode": null,
+        "roles": null
+      }
+    },
+    "connects": {
+      "status": 200,
+      "revision": true,
+      "db.yaml": {
+        "sql_mode": "strict",
+        "roles": {
+          "golden_tsw_pg": {
+            "user": "golden_tsw_pg_login",
+            "password_encrypted": true
+          }
+        }
+      },
+      "sql_mode of GET /connection": "strict"
+    },
+    "sql_mode not sent (unchanged)": {
+      "status": 200,
+      "revision": "<revision>",
+      "db.yaml": {
+        "sql_mode": "strict",
+        "roles": {
+          "golden_tsw_pg": {
+            "user": "golden_tsw_pg_login",
+            "password_encrypted": true
+          }
+        }
+      }
+    },
+    "back to simple": {
+      "status": 200,
+      "revision": "<revision>",
+      "db.yaml": {
+        "sql_mode": null,
+        "roles": null
+      },
+      "sql_mode of GET /connection": "simple"
+    }
+  },
+  "09 passwords do not appear": []
+}

@@ -1,0 +1,440 @@
+{
+  "coordinates": {
+    "35.68, 139.76": {
+      "lng": 139.76,
+      "lat": 35.68
+    },
+    "35.68 139.76": {
+      "lng": 139.76,
+      "lat": 35.68
+    },
+    "35.68,139.76": {
+      "lng": 139.76,
+      "lat": 35.68
+    },
+    "35.68/139.76": {
+      "lng": 139.76,
+      "lat": 35.68
+    },
+    "139.76,35.68": {
+      "lng": 139.76,
+      "lat": 35.68
+    },
+    "-33.87, 151.21": {
+      "lng": 151.21,
+      "lat": -33.87
+    },
+    "35.68,-139.76": {
+      "lng": -139.76,
+      "lat": 35.68
+    },
+    "０.５，１３９．７６": {
+      "lng": 139.76,
+      "lat": 0.5
+    },
+    "35.68N 139.76E": {
+      "lng": 139.76,
+      "lat": 35.68
+    },
+    "N35.68 E139.76": {
+      "lng": 139.76,
+      "lat": 35.68
+    },
+    "E139.76 N35.68": {
+      "lng": 139.76,
+      "lat": 35.68
+    },
+    "35.68S 139.76W": {
+      "lng": -139.76,
+      "lat": -35.68
+    },
+    "北緯35.68 東経139.76": null,
+    "35 N 139 E": {
+      "lng": 139,
+      "lat": 35
+    },
+    "35°41'12\"N 139°46'E": {
+      "lng": 139.766666667,
+      "lat": 35.686666667
+    },
+    "35°41′12″N 139°46′E": {
+      "lng": 139.766666667,
+      "lat": 35.686666667
+    },
+    "N35 41 12 E139 45 0": {
+      "lng": 139.75,
+      "lat": 35.686666667
+    },
+    "35度41分12秒 139度46分": null,
+    "35.5°, 139.5°": {
+      "lng": 139.5,
+      "lat": 35.5
+    },
+    "91 200": null,
+    "35.68": null,
+    "35,139,5": null,
+    "35.68N 139.76N": null,
+    "35°61'N 139°E": null,
+    "東京都新宿区": null,
+    "1-2-3": null,
+    "100-0001": null,
+    "100 0001 1": null,
+    "abc": null,
+    "": null
+  },
+  "kana_keys": {
+    "しんじゅく": {
+      "key": "",
+      "kana": false
+    },
+    "シンジュク": {
+      "key": "",
+      "kana": false
+    },
+    "ｼﾝｼﾞｭｸ": {
+      "key": "",
+      "kana": false
+    },
+    "いっちょうめ": {
+      "key": "",
+      "kana": false
+    },
+    "ラーメン": {
+      "key": "",
+      "kana": false
+    },
+    "ﾗｰﾒﾝ": {
+      "key": "",
+      "kana": false
+    },
+    "ちがさき ": {
+      "key": "",
+      "kana": false
+    },
+    "茅ヶ崎": {
+      "key": "",
+      "kana": false
+    },
+    "トウキョウ ト": {
+      "key": "",
+      "kana": false
+    },
+    "Tokyo": {
+      "key": "",
+      "kana": false
+    },
+    "ＴＯＫＹＯ": {
+      "key": "",
+      "kana": false
+    }
+  },
+  "pack_load_failures": [],
+  "sync": {
+    "loaded": [
+      "zs.area"
+    ]
+  },
+  "fuzzy_without_trgm": {
+    "without the extension, variants are not found (only prefix and substring matches)": [],
+    "substring match works without the extension": [
+      "東京都八王子市 [city] 139.32,35.66"
+    ]
+  },
+  "fuzzy_with_trgm": {
+    "variants of a short name are not found (trigram has too few 3-character groups)": [],
+    "spelling variant (only Shinjuku-ku; other wards of the same prefecture do not appear)": [
+      "東京都新宿区 [city] 139.7,35.69 bbox=139.68,35.67,139.74,35.72"
+    ],
+    "matches rank above variants (substring match first)": [
+      "東京都新宿区 [city] 139.7,35.69 bbox=139.68,35.67,139.74,35.72"
+    ],
+    "2 characters do not use similarity": [],
+    "completely different names do not appear": []
+  },
+  "master_search": {
+    "full name": [
+      "東京都新宿区 [city] 139.7,35.69 bbox=139.68,35.67,139.74,35.72"
+    ],
+    "own name (same names are ordered by upper level first, i.e. shorter full name first)": [
+      "東京都府中市 [city] 139.48,35.67",
+      "広島県府中市 [city] 133.24,34.57"
+    ],
+    "substring match (3 or more characters)": [
+      "東京都新宿区 [city] 139.7,35.69 bbox=139.68,35.67,139.74,35.72"
+    ],
+    "prefix match (2 characters)": [
+      "東京都新宿区 [city] 139.7,35.69 bbox=139.68,35.67,139.74,35.72"
+    ],
+    "prefix match (1 character)": [
+      "東京都府中市 [city] 139.48,35.67",
+      "広島県府中市 [city] 133.24,34.57"
+    ],
+    "2-character substring match does not appear": [],
+    "Hiroshima (prefix match for both prefecture and city)": [
+      "広島県 [pref] 132.46,34.4",
+      "広島県広島市 [city] 132.46,34.39",
+      "広島県府中市 [city] 133.24,34.57",
+      "広島県広島市中区 [ward] 132.45,34.39"
+    ],
+    "ward of a designated city (ancestors are joined)": [
+      "広島県広島市中区 [ward] 132.45,34.39"
+    ],
+    "ward only": [
+      "広島県広島市中区 [ward] 132.45,34.39"
+    ],
+    "spaces, full-width characters, upper/lower case": [
+      "東京都新宿区 [city] 139.7,35.69 bbox=139.68,35.67,139.74,35.72"
+    ],
+    "English (bottom_up)": [
+      "Shinjuku-ku, Tokyo [city] 139.7,35.69 bbox=139.68,35.67,139.74,35.72"
+    ],
+    "English prefix match": [
+      "Shinjuku-ku, Tokyo [city] 139.7,35.69 bbox=139.68,35.67,139.74,35.72"
+    ],
+    "a locale without a name falls back to the one that exists": [
+      "中区, Hiroshima-shi, Hiroshima [ward] 132.45,34.39"
+    ],
+    "special characters of LIKE": [
+      "東京都100%_市 [city] 139.1,35.1"
+    ],
+    "% alone does not match every row": [],
+    "row without a point": [],
+    "version not valid today": [],
+    "limit on the number of results": [
+      "東京都府中市 [city] 139.48,35.67"
+    ],
+    "no match": [],
+    "empty": []
+  },
+  "master_search_kana": {
+    "hiragana (reading of the full name)": [],
+    "katakana": [],
+    "half-width katakana": [],
+    "own reading (same names: upper level first)": [],
+    "ward of a designated city (ancestor readings are joined)": [],
+    "ward only": [],
+    "input in progress": [],
+    "small kana become large kana": [],
+    "1 character does not appear": [],
+    "mixed kanji matches names only": [],
+    "rows without a reading do not match": [],
+    "no substring match": []
+  },
+  "unknown_master": [],
+  "outline_role": {
+    "role": "user"
+  },
+  "outline": {
+    "Shinjuku-ku": {
+      "status": 200,
+      "cache": "private, max-age=3600",
+      "geometry": null
+    },
+    "nonexistent code": {
+      "status": 200,
+      "cache": "private, max-age=3600",
+      "geometry": null
+    },
+    "unknown master": {
+      "status": 200,
+      "cache": "private, max-age=3600",
+      "geometry": null
+    },
+    "missing argument": {
+      "status": 400,
+      "reason": "invalid_place"
+    },
+    "too long": {
+      "status": 400,
+      "reason": "invalid_place"
+    }
+  },
+  "service_role": {
+    "role": "user"
+  },
+  "service": {
+    "lat/lng": {
+      "status": 200,
+      "cache": "no-store",
+      "rows": [
+        {
+          "kind": "coordinate",
+          "label": "35.68, 139.76",
+          "level": "point",
+          "lng": 139.76,
+          "lat": 35.68,
+          "bbox": null
+        }
+      ]
+    },
+    "degrees, minutes, seconds": [
+      {
+        "kind": "coordinate",
+        "label": "35.686666667, 139.766666667",
+        "level": "point",
+        "lng": 139.766666667,
+        "lat": 35.686666667,
+        "bbox": null
+      }
+    ],
+    "an address if it cannot be read as coordinates": [],
+    "master name (works without reference data)": {
+      "status": 200,
+      "cache": "no-store",
+      "rows": [
+        {
+          "kind": "master",
+          "label": "東京都新宿区",
+          "level": "city",
+          "level_label": "city",
+          "lng": 139.7,
+          "lat": 35.69,
+          "bbox": [
+            139.68,
+            35.67,
+            139.74,
+            35.72
+          ],
+          "master": "zs.area",
+          "code": "13104"
+        }
+      ]
+    },
+    "all places with the same name": [
+      "master:city:東京都府中市",
+      "master:city:広島県府中市"
+    ],
+    "locale": [
+      "master:city:Shinjuku-ku, Tokyo"
+    ],
+    "a malformed locale is ignored": [
+      "master:city:東京都新宿区"
+    ],
+    "no match": [],
+    "empty input": {
+      "status": 400,
+      "reason": "invalid_query"
+    },
+    "no q": {
+      "status": 400,
+      "reason": "invalid_query"
+    },
+    "input too long": {
+      "status": 400,
+      "reason": "invalid_query"
+    },
+    "center": [
+      "master:city:東京都新宿区"
+    ],
+    "center (only one value)": {
+      "status": 400,
+      "reason": "invalid_center"
+    },
+    "center (not a number)": {
+      "status": 400,
+      "reason": "invalid_center"
+    },
+    "center (latitude out of range)": {
+      "status": 400,
+      "reason": "invalid_center"
+    }
+  },
+  "tree_role": {
+    "role": "user"
+  },
+  "tree": {
+    "top level (prefecture)": {
+      "status": 200,
+      "cache": "private, max-age=60",
+      "rows": [
+        "master:pref:13:東京都:+",
+        "master:pref:34:広島県:+"
+      ]
+    },
+    "under a prefecture (rows without a point and retired rows do not appear)": {
+      "status": 200,
+      "cache": "private, max-age=60",
+      "rows": [
+        "master:city:13104:新宿区:-",
+        "master:city:13201:八王子市:-",
+        "master:city:13206:府中市:-",
+        "master:city:13997:100%_市:-"
+      ]
+    },
+    "under a city (wards)": {
+      "status": 200,
+      "cache": "private, max-age=60",
+      "rows": [
+        "master:ward:34101:中区:-"
+      ]
+    },
+    "nothing under a leaf (ward)": {
+      "status": 200,
+      "cache": "private, max-age=60",
+      "rows": []
+    },
+    "filter by substring of the name": {
+      "status": 200,
+      "cache": "private, max-age=60",
+      "rows": [
+        "master:city:13104:新宿区:-"
+      ]
+    },
+    "filter by prefix of the reading (hiragana)": {
+      "status": 200,
+      "cache": "private, max-age=60",
+      "rows": []
+    },
+    "the top level can be filtered too": {
+      "status": 200,
+      "cache": "private, max-age=60",
+      "rows": [
+        "master:pref:34:広島県:+"
+      ]
+    },
+    "English": {
+      "status": 200,
+      "cache": "private, max-age=60",
+      "rows": [
+        "master:city:13104:Shinjuku-ku:-",
+        "master:city:13201:八王子市:-",
+        "master:city:13206:Fuchu-shi:-",
+        "master:city:13997:100%_市:-"
+      ]
+    },
+    "no match": {
+      "status": 200,
+      "cache": "private, max-age=60",
+      "rows": []
+    },
+    "code without master": {
+      "status": 400,
+      "reason": "invalid_place"
+    },
+    "unknown master": {
+      "status": 200,
+      "cache": "private, max-age=60",
+      "rows": []
+    },
+    "code too long": {
+      "status": 400,
+      "reason": "invalid_place"
+    }
+  },
+  "outline_detail": {
+    "detail geometry (coarsest zoom)": {
+      "status": 200,
+      "cache": "private, max-age=3600",
+      "geometry": {
+        "type": "MultiPolygon",
+        "polygons": 1
+      }
+    },
+    "a code without detail uses the master geometry": {
+      "status": 200,
+      "cache": "private, max-age=3600",
+      "geometry": null
+    }
+  },
+  "outline_detail_ring_points": 5
+}

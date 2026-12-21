@@ -1,0 +1,3839 @@
+{
+  "01 name mapping table": {
+    "keys without `-` that are neither one word nor in JOINED_WORDS": [],
+    "JOINED_WORDS": {
+      "minzoom": "minZoom",
+      "maxzoom": "maxZoom"
+    },
+    "table": {
+      "fill": {
+        "stripped": {
+          "sortKey": "fill-sort-key",
+          "antialias": "fill-antialias",
+          "opacity": "fill-opacity",
+          "layerOpacity": "fill-layer-opacity",
+          "layerBlend": "fill-layer-blend",
+          "color": "fill-color",
+          "outlineColor": "fill-outline-color",
+          "translate": "fill-translate",
+          "translateAnchor": "fill-translate-anchor",
+          "pattern": "fill-pattern",
+          "roundedCornerDistance": "fill-rounded-corner-distance"
+        },
+        "kept": [],
+        "transitions": 6
+      },
+      "line": {
+        "stripped": {
+          "cap": "line-cap",
+          "join": "line-join",
+          "miterLimit": "line-miter-limit",
+          "roundLimit": "line-round-limit",
+          "sortKey": "line-sort-key",
+          "opacity": "line-opacity",
+          "layerOpacity": "line-layer-opacity",
+          "layerBlend": "line-layer-blend",
+          "color": "line-color",
+          "translate": "line-translate",
+          "translateAnchor": "line-translate-anchor",
+          "width": "line-width",
+          "gapWidth": "line-gap-width",
+          "offset": "line-offset",
+          "blur": "line-blur",
+          "dasharray": "line-dasharray",
+          "pattern": "line-pattern",
+          "gradient": "line-gradient"
+        },
+        "kept": [],
+        "transitions": 10
+      },
+      "symbol": {
+        "stripped": {
+          "placement": "symbol-placement",
+          "spacing": "symbol-spacing",
+          "avoidEdges": "symbol-avoid-edges",
+          "sortKey": "symbol-sort-key",
+          "zOrder": "symbol-z-order",
+          "iconAllowOverlap": "icon-allow-overlap",
+          "iconOverlap": "icon-overlap",
+          "iconIgnorePlacement": "icon-ignore-placement",
+          "iconOptional": "icon-optional",
+          "iconRotationAlignment": "icon-rotation-alignment",
+          "iconSize": "icon-size",
+          "iconTextFit": "icon-text-fit",
+          "iconTextFitPadding": "icon-text-fit-padding",
+          "iconImage": "icon-image",
+          "iconRotate": "icon-rotate",
+          "iconPadding": "icon-padding",
+          "iconKeepUpright": "icon-keep-upright",
+          "iconOffset": "icon-offset",
+          "iconAnchor": "icon-anchor",
+          "iconPitchAlignment": "icon-pitch-alignment",
+          "textPitchAlignment": "text-pitch-alignment",
+          "textRotationAlignment": "text-rotation-alignment",
+          "textField": "text-field",
+          "textFont": "text-font",
+          "textSize": "text-size",
+          "textMaxWidth": "text-max-width",
+          "textLineHeight": "text-line-height",
+          "textLetterSpacing": "text-letter-spacing",
+          "textJustify": "text-justify",
+          "textRadialOffset": "text-radial-offset",
+          "textVariableAnchor": "text-variable-anchor",
+          "textVariableAnchorOffset": "text-variable-anchor-offset",
+          "textAnchor": "text-anchor",
+          "textMaxAngle": "text-max-angle",
+          "textWritingMode": "text-writing-mode",
+          "textRotate": "text-rotate",
+          "textPadding": "text-padding",
+          "textKeepUpright": "text-keep-upright",
+          "textTransform": "text-transform",
+          "textOffset": "text-offset",
+          "textAllowOverlap": "text-allow-overlap",
+          "textOverlap": "text-overlap",
+          "textIgnorePlacement": "text-ignore-placement",
+          "textOptional": "text-optional",
+          "heightOffset": "symbol-height-offset",
+          "heightAnchor": "symbol-height-anchor",
+          "iconOpacity": "icon-opacity",
+          "iconColor": "icon-color",
+          "iconHaloColor": "icon-halo-color",
+          "iconHaloWidth": "icon-halo-width",
+          "iconHaloBlur": "icon-halo-blur",
+          "iconTranslate": "icon-translate",
+          "iconTranslateAnchor": "icon-translate-anchor",
+          "textOpacity": "text-opacity",
+          "textColor": "text-color",
+          "textHaloColor": "text-halo-color",
+          "textHaloWidth": "text-halo-width",
+          "textHaloBlur": "text-halo-blur",
+          "textTranslate": "text-translate",
+          "textTranslateAnchor": "text-translate-anchor"
+        },
+        "kept": [],
+        "transitions": 12
+      },
+      "circle": {
+        "stripped": {
+          "sortKey": "circle-sort-key",
+          "radius": "circle-radius",
+          "color": "circle-color",
+          "blur": "circle-blur",
+          "opacity": "circle-opacity",
+          "translate": "circle-translate",
+          "translateAnchor": "circle-translate-anchor",
+          "pitchScale": "circle-pitch-scale",
+          "pitchAlignment": "circle-pitch-alignment",
+          "strokeWidth": "circle-stroke-width",
+          "strokeColor": "circle-stroke-color",
+          "strokeOpacity": "circle-stroke-opacity"
+        },
+        "kept": [],
+        "transitions": 8
+      },
+      "heatmap": {
+        "stripped": {
+          "radius": "heatmap-radius",
+          "weight": "heatmap-weight",
+          "intensity": "heatmap-intensity",
+          "color": "heatmap-color",
+          "opacity": "heatmap-opacity"
+        },
+        "kept": [],
+        "transitions": 3
+      },
+      "fill-extrusion": {
+        "stripped": {
+          "roundedCornerDistance": "fill-extrusion-rounded-corner-distance",
+          "roofShape": "fill-extrusion-roof-shape",
+          "roofDirection": "fill-extrusion-roof-direction",
+          "opacity": "fill-extrusion-opacity",
+          "color": "fill-extrusion-color",
+          "roofColor": "fill-extrusion-roof-color",
+          "roofHeight": "fill-extrusion-roof-height",
+          "translate": "fill-extrusion-translate",
+          "translateAnchor": "fill-extrusion-translate-anchor",
+          "pattern": "fill-extrusion-pattern",
+          "height": "fill-extrusion-height",
+          "base": "fill-extrusion-base",
+          "verticalGradient": "fill-extrusion-vertical-gradient",
+          "ambientOcclusionWallIntensity": "fill-extrusion-ambient-occlusion-wall-intensity",
+          "ambientOcclusionWallRadius": "fill-extrusion-ambient-occlusion-wall-radius",
+          "ambientOcclusionGroundIntensity": "fill-extrusion-ambient-occlusion-ground-intensity",
+          "ambientOcclusionGroundRadius": "fill-extrusion-ambient-occlusion-ground-radius"
+        },
+        "kept": [],
+        "transitions": 12
+      },
+      "raster": {
+        "stripped": {
+          "opacity": "raster-opacity",
+          "layerBlend": "raster-layer-blend",
+          "hueRotate": "raster-hue-rotate",
+          "brightnessMin": "raster-brightness-min",
+          "brightnessMax": "raster-brightness-max",
+          "saturation": "raster-saturation",
+          "contrast": "raster-contrast",
+          "fadeDuration": "raster-fade-duration"
+        },
+        "kept": [
+          "resampling"
+        ],
+        "transitions": 6
+      },
+      "hillshade": {
+        "stripped": {
+          "illuminationDirection": "hillshade-illumination-direction",
+          "illuminationAltitude": "hillshade-illumination-altitude",
+          "illuminationAnchor": "hillshade-illumination-anchor",
+          "exaggeration": "hillshade-exaggeration",
+          "shadowColor": "hillshade-shadow-color",
+          "highlightColor": "hillshade-highlight-color",
+          "accentColor": "hillshade-accent-color",
+          "method": "hillshade-method"
+        },
+        "kept": [
+          "resampling"
+        ],
+        "transitions": 4
+      },
+      "color-relief": {
+        "stripped": {
+          "opacity": "color-relief-opacity",
+          "color": "color-relief-color"
+        },
+        "kept": [
+          "resampling"
+        ],
+        "transitions": 1
+      },
+      "background": {
+        "stripped": {
+          "color": "background-color",
+          "pattern": "background-pattern",
+          "opacity": "background-opacity"
+        },
+        "kept": [],
+        "transitions": 3
+      }
+    },
+    "old name reading (raster-resampling)": {
+      "raster": "resampling",
+      "resampling → spec": "resampling"
+    },
+    "symbol text-* / icon-* are kept": [
+      "textField",
+      "iconImage",
+      "placement"
+    ],
+    "fill and fill-extrusion": [
+      "color",
+      "color",
+      null
+    ],
+    "transition": [
+      "colorTransition",
+      null
+    ]
+  },
+  "02 round trip": {
+    "all properties with default values": {
+      "fill": {
+        "same": true,
+        "keys": 13
+      },
+      "line": {
+        "same": true,
+        "keys": 19
+      },
+      "symbol": {
+        "same": true,
+        "keys": 58
+      },
+      "circle": {
+        "same": true,
+        "keys": 16
+      },
+      "heatmap": {
+        "same": true,
+        "keys": 10
+      },
+      "fill-extrusion": {
+        "same": true,
+        "keys": 18
+      },
+      "raster": {
+        "same": true,
+        "keys": 13
+      },
+      "hillshade": {
+        "same": true,
+        "keys": 13
+      },
+      "color-relief": {
+        "same": true,
+        "keys": 6
+      },
+      "background": {
+        "same": true,
+        "keys": 5
+      }
+    },
+    "samples": [
+      {
+        "id": "fill",
+        "kaza": {
+          "id": "fill",
+          "type": "fill",
+          "source": "src",
+          "sourceLayer": "L",
+          "minZoom": 4,
+          "opacity": 0.5,
+          "color": [
+            "match",
+            [
+              "get",
+              "kind"
+            ],
+            "park",
+            "#8c8",
+            "#ccc"
+          ],
+          "outlineColor": "#333"
+        },
+        "same": true,
+        "issues": [],
+        "idempotent": true
+      },
+      {
+        "id": "line",
+        "kaza": {
+          "id": "line",
+          "type": "line",
+          "source": "src",
+          "sourceLayer": "L",
+          "minZoom": 8,
+          "filter": [
+            "in",
+            [
+              "get",
+              "highway"
+            ],
+            [
+              "literal",
+              [
+                "motorway",
+                "trunk"
+              ]
+            ]
+          ],
+          "visibility": true,
+          "cap": "round",
+          "color": "#f5b800",
+          "width": [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "zoom"
+            ],
+            8,
+            0.5,
+            18,
+            12
+          ],
+          "dasharray": [
+            2,
+            1
+          ]
+        },
+        "same": true,
+        "issues": [],
+        "idempotent": true
+      },
+      {
+        "id": "symbol",
+        "kaza": {
+          "id": "symbol",
+          "type": "symbol",
+          "source": "src",
+          "sourceLayer": "L",
+          "placement": "line",
+          "iconImage": "dot",
+          "textField": [
+            "get",
+            "name"
+          ],
+          "textFont": [
+            "Noto Sans Regular"
+          ],
+          "textSize": 12,
+          "textColor": "#222",
+          "textHaloColor": "#fff",
+          "textHaloWidth": 1
+        },
+        "same": true,
+        "issues": [],
+        "idempotent": true
+      },
+      {
+        "id": "circle",
+        "kaza": {
+          "id": "circle",
+          "type": "circle",
+          "source": "src",
+          "sourceLayer": "L",
+          "maxZoom": 14,
+          "radius": 4,
+          "color": "#1976d2",
+          "strokeWidth": 1,
+          "strokeColor": "#fff"
+        },
+        "same": true,
+        "issues": [],
+        "idempotent": true
+      },
+      {
+        "id": "heatmap",
+        "kaza": {
+          "id": "heatmap",
+          "type": "heatmap",
+          "source": "src",
+          "sourceLayer": "L",
+          "radius": 20,
+          "weight": [
+            "get",
+            "w"
+          ],
+          "color": [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "heatmap-density"
+            ],
+            0,
+            "rgba(0,0,0,0)",
+            1,
+            "red"
+          ]
+        },
+        "same": true,
+        "issues": [],
+        "idempotent": true
+      },
+      {
+        "id": "fill-extrusion",
+        "kaza": {
+          "id": "fill-extrusion",
+          "type": "fill-extrusion",
+          "source": "src",
+          "sourceLayer": "L",
+          "color": "#aaa",
+          "height": [
+            "get",
+            "height"
+          ],
+          "base": 0
+        },
+        "same": true,
+        "issues": [],
+        "idempotent": true
+      },
+      {
+        "id": "raster",
+        "kaza": {
+          "id": "raster",
+          "type": "raster",
+          "source": "src",
+          "opacity": 0.8,
+          "resampling": "nearest"
+        },
+        "same": true,
+        "issues": [],
+        "idempotent": true
+      },
+      {
+        "id": "hillshade",
+        "kaza": {
+          "id": "hillshade",
+          "type": "hillshade",
+          "source": "src",
+          "exaggeration": 0.5,
+          "shadowColor": "#000"
+        },
+        "same": true,
+        "issues": [],
+        "idempotent": true
+      },
+      {
+        "id": "color-relief",
+        "kaza": {
+          "id": "color-relief",
+          "type": "color-relief",
+          "source": "src",
+          "opacity": 0.7,
+          "color": [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "elevation"
+            ],
+            0,
+            "blue",
+            1000,
+            "red"
+          ]
+        },
+        "same": true,
+        "issues": [],
+        "idempotent": true
+      },
+      {
+        "id": "background",
+        "kaza": {
+          "id": "background",
+          "type": "background",
+          "visibility": false,
+          "color": "#f8f4f0"
+        },
+        "same": true,
+        "issues": [],
+        "idempotent": true
+      },
+      {
+        "id": "transition",
+        "kaza": {
+          "id": "transition",
+          "type": "line",
+          "metadata": {
+            "kazamap:group": "road"
+          },
+          "source": "src",
+          "sourceLayer": "L",
+          "color": "#f00",
+          "colorTransition": {
+            "duration": 300
+          }
+        },
+        "same": true,
+        "issues": [],
+        "idempotent": true
+      }
+    ]
+  },
+  "03 old format": {
+    "filter": [
+      {
+        "input": [
+          "==",
+          "class",
+          "road"
+        ],
+        "kaza": [
+          "==",
+          [
+            "get",
+            "class"
+          ],
+          "road"
+        ],
+        "issues": []
+      },
+      {
+        "input": [
+          "!=",
+          "class",
+          "road"
+        ],
+        "kaza": [
+          "!=",
+          [
+            "get",
+            "class"
+          ],
+          "road"
+        ],
+        "issues": []
+      },
+      {
+        "input": [
+          "in",
+          "class",
+          "primary",
+          "secondary"
+        ],
+        "kaza": [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          [
+            "primary",
+            "secondary"
+          ],
+          true,
+          false
+        ],
+        "issues": []
+      },
+      {
+        "input": [
+          "!in",
+          "class",
+          "primary"
+        ],
+        "kaza": [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          [
+            "primary"
+          ],
+          false,
+          true
+        ],
+        "issues": []
+      },
+      {
+        "input": [
+          "has",
+          "name"
+        ],
+        "kaza": [
+          "has",
+          "name"
+        ],
+        "issues": []
+      },
+      {
+        "input": [
+          "!has",
+          "name"
+        ],
+        "kaza": [
+          "!",
+          [
+            "has",
+            "name"
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "input": [
+          ">=",
+          "rank",
+          3
+        ],
+        "kaza": [
+          ">=",
+          [
+            "get",
+            "rank"
+          ],
+          3
+        ],
+        "issues": []
+      },
+      {
+        "input": [
+          "==",
+          "$type",
+          "LineString"
+        ],
+        "kaza": [
+          "==",
+          [
+            "geometry-type"
+          ],
+          "LineString"
+        ],
+        "issues": []
+      },
+      {
+        "input": [
+          "all",
+          [
+            "==",
+            "class",
+            "road"
+          ],
+          [
+            "<",
+            "rank",
+            5
+          ]
+        ],
+        "kaza": [
+          "all",
+          [
+            "==",
+            [
+              "get",
+              "class"
+            ],
+            "road"
+          ],
+          [
+            "<",
+            [
+              "get",
+              "rank"
+            ],
+            5
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "input": [
+          "any",
+          [
+            "==",
+            "class",
+            "a"
+          ],
+          [
+            "==",
+            "class",
+            "b"
+          ]
+        ],
+        "kaza": [
+          "any",
+          [
+            "case",
+            [
+              "==",
+              [
+                "typeof",
+                [
+                  "get",
+                  "class"
+                ]
+              ],
+              "string"
+            ],
+            [
+              "==",
+              [
+                "get",
+                "class"
+              ],
+              "a"
+            ],
+            false
+          ],
+          [
+            "case",
+            [
+              "==",
+              [
+                "typeof",
+                [
+                  "get",
+                  "class"
+                ]
+              ],
+              "string"
+            ],
+            [
+              "==",
+              [
+                "get",
+                "class"
+              ],
+              "b"
+            ],
+            false
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "input": [
+          "none",
+          [
+            "==",
+            "class",
+            "a"
+          ]
+        ],
+        "kaza": [
+          "!",
+          [
+            "any",
+            [
+              "case",
+              [
+                "==",
+                [
+                  "typeof",
+                  [
+                    "get",
+                    "class"
+                  ]
+                ],
+                "string"
+              ],
+              [
+                "==",
+                [
+                  "get",
+                  "class"
+                ],
+                "a"
+              ],
+              false
+            ]
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "input": [
+          "in",
+          [
+            "get",
+            "class"
+          ],
+          [
+            "literal",
+            [
+              "a",
+              "b"
+            ]
+          ]
+        ],
+        "kaza": [
+          "in",
+          [
+            "get",
+            "class"
+          ],
+          [
+            "literal",
+            [
+              "a",
+              "b"
+            ]
+          ]
+        ],
+        "issues": []
+      },
+      {
+        "input": [
+          "==",
+          [
+            "get",
+            "class"
+          ],
+          "road"
+        ],
+        "kaza": [
+          "==",
+          [
+            "get",
+            "class"
+          ],
+          "road"
+        ],
+        "issues": []
+      }
+    ],
+    "functions": [
+      {
+        "key": "width",
+        "input": {
+          "stops": [
+            [
+              5,
+              1
+            ],
+            [
+              10,
+              3
+            ]
+          ]
+        },
+        "kaza": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          1,
+          10,
+          3
+        ],
+        "issues": []
+      },
+      {
+        "key": "width",
+        "input": {
+          "base": 1.5,
+          "stops": [
+            [
+              5,
+              1
+            ],
+            [
+              10,
+              3
+            ]
+          ]
+        },
+        "kaza": [
+          "interpolate",
+          [
+            "exponential",
+            1.5
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          1,
+          10,
+          3
+        ],
+        "issues": []
+      },
+      {
+        "key": "color",
+        "input": {
+          "property": "kind",
+          "type": "categorical",
+          "stops": [
+            [
+              "a",
+              "#f00"
+            ],
+            [
+              "b",
+              "#0f0"
+            ]
+          ],
+          "default": "#000"
+        },
+        "kaza": [
+          "match",
+          [
+            "get",
+            "kind"
+          ],
+          "a",
+          "#f00",
+          "b",
+          "#0f0",
+          "#000"
+        ],
+        "issues": []
+      },
+      {
+        "key": "width",
+        "input": {
+          "property": "lanes",
+          "type": "exponential",
+          "stops": [
+            [
+              1,
+              1
+            ],
+            [
+              4,
+              6
+            ]
+          ]
+        },
+        "kaza": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "number",
+            [
+              "get",
+              "lanes"
+            ]
+          ],
+          1,
+          1,
+          4,
+          6
+        ],
+        "issues": []
+      },
+      {
+        "key": "width",
+        "input": {
+          "property": "w",
+          "type": "identity"
+        },
+        "kaza": [
+          "get",
+          "w"
+        ],
+        "issues": []
+      },
+      {
+        "key": "color",
+        "input": {
+          "type": "interval",
+          "stops": [
+            [
+              0,
+              "#fff"
+            ],
+            [
+              10,
+              "#000"
+            ]
+          ]
+        },
+        "kaza": [
+          "step",
+          [
+            "zoom"
+          ],
+          "#fff",
+          10,
+          "#000"
+        ],
+        "issues": []
+      },
+      {
+        "key": "cap",
+        "input": {
+          "stops": [
+            [
+              5,
+              "butt"
+            ],
+            [
+              10,
+              "round"
+            ]
+          ]
+        },
+        "kaza": [
+          "step",
+          [
+            "zoom"
+          ],
+          "butt",
+          10,
+          "round"
+        ],
+        "issues": []
+      }
+    ],
+    "inside paint": {
+      "id": "x",
+      "type": "line",
+      "source": "src",
+      "sourceLayer": "L",
+      "width": [
+        "interpolate",
+        [
+          "linear"
+        ],
+        [
+          "zoom"
+        ],
+        5,
+        1,
+        10,
+        3
+      ]
+    },
+    "duplicate of old format and expression (error even with the same meaning)": {
+      "error": [
+        {
+          "layer": 0,
+          "path": [
+            "width"
+          ],
+          "code": "duplicate",
+          "message": "\"width\" and \"paint.line-width\" are the same property"
+        }
+      ]
+    }
+  },
+  "04 visibility": [
+    {
+      "label": "layout visible",
+      "kaza": true,
+      "maplibre": {
+        "visibility": "visible"
+      }
+    },
+    {
+      "label": "layout none",
+      "kaza": false,
+      "maplibre": {
+        "visibility": "none"
+      }
+    },
+    {
+      "label": "top-level true",
+      "kaza": true,
+      "maplibre": {
+        "visibility": "visible"
+      }
+    },
+    {
+      "label": "top-level false",
+      "kaza": false,
+      "maplibre": {
+        "visibility": "none"
+      }
+    },
+    {
+      "label": "top-level \"none\" (a spec string is accepted too)",
+      "kaza": false,
+      "maplibre": {
+        "visibility": "none"
+      }
+    },
+    {
+      "label": "global-state expression",
+      "kaza": [
+        "case",
+        [
+          "global-state",
+          "show"
+        ],
+        "visible",
+        "none"
+      ],
+      "maplibre": {
+        "visibility": [
+          "case",
+          [
+            "global-state",
+            "show"
+          ],
+          "visible",
+          "none"
+        ]
+      }
+    },
+    {
+      "label": "top-level and layout with the same meaning (duplicate error)",
+      "kaza": {
+        "error": [
+          {
+            "layer": 0,
+            "path": [
+              "visibility"
+            ],
+            "code": "duplicate",
+            "message": "\"visibility\" and \"layout.visibility\" are the same property"
+          }
+        ]
+      },
+      "maplibre": null
+    },
+    {
+      "label": "top-level and layout differ",
+      "kaza": {
+        "error": [
+          {
+            "layer": 0,
+            "path": [
+              "visibility"
+            ],
+            "code": "duplicate",
+            "message": "\"visibility\" and \"layout.visibility\" are the same property"
+          }
+        ]
+      },
+      "maplibre": null
+    },
+    {
+      "label": "not written",
+      "kaza": null,
+      "maplibre": null
+    }
+  ],
+  "05 resampling": {
+    "raster": [
+      {
+        "label": "raster-resampling only",
+        "kaza": {
+          "id": "r",
+          "type": "raster",
+          "source": "src",
+          "resampling": "nearest"
+        },
+        "maplibre": {
+          "resampling": "nearest"
+        }
+      },
+      {
+        "label": "resampling only",
+        "kaza": {
+          "id": "r",
+          "type": "raster",
+          "source": "src",
+          "resampling": "nearest"
+        },
+        "maplibre": {
+          "resampling": "nearest"
+        }
+      },
+      {
+        "label": "both, same value (duplicate error)",
+        "kaza": {
+          "error": [
+            {
+              "layer": 0,
+              "path": [
+                "resampling"
+              ],
+              "code": "duplicate",
+              "message": "\"paint.raster-resampling\" and \"paint.resampling\" are the same property"
+            }
+          ]
+        },
+        "maplibre": null
+      },
+      {
+        "label": "both, different values",
+        "kaza": {
+          "error": [
+            {
+              "layer": 0,
+              "path": [
+                "resampling"
+              ],
+              "code": "duplicate",
+              "message": "\"paint.raster-resampling\" and \"paint.resampling\" are the same property"
+            }
+          ]
+        },
+        "maplibre": null
+      },
+      {
+        "label": "top-level raster-resampling",
+        "kaza": {
+          "id": "r",
+          "type": "raster",
+          "source": "src",
+          "resampling": "nearest"
+        },
+        "maplibre": {
+          "resampling": "nearest"
+        }
+      }
+    ],
+    "hillshade": {
+      "resampling": "nearest"
+    }
+  },
+  "06 duplicates and mixing": [
+    {
+      "label": "color and paint.line-color differ",
+      "kaza": {
+        "error": [
+          {
+            "layer": 0,
+            "path": [
+              "color"
+            ],
+            "code": "duplicate",
+            "message": "\"color\" and \"paint.line-color\" are the same property"
+          }
+        ]
+      },
+      "maplibre": null
+    },
+    {
+      "label": "color and paint.line-color are the same (error even with the same value)",
+      "kaza": {
+        "error": [
+          {
+            "layer": 0,
+            "path": [
+              "color"
+            ],
+            "code": "duplicate",
+            "message": "\"color\" and \"paint.line-color\" are the same property"
+          }
+        ]
+      },
+      "maplibre": null
+    },
+    {
+      "label": "line-color (top-level official name) and color differ",
+      "kaza": {
+        "error": [
+          {
+            "layer": 0,
+            "path": [
+              "color"
+            ],
+            "code": "duplicate",
+            "message": "\"line-color\" and \"color\" are the same property"
+          }
+        ]
+      },
+      "maplibre": null
+    },
+    {
+      "label": "paint.color (short name inside paint)",
+      "kaza": {
+        "id": "x",
+        "type": "line",
+        "source": "src",
+        "sourceLayer": "L",
+        "color": "#f00",
+        "width": 2
+      },
+      "maplibre": {
+        "id": "x",
+        "type": "line",
+        "source": "src",
+        "source-layer": "L",
+        "paint": {
+          "line-color": "#f00",
+          "line-width": 2
+        }
+      }
+    },
+    {
+      "label": "layout property in paint (line-cap)",
+      "kaza": {
+        "id": "x",
+        "type": "line",
+        "source": "src",
+        "sourceLayer": "L",
+        "cap": "round"
+      },
+      "maplibre": {
+        "id": "x",
+        "type": "line",
+        "source": "src",
+        "source-layer": "L",
+        "layout": {
+          "line-cap": "round"
+        }
+      }
+    },
+    {
+      "label": "mix of kazamap format and MapLibre format",
+      "kaza": {
+        "id": "x",
+        "type": "line",
+        "source": "src",
+        "sourceLayer": "L",
+        "join": "round",
+        "color": "#f00",
+        "width": 3
+      },
+      "maplibre": {
+        "id": "x",
+        "type": "line",
+        "source": "src",
+        "source-layer": "L",
+        "layout": {
+          "line-join": "round"
+        },
+        "paint": {
+          "line-color": "#f00",
+          "line-width": 3
+        }
+      }
+    },
+    {
+      "label": "paint is not an object",
+      "kaza": {
+        "error": [
+          {
+            "layer": 0,
+            "path": [
+              "paint"
+            ],
+            "code": "invalid",
+            "message": "paint must be an object"
+          }
+        ]
+      },
+      "maplibre": null
+    },
+    {
+      "label": "no type",
+      "kaza": {
+        "error": [
+          {
+            "layer": 0,
+            "path": [
+              "type"
+            ],
+            "code": "missing_type",
+            "message": "missing required property \"type\""
+          }
+        ]
+      }
+    },
+    {
+      "label": "type not in spec",
+      "kaza": {
+        "error": [
+          {
+            "layer": 0,
+            "path": [
+              "type"
+            ],
+            "code": "unknown_type",
+            "message": "unknown layer type \"polygon\""
+          }
+        ]
+      }
+    },
+    {
+      "label": "not an object",
+      "kaza": {
+        "error": [
+          {
+            "layer": 0,
+            "path": [],
+            "code": "invalid",
+            "message": "layer must be an object"
+          }
+        ]
+      }
+    },
+    {
+      "label": "ToMaplibreLayers reports the position of the second one",
+      "kaza": {
+        "error": [
+          {
+            "layer": 1,
+            "path": [
+              "color"
+            ],
+            "code": "duplicate",
+            "message": "\"color\" and \"line-color\" are the same property"
+          }
+        ]
+      }
+    }
+  ],
+  "07 ValidateLayers": {
+    "no problem": [],
+    "value type (position is the kazamap key)": [
+      {
+        "layer": 0,
+        "path": [
+          "color"
+        ],
+        "code": "spec",
+        "message": "color expected, number found"
+      },
+      {
+        "layer": 0,
+        "path": [
+          "width"
+        ],
+        "code": "spec",
+        "message": "number expected, string found"
+      }
+    ],
+    "position inside an expression": [
+      {
+        "layer": 0,
+        "path": [
+          "width",
+          3
+        ],
+        "code": "spec",
+        "message": "Input/output pairs for \"interpolate\" expressions must be defined using literal numeric values (not computed expressions) for the input values."
+      }
+    ],
+    "layout value": [
+      {
+        "layer": 0,
+        "path": [
+          "cap"
+        ],
+        "code": "spec",
+        "message": "expected one of [butt, round, square], \"zz\" found"
+      }
+    ],
+    "visibility value": [
+      {
+        "layer": 0,
+        "path": [
+          "visibility"
+        ],
+        "code": "spec",
+        "message": "expected one of [visible, none], \"hidden\" found"
+      }
+    ],
+    "filter": [
+      {
+        "layer": 0,
+        "path": [
+          "filter"
+        ],
+        "code": "spec",
+        "message": "Expected two or three arguments."
+      }
+    ],
+    "as MapLibre format": [
+      {
+        "layer": 0,
+        "path": [
+          "color"
+        ],
+        "code": "spec",
+        "message": "color expected, number found"
+      }
+    ],
+    "duplicate id": [
+      {
+        "layer": 1,
+        "path": [],
+        "code": "spec",
+        "message": "duplicate layer id \"a\", previously used at line undefined"
+      }
+    ],
+    "no id": [
+      {
+        "layer": 0,
+        "path": [],
+        "code": "spec",
+        "message": "missing required property \"id\""
+      }
+    ],
+    "mixed with one without type (positions stay those of the input array)": [
+      {
+        "layer": 0,
+        "path": [
+          "type"
+        ],
+        "code": "missing_type",
+        "message": "missing required property \"type\""
+      },
+      {
+        "layer": 1,
+        "path": [
+          "color"
+        ],
+        "code": "spec",
+        "message": "color expected, number found"
+      }
+    ],
+    "transition": [
+      {
+        "layer": 0,
+        "path": [
+          "colorTransition",
+          "duration"
+        ],
+        "code": "spec",
+        "message": "number expected, string found"
+      }
+    ],
+    "minzoom": [
+      {
+        "layer": 0,
+        "path": [
+          "minZoom"
+        ],
+        "code": "spec",
+        "message": "30 is greater than the maximum value 24"
+      }
+    ],
+    "line-gradient (cannot be used in tile layers)": [
+      {
+        "layer": 0,
+        "path": [],
+        "code": "spec",
+        "message": "layer \"a\" specifies a line-gradient, which requires a GeoJSON source with `lineMetrics` enabled."
+      }
+    ],
+    "raster": [
+      {
+        "layer": 0,
+        "path": [
+          "opacity"
+        ],
+        "code": "spec",
+        "message": "2 is greater than the maximum value 1"
+      }
+    ],
+    "background": []
+  },
+  "07b keys not in spec": {
+    "ValidateLayers does not report them": [],
+    "NormalizeLayer keeps them": {
+      "id": "a",
+      "type": "fill",
+      "radius": 3,
+      "fill-radius": 1
+    },
+    "ToMaplibreLayers drops them and warns": {
+      "value": [
+        {
+          "id": "a",
+          "type": "line",
+          "source": "src",
+          "source-layer": "L"
+        },
+        {
+          "id": "b",
+          "type": "fill",
+          "source": "src",
+          "source-layer": "L"
+        }
+      ],
+      "warnings": [
+        [
+          "[style] layers[1] (id: b, type: fill): ignored properties not in the spec:",
+          [
+            "radius",
+            "fill-radius"
+          ]
+        ]
+      ]
+    },
+    "type from line to fill": {
+      "kaza": {
+        "id": "a",
+        "type": "fill",
+        "opacity": 0.5,
+        "color": "#f00",
+        "width": 2
+      },
+      "maplibre": [
+        {
+          "id": "a",
+          "type": "fill",
+          "source": "src",
+          "source-layer": "L",
+          "paint": {
+            "fill-opacity": 0.5,
+            "fill-color": "#f00"
+          }
+        }
+      ],
+      "warnings": [
+        [
+          "[style] layers[0] (id: a, type: fill): ignored properties not in the spec:",
+          [
+            "width"
+          ]
+        ]
+      ]
+    },
+    "back from fill to line": {
+      "maplibre": [
+        {
+          "id": "a",
+          "type": "line",
+          "source": "src",
+          "source-layer": "L",
+          "paint": {
+            "line-opacity": 0.5,
+            "line-color": "#f00",
+            "line-width": 2
+          }
+        }
+      ],
+      "warnings": []
+    }
+  },
+  "08 round trip of the default style": {
+    "point / tile": {
+      "same": true,
+      "no_feature_state": true,
+      "issues": [],
+      "highlight_issues": [],
+      "kaza": [
+        {
+          "id": "circle",
+          "type": "circle",
+          "radius": 4,
+          "color": "#1976d2",
+          "opacity": 1,
+          "strokeWidth": 1,
+          "strokeColor": "#ffffff",
+          "strokeOpacity": 1
+        }
+      ],
+      "maplibre": [
+        {
+          "id": "circle",
+          "type": "circle",
+          "source": "src",
+          "source-layer": "LAYERID",
+          "paint": {
+            "circle-radius": 4,
+            "circle-color": "#1976d2",
+            "circle-opacity": 1,
+            "circle-stroke-width": 1,
+            "circle-stroke-color": "#ffffff",
+            "circle-stroke-opacity": 1
+          }
+        }
+      ],
+      "highlight": [
+        {
+          "id": "kazamap:hl:circle",
+          "type": "circle",
+          "source-layer": "LAYERID",
+          "paint": {
+            "circle-color": [
+              "case",
+              [
+                "boolean",
+                [
+                  "feature-state",
+                  "selected"
+                ],
+                false
+              ],
+              "#d32f2f",
+              "#ff9800"
+            ],
+            "circle-radius": 7,
+            "circle-stroke-color": "#fff",
+            "circle-stroke-width": 1,
+            "circle-opacity": [
+              "case",
+              [
+                "any",
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "selected"
+                  ],
+                  false
+                ],
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "hover"
+                  ],
+                  false
+                ]
+              ],
+              1,
+              0
+            ],
+            "circle-stroke-opacity": [
+              "case",
+              [
+                "any",
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "selected"
+                  ],
+                  false
+                ],
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "hover"
+                  ],
+                  false
+                ]
+              ],
+              1,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "point / geojson": {
+      "same": true,
+      "no_feature_state": true,
+      "issues": [],
+      "highlight_issues": []
+    },
+    "point / overlay": {
+      "same": true,
+      "no_feature_state": true,
+      "issues": [],
+      "highlight_issues": []
+    },
+    "line / tile": {
+      "same": true,
+      "no_feature_state": true,
+      "issues": [],
+      "highlight_issues": [],
+      "kaza": [
+        {
+          "id": "line",
+          "type": "line",
+          "opacity": 1,
+          "color": "#1976d2",
+          "width": 2
+        }
+      ],
+      "maplibre": [
+        {
+          "id": "line",
+          "type": "line",
+          "source": "src",
+          "source-layer": "LAYERID",
+          "paint": {
+            "line-opacity": 1,
+            "line-color": "#1976d2",
+            "line-width": 2
+          }
+        }
+      ],
+      "highlight": [
+        {
+          "id": "kazamap:hl:line",
+          "type": "line",
+          "source-layer": "LAYERID",
+          "paint": {
+            "line-color": [
+              "case",
+              [
+                "boolean",
+                [
+                  "feature-state",
+                  "selected"
+                ],
+                false
+              ],
+              "#d32f2f",
+              "#ff9800"
+            ],
+            "line-width": 4,
+            "line-opacity": [
+              "case",
+              [
+                "any",
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "selected"
+                  ],
+                  false
+                ],
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "hover"
+                  ],
+                  false
+                ]
+              ],
+              1,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "line / geojson": {
+      "same": true,
+      "no_feature_state": true,
+      "issues": [],
+      "highlight_issues": []
+    },
+    "line / overlay": {
+      "same": true,
+      "no_feature_state": true,
+      "issues": [],
+      "highlight_issues": []
+    },
+    "polygon / tile": {
+      "same": true,
+      "no_feature_state": true,
+      "issues": [],
+      "highlight_issues": [],
+      "kaza": [
+        {
+          "id": "fill",
+          "type": "fill",
+          "opacity": 0.25,
+          "color": "#1976d2"
+        },
+        {
+          "id": "outline",
+          "type": "line",
+          "opacity": 1,
+          "color": "#1976d2",
+          "width": 1.25
+        }
+      ],
+      "maplibre": [
+        {
+          "id": "fill",
+          "type": "fill",
+          "source": "src",
+          "source-layer": "LAYERID",
+          "paint": {
+            "fill-opacity": 0.25,
+            "fill-color": "#1976d2"
+          }
+        },
+        {
+          "id": "outline",
+          "type": "line",
+          "source": "src",
+          "source-layer": "LAYERID",
+          "paint": {
+            "line-opacity": 1,
+            "line-color": "#1976d2",
+            "line-width": 1.25
+          }
+        }
+      ],
+      "highlight": [
+        {
+          "id": "kazamap:hl:fill",
+          "type": "fill",
+          "source-layer": "LAYERID",
+          "paint": {
+            "fill-color": [
+              "case",
+              [
+                "boolean",
+                [
+                  "feature-state",
+                  "selected"
+                ],
+                false
+              ],
+              "#d32f2f",
+              "#ff9800"
+            ],
+            "fill-opacity": [
+              "case",
+              [
+                "any",
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "selected"
+                  ],
+                  false
+                ],
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "hover"
+                  ],
+                  false
+                ]
+              ],
+              0.25,
+              0
+            ]
+          }
+        },
+        {
+          "id": "kazamap:hl:outline",
+          "type": "line",
+          "source-layer": "LAYERID",
+          "paint": {
+            "line-color": [
+              "case",
+              [
+                "boolean",
+                [
+                  "feature-state",
+                  "selected"
+                ],
+                false
+              ],
+              "#d32f2f",
+              "#ff9800"
+            ],
+            "line-width": 3,
+            "line-opacity": [
+              "case",
+              [
+                "any",
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "selected"
+                  ],
+                  false
+                ],
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "hover"
+                  ],
+                  false
+                ]
+              ],
+              1,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "polygon / geojson": {
+      "same": true,
+      "no_feature_state": true,
+      "issues": [],
+      "highlight_issues": []
+    },
+    "polygon / overlay": {
+      "same": true,
+      "no_feature_state": true,
+      "issues": [],
+      "highlight_issues": []
+    },
+    "any / tile": {
+      "same": true,
+      "no_feature_state": true,
+      "issues": [],
+      "highlight_issues": [],
+      "kaza": [
+        {
+          "id": "fill",
+          "type": "fill",
+          "filter": [
+            "in",
+            [
+              "geometry-type"
+            ],
+            [
+              "literal",
+              [
+                "Polygon",
+                "MultiPolygon"
+              ]
+            ]
+          ],
+          "opacity": 0.25,
+          "color": "#1976d2"
+        },
+        {
+          "id": "outline",
+          "type": "line",
+          "filter": [
+            "in",
+            [
+              "geometry-type"
+            ],
+            [
+              "literal",
+              [
+                "Polygon",
+                "MultiPolygon"
+              ]
+            ]
+          ],
+          "opacity": 1,
+          "color": "#1976d2",
+          "width": 1.25
+        },
+        {
+          "id": "line",
+          "type": "line",
+          "filter": [
+            "in",
+            [
+              "geometry-type"
+            ],
+            [
+              "literal",
+              [
+                "LineString",
+                "MultiLineString"
+              ]
+            ]
+          ],
+          "opacity": 1,
+          "color": "#1976d2",
+          "width": 2
+        },
+        {
+          "id": "circle",
+          "type": "circle",
+          "filter": [
+            "in",
+            [
+              "geometry-type"
+            ],
+            [
+              "literal",
+              [
+                "Point",
+                "MultiPoint"
+              ]
+            ]
+          ],
+          "radius": 4,
+          "color": "#1976d2",
+          "opacity": 1,
+          "strokeWidth": 1,
+          "strokeColor": "#ffffff",
+          "strokeOpacity": 1
+        }
+      ],
+      "maplibre": [
+        {
+          "id": "fill",
+          "type": "fill",
+          "source": "src",
+          "source-layer": "LAYERID",
+          "filter": [
+            "in",
+            [
+              "geometry-type"
+            ],
+            [
+              "literal",
+              [
+                "Polygon",
+                "MultiPolygon"
+              ]
+            ]
+          ],
+          "paint": {
+            "fill-opacity": 0.25,
+            "fill-color": "#1976d2"
+          }
+        },
+        {
+          "id": "outline",
+          "type": "line",
+          "source": "src",
+          "source-layer": "LAYERID",
+          "filter": [
+            "in",
+            [
+              "geometry-type"
+            ],
+            [
+              "literal",
+              [
+                "Polygon",
+                "MultiPolygon"
+              ]
+            ]
+          ],
+          "paint": {
+            "line-opacity": 1,
+            "line-color": "#1976d2",
+            "line-width": 1.25
+          }
+        },
+        {
+          "id": "line",
+          "type": "line",
+          "source": "src",
+          "source-layer": "LAYERID",
+          "filter": [
+            "in",
+            [
+              "geometry-type"
+            ],
+            [
+              "literal",
+              [
+                "LineString",
+                "MultiLineString"
+              ]
+            ]
+          ],
+          "paint": {
+            "line-opacity": 1,
+            "line-color": "#1976d2",
+            "line-width": 2
+          }
+        },
+        {
+          "id": "circle",
+          "type": "circle",
+          "source": "src",
+          "source-layer": "LAYERID",
+          "filter": [
+            "in",
+            [
+              "geometry-type"
+            ],
+            [
+              "literal",
+              [
+                "Point",
+                "MultiPoint"
+              ]
+            ]
+          ],
+          "paint": {
+            "circle-radius": 4,
+            "circle-color": "#1976d2",
+            "circle-opacity": 1,
+            "circle-stroke-width": 1,
+            "circle-stroke-color": "#ffffff",
+            "circle-stroke-opacity": 1
+          }
+        }
+      ],
+      "highlight": [
+        {
+          "id": "kazamap:hl:fill",
+          "type": "fill",
+          "source-layer": "LAYERID",
+          "filter": [
+            "in",
+            [
+              "geometry-type"
+            ],
+            [
+              "literal",
+              [
+                "Polygon",
+                "MultiPolygon"
+              ]
+            ]
+          ],
+          "paint": {
+            "fill-color": [
+              "case",
+              [
+                "boolean",
+                [
+                  "feature-state",
+                  "selected"
+                ],
+                false
+              ],
+              "#d32f2f",
+              "#ff9800"
+            ],
+            "fill-opacity": [
+              "case",
+              [
+                "any",
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "selected"
+                  ],
+                  false
+                ],
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "hover"
+                  ],
+                  false
+                ]
+              ],
+              0.25,
+              0
+            ]
+          }
+        },
+        {
+          "id": "kazamap:hl:outline",
+          "type": "line",
+          "source-layer": "LAYERID",
+          "filter": [
+            "in",
+            [
+              "geometry-type"
+            ],
+            [
+              "literal",
+              [
+                "Polygon",
+                "MultiPolygon"
+              ]
+            ]
+          ],
+          "paint": {
+            "line-color": [
+              "case",
+              [
+                "boolean",
+                [
+                  "feature-state",
+                  "selected"
+                ],
+                false
+              ],
+              "#d32f2f",
+              "#ff9800"
+            ],
+            "line-width": 3,
+            "line-opacity": [
+              "case",
+              [
+                "any",
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "selected"
+                  ],
+                  false
+                ],
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "hover"
+                  ],
+                  false
+                ]
+              ],
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "id": "kazamap:hl:line",
+          "type": "line",
+          "source-layer": "LAYERID",
+          "filter": [
+            "in",
+            [
+              "geometry-type"
+            ],
+            [
+              "literal",
+              [
+                "LineString",
+                "MultiLineString"
+              ]
+            ]
+          ],
+          "paint": {
+            "line-color": [
+              "case",
+              [
+                "boolean",
+                [
+                  "feature-state",
+                  "selected"
+                ],
+                false
+              ],
+              "#d32f2f",
+              "#ff9800"
+            ],
+            "line-width": 4,
+            "line-opacity": [
+              "case",
+              [
+                "any",
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "selected"
+                  ],
+                  false
+                ],
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "hover"
+                  ],
+                  false
+                ]
+              ],
+              1,
+              0
+            ]
+          }
+        },
+        {
+          "id": "kazamap:hl:circle",
+          "type": "circle",
+          "source-layer": "LAYERID",
+          "filter": [
+            "in",
+            [
+              "geometry-type"
+            ],
+            [
+              "literal",
+              [
+                "Point",
+                "MultiPoint"
+              ]
+            ]
+          ],
+          "paint": {
+            "circle-color": [
+              "case",
+              [
+                "boolean",
+                [
+                  "feature-state",
+                  "selected"
+                ],
+                false
+              ],
+              "#d32f2f",
+              "#ff9800"
+            ],
+            "circle-radius": 7,
+            "circle-stroke-color": "#fff",
+            "circle-stroke-width": 1,
+            "circle-opacity": [
+              "case",
+              [
+                "any",
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "selected"
+                  ],
+                  false
+                ],
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "hover"
+                  ],
+                  false
+                ]
+              ],
+              1,
+              0
+            ],
+            "circle-stroke-opacity": [
+              "case",
+              [
+                "any",
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "selected"
+                  ],
+                  false
+                ],
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "hover"
+                  ],
+                  false
+                ]
+              ],
+              1,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    "any / geojson": {
+      "same": true,
+      "no_feature_state": true,
+      "issues": [],
+      "highlight_issues": []
+    },
+    "any / overlay": {
+      "same": true,
+      "no_feature_state": true,
+      "issues": [],
+      "highlight_issues": []
+    }
+  },
+  "09 fonts": {
+    "issues": {
+      "served": [],
+      "not_served": [
+        {
+          "layer": 0,
+          "path": [
+            "textFont"
+          ],
+          "code": "font",
+          "message": "font \"Open Sans Regular\" is not served. Available: Noto Sans CJK JP Regular, Noto Sans CJK JP Bold"
+        }
+      ],
+      "stack": [
+        {
+          "layer": 0,
+          "path": [
+            "textFont"
+          ],
+          "code": "font",
+          "message": "text-font must name exactly one font (font stacks are not combined): [\"Noto Sans CJK JP Regular\",\"Noto Sans CJK JP Bold\"]"
+        }
+      ],
+      "missing": [],
+      "zoom_literal": [
+        {
+          "layer": 0,
+          "path": [
+            "textFont"
+          ],
+          "code": "font",
+          "message": "font \"Arial Bold\" is not served. Available: Noto Sans CJK JP Regular, Noto Sans CJK JP Bold"
+        }
+      ],
+      "data_get": [
+        {
+          "layer": 0,
+          "path": [
+            "textFont"
+          ],
+          "code": "spec",
+          "message": "Invalid data expression for \"text-font\". Output values must be contained as literals within the expression."
+        }
+      ],
+      "maplibre": [
+        {
+          "layer": 0,
+          "path": [
+            "textFont"
+          ],
+          "code": "font",
+          "message": "font \"Roboto Regular\" is not served. Available: Noto Sans CJK JP Regular, Noto Sans CJK JP Bold"
+        }
+      ],
+      "not_symbol": []
+    },
+    "font_issues_constant": [],
+    "resolved": {
+      "missing": {
+        "id": "s",
+        "type": "symbol",
+        "source": "src",
+        "layout": {
+          "text-field": "x",
+          "text-font": [
+            "Noto Sans CJK JP Regular"
+          ]
+        }
+      },
+      "served": {
+        "id": "s",
+        "type": "symbol",
+        "source": "src",
+        "layout": {
+          "text-field": "x",
+          "text-font": [
+            "Noto Sans CJK JP Bold"
+          ]
+        }
+      },
+      "not_served": {
+        "id": "s",
+        "type": "symbol",
+        "source": "src",
+        "layout": {
+          "text-field": "x",
+          "text-font": [
+            "Noto Sans CJK JP Regular"
+          ]
+        }
+      },
+      "expression": {
+        "id": "s",
+        "type": "symbol",
+        "source": "src",
+        "layout": {
+          "text-field": "x",
+          "text-font": [
+            "step",
+            [
+              "zoom"
+            ],
+            [
+              "literal",
+              [
+                "Arial"
+              ]
+            ],
+            10,
+            [
+              "literal",
+              [
+                "Arial Bold"
+              ]
+            ]
+          ]
+        }
+      },
+      "no_default": {
+        "id": "s",
+        "type": "symbol",
+        "source": "src",
+        "layout": {
+          "text-field": "x"
+        }
+      },
+      "not_symbol": {
+        "id": "l",
+        "type": "line",
+        "source": "src"
+      },
+      "warnings": [
+        "[style] layer s: text-font [\"Open Sans Regular\"] is not served. Using \"Noto Sans CJK JP Regular\""
+      ]
+    },
+    "settings": {
+      "omitted": {
+        "glyphs": "/fonts/{fontstack}/{range}.pbf",
+        "fonts": [
+          "noto_sans"
+        ],
+        "default_font": null,
+        "served": [
+          "Noto Sans Regular",
+          "Noto Sans Bold"
+        ],
+        "basemaps": [
+          "openfreemap_positron",
+          "openfreemap_liberty",
+          "openfreemap_bright",
+          "openfreemap_dark",
+          "openfreemap_fiord",
+          "osm",
+          "osm_dark",
+          "s2cloudless_2016"
+        ],
+        "ja_JP": "Noto Sans Regular",
+        "en_US": "Noto Sans Regular"
+      },
+      "no_regions": {
+        "glyphs": "/fonts/{fontstack}/{range}.pbf",
+        "fonts": [
+          "noto_sans"
+        ],
+        "default_font": null,
+        "served": [
+          "Noto Sans Regular",
+          "Noto Sans Bold"
+        ],
+        "basemaps": [
+          "openfreemap_positron",
+          "openfreemap_liberty",
+          "openfreemap_bright",
+          "openfreemap_dark",
+          "openfreemap_fiord",
+          "osm",
+          "osm_dark",
+          "s2cloudless_2016"
+        ],
+        "ja_JP": "Noto Sans Regular",
+        "en_US": "Noto Sans Regular"
+      },
+      "subset": {
+        "glyphs": "https://glyphs.example/{fontstack}/{range}.pbf",
+        "fonts": [
+          "noto_sans"
+        ],
+        "default_font": null,
+        "served": [
+          "Noto Sans Regular",
+          "Noto Sans Bold"
+        ],
+        "basemaps": [
+          "openfreemap_positron",
+          "openfreemap_liberty",
+          "openfreemap_bright",
+          "openfreemap_dark",
+          "openfreemap_fiord",
+          "osm",
+          "osm_dark",
+          "s2cloudless_2016"
+        ],
+        "ja_JP": "Noto Sans Regular",
+        "en_US": "Noto Sans Regular"
+      },
+      "custom": {
+        "glyphs": "/fonts/{fontstack}/{range}.pbf",
+        "fonts": [
+          "mine",
+          "noto_sans"
+        ],
+        "default_font": "noto_sans",
+        "served": [
+          "My Font Regular",
+          "Noto Sans Regular",
+          "Noto Sans Bold"
+        ],
+        "basemaps": [
+          "openfreemap_positron",
+          "openfreemap_liberty",
+          "openfreemap_bright",
+          "openfreemap_dark",
+          "openfreemap_fiord",
+          "osm",
+          "osm_dark",
+          "s2cloudless_2016"
+        ],
+        "ja_JP": "Noto Sans Regular",
+        "en_US": "Noto Sans Regular"
+      }
+    }
+  },
+  "12 camelCase": {
+    "read previous notation": [
+      {
+        "input": {
+          "id": "fill",
+          "type": "fill",
+          "source-layer": "L",
+          "minzoom": 4,
+          "maxzoom": 12,
+          "color": "#f00",
+          "outline-color": "#000",
+          "color-transition": {
+            "duration": 300
+          }
+        },
+        "kaza": {
+          "id": "fill",
+          "type": "fill",
+          "sourceLayer": "L",
+          "minZoom": 4,
+          "maxZoom": 12,
+          "color": "#f00",
+          "colorTransition": {
+            "duration": 300
+          },
+          "outlineColor": "#000"
+        },
+        "issues": []
+      },
+      {
+        "input": {
+          "id": "circle",
+          "type": "circle",
+          "stroke-color": "#fff",
+          "stroke-width": 1,
+          "sort-key": 3
+        },
+        "kaza": {
+          "id": "circle",
+          "type": "circle",
+          "sortKey": 3,
+          "strokeWidth": 1,
+          "strokeColor": "#fff"
+        },
+        "issues": []
+      },
+      {
+        "input": {
+          "id": "symbol",
+          "type": "symbol",
+          "text-field": [
+            "get",
+            "name"
+          ],
+          "text-halo-color": "#fff",
+          "z-order": "source",
+          "icon-image": "dot"
+        },
+        "kaza": {
+          "id": "symbol",
+          "type": "symbol",
+          "zOrder": "source",
+          "iconImage": "dot",
+          "textField": [
+            "get",
+            "name"
+          ],
+          "textHaloColor": "#fff"
+        },
+        "issues": []
+      },
+      {
+        "input": {
+          "id": "raster",
+          "type": "raster",
+          "raster-resampling": "nearest"
+        },
+        "kaza": {
+          "id": "raster",
+          "type": "raster",
+          "resampling": "nearest"
+        },
+        "issues": []
+      },
+      {
+        "input": {
+          "id": "hillshade",
+          "type": "hillshade",
+          "shadow-color": "#000",
+          "illumination-anchor": "map"
+        },
+        "kaza": {
+          "id": "hillshade",
+          "type": "hillshade",
+          "illuminationAnchor": "map",
+          "shadowColor": "#000"
+        },
+        "issues": []
+      }
+    ],
+    "duplicate (error even with the same value)": [
+      {
+        "label": "outlineColor and outline-color (same value)",
+        "kaza": {
+          "error": [
+            {
+              "layer": 0,
+              "path": [
+                "outlineColor"
+              ],
+              "code": "duplicate",
+              "message": "\"outlineColor\" and \"outline-color\" are the same property"
+            }
+          ]
+        }
+      },
+      {
+        "label": "outlineColor and paint.fill-outline-color",
+        "kaza": {
+          "error": [
+            {
+              "layer": 0,
+              "path": [
+                "outlineColor"
+              ],
+              "code": "duplicate",
+              "message": "\"outlineColor\" and \"paint.fill-outline-color\" are the same property"
+            }
+          ]
+        }
+      },
+      {
+        "label": "minZoom and minzoom",
+        "kaza": {
+          "error": [
+            {
+              "layer": 0,
+              "path": [
+                "minZoom"
+              ],
+              "code": "duplicate",
+              "message": "\"minZoom\" and \"minzoom\" are the same property"
+            }
+          ]
+        }
+      },
+      {
+        "label": "sourceLayer and source-layer",
+        "kaza": {
+          "error": [
+            {
+              "layer": 0,
+              "path": [
+                "sourceLayer"
+              ],
+              "code": "duplicate",
+              "message": "\"sourceLayer\" and \"source-layer\" are the same property"
+            }
+          ]
+        }
+      },
+      {
+        "label": "colorTransition and color-transition",
+        "kaza": {
+          "error": [
+            {
+              "layer": 0,
+              "path": [
+                "colorTransition"
+              ],
+              "code": "duplicate",
+              "message": "\"colorTransition\" and \"color-transition\" are the same property"
+            }
+          ]
+        }
+      }
+    ],
+    "readable notation": {
+      "fill.outlineColor": [
+        "outlineColor",
+        "fill-outline-color",
+        "outline-color"
+      ],
+      "raster.resampling": [
+        "resampling",
+        "raster-resampling"
+      ],
+      "symbol.textHaloColor": [
+        "textHaloColor",
+        "text-halo-color"
+      ],
+      "line.colorTransition": [
+        "colorTransition",
+        "line-color-transition",
+        "color-transition"
+      ],
+      "minZoom": [
+        "minZoom",
+        "minzoom"
+      ],
+      "sourceLayer": [
+        "sourceLayer",
+        "source-layer"
+      ]
+    },
+    "validation position (top-level layer keys are camelCase too)": [
+      {
+        "layer": 0,
+        "path": [
+          "minZoom"
+        ],
+        "code": "spec",
+        "message": "30 is greater than the maximum value 24"
+      },
+      {
+        "layer": 0,
+        "path": [
+          "maxZoom"
+        ],
+        "code": "spec",
+        "message": "number expected, string found"
+      }
+    ]
+  },
+  "13 enum values": {
+    "cases": [
+      {
+        "label": "textAnchor: topLeft",
+        "kaza": {
+          "id": "a",
+          "type": "symbol",
+          "textAnchor": "top-left"
+        },
+        "issues": []
+      },
+      {
+        "label": "placement: lineCenter",
+        "kaza": {
+          "id": "a",
+          "type": "symbol",
+          "placement": "line-center"
+        },
+        "issues": []
+      },
+      {
+        "label": "spec values as they are",
+        "kaza": {
+          "id": "a",
+          "type": "symbol",
+          "placement": "line",
+          "textAnchor": "top-left"
+        },
+        "issues": []
+      },
+      {
+        "label": "list (text-variable-anchor)",
+        "kaza": {
+          "id": "a",
+          "type": "symbol",
+          "textVariableAnchor": [
+            "top-left",
+            "center",
+            "bottom-right"
+          ]
+        },
+        "issues": []
+      },
+      {
+        "label": "a list with a value outside the value set is left alone",
+        "kaza": {
+          "id": "a",
+          "type": "symbol",
+          "textVariableAnchor": [
+            "topLeft",
+            "middle"
+          ]
+        },
+        "issues": [
+          {
+            "layer": 0,
+            "path": [
+              "textVariableAnchor",
+              0
+            ],
+            "code": "spec",
+            "message": "expected one of [center, left, right, top, bottom, top-left, top-right, bottom-left, bottom-right], \"topLeft\" found"
+          },
+          {
+            "layer": 0,
+            "path": [
+              "textVariableAnchor",
+              1
+            ],
+            "code": "spec",
+            "message": "expected one of [center, left, right, top, bottom, top-left, top-right, bottom-left, bottom-right], \"middle\" found"
+          }
+        ]
+      },
+      {
+        "label": "inside an expression is left alone",
+        "kaza": {
+          "id": "a",
+          "type": "symbol",
+          "textVariableAnchor": [
+            "literal",
+            [
+              "topLeft"
+            ]
+          ],
+          "textAnchor": [
+            "step",
+            [
+              "zoom"
+            ],
+            "topLeft",
+            10,
+            "center"
+          ]
+        },
+        "issues": []
+      },
+      {
+        "label": "non-enum properties are left alone (text-field)",
+        "kaza": {
+          "id": "a",
+          "type": "symbol",
+          "textField": "topLeft"
+        },
+        "issues": []
+      },
+      {
+        "label": "values outside the value set are left alone (fail validation)",
+        "kaza": {
+          "id": "a",
+          "type": "line",
+          "cap": "Round",
+          "translateAnchor": "viewPort"
+        },
+        "issues": [
+          {
+            "layer": 0,
+            "path": [
+              "cap"
+            ],
+            "code": "spec",
+            "message": "expected one of [butt, round, square], \"Round\" found"
+          },
+          {
+            "layer": 0,
+            "path": [
+              "translateAnchor"
+            ],
+            "code": "spec",
+            "message": "expected one of [map, viewport], \"viewPort\" found"
+          }
+        ]
+      },
+      {
+        "label": "also inside layout in MapLibre format",
+        "kaza": {
+          "id": "a",
+          "type": "symbol",
+          "zOrder": "viewport-y",
+          "textAnchor": "bottom-right"
+        },
+        "issues": []
+      },
+      {
+        "label": "type: fillExtrusion",
+        "kaza": {
+          "id": "a",
+          "type": "fill-extrusion",
+          "color": "#aaa"
+        },
+        "issues": []
+      },
+      {
+        "label": "type: colorRelief",
+        "kaza": {
+          "id": "a",
+          "type": "color-relief"
+        },
+        "issues": []
+      }
+    ],
+    "symbol.textAnchor values": {
+      "values": [
+        "center",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "top-left",
+        "top-right",
+        "bottom-left",
+        "bottom-right"
+      ],
+      "aliases": {
+        "topLeft": "top-left",
+        "topRight": "top-right",
+        "bottomLeft": "bottom-left",
+        "bottomRight": "bottom-right"
+      }
+    },
+    "line.color is not an enum": [],
+    "layer types": [
+      "fill-extrusion",
+      "line",
+      "polygon"
+    ]
+  },
+  "14 opacity": {
+    "cases": [
+      {
+        "label": "number",
+        "paint": {
+          "fill-opacity": 0.25,
+          "fill-color": "#f00"
+        },
+        "issues": []
+      },
+      {
+        "label": "not written (multiplied onto the default 1)",
+        "paint": {
+          "line-color": "#f00",
+          "line-opacity": 0.5
+        },
+        "issues": []
+      },
+      {
+        "label": "zoom interpolate",
+        "paint": {
+          "line-opacity": [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "zoom"
+            ],
+            5,
+            0.1,
+            10,
+            0.5
+          ]
+        },
+        "issues": []
+      },
+      {
+        "label": "zoom step",
+        "paint": {
+          "circle-opacity": [
+            "step",
+            [
+              "zoom"
+            ],
+            0.2,
+            8,
+            0.4
+          ],
+          "circle-stroke-opacity": 0.5
+        },
+        "issues": []
+      },
+      {
+        "label": "zoom stop output is a data expression",
+        "paint": {
+          "circle-opacity": [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "zoom"
+            ],
+            5,
+            [
+              "*",
+              [
+                "get",
+                "a"
+              ],
+              0.5
+            ],
+            10,
+            0.5
+          ],
+          "circle-stroke-opacity": 0.5
+        },
+        "issues": []
+      },
+      {
+        "label": "zoom stop inside let",
+        "paint": {
+          "fill-opacity": [
+            "let",
+            "x",
+            0.5,
+            [
+              "interpolate",
+              [
+                "linear"
+              ],
+              [
+                "zoom"
+              ],
+              5,
+              [
+                "*",
+                [
+                  "var",
+                  "x"
+                ],
+                0.5
+              ],
+              10,
+              0.5
+            ]
+          ]
+        },
+        "issues": []
+      },
+      {
+        "label": "data expression (stepped coloring)",
+        "paint": {
+          "fill-opacity": [
+            "*",
+            [
+              "case",
+              [
+                "==",
+                [
+                  "get",
+                  "v"
+                ],
+                null
+              ],
+              0.3,
+              [
+                "step",
+                [
+                  "get",
+                  "v"
+                ],
+                0.2,
+                10,
+                0.8
+              ]
+            ],
+            0.5
+          ]
+        },
+        "issues": []
+      },
+      {
+        "label": "symbol (text and icon)",
+        "paint": {
+          "text-opacity": 0.45,
+          "icon-opacity": 0.5
+        },
+        "issues": []
+      },
+      {
+        "label": "raster",
+        "paint": {
+          "raster-opacity": [
+            "interpolate",
+            [
+              "linear"
+            ],
+            [
+              "zoom"
+            ],
+            0,
+            0.5,
+            12,
+            0.25
+          ]
+        },
+        "issues": []
+      },
+      {
+        "label": "heatmap, fill-extrusion, background",
+        "paint": {
+          "heatmap-opacity": 0.5
+        },
+        "issues": []
+      },
+      {
+        "label": "hillshade has nothing to multiply",
+        "paint": null,
+        "issues": []
+      },
+      {
+        "label": "zoom inside coalesce is not multiplied (warn)",
+        "paint": {
+          "line-opacity": [
+            "coalesce",
+            [
+              "interpolate",
+              [
+                "linear"
+              ],
+              [
+                "zoom"
+              ],
+              5,
+              0.2,
+              10,
+              1
+            ],
+            1
+          ]
+        },
+        "issues": []
+      }
+    ],
+    "warnings": 1
+  },
+  "15 representative color": {
+    "fixed color": "#1976d2",
+    "stepped (step wrapped in a case for no value)": "#fb6a4a",
+    "stepped (unwrapped step)": "#fb6a4a",
+    "stepped (interpolate)": "#888",
+    "category (match; others gray)": "#e41a1c",
+    "zoom expression keeps the first color": "#f00",
+    "other expressions keep the first color": "#f00",
+    "first color of the expression when a stop output is not a color": "#0f0",
+    "first color when a stop output is an expression (not read as stepped coloring)": "#0f0",
+    "hidden sublayers are skipped": "#fb6a4a"
+  },
+  "15b legend symbols": {
+    "polygon (initial style)": {
+      "kind": "polygon",
+      "colors": [
+        "#1976d2"
+      ],
+      "scheme": "single",
+      "stroke": "#0d47a1",
+      "dashed": false,
+      "opacity": 0.25,
+      "width": null
+    },
+    "line (initial style)": {
+      "kind": "line",
+      "colors": [
+        "#e65100"
+      ],
+      "scheme": "single",
+      "stroke": null,
+      "dashed": false,
+      "opacity": 1,
+      "width": 2
+    },
+    "point (initial style)": {
+      "kind": "point",
+      "colors": [
+        "#2e7d32"
+      ],
+      "scheme": "single",
+      "stroke": "#ffffff",
+      "dashed": false,
+      "opacity": 1,
+      "width": null
+    },
+    "mixed (initial style, no kind)": {
+      "kind": "polygon",
+      "colors": [
+        "#6a1b9a"
+      ],
+      "scheme": "single",
+      "stroke": "#6a1b9a",
+      "dashed": false,
+      "opacity": 0.25,
+      "width": null
+    },
+    "point layer in a mixed style": {
+      "kind": "point",
+      "colors": [
+        "#6a1b9a"
+      ],
+      "scheme": "single",
+      "stroke": "#ffffff",
+      "dashed": false,
+      "opacity": 1,
+      "width": null
+    },
+    "polygon category (top 3 colors)": {
+      "kind": "polygon",
+      "colors": [
+        "#e41a1c",
+        "#377eb8",
+        "#4daf4a"
+      ],
+      "scheme": "categories",
+      "stroke": "#0d47a1",
+      "dashed": false,
+      "opacity": 0.25,
+      "width": null
+    },
+    "polygon stepped (7 stops -> 5 stops)": {
+      "kind": "polygon",
+      "colors": [
+        "#fee5d9",
+        "#fcbba1",
+        "#fb6a4a",
+        "#de2d26",
+        "#a50f15"
+      ],
+      "scheme": "steps",
+      "stroke": "#0d47a1",
+      "dashed": false,
+      "opacity": 0.25,
+      "width": null
+    },
+    "line dash and width (zoom expression uses the first)": {
+      "kind": "line",
+      "colors": [
+        "#333"
+      ],
+      "scheme": "single",
+      "stroke": null,
+      "dashed": true,
+      "opacity": 1,
+      "width": 1.5
+    },
+    "polygon drawn with outline only": {
+      "kind": "polygon",
+      "colors": [
+        "#c62828"
+      ],
+      "scheme": "single",
+      "stroke": "#c62828",
+      "dashed": false,
+      "opacity": 0,
+      "width": null
+    },
+    "point stroke width 0 means no edge": {
+      "kind": "point",
+      "colors": [
+        "#f00"
+      ],
+      "scheme": "single",
+      "stroke": null,
+      "dashed": false,
+      "opacity": 1,
+      "width": null
+    },
+    "other expressions use the first color inside": {
+      "kind": "polygon",
+      "colors": [
+        "#f00"
+      ],
+      "scheme": "single",
+      "stroke": null,
+      "dashed": false,
+      "opacity": 1,
+      "width": null
+    },
+    "heatmap only uses the representative color (null if unreadable)": null,
+    "text only uses one representative color": {
+      "kind": "point",
+      "colors": [
+        "#123456"
+      ],
+      "scheme": "single",
+      "stroke": null,
+      "dashed": false,
+      "opacity": 1,
+      "width": null
+    },
+    "hidden sublayers are not looked at": {
+      "kind": "line",
+      "colors": [
+        "#00f"
+      ],
+      "scheme": "single",
+      "stroke": null,
+      "dashed": false,
+      "opacity": 1,
+      "width": 1
+    }
+  },
+  "16 height": {
+    "polygon": {
+      "up": [
+        {
+          "id": "fill",
+          "type": "fill-extrusion",
+          "opacity": 0.9,
+          "color": "#1976d2",
+          "height": [
+            "case",
+            [
+              "<",
+              [
+                "to-number",
+                [
+                  "coalesce",
+                  [
+                    "get",
+                    "measuredHeight"
+                  ],
+                  -1
+                ]
+              ],
+              0
+            ],
+            3,
+            [
+              "to-number",
+              [
+                "get",
+                "measuredHeight"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "outline",
+          "type": "line",
+          "opacity": 1,
+          "color": "#1976d2",
+          "width": 1.25,
+          "visibility": false
+        }
+      ],
+      "issues": [],
+      "height": {
+        "column": "measuredHeight",
+        "fallback": 3
+      },
+      "representation": "single",
+      "classified_up_color": true,
+      "classified_up_representation": "breaks",
+      "classified_up_height": {
+        "column": "measuredHeight",
+        "fallback": 5
+      },
+      "classified_down_opacity": 0.7
+    },
+    "any": {
+      "up": [
+        {
+          "id": "fill",
+          "type": "fill-extrusion",
+          "filter": [
+            "in",
+            [
+              "geometry-type"
+            ],
+            [
+              "literal",
+              [
+                "Polygon",
+                "MultiPolygon"
+              ]
+            ]
+          ],
+          "opacity": 0.9,
+          "color": "#1976d2",
+          "height": [
+            "case",
+            [
+              "<",
+              [
+                "to-number",
+                [
+                  "coalesce",
+                  [
+                    "get",
+                    "measuredHeight"
+                  ],
+                  -1
+                ]
+              ],
+              0
+            ],
+            3,
+            [
+              "to-number",
+              [
+                "get",
+                "measuredHeight"
+              ]
+            ]
+          ]
+        },
+        {
+          "id": "outline",
+          "type": "line",
+          "filter": [
+            "in",
+            [
+              "geometry-type"
+            ],
+            [
+              "literal",
+              [
+                "Polygon",
+                "MultiPolygon"
+              ]
+            ]
+          ],
+          "opacity": 1,
+          "color": "#1976d2",
+          "width": 1.25,
+          "visibility": false
+        },
+        {
+          "id": "line",
+          "type": "line",
+          "filter": [
+            "in",
+            [
+              "geometry-type"
+            ],
+            [
+              "literal",
+              [
+                "LineString",
+                "MultiLineString"
+              ]
+            ]
+          ],
+          "opacity": 1,
+          "color": "#1976d2",
+          "width": 2
+        },
+        {
+          "id": "circle",
+          "type": "circle",
+          "filter": [
+            "in",
+            [
+              "geometry-type"
+            ],
+            [
+              "literal",
+              [
+                "Point",
+                "MultiPoint"
+              ]
+            ]
+          ],
+          "radius": 4,
+          "color": "#1976d2",
+          "opacity": 1,
+          "strokeWidth": 1,
+          "strokeColor": "#ffffff",
+          "strokeOpacity": 1
+        }
+      ],
+      "issues": [],
+      "height": {
+        "column": "measuredHeight",
+        "fallback": 3
+      },
+      "representation": "single",
+      "classified_up_color": true,
+      "classified_up_representation": "breaks",
+      "classified_up_height": {
+        "column": "measuredHeight",
+        "fallback": 5
+      },
+      "classified_down_opacity": 0.7
+    },
+    "fill-only properties": {
+      "id": "fill",
+      "type": "fill-extrusion",
+      "color": "#f00",
+      "opacity": 0.5,
+      "translate": [
+        1,
+        2
+      ],
+      "height": [
+        "case",
+        [
+          "<",
+          [
+            "to-number",
+            [
+              "coalesce",
+              [
+                "get",
+                "h"
+              ],
+              -1
+            ]
+          ],
+          0
+        ],
+        3,
+        [
+          "to-number",
+          [
+            "get",
+            "h"
+          ]
+        ]
+      ]
+    },
+    "flattening restores what was dropped": {
+      "with_before": {
+        "id": "fill",
+        "type": "fill",
+        "color": "#f00",
+        "opacity": 0.5,
+        "translate": [
+          1,
+          2
+        ],
+        "outlineColor": "#000",
+        "antialias": false
+      },
+      "without_before": {
+        "id": "fill",
+        "type": "fill",
+        "color": "#f00",
+        "opacity": 0.5,
+        "translate": [
+          1,
+          2
+        ]
+      }
+    },
+    "restore from the order before raising": {
+      "with_before": [
+        {
+          "id": "fill",
+          "type": "fill",
+          "color": "#f00",
+          "opacity": 0.9
+        },
+        {
+          "id": "outline",
+          "type": "line",
+          "color": "#f00",
+          "visibility": false
+        }
+      ],
+      "without_before": [
+        {
+          "id": "fill",
+          "type": "fill",
+          "color": "#f00",
+          "opacity": 0.25
+        },
+        {
+          "id": "outline",
+          "type": "line",
+          "color": "#f00"
+        }
+      ],
+      "recolored_opacity": 0.7,
+      "is_flat": [
+        true,
+        false
+      ]
+    },
+    "expression written in detail": {
+      "column": null,
+      "fallback": 3
+    }
+  },
+  "17 highlight of raised polygons": {
+    "polygon": {
+      "color": [
+        "case",
+        [
+          "boolean",
+          [
+            "feature-state",
+            "selected"
+          ],
+          false
+        ],
+        "#d32f2f",
+        [
+          "boolean",
+          [
+            "feature-state",
+            "hover"
+          ],
+          false
+        ],
+        "#ff9800",
+        "#1976d2"
+      ],
+      "highlight_ids": [],
+      "issues": []
+    },
+    "any": {
+      "color": [
+        "case",
+        [
+          "boolean",
+          [
+            "feature-state",
+            "selected"
+          ],
+          false
+        ],
+        "#d32f2f",
+        [
+          "boolean",
+          [
+            "feature-state",
+            "hover"
+          ],
+          false
+        ],
+        "#ff9800",
+        "#1976d2"
+      ],
+      "highlight_ids": [
+        "kazamap:hl:line",
+        "kazamap:hl:circle"
+      ],
+      "issues": []
+    }
+  },
+  "types": {
+    "writable": 3,
+    "not writable": [
+      "fill",
+      "fill"
+    ]
+  }
+}

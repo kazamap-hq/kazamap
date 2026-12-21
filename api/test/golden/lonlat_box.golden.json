@@ -1,0 +1,615 @@
+{
+  "1 BoxesOfPoints": {
+    "japan": [
+      [
+        122.9,
+        20.4,
+        153.98,
+        45.5
+      ]
+    ],
+    "aleutian": [
+      [
+        172.4,
+        51.4,
+        180,
+        54.1
+      ],
+      [
+        -180,
+        51.4,
+        -165,
+        54.1
+      ]
+    ],
+    "fiji": [
+      [
+        177.2,
+        -18.9,
+        180,
+        -16.5
+      ],
+      [
+        -180,
+        -18.9,
+        -178.5,
+        -16.5
+      ]
+    ],
+    "on_line": [
+      [
+        -180,
+        10,
+        180,
+        20
+      ]
+    ],
+    "world": [
+      [
+        60,
+        -90,
+        180,
+        90
+      ],
+      [
+        -180,
+        -90,
+        -60,
+        90
+      ]
+    ],
+    "empty": null,
+    "not_finite": null,
+    "beyond_180": [
+      [
+        170,
+        0,
+        180,
+        1
+      ],
+      [
+        -180,
+        0,
+        -170,
+        1
+      ]
+    ],
+    "single": [
+      [
+        139.7,
+        35.7,
+        139.7,
+        35.7
+      ]
+    ],
+    "world_rect": [
+      [
+        -180,
+        -85,
+        180,
+        85
+      ]
+    ],
+    "world_rect_mid": [
+      [
+        -180,
+        -85,
+        180,
+        85
+      ]
+    ],
+    "world_rect_point": [
+      [
+        -180,
+        -85,
+        180,
+        85
+      ]
+    ],
+    "from_180": [
+      [
+        -180,
+        0,
+        -170,
+        1
+      ]
+    ]
+  },
+  "2 ParseLonLatBoxes": {
+    "plain": [
+      [
+        122,
+        20,
+        154,
+        46
+      ]
+    ],
+    "west_gt_east": [
+      [
+        144,
+        -15,
+        180,
+        72
+      ],
+      [
+        -180,
+        -15,
+        -64,
+        72
+      ]
+    ],
+    "east_plus_360": [
+      [
+        144,
+        -15,
+        180,
+        72
+      ],
+      [
+        -180,
+        -15,
+        -64,
+        72
+      ]
+    ],
+    "array_one": [
+      [
+        122,
+        20,
+        154,
+        46
+      ]
+    ],
+    "array_two": [
+      [
+        144,
+        -15,
+        180,
+        72
+      ],
+      [
+        -180,
+        -15,
+        -64,
+        72
+      ]
+    ],
+    "array_two_reversed": [
+      [
+        144,
+        -15,
+        180,
+        72
+      ],
+      [
+        -180,
+        -15,
+        -64,
+        72
+      ]
+    ],
+    "world": [
+      [
+        -180,
+        -90,
+        180,
+        90
+      ]
+    ],
+    "west_180": [
+      [
+        -180,
+        0,
+        -170,
+        10
+      ]
+    ],
+    "east_minus_180": [
+      [
+        170,
+        0,
+        180,
+        10
+      ]
+    ],
+    "bad_lat": null,
+    "bad_south_north": null,
+    "bad_over_360": null,
+    "bad_east_540": null,
+    "bad_length": null,
+    "bad_array_west_gt_east": null,
+    "bad_array_three": null,
+    "bad_array_not_split": null,
+    "bad_array_lat_differs": null,
+    "bad_array_overlap": null,
+    "bad_empty": null,
+    "bad_string": null,
+    "bad_null": null
+  },
+  "3 UnionBoxes": {
+    "japan_aleutian": [
+      [
+        122.9,
+        20.4,
+        180,
+        54.1
+      ],
+      [
+        -180,
+        20.4,
+        -165,
+        54.1
+      ]
+    ],
+    "us_parts": [
+      [
+        144,
+        13,
+        180,
+        72
+      ],
+      [
+        -180,
+        13,
+        -66,
+        72
+      ]
+    ],
+    "both_sides": [
+      [
+        170,
+        0,
+        180,
+        10
+      ],
+      [
+        -180,
+        0,
+        -170,
+        10
+      ]
+    ],
+    "with_nulls": [
+      [
+        122.9,
+        20.4,
+        153.98,
+        45.5
+      ]
+    ],
+    "empty": null,
+    "world": [
+      [
+        -180,
+        -90,
+        180,
+        90
+      ]
+    ]
+  },
+  "4 FitBoundsOf": {
+    "japan": [
+      122.9,
+      20.4,
+      153.98,
+      45.5
+    ],
+    "aleutian": [
+      172.4,
+      51.4,
+      195,
+      54.1
+    ],
+    "us_reversed": [
+      144,
+      -15,
+      296,
+      72
+    ],
+    "world": [
+      -180,
+      -90,
+      180,
+      90
+    ],
+    "empty": null
+  },
+  "4 BoxesSpan": {
+    "japan": {
+      "width": 31.079999999999984,
+      "height": 25.1,
+      "center": [
+        138.44,
+        32.95
+      ]
+    },
+    "us": {
+      "width": 152,
+      "height": 87,
+      "center": [
+        -140,
+        28.5
+      ]
+    },
+    "fiji": {
+      "width": 4.300000000000011,
+      "height": 2.3999999999999986,
+      "center": [
+        179.35,
+        -17.7
+      ]
+    },
+    "empty": null
+  },
+  "4 BBoxView": {
+    "us_manifest_old": {
+      "bbox": [
+        144,
+        -15,
+        296,
+        72
+      ]
+    },
+    "us_manifest_array": {
+      "bbox": [
+        144,
+        -15,
+        296,
+        72
+      ]
+    },
+    "us_recommended": {
+      "bbox": [
+        -125,
+        24,
+        -66.9,
+        49.5
+      ]
+    },
+    "east_plus_360": {
+      "bbox": [
+        144,
+        -15,
+        296,
+        72
+      ]
+    },
+    "bad": {
+      "bbox": [
+        -180,
+        -90,
+        180,
+        90
+      ]
+    }
+  },
+  "5 PointInBoxes": {
+    "guam": {
+      "boxes": true,
+      "lon_boxes": true,
+      "old": true,
+      "array": true,
+      "lon_array": true
+    },
+    "adak": {
+      "boxes": true,
+      "lon_boxes": true,
+      "old": true,
+      "array": true,
+      "lon_array": true
+    },
+    "attu": {
+      "boxes": true,
+      "lon_boxes": true,
+      "old": true,
+      "array": true,
+      "lon_array": true
+    },
+    "tokyo": {
+      "boxes": false,
+      "lon_boxes": false,
+      "old": false,
+      "array": false,
+      "lon_array": false
+    },
+    "virgin": {
+      "boxes": true,
+      "lon_boxes": true,
+      "old": true,
+      "array": true,
+      "lon_array": true
+    },
+    "london": {
+      "boxes": false,
+      "lon_boxes": false,
+      "old": false,
+      "array": false,
+      "lon_array": false
+    }
+  },
+  "6 PluginManifestSchema": {
+    "plain": true,
+    "west_gt_east": true,
+    "array_two": true,
+    "array_one": true,
+    "view_east_plus_360": true,
+    "view_west_gt_east": true,
+    "bad_east_plus_360_bbox_lat": false,
+    "bad_array_not_split": false,
+    "bad_array_three": false,
+    "bad_array_south_eq_north": false,
+    "bad_view_over_360": false
+  },
+  "7 NarrowerBoxes": {
+    "japan": [
+      [
+        122.9,
+        20.4,
+        153.98,
+        45.5
+      ]
+    ],
+    "aleutian": [
+      [
+        172.4,
+        51.4,
+        180,
+        54.1
+      ],
+      [
+        -180,
+        51.4,
+        -165,
+        54.1
+      ]
+    ],
+    "fiji": [
+      [
+        177.2,
+        -18.9,
+        180,
+        -16.5
+      ],
+      [
+        -180,
+        -18.9,
+        -178.5,
+        -16.5
+      ]
+    ],
+    "world": [
+      [
+        60,
+        -90,
+        180,
+        90
+      ],
+      [
+        -180,
+        -90,
+        -60,
+        90
+      ]
+    ],
+    "western_only": [
+      [
+        -170,
+        0,
+        -160,
+        5
+      ]
+    ],
+    "world_rect": [
+      [
+        -180,
+        -85,
+        180,
+        85
+      ]
+    ],
+    "no_shifted": [
+      [
+        -179,
+        0,
+        179,
+        1
+      ]
+    ],
+    "plain_null": null
+  },
+  "8 ParseMapView": {
+    "japan": {
+      "bbox": [
+        122,
+        20,
+        154,
+        46
+      ]
+    },
+    "west_gt_east": {
+      "bbox": [
+        170,
+        50,
+        200,
+        60
+      ]
+    },
+    "east_plus_360": {
+      "bbox": [
+        170,
+        50,
+        200,
+        60
+      ]
+    },
+    "center": {
+      "center": [
+        139.7,
+        35.7
+      ],
+      "zoom": 9
+    },
+    "bad_lat": null,
+    "bad_zero_width": null,
+    "bad_over_360": null,
+    "bad_east_over_540": null
+  },
+  "9 tile grid": {
+    "range_z0": {
+      "xs": [
+        [
+          0,
+          0
+        ]
+      ],
+      "y0": 0,
+      "y1": 0
+    },
+    "range_z3": {
+      "xs": [
+        [
+          0,
+          0
+        ],
+        [
+          7,
+          7
+        ]
+      ],
+      "y0": 2,
+      "y1": 2
+    },
+    "range_z8": {
+      "xs": [
+        [
+          0,
+          10
+        ],
+        [
+          250,
+          255
+        ]
+      ],
+      "y0": 80,
+      "y1": 85
+    },
+    "japan_z8": {
+      "xs": [
+        [
+          214,
+          237
+        ]
+      ],
+      "y0": 91,
+      "y1": 113
+    },
+    "count_0_8": 151,
+    "count_world_band_0_8": 2111,
+    "count_empty": 0,
+    "enumerated": 151,
+    "west_only": {
+      "tiles": 97,
+      "skipped": 54
+    }
+  }
+}

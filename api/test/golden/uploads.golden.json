@@ -1,0 +1,670 @@
+{
+  "01 tus": {
+    "no Tus-Resumable -> 412": 412,
+    "no Upload-Length (deferred) -> 400": 400,
+    "over the limit -> 413": 413,
+    "create (Location is relative to the create URL)": {
+      "status": 201,
+      "location": "uploads/<id>"
+    },
+    "resume offset (owner)": {
+      "status": 200,
+      "offset": "0",
+      "length": "<size>"
+    },
+    "resume offset (another user) -> 404": {
+      "status": 404,
+      "offset": null,
+      "length": null
+    },
+    "send the rest (another user) -> 404": {
+      "status": 404,
+      "offset": null
+    },
+    "first half": {
+      "status": 204,
+      "offset": "<half>"
+    },
+    "offset mismatch -> 409": {
+      "status": 409,
+      "offset": null
+    },
+    "resume offset midway": {
+      "status": 200,
+      "offset": "<half>",
+      "length": "<size>"
+    },
+    "preview before the upload finishes -> upload_incomplete": {
+      "status": 409,
+      "reason": "upload_incomplete"
+    },
+    "import before the upload finishes -> upload_incomplete": {
+      "status": 409,
+      "reason": "upload_incomplete",
+      "message": "<half> / <size> bytes"
+    },
+    "second half": {
+      "status": 204,
+      "offset": "<size>"
+    },
+    "resume offset after finishing": {
+      "status": 200,
+      "offset": "<size>",
+      "length": "<size>"
+    },
+    "storage (data and info; kz_user is added by the server)": {
+      "files": [
+        "<id>",
+        "<id>.json"
+      ],
+      "metadata": {
+        "filename": "stations_gdb.zip",
+        "kz_user": "GOLD-TEST-USER-0001"
+      }
+    }
+  },
+  "02 server preview": {
+    "layer list": {
+      "status": 200,
+      "data": {
+        "entries": [
+          "stations.gdb"
+        ],
+        "entry": "stations.gdb",
+        "layers": [
+          {
+            "name": "stations",
+            "srid": 6677,
+            "feature_count": 3
+          }
+        ]
+      }
+    },
+    "another user -> 404": {
+      "status": 404,
+      "reason": "upload_not_found"
+    },
+    "first rows (GeoParquet)": {
+      "status": 200,
+      "type": "application/vnd.apache.parquet",
+      "entry": "stations.gdb",
+      "columns": [
+        "OBJECTID BIGINT",
+        "name VARCHAR",
+        "n INTEGER",
+        "SHAPE GEOMETRY('EPSG:6677')"
+      ],
+      "rows": [
+        {
+          "name": "Tokyo",
+          "n": 1,
+          "wkt": "POINT (-5000 -35000)"
+        },
+        {
+          "name": "Shinjuku",
+          "n": 2,
+          "wkt": "POINT (-12000 -33000)"
+        },
+        {
+          "name": "Shinagawa",
+          "n": 3,
+          "wkt": "POINT (-8000 -42000)"
+        }
+      ]
+    },
+    "missing layer -> layer_not_found": {
+      "status": 422,
+      "reason": "layer_not_found",
+      "message": "stations"
+    },
+    "system table -> layer_not_found": {
+      "status": 422,
+      "reason": "layer_not_found",
+      "message": "stations"
+    },
+    "format not previewed on the server -> invalid_request": {
+      "status": 400,
+      "reason": "invalid_request"
+    },
+    "missing id -> upload_not_found": {
+      "status": 404,
+      "reason": "upload_not_found"
+    },
+    ".gdb x2 (none given) -> candidates only": {
+      "entries": [
+        "a/first.gdb",
+        "b/second.gdb"
+      ],
+      "entry": null,
+      "layers": []
+    },
+    ".gdb x2 (none given): first rows -> ambiguous_entry": {
+      "status": 422,
+      "reason": "ambiguous_entry",
+      "message": "a/first.gdb, b/second.gdb"
+    },
+    ".gdb x2 (chosen by entry)": {
+      "entries": [
+        "a/first.gdb",
+        "b/second.gdb"
+      ],
+      "entry": "b/second.gdb",
+      "layers": [
+        {
+          "name": "stations",
+          "srid": 6677,
+          "feature_count": 3
+        }
+      ]
+    },
+    "work directory (the extracted .gdb is reused)": [
+      "<id>",
+      "<id>",
+      "<id>.json",
+      "<id>.json",
+      "<id>.preview",
+      "<id>.preview"
+    ]
+  },
+  "03 JSON POST /imports": {
+    "another user's upload_id -> upload_not_found": {
+      "status": 404,
+      "reason": "upload_not_found"
+    },
+    "malformed upload_id -> invalid_request": {
+      "status": 400,
+      "reason": "invalid_request"
+    },
+    "no upload_id -> missing_file": {
+      "status": 400,
+      "reason": "missing_file"
+    },
+    "upload_id on a URL Plan -> invalid_request": {
+      "status": 400,
+      "reason": "invalid_request",
+      "message": "upload_id is only for upload sources"
+    },
+    "intake": {
+      "status": 202
+    },
+    "import": {
+      "status": "succeeded",
+      "row_count": 3,
+      "source_name": "stations_gdb.zip",
+      "source_size": "<size>",
+      "error": null
+    },
+    "table": [
+      {
+        "name": "Tokyo",
+        "n": 1,
+        "wkt": "POINT(-5000 -35000)",
+        "srid": 6677
+      },
+      {
+        "name": "Shinjuku",
+        "n": 2,
+        "wkt": "POINT(-12000 -33000)",
+        "srid": 6677
+      },
+      {
+        "name": "Shinagawa",
+        "n": 3,
+        "wkt": "POINT(-8000 -42000)",
+        "srid": 6677
+      }
+    ],
+    "second use of the same upload_id -> upload_not_found": {
+      "status": 404,
+      "reason": "upload_not_found"
+    },
+    "storage (imported uploads are removed)": [
+      "<id>",
+      "<id>.json",
+      "<id>.preview"
+    ]
+  },
+  "03b one upload shared by several Plans": {
+    "first (upload_uses: 3)": {
+      "status": 202,
+      "remaining": "2"
+    },
+    "Plan rejected -> not counted": {
+      "status": 400,
+      "reason": "invalid_plan",
+      "remaining": "2"
+    },
+    "second and third (concurrent)": {
+      "status": [
+        202,
+        202
+      ],
+      "remaining": "(gone)"
+    },
+    "import": [
+      {
+        "status": "succeeded",
+        "row_count": 3,
+        "source_size": "<size>",
+        "error": null
+      },
+      {
+        "status": "succeeded",
+        "row_count": 3,
+        "source_size": "<size>",
+        "error": null
+      },
+      {
+        "status": "succeeded",
+        "row_count": 3,
+        "source_size": "<size>",
+        "error": null
+      }
+    ],
+    "table row counts": {
+      "shared_a": 3,
+      "shared_b": 3,
+      "shared_c": 3
+    },
+    "after use is exhausted -> upload_not_found": {
+      "status": 404,
+      "reason": "upload_not_found"
+    },
+    "upload_uses out of range -> invalid_request": 400,
+    "upload_uses on a URL Plan -> invalid_request": {
+      "status": 400,
+      "reason": "invalid_request",
+      "message": "upload_id is only for upload sources"
+    },
+    "storage (exhausted uploads are removed)": [
+      "<id>",
+      "<id>.json",
+      "<id>.preview"
+    ]
+  },
+  "03c cutting entries out of a zip": {
+    "entries of the original zip": [
+      "shp/a.cpg",
+      "shp/a.dbf",
+      "shp/a.prj",
+      "shp/a.shp",
+      "shp/a.shx",
+      "shp/b.cpg",
+      "shp/b.dbf",
+      "shp/b.prj",
+      "shp/b.shp",
+      "shp/b.shx",
+      "data/a.csv",
+      "data/b.csv",
+      "readme.txt"
+    ],
+    "cut zip (Shapefile a)": {
+      "size matches": true,
+      "entries": [
+        "shp/a.cpg (deflate)",
+        "shp/a.dbf (deflate)",
+        "shp/a.prj (deflate)",
+        "shp/a.shp (deflate)",
+        "shp/a.shx (deflate)"
+      ],
+      "content equals the original": true,
+      "CRC equals the original": true
+    },
+    "cut zip (Shapefile b)": {
+      "size matches": true,
+      "entries": [
+        "shp/b.cpg (deflate)",
+        "shp/b.dbf (deflate)",
+        "shp/b.prj (deflate)",
+        "shp/b.shp (deflate)",
+        "shp/b.shx (deflate)"
+      ],
+      "content equals the original": true,
+      "CRC equals the original": true
+    },
+    "cut zip (two CSVs)": {
+      "size matches": true,
+      "entries": [
+        "data/a.csv (stored)",
+        "data/b.csv (deflate)"
+      ],
+      "content equals the original": true,
+      "CRC equals the original": true
+    },
+    "upload size (the cut zips are smaller than the original)": {
+      "shp_a": true,
+      "shp_b": true,
+      "csv": true
+    },
+    "ZIP64 EOCD (70000 entries)": {
+      "entries read back": 70000,
+      "cut out and unzip the last entry": "name,n\nShinagawa,3\n"
+    },
+    "uploads together with upload_id -> invalid_request": {
+      "status": 400,
+      "reason": "invalid_request"
+    },
+    "the same id twice -> invalid_request": {
+      "status": 400,
+      "reason": "invalid_request"
+    },
+    "two uploads for a Plan that entry cannot resolve (FileGDB) -> invalid_request": {
+      "status": 400,
+      "reason": "invalid_request",
+      "message": "several uploads need a table plan with source.entries or source.entry"
+    },
+    "uploads on a URL Plan -> invalid_request": {
+      "status": 400,
+      "reason": "invalid_request",
+      "message": "upload_id is only for upload sources"
+    },
+    "second belongs to another user -> upload_not_found (the first is not used)": {
+      "status": 404,
+      "reason": "upload_not_found",
+      "remaining": {
+        "a": "(not recorded = 1 use)",
+        "temp_dirs": 0
+      }
+    },
+    "input is in none of the uploads -> invalid_request (at intake; remaining counts unchanged)": {
+      "status": 400,
+      "reason": "invalid_request",
+      "message": "entry not found: shp/zzz.shp",
+      "remaining": {
+        "a": "(not recorded = 1 use)",
+        "b": "(not recorded = 1 use)",
+        "temp_dirs": 0
+      }
+    },
+    "table spanning two uploads": {
+      "status": 202,
+      "remaining": {
+        "a": "1",
+        "b": "(gone)"
+      }
+    },
+    "import": [
+      {
+        "status": "succeeded",
+        "row_count": 3,
+        "error": null
+      },
+      {
+        "status": "succeeded",
+        "row_count": 2,
+        "error": null
+      },
+      {
+        "status": "succeeded",
+        "row_count": 3,
+        "error": null
+      }
+    ],
+    "cut_shp (a and b)": [
+      {
+        "name": "Tokyo",
+        "n": 1,
+        "srid": 6677
+      },
+      {
+        "name": "Shinjuku",
+        "n": 2,
+        "srid": 6677
+      },
+      {
+        "name": "Shinagawa",
+        "n": 3,
+        "srid": 6677
+      }
+    ],
+    "cut_a (second use of a)": [
+      {
+        "name": "Tokyo",
+        "n": 1
+      },
+      {
+        "name": "Shinjuku",
+        "n": 2
+      }
+    ],
+    "cut_csv (two from one cut)": [
+      {
+        "name": "Tokyo",
+        "n": "1"
+      },
+      {
+        "name": "Shinjuku",
+        "n": "2"
+      },
+      {
+        "name": "Shinagawa",
+        "n": "3"
+      }
+    ],
+    "storage (exhausted uploads are removed)": [
+      "<id>",
+      "<id>.json",
+      "<id>.preview"
+    ]
+  },
+  "03d assist hints": {
+    "Shapefile (SRID from .prj, all points)": [
+      {
+        "entry": "shp/a.shp",
+        "rows": 2,
+        "bbox": [
+          [
+            -12000,
+            -35000,
+            -5000,
+            -33000
+          ]
+        ],
+        "srid": 6677,
+        "point count": 2,
+        "points inside the bbox": true,
+        "points": [
+          [
+            -12000,
+            -33000
+          ],
+          [
+            -5000,
+            -35000
+          ]
+        ]
+      },
+      {
+        "entry": "shp/b.shp",
+        "rows": 1,
+        "bbox": [
+          [
+            -8000,
+            -42000,
+            -8000,
+            -42000
+          ]
+        ],
+        "srid": 6677,
+        "point count": 1,
+        "points inside the bbox": true,
+        "points": [
+          [
+            -8000,
+            -42000
+          ]
+        ]
+      }
+    ],
+    "CSV (with position columns: points scattered from 600 rows, bbox over all) / no position columns (count only) / encoding given": [
+      {
+        "entry": "data/pts.csv",
+        "rows": 600,
+        "bbox": [
+          [
+            139,
+            35,
+            139.599,
+            35.2995
+          ]
+        ],
+        "srid": null,
+        "point count": 500,
+        "points inside the bbox": true
+      },
+      {
+        "entry": "data/a.csv",
+        "rows": 2,
+        "bbox": null,
+        "srid": null,
+        "point count": 0,
+        "points inside the bbox": false,
+        "points": []
+      }
+    ],
+    "GeoJSON (lines use the centroid)": [
+      {
+        "entry": "geo/a.geojson",
+        "rows": 2,
+        "bbox": [
+          [
+            139,
+            35,
+            140,
+            36
+          ]
+        ],
+        "srid": 4326,
+        "point count": 2,
+        "points inside the bbox": true,
+        "points": [
+          [
+            139.1,
+            35.2
+          ],
+          [
+            140,
+            36
+          ]
+        ]
+      }
+    ],
+    "GeoJSON (crossing the antimeridian -> two boxes)": [
+      {
+        "entry": "geo/aleut.geojson",
+        "rows": 3,
+        "bbox": [
+          [
+            172,
+            51,
+            180,
+            55
+          ],
+          [
+            -180,
+            51,
+            -165,
+            55
+          ]
+        ],
+        "srid": 4326,
+        "point count": 3,
+        "points inside the bbox": true,
+        "points": [
+          [
+            -172.5,
+            53
+          ],
+          [
+            -170,
+            52
+          ],
+          [
+            176,
+            53
+          ]
+        ]
+      }
+    ],
+    "unreadable inputs continue with an error (missing entry, missing position column)": [
+      {
+        "entry": "data/nothing.csv",
+        "rows": null,
+        "bbox": null,
+        "srid": null,
+        "error": "entry_not_found",
+        "point count": 0,
+        "points inside the bbox": false,
+        "points": []
+      },
+      {
+        "entry": "data/pts.csv",
+        "rows": null,
+        "bbox": null,
+        "srid": null,
+        "error": "column_not_found",
+        "point count": 0,
+        "points inside the bbox": false,
+        "points": []
+      },
+      {
+        "entry": "data/a.csv",
+        "rows": 2,
+        "bbox": null,
+        "srid": null,
+        "point count": 0,
+        "points inside the bbox": false,
+        "points": []
+      }
+    ],
+    "another user -> upload_not_found": {
+      "status": 404,
+      "reason": "upload_not_found"
+    },
+    "format without hints -> invalid_request": {
+      "status": 400,
+      "reason": "invalid_request"
+    },
+    "too many inputs -> invalid_request": {
+      "status": 400,
+      "reason": "invalid_request"
+    },
+    "unknown field -> invalid_request": {
+      "status": 400,
+      "reason": "invalid_request"
+    },
+    "storage (no work directory is kept)": [
+      "<id>",
+      "<id>.json",
+      "<id>.preview"
+    ]
+  },
+  "04 cancel, limits, cleanup": {
+    "cancel (404 for another user, 204 for the owner)": {
+      "other": 404,
+      "owner": 204
+    },
+    "up to 10 per user (the next gets 429)": [
+      201,
+      201,
+      201,
+      201,
+      201,
+      201,
+      201,
+      201,
+      201,
+      201,
+      429
+    ],
+    "another user can still upload": 201,
+    "removed by cleanup (writer's 10)": {
+      "before": 22,
+      "removed": 10
+    },
+    "after cleanup": [
+      "<id>",
+      "<id>.json"
+    ]
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "resume": {
+    "requests": [
+      {
+        "range": null,
+        "ifRange": null
+      },
+      {
+        "range": "bytes=400-",
+        "ifRange": "\"v1\""
+      }
+    ],
+    "ok": true,
+    "same": true,
+    "bytes": 1000,
+    "error": null
+  },
+  "no_range": {
+    "requests": [
+      {
+        "range": null,
+        "ifRange": null
+      },
+      {
+        "range": null,
+        "ifRange": null
+      }
+    ],
+    "ok": true,
+    "same": true,
+    "bytes": 1000,
+    "error": null
+  },
+  "changed": {
+    "requests": [
+      {
+        "range": null,
+        "ifRange": null
+      },
+      {
+        "range": "bytes=400-",
+        "ifRange": "\"v1\""
+      }
+    ],
+    "ok": true,
+    "same": true,
+    "bytes": 900,
+    "error": null
+  },
+  "http_503": {
+    "requests": [
+      {
+        "range": null,
+        "ifRange": null
+      },
+      {
+        "range": null,
+        "ifRange": null
+      }
+    ],
+    "ok": true,
+    "same": true,
+    "bytes": 1000,
+    "error": null
+  },
+  "http_404": {
+    "requests": [
+      {
+        "range": null,
+        "ifRange": null
+      }
+    ],
+    "ok": false,
+    "same": null,
+    "bytes": 0,
+    "error": "fetch_failed: HTTP 404 example.com"
+  },
+  "always_reset": {
+    "requests": [
+      {
+        "range": null,
+        "ifRange": null
+      },
+      {
+        "range": null,
+        "ifRange": null
+      },
+      {
+        "range": null,
+        "ifRange": null
+      },
+      {
+        "range": null,
+        "ifRange": null
+      }
+    ],
+    "ok": false,
+    "same": null,
+    "bytes": 0,
+    "error": "fetch_failed: ECONNRESET"
+  },
+  "bad_range": {
+    "requests": [
+      {
+        "range": null,
+        "ifRange": null
+      },
+      {
+        "range": "bytes=400-",
+        "ifRange": "\"v1\""
+      }
+    ],
+    "ok": false,
+    "same": null,
+    "bytes": 0,
+    "error": "fetch_failed: unexpected partial content: example.com"
+  }
+}

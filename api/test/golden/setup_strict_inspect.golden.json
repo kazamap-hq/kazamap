@@ -1,0 +1,263 @@
+{
+  "00 PG16 and later (GRANT with WITH INHERIT FALSE, SET TRUE)": true,
+  "01 existing DB, strict (tile-server is a different user)": {
+    "roles": [
+      {
+        "pg_role": "golden_sci_viewer",
+        "user": "golden_sci_viewer_login",
+        "connect": true,
+        "pg_role_exists": true,
+        "user_exists": true,
+        "can_login": true,
+        "login_member": true,
+        "app_member": true,
+        "tile_member": false,
+        "cache": true
+      },
+      {
+        "pg_role": "golden_sci_editor",
+        "user": "golden_sci_editor_login",
+        "connect": true,
+        "pg_role_exists": true,
+        "user_exists": true,
+        "can_login": true,
+        "login_member": true,
+        "app_member": false,
+        "tile_member": false,
+        "cache": false
+      },
+      {
+        "pg_role": "golden_sci_lost",
+        "user": "golden_sci_lost_login",
+        "connect": false,
+        "pg_role_exists": true,
+        "user_exists": true,
+        "can_login": true,
+        "login_member": false,
+        "app_member": false,
+        "tile_member": false,
+        "cache": false
+      },
+      {
+        "pg_role": "golden_sci_missing",
+        "user": "golden_sci_missing_login",
+        "connect": false,
+        "pg_role_exists": false,
+        "user_exists": false,
+        "can_login": null,
+        "login_member": null,
+        "app_member": null,
+        "tile_member": null,
+        "cache": null
+      }
+    ],
+    "problems": [
+      "login role \"golden_sci_editor_login\" is also a member of \"golden_sci_extra\" (it should be a member of its pg_role only)"
+    ],
+    "grants": [
+      "GRANT \"golden_sci_lost\" TO \"golden_sci_lost_login\"",
+      "GRANT \"golden_sci_missing\" TO \"golden_sci_missing_login\"",
+      "GRANT \"golden_sci_editor\" TO \"golden_sci_app\" WITH INHERIT FALSE, SET TRUE",
+      "GRANT \"golden_sci_lost\" TO \"golden_sci_app\" WITH INHERIT FALSE, SET TRUE",
+      "GRANT \"golden_sci_missing\" TO \"golden_sci_app\" WITH INHERIT FALSE, SET TRUE",
+      "GRANT \"golden_sci_viewer\" TO \"golden_sci_tile\" WITH INHERIT FALSE, SET TRUE",
+      "GRANT \"golden_sci_editor\" TO \"golden_sci_tile\" WITH INHERIT FALSE, SET TRUE",
+      "GRANT \"golden_sci_lost\" TO \"golden_sci_tile\" WITH INHERIT FALSE, SET TRUE",
+      "GRANT \"golden_sci_missing\" TO \"golden_sci_tile\" WITH INHERIT FALSE, SET TRUE",
+      "GRANT USAGE, CREATE ON SCHEMA \"golden_sci_tile_cache\" TO \"golden_sci_editor\"",
+      "GRANT USAGE, CREATE ON SCHEMA \"golden_sci_tile_cache\" TO \"golden_sci_lost\"",
+      "GRANT USAGE, CREATE ON SCHEMA \"golden_sci_tile_cache\" TO \"golden_sci_missing\""
+    ],
+    "cache_schema": {
+      "name": "golden_sci_tile_cache",
+      "exists": true
+    }
+  },
+  "02 when it does not apply -> no strict": {
+    "has create_roles (bundled)": null,
+    "simple": null,
+    "malformed roles": null
+  },
+  "03 tile-server is the same as the app user -> tile field is null and no GRANT is emitted": {
+    "tile_member": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "tile_grants": [
+      "GRANT USAGE, CREATE ON SCHEMA \"golden_sci_tile_cache\" TO \"golden_sci_editor\"",
+      "GRANT USAGE, CREATE ON SCHEMA \"golden_sci_tile_cache\" TO \"golden_sci_lost\"",
+      "GRANT USAGE, CREATE ON SCHEMA \"golden_sci_tile_cache\" TO \"golden_sci_missing\""
+    ]
+  },
+  "04 after running the emitted GRANTs": {
+    "ran": [
+      "GRANT \"golden_sci_lost\" TO \"golden_sci_lost_login\"",
+      "GRANT \"golden_sci_editor\" TO \"golden_sci_app\" WITH INHERIT FALSE, SET TRUE",
+      "GRANT \"golden_sci_lost\" TO \"golden_sci_app\" WITH INHERIT FALSE, SET TRUE",
+      "GRANT \"golden_sci_viewer\" TO \"golden_sci_tile\" WITH INHERIT FALSE, SET TRUE",
+      "GRANT \"golden_sci_editor\" TO \"golden_sci_tile\" WITH INHERIT FALSE, SET TRUE",
+      "GRANT \"golden_sci_lost\" TO \"golden_sci_tile\" WITH INHERIT FALSE, SET TRUE",
+      "GRANT USAGE, CREATE ON SCHEMA \"golden_sci_tile_cache\" TO \"golden_sci_editor\"",
+      "GRANT USAGE, CREATE ON SCHEMA \"golden_sci_tile_cache\" TO \"golden_sci_lost\""
+    ],
+    "grants": [
+      "GRANT \"golden_sci_missing\" TO \"golden_sci_missing_login\"",
+      "GRANT \"golden_sci_missing\" TO \"golden_sci_app\" WITH INHERIT FALSE, SET TRUE",
+      "GRANT \"golden_sci_missing\" TO \"golden_sci_tile\" WITH INHERIT FALSE, SET TRUE",
+      "GRANT USAGE, CREATE ON SCHEMA \"golden_sci_tile_cache\" TO \"golden_sci_missing\""
+    ],
+    "roles": [
+      {
+        "pg_role": "golden_sci_viewer",
+        "user": "golden_sci_viewer_login",
+        "connect": true,
+        "pg_role_exists": true,
+        "user_exists": true,
+        "can_login": true,
+        "login_member": true,
+        "app_member": true,
+        "tile_member": true,
+        "cache": true
+      },
+      {
+        "pg_role": "golden_sci_editor",
+        "user": "golden_sci_editor_login",
+        "connect": true,
+        "pg_role_exists": true,
+        "user_exists": true,
+        "can_login": true,
+        "login_member": true,
+        "app_member": true,
+        "tile_member": true,
+        "cache": true
+      },
+      {
+        "pg_role": "golden_sci_lost",
+        "user": "golden_sci_lost_login",
+        "connect": false,
+        "pg_role_exists": true,
+        "user_exists": true,
+        "can_login": true,
+        "login_member": true,
+        "app_member": true,
+        "tile_member": true,
+        "cache": true
+      },
+      {
+        "pg_role": "golden_sci_missing",
+        "user": "golden_sci_missing_login",
+        "connect": false,
+        "pg_role_exists": false,
+        "user_exists": false,
+        "can_login": null,
+        "login_member": null,
+        "app_member": null,
+        "tile_member": null,
+        "cache": null
+      }
+    ],
+    "problems": [
+      "login role \"golden_sci_editor_login\" is also a member of \"golden_sci_extra\" (it should be a member of its pg_role only)"
+    ]
+  },
+  "07 connection target of the tile-server db": {
+    "different host -> not inspected": {
+      "tile_member": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "cache": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "cache_schema": null,
+      "tile_or_cache_grants": []
+    },
+    "different database in the same cluster -> not inspected": {
+      "tile_member": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "cache": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "cache_schema": null,
+      "tile_or_cache_grants": []
+    },
+    "same DB (target written) -> inspected": {
+      "tile_member": [
+        true,
+        true,
+        true,
+        null
+      ],
+      "cache": [
+        true,
+        true,
+        true,
+        null
+      ],
+      "cache_schema": {
+        "name": "golden_sci_tile_cache",
+        "exists": true
+      },
+      "tile_or_cache_grants": [
+        "GRANT \"golden_sci_missing\" TO \"golden_sci_tile\" WITH INHERIT FALSE, SET TRUE",
+        "GRANT USAGE, CREATE ON SCHEMA \"golden_sci_tile_cache\" TO \"golden_sci_missing\""
+      ]
+    },
+    "same DB with system_schema written -> the _cache of that name": {
+      "tile_member": [
+        true,
+        true,
+        true,
+        null
+      ],
+      "cache": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "cache_schema": {
+        "name": "golden_sci_other_tile_cache",
+        "exists": false
+      },
+      "tile_or_cache_grants": [
+        "GRANT \"golden_sci_missing\" TO \"golden_sci_tile\" WITH INHERIT FALSE, SET TRUE",
+        "GRANT USAGE, CREATE ON SCHEMA \"golden_sci_other_tile_cache\" TO \"golden_sci_viewer\"",
+        "GRANT USAGE, CREATE ON SCHEMA \"golden_sci_other_tile_cache\" TO \"golden_sci_editor\"",
+        "GRANT USAGE, CREATE ON SCHEMA \"golden_sci_other_tile_cache\" TO \"golden_sci_lost\"",
+        "GRANT USAGE, CREATE ON SCHEMA \"golden_sci_other_tile_cache\" TO \"golden_sci_missing\""
+      ]
+    }
+  },
+  "05 no password appears in the logs": true,
+  "06 logs (login role that cannot connect)": [
+    "SETUP Inspect DB: cannot connect with the login role of a pg_role {\"pg_role\":\"golden_sci_lost\",\"user\":\"golden_sci_lost_login\"}",
+    "SETUP Inspect DB: cannot connect with the login role of a pg_role {\"pg_role\":\"golden_sci_lost\",\"user\":\"golden_sci_lost_login\"}",
+    "SETUP Inspect DB: cannot connect with the login role of a pg_role {\"pg_role\":\"golden_sci_lost\",\"user\":\"golden_sci_lost_login\"}",
+    "SETUP Inspect DB: cannot connect with the login role of a pg_role {\"pg_role\":\"golden_sci_lost\",\"user\":\"golden_sci_lost_login\"}",
+    "SETUP Inspect DB: cannot connect with the login role of a pg_role {\"pg_role\":\"golden_sci_lost\",\"user\":\"golden_sci_lost_login\"}",
+    "SETUP Inspect DB: cannot connect with the login role of a pg_role {\"pg_role\":\"golden_sci_lost\",\"user\":\"golden_sci_lost_login\"}",
+    "SETUP Inspect DB: cannot connect with the login role of a pg_role {\"pg_role\":\"golden_sci_lost\",\"user\":\"golden_sci_lost_login\"}",
+    "SETUP Inspect DB: cannot connect with the login role of a pg_role {\"pg_role\":\"golden_sci_missing\",\"user\":\"golden_sci_missing_login\"}",
+    "SETUP Inspect DB: cannot connect with the login role of a pg_role {\"pg_role\":\"golden_sci_missing\",\"user\":\"golden_sci_missing_login\"}",
+    "SETUP Inspect DB: cannot connect with the login role of a pg_role {\"pg_role\":\"golden_sci_missing\",\"user\":\"golden_sci_missing_login\"}",
+    "SETUP Inspect DB: cannot connect with the login role of a pg_role {\"pg_role\":\"golden_sci_missing\",\"user\":\"golden_sci_missing_login\"}",
+    "SETUP Inspect DB: cannot connect with the login role of a pg_role {\"pg_role\":\"golden_sci_missing\",\"user\":\"golden_sci_missing_login\"}",
+    "SETUP Inspect DB: cannot connect with the login role of a pg_role {\"pg_role\":\"golden_sci_missing\",\"user\":\"golden_sci_missing_login\"}",
+    "SETUP Inspect DB: cannot connect with the login role of a pg_role {\"pg_role\":\"golden_sci_missing\",\"user\":\"golden_sci_missing_login\"}"
+  ]
+}

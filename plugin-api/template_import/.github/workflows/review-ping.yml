@@ -1,0 +1,27 @@
+# A trigger to rerun the gate (review.yml) when a review is submitted.
+# pull_request_review has no write permission for PRs from forks, so this only puts the PR number in an artifact, and the gate runs on
+# review.yml's workflow_run (which runs the default branch's version, with permissions). PR code is not checked out
+name: review-ping
+
+on:
+  pull_request_review:
+    types: [submitted, dismissed]
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: PR number
+        env:
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/pr-ref"
+          jq -n --argjson pr "$PR" '{ pr: $pr }' > "$RUNNER_TEMP/pr-ref/pr.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: pr-ref
+          path: ${{ runner.temp }}/pr-ref/
+          retention-days: 7

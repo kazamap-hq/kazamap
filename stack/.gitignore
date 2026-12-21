@@ -1,0 +1,8 @@
+# Local settings (copy .env.example to use)
+.env
+
+# Development override (copy docker-compose.override.yml.example to use)
+docker-compose.override.yml
+
+# Dependencies (installed inside the container)
+migration/node_modules

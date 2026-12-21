@@ -1,0 +1,2 @@
+
+export const EVENT_API_ERROR_PREFIX = 'API_ERROR'

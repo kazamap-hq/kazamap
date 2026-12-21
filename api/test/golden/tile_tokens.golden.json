@@ -1,0 +1,146 @@
+{
+  "01 simple mode (required: false, tokens empty)": {
+    "required": false,
+    "issued": [],
+    "all pass verification": true,
+    "exp": null,
+    "cache": "no-store"
+  },
+  "02 strict mode tokens": {
+    "owner (own layers and tiers, auto layers of own role)": {
+      "required": true,
+      "issued": [
+        "shared_open",
+        "shared_open-ov0",
+        "shared_closed",
+        "alone",
+        "golden-tt-auto-own"
+      ],
+      "all pass verification": true,
+      "exp": "(number)",
+      "cache": "no-store"
+    },
+    "view share, role that can read only open_t (closed is not handed out)": {
+      "required": true,
+      "issued": [
+        "shared_open",
+        "shared_open-ov0",
+        "golden-tt-auto-full"
+      ],
+      "all pass verification": true,
+      "exp": "(number)",
+      "cache": "no-store"
+    },
+    "view share, role that can read nothing": {
+      "required": true,
+      "issued": [],
+      "all pass verification": true,
+      "exp": "(number)",
+      "cache": "no-store"
+    },
+    "person without a share (same role as Viewer)": {
+      "required": true,
+      "issued": [
+        "golden-tt-auto-full"
+      ],
+      "all pass verification": true,
+      "exp": "(number)",
+      "cache": "no-store"
+    },
+    "admin (no role: all saved layers, no auto layers)": {
+      "required": true,
+      "issued": [
+        "shared_open",
+        "shared_open-ov0",
+        "shared_closed",
+        "alone"
+      ],
+      "all pass verification": true,
+      "exp": "(number)",
+      "cache": "no-store"
+    },
+    "person without a role": {
+      "required": true,
+      "issued": [],
+      "all pass verification": true,
+      "exp": "(number)",
+      "cache": "no-store"
+    }
+  },
+  "03 same layer and same bucket give the same token to everyone": true,
+  "04 body errors": {
+    "no layer_ids": {
+      "status": 400,
+      "reason": "invalid_body"
+    },
+    "empty": {
+      "status": 400,
+      "reason": "invalid_body"
+    },
+    "201 items": {
+      "status": 400,
+      "reason": "invalid_body"
+    },
+    "id with a wrong shape": {
+      "status": 400,
+      "reason": "invalid_body"
+    },
+    "not a string": {
+      "status": 400,
+      "reason": "invalid_body"
+    }
+  },
+  "05 endpoint that changes public/private": {
+    "owner sets public": {
+      "status": 200,
+      "visibility": "public"
+    },
+    "forwarded targets (tiers too; this stub has no tiers, so 404 is skipped)": [
+      "alone"
+    ],
+    "person with a view share": {
+      "status": 403,
+      "reason": "not_owner"
+    },
+    "person who cannot see it": {
+      "status": 404,
+      "reason": null
+    },
+    "unknown value": {
+      "status": 400,
+      "reason": "invalid_visibility"
+    },
+    "admin sets private again": {
+      "status": 200,
+      "visibility": "private"
+    }
+  },
+  "06 layers with public links": {
+    "create the map's public link": 200,
+    "after creation (closed, which the public role cannot read, stays private)": {
+      "shared_open": "public"
+    },
+    "place later and save": 200,
+    "after saving (later is also public)": {
+      "shared_open": "public",
+      "later": "public"
+    },
+    "create a public link for the alone layer": 200,
+    "disable the map's link (default = do not revert)": 200,
+    "after disabling (stays public)": {
+      "shared_open": "public",
+      "alone": "public",
+      "later": "public"
+    },
+    "recreate the map's link and disable with make_private": [
+      200,
+      200
+    ],
+    "after make_private (alone stays public because its own link is alive)": {
+      "shared_open": "private",
+      "alone": "public",
+      "later": "private"
+    },
+    "a person with a view share cannot create a public link": 403
+  }
+}

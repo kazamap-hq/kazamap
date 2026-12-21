@@ -1,0 +1,293 @@
+{
+  "00 endpoint settings": {
+    "GET /ai/user_key/secret": {
+      "role": "user",
+      "denyApiKey": true,
+      "enableSubPath": true
+    },
+    "DELETE /ai/user_key/secret": {
+      "role": "user",
+      "denyApiKey": true,
+      "enableSubPath": true
+    },
+    "DELETE /users/:uid/…": {
+      "role": "admin",
+      "enableSubPath": true,
+      "denyApiKey": true
+    }
+  },
+  "01 GET (no ai = default user)": {
+    "first call (creates)": {
+      "status": 200,
+      "cache_control": "no-store",
+      "key_id_length": 12,
+      "secret_bytes": 32,
+      "fields": [
+        "key_id",
+        "secret"
+      ]
+    },
+    "second call gives the same key": true,
+    "another user gets a different key": true,
+    "OIDC users can use it too": 200,
+    "call without a uid (guest)": {
+      "status": 403,
+      "reason": "ai_user_key_disabled"
+    },
+    "/ai/user_key (no secret) is 404": {
+      "status": 404,
+      "reason": null
+    },
+    "other path levels are 404": {
+      "status": 404,
+      "reason": null
+    },
+    "levels below secret are 404": {
+      "status": 404,
+      "reason": null
+    },
+    "Sec-Fetch-Site: same-origin": 200,
+    "Sec-Fetch-Site: same-site is 403": {
+      "status": 403,
+      "reason": "cross_origin"
+    },
+    "Sec-Fetch-Site: cross-site is 403": {
+      "status": 403,
+      "reason": "cross_origin"
+    },
+    "different Origin (no Sec-Fetch-Site) is 403": {
+      "status": 403,
+      "reason": "origin_mismatch"
+    },
+    "DB rows": [
+      "GOLD-AIUK-OIDC-0001",
+      "GOLD-AIUK-USER-0001",
+      "GOLD-AIUK-USER-0002"
+    ],
+    "audit log (only on creation; the second call leaves none)": [
+      {
+        "tag": "[AI_AUDIT]",
+        "kind": "user_key_created",
+        "user_uid": "GOLD-AIUK-USER-0001",
+        "api_key_uid": null,
+        "pg_role": null,
+        "target_uid": "<UID>"
+      },
+      {
+        "tag": "[AI_AUDIT]",
+        "kind": "user_key_created",
+        "user_uid": "GOLD-AIUK-USER-0002",
+        "api_key_uid": null,
+        "pg_role": null,
+        "target_uid": "<UID>"
+      },
+      {
+        "tag": "[AI_AUDIT]",
+        "kind": "user_key_created",
+        "user_uid": "GOLD-AIUK-OIDC-0001",
+        "api_key_uid": null,
+        "pg_role": null,
+        "target_uid": "<UID>"
+      }
+    ]
+  },
+  "02 ai.user_key.access": {
+    "none: user": {
+      "status": 403,
+      "reason": "ai_user_key_disabled"
+    },
+    "none: admin": {
+      "status": 403,
+      "reason": "ai_user_key_disabled"
+    },
+    "admin: user": {
+      "status": 403,
+      "reason": "ai_user_key_disabled"
+    },
+    "admin: admin": 200,
+    "unknown values close access (none)": 403,
+    "keys are kept while none (just unusable)": [
+      "GOLD-AIUK-LOCALADMN",
+      "GOLD-AIUK-OIDC-0001",
+      "GOLD-AIUK-USER-0001",
+      "GOLD-AIUK-USER-0002"
+    ],
+    "audit log (only the one line for creating the admin key)": [
+      {
+        "tag": "[AI_AUDIT]",
+        "kind": "user_key_created",
+        "user_uid": "GOLD-AIUK-LOCALADMN",
+        "api_key_uid": null,
+        "pg_role": null,
+        "target_uid": "<UID>"
+      }
+    ]
+  },
+  "03 browser crypto": {
+    "key extractable (false = value cannot be read)": false,
+    "key usages": [
+      "decrypt",
+      "encrypt"
+    ],
+    "key cannot be exported": "InvalidAccessError",
+    "iv is 12 bytes": 12,
+    "no key string in the ciphertext": true,
+    "different ciphertext each time even for the same key (iv)": true,
+    "round-trips for the same user and provider": true,
+    "does not round-trip under another provider name": null,
+    "does not round-trip under another uid (even with the same key)": null,
+    "does not round-trip under another user's key (even with a matching key_id)": null,
+    "not tried when key_id differs": null,
+    "broken ciphertext does not round-trip": null
+  },
+  "04 own DELETE /ai/user_key/secret": {
+    "response": {
+      "status": 200,
+      "rows": []
+    },
+    "GET afterwards gives a new key": true,
+    "old ciphertext does not round-trip under the new key (even with a matching key_id)": null,
+    "DELETE by an OIDC user": {
+      "status": 200,
+      "rows": []
+    },
+    "second call (already gone; same response, deleted is false in the audit log)": {
+      "status": 200,
+      "rows": []
+    },
+    "/ai/user_key (no secret) is 404": {
+      "status": 404
+    },
+    "other path levels are 404": {
+      "status": 404
+    },
+    "other users' keys remain": true,
+    "audit log": [
+      {
+        "tag": "[AI_AUDIT]",
+        "kind": "user_key_forgotten",
+        "user_uid": "GOLD-AIUK-USER-0001",
+        "api_key_uid": null,
+        "pg_role": null,
+        "target_uid": "<UID>",
+        "by": "self",
+        "deleted": true
+      },
+      {
+        "tag": "[AI_AUDIT]",
+        "kind": "user_key_created",
+        "user_uid": "GOLD-AIUK-USER-0001",
+        "api_key_uid": null,
+        "pg_role": null,
+        "target_uid": "<UID>"
+      },
+      {
+        "tag": "[AI_AUDIT]",
+        "kind": "user_key_forgotten",
+        "user_uid": "GOLD-AIUK-OIDC-0001",
+        "api_key_uid": null,
+        "pg_role": null,
+        "target_uid": "<UID>",
+        "by": "self",
+        "deleted": true
+      },
+      {
+        "tag": "[AI_AUDIT]",
+        "kind": "user_key_forgotten",
+        "user_uid": "GOLD-AIUK-OIDC-0001",
+        "api_key_uid": null,
+        "pg_role": null,
+        "target_uid": "<UID>",
+        "by": "self",
+        "deleted": false
+      }
+    ]
+  },
+  "05 admin DELETE /users/:uid/ai_user_key": {
+    "delete": {
+      "status": 200,
+      "rows": [
+        {
+          "deleted": true
+        }
+      ]
+    },
+    "already gone": {
+      "status": 200,
+      "rows": [
+        {
+          "deleted": false
+        }
+      ]
+    },
+    "unknown user is 404": {
+      "status": 404
+    },
+    "extra path levels are 404": {
+      "status": 404
+    },
+    "unknown operation is 404": {
+      "status": 404
+    },
+    "DB rows": [
+      "GOLD-AIUK-LOCALADMN",
+      "GOLD-AIUK-USER-0001",
+      "GOLD-AIUK-USER-0002"
+    ],
+    "audit log": [
+      {
+        "tag": "[AI_AUDIT]",
+        "kind": "user_key_created",
+        "user_uid": "GOLD-AIUK-OIDC-0001",
+        "api_key_uid": null,
+        "pg_role": null,
+        "target_uid": "<UID>"
+      },
+      {
+        "tag": "[AI_AUDIT]",
+        "kind": "user_key_forgotten",
+        "user_uid": "GOLD-AIUK-LOCALADMN",
+        "api_key_uid": null,
+        "pg_role": null,
+        "target_uid": "<UID>",
+        "by": "admin",
+        "deleted": true
+      },
+      {
+        "tag": "[AI_AUDIT]",
+        "kind": "user_key_forgotten",
+        "user_uid": "GOLD-AIUK-LOCALADMN",
+        "api_key_uid": null,
+        "pg_role": null,
+        "target_uid": "<UID>",
+        "by": "admin",
+        "deleted": false
+      }
+    ]
+  },
+  "06 removed when the password changes": {
+    "before": [
+      "GOLD-AIUK-LOCALADMN",
+      "GOLD-AIUK-USER-0001",
+      "GOLD-AIUK-USER-0002"
+    ],
+    "after a reset (WritePasswordVersion)": [
+      "GOLD-AIUK-LOCALADMN",
+      "GOLD-AIUK-USER-0002"
+    ],
+    "own change (password)": {
+      "result": true,
+      "holders": [
+        "GOLD-AIUK-LOCALADMN",
+        "GOLD-AIUK-USER-0002"
+      ]
+    },
+    "own change (local-admin)": {
+      "result": true,
+      "holders": [
+        "GOLD-AIUK-USER-0002"
+      ]
+    },
+    "other users' keys are untouched": true
+  }
+}

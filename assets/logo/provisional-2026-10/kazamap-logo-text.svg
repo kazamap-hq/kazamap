@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="24 16 360 88" width="100%" height="100%">
+  <defs>
+    <!-- 前半 kaza：濃い緑 〜 セージグレー -->
+    <linearGradient id="kazaFinalGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#047857"/> <!-- 濃いフォレストグリーン -->
+      <stop offset="60%" stop-color="#0D9488"/> <!-- エメラルドティール -->
+      <stop offset="100%" stop-color="#5B786D"/> <!-- セージグレー（緑味あるグレー） -->
+    </linearGradient>
+
+    <!-- 後半 ap：ウォームトープ 〜 豊かな茶色 -->
+    <linearGradient id="apFinalGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#786B60"/> <!-- ウォームトープ（茶味あるグレー） -->
+      <stop offset="100%" stop-color="#A16207"/> <!-- 豊かな大地の茶色 -->
+    </linearGradient>
+  </defs>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', system-ui, sans-serif" 
+     font-size="68" font-weight="800" letter-spacing="-1.5px">
+    
+    <!-- 前半 kaza（濃い緑 → セージグレー） -->
+    <text x="30" y="85" fill="url(#kazaFinalGrad)">kaza</text>
+    
+    <!-- 中央 m：front-readableの象徴的揚力形状（単色コンクリート色） -->
+    <!-- 第2アーチが太いストロークのまま右上へ高らかに舞い上がる kazamUP! ライン -->
+    <path d="M 196,85 V 48 H 209 V 56 C 213,50 221,46 230,46 C 241,46 246,52 247,63 C 252,48 265,34 286,22 C 276,31 270,42 268,54 V 85 H 255 V 62 C 255,55 251,52 244,52 C 237,52 232,57 232,66 V 85 H 219 V 62 C 219,55 215,52 208,52 C 202,52 198,57 196,66 V 85 Z" 
+          fill="#708090"/>
+
+    <!-- 後半 ap（ウォームトープ → 豊かな茶色） -->
+    <text x="302" y="85" fill="url(#apFinalGrad)">ap</text>
+  </g>
+</svg>

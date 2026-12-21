@@ -1,0 +1,298 @@
+{
+  "00 before disabling": {
+    "list": [
+      {
+        "uid": "GOLD-UDIS-USER-0001",
+        "kind": "password",
+        "role": "user",
+        "state": "active",
+        "disabled": null
+      },
+      {
+        "uid": "GOLD-UDIS-ADMN-0001",
+        "kind": "password",
+        "role": "admin",
+        "state": "active",
+        "disabled": null
+      },
+      {
+        "uid": "GOLD-UDIS-LADM-0001",
+        "kind": "local-admin",
+        "role": "admin",
+        "state": "active",
+        "disabled": null
+      }
+    ],
+    "session": {
+      "status": 200,
+      "uid": "GOLD-UDIS-USER-0001",
+      "role": "user"
+    },
+    "API key": {
+      "status": 200,
+      "uid": "GOLD-UDIS-USER-0001",
+      "role": "user"
+    },
+    "login": 200
+  },
+  "01 endpoint checks": {
+    "no body": "200 USERS_DISABLED invalid_body",
+    "body is a string": "200 USERS_DISABLED invalid_body",
+    "one's own row cannot be disabled": "403 USERS_DISABLED cannot_disable_self",
+    "re-enabling one's own row is 403 too": "403 USERS_DISABLED cannot_disable_self",
+    "local-admin cannot be disabled": "403 USERS_DISABLED local_admin_not_disablable",
+    "re-enabling local-admin is 403 too (no version added)": "403 USERS_DISABLED local_admin_not_disablable",
+    "person who does not exist": 404,
+    "user cannot use it": 401,
+    "an admin's API key cannot use it either": "403 API_KEY_GATEWAY api_key_not_allowed",
+    "re-enabling someone not disabled (no version added)": 200,
+    "number of versions": 1
+  },
+  "02 disable": {
+    "PUT": 200,
+    "again (no version added)": 200,
+    "versions": [
+      {
+        "role": "user",
+        "sql_write": null,
+        "disabled": true
+      },
+      {
+        "role": "user",
+        "sql_write": null,
+        "disabled": false
+      }
+    ],
+    "list": [
+      {
+        "uid": "GOLD-UDIS-USER-0001",
+        "kind": "password",
+        "role": "user",
+        "state": "active",
+        "disabled": true
+      },
+      {
+        "uid": "GOLD-UDIS-ADMN-0001",
+        "kind": "password",
+        "role": "admin",
+        "state": "active",
+        "disabled": null
+      },
+      {
+        "uid": "GOLD-UDIS-LADM-0001",
+        "kind": "local-admin",
+        "role": "admin",
+        "state": "active",
+        "disabled": null
+      }
+    ],
+    "session removed": {
+      "1": true,
+      "2": true
+    },
+    "/auth/me with a removed session": {
+      "status": 200,
+      "uid": null,
+      "role": "guest"
+    },
+    "API key": "403 AUTH_GATEWAY user_disabled",
+    "another endpoint with the API key": "403 AUTH_GATEWAY user_disabled",
+    "the key remains": 1,
+    "login: wrong password (does not reveal the disabling)": "200 AUTH_SIGNIN invalid_credentials",
+    "login: right password": "403 AUTH_SIGNIN user_disabled"
+  },
+  "03 a session that failed to be removed": {
+    "/auth/me": "403 AUTH_GATEWAY user_disabled",
+    "session removed": true,
+    "again (guest)": {
+      "status": 200,
+      "uid": null,
+      "role": "guest"
+    },
+    "GET /maps with another session": "403 AUTH_GATEWAY user_disabled"
+  },
+  "04 stays disabled through other admin operations": {
+    "role to admin": 200,
+    "role to user": 200,
+    "sql_write": 200,
+    "export_grant": 200,
+    "pg_roles": 200,
+    "password version": "written",
+    "versions": [
+      {
+        "role": "user",
+        "sql_write": true,
+        "disabled": true
+      },
+      {
+        "role": "user",
+        "sql_write": true,
+        "disabled": true
+      },
+      {
+        "role": "user",
+        "sql_write": true,
+        "disabled": true
+      },
+      {
+        "role": "user",
+        "sql_write": true,
+        "disabled": true
+      },
+      {
+        "role": "user",
+        "sql_write": null,
+        "disabled": true
+      },
+      {
+        "role": "admin",
+        "sql_write": null,
+        "disabled": true
+      },
+      {
+        "role": "user",
+        "sql_write": null,
+        "disabled": true
+      },
+      {
+        "role": "user",
+        "sql_write": null,
+        "disabled": false
+      }
+    ],
+    "login": "403 AUTH_SIGNIN user_disabled"
+  },
+  "05 re-enable": {
+    "PUT": 200,
+    "list": [
+      {
+        "uid": "GOLD-UDIS-USER-0001",
+        "kind": "password",
+        "role": "user",
+        "state": "active",
+        "disabled": null
+      },
+      {
+        "uid": "GOLD-UDIS-ADMN-0001",
+        "kind": "password",
+        "role": "admin",
+        "state": "active",
+        "disabled": null
+      },
+      {
+        "uid": "GOLD-UDIS-LADM-0001",
+        "kind": "local-admin",
+        "role": "admin",
+        "state": "active",
+        "disabled": null
+      }
+    ],
+    "API key (the same key works again)": {
+      "status": 200,
+      "uid": "GOLD-UDIS-USER-0001",
+      "role": "user"
+    },
+    "login": 200,
+    "newest version": {
+      "role": "user",
+      "sql_write": true,
+      "disabled": false
+    }
+  },
+  "06 records": [
+    {
+      "tag": "[USERS_AUDIT]",
+      "kind": "disabled",
+      "user_uid": "GOLD-UDIS-ADMN-0001",
+      "api_key_uid": null,
+      "pg_role": null,
+      "target_uid": "<UID>",
+      "disabled": false
+    },
+    {
+      "tag": "[USERS_AUDIT]",
+      "kind": "disabled",
+      "user_uid": "GOLD-UDIS-ADMN-0001",
+      "api_key_uid": null,
+      "pg_role": null,
+      "target_uid": "<UID>",
+      "disabled": true
+    },
+    {
+      "tag": "[USERS_AUDIT]",
+      "kind": "disabled",
+      "user_uid": "GOLD-UDIS-ADMN-0001",
+      "api_key_uid": null,
+      "pg_role": null,
+      "target_uid": "<UID>",
+      "disabled": true
+    },
+    {
+      "tag": "[AUTH_AUDIT]",
+      "kind": "disabled_user_blocked",
+      "user_uid": null,
+      "api_key_uid": null,
+      "pg_role": null,
+      "via": "api_key",
+      "target_uid": "<UID>"
+    },
+    {
+      "tag": "[AUTH_AUDIT]",
+      "kind": "disabled_user_blocked",
+      "user_uid": null,
+      "api_key_uid": null,
+      "pg_role": null,
+      "via": "password",
+      "target_uid": "<UID>"
+    },
+    {
+      "tag": "[USERS_AUDIT]",
+      "kind": "role",
+      "user_uid": "GOLD-UDIS-ADMN-0001",
+      "api_key_uid": null,
+      "pg_role": null,
+      "target_uid": "<UID>",
+      "role": "admin"
+    },
+    {
+      "tag": "[USERS_AUDIT]",
+      "kind": "role",
+      "user_uid": "GOLD-UDIS-ADMN-0001",
+      "api_key_uid": null,
+      "pg_role": null,
+      "target_uid": "<UID>",
+      "role": "user"
+    },
+    {
+      "tag": "[USERS_AUDIT]",
+      "kind": "pg_roles",
+      "user_uid": "GOLD-UDIS-ADMN-0001",
+      "api_key_uid": null,
+      "pg_role": null,
+      "target_uid": "<UID>",
+      "pg_roles": [],
+      "default_pg_role": null
+    },
+    {
+      "tag": "[AUTH_AUDIT]",
+      "kind": "disabled_user_blocked",
+      "user_uid": null,
+      "api_key_uid": null,
+      "pg_role": null,
+      "via": "password",
+      "target_uid": "<UID>"
+    },
+    {
+      "tag": "[USERS_AUDIT]",
+      "kind": "disabled",
+      "user_uid": "GOLD-UDIS-ADMN-0001",
+      "api_key_uid": null,
+      "pg_role": null,
+      "target_uid": "<UID>",
+      "disabled": false
+    }
+  ],
+  "07 versions at the same moment": {
+    "stayed disabled all 40 times": true
+  }
+}

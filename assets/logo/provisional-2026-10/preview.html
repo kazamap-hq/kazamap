@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>kazamap Logo Master Preview</title>
+  <style>
+    body {
+      background: #090d16;
+      color: #e2e8f0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+      gap: 30px;
+    }
+    h1 { font-size: 20px; font-weight: 700; margin: 0; color: #f8fafc; }
+    p { color: #94a3b8; font-size: 13px; margin: 0; }
+    .card {
+      width: 100%;
+      max-width: 880px;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .card-title { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+    .dark-card { background: #0d1117; border: 1px solid #30363d; }
+    .dark-card .card-title { color: #58a6ff; }
+    .light-card { background: #ffffff; border: 1px solid #e2e8f0; }
+    .light-card .card-title { color: #0969da; }
+    .checker-card {
+      background: repeating-conic-gradient(#1e293b 0% 25%, #0f172a 0% 50%) 50% / 20px 20px;
+      border: 1px solid #334155;
+    }
+    .checker-card .card-title { color: #38bdf8; }
+    .logo-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+  </style>
+</head>
+<body>
+  <div>
+    <h1>kazamap Logo Master Assets</h1>
+    <p>Transparent vector SVG that keeps the colors, the gradient and the shape of the concrete M</p>
+  </div>
+
+  <!-- 1. GitHub dark background -->
+  <div class="card dark-card">
+    <div class="card-title">1. Dark Theme (#0d1117 / GitHub Dark)</div>
+    <div class="logo-container">
+      <img src="kazamap-logo-transparent.svg" alt="kazamap dark">
+    </div>
+  </div>
+
+  <!-- 2. Fully transparent background (to check the transparency) -->
+  <div class="card checker-card">
+    <div class="card-title">2. Transparent Alpha (fully transparent background)</div>
+    <div class="logo-container">
+      <img src="kazamap-logo-transparent.svg" alt="kazamap transparent">
+    </div>
+  </div>
+
+  <!-- 3. Light background -->
+  <div class="card light-card">
+    <div class="card-title">3. Light Theme (#ffffff / official site and docs)</div>
+    <div class="logo-container">
+      <img src="kazamap-logo-transparent.svg" alt="kazamap light">
+    </div>
+  </div>
+</body>
+</html>

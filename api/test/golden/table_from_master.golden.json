@@ -1,0 +1,163 @@
+{
+  "validation": {
+    "the fixed shape": "ok",
+    "column labels may be changed": "ok",
+    "column added": [
+      "fill: master_fill_shape"
+    ],
+    "column type differs": [
+      "fill: master_fill_shape"
+    ],
+    "geometry is a point": [
+      "fill: master_fill_shape"
+    ],
+    "SRID differs": [
+      "fill: master_fill_shape"
+    ],
+    "no geometry": [
+      "fill: master_fill_shape"
+    ],
+    "together with a structure copy": [
+      "fill: master_fill_shape"
+    ],
+    "shape of the level name": [
+      "fill.level: invalid_format"
+    ],
+    "unknown fill": [
+      "fill.type: invalid_union"
+    ]
+  },
+  "create": {
+    "row_count": 2,
+    "table_uid": "string",
+    "table": {
+      "columns": [
+        {
+          "name": "kz_uid",
+          "type": "character(19)"
+        },
+        {
+          "name": "code",
+          "type": "text"
+        },
+        {
+          "name": "name",
+          "type": "text"
+        },
+        {
+          "name": "name_en",
+          "type": "text"
+        },
+        {
+          "name": "geom",
+          "type": "geometry(MultiPolygon,4326)"
+        }
+      ],
+      "owner": "golden_tm_writer",
+      "rows": [
+        {
+          "code": "01",
+          "name": "甲県",
+          "name_en": "Ko",
+          "geom_type": "MULTIPOLYGON",
+          "parts": 1,
+          "srid": 4326,
+          "uid_length": 19
+        },
+        {
+          "code": "02",
+          "name": "乙県",
+          "name_en": null,
+          "geom_type": "MULTIPOLYGON",
+          "parts": 2,
+          "srid": 4326,
+          "uid_length": 19
+        }
+      ],
+      "info": [
+        {
+          "type": "kazamap",
+          "created": {
+            "type": "master",
+            "level": "pref",
+            "master": "zt.area"
+          },
+          "label": "pref",
+          "code_join_master": {
+            "pack": "zt",
+            "master": "zt.area",
+            "license": "CC BY 4.0",
+            "attribution": "golden",
+            "pack_version": "0.0.1"
+          },
+          "sha256_ok": true,
+          "as_of_ok": true
+        }
+      ],
+      "indexes": [
+        "CREATE INDEX <name> ON golden_tm.prefs USING gist (geom)",
+        "CREATE UNIQUE INDEX <name> ON golden_tm.prefs USING btree (kz_uid)"
+      ]
+    }
+  },
+  "same name (table_exists)": {
+    "error": "table_exists"
+  },
+  "unknown master (source_not_found)": {
+    "error": "source_not_found"
+  },
+  "unknown level (source_not_found)": {
+    "error": "source_not_found"
+  },
+  "role without CREATE on the schema": {
+    "error": "forbidden_schema",
+    "table does not exist": true
+  },
+  "master not mirrored (source_not_found)": {
+    "error": "source_not_found",
+    "table does not exist": true
+  },
+  "lower level (city)": {
+    "row_count": 1,
+    "table_uid": "string",
+    "rows": [
+      {
+        "code": "01001",
+        "name": "丁市",
+        "name_en": null,
+        "geom_type": "MULTIPOLYGON",
+        "parts": 1,
+        "srid": 4326,
+        "uid_length": 19
+      }
+    ]
+  },
+  "append": {
+    "row_count": 2,
+    "table_uid": "string",
+    "base": [
+      {
+        "code": "01",
+        "name": "甲県",
+        "geom_type": "MULTIPOLYGON",
+        "by_user": true
+      },
+      {
+        "code": "02",
+        "name": "乙県",
+        "geom_type": "MULTIPOLYGON",
+        "by_user": true
+      }
+    ],
+    "live": [
+      {
+        "code": "01",
+        "by_user": true
+      },
+      {
+        "code": "02",
+        "by_user": true
+      }
+    ]
+  }
+}

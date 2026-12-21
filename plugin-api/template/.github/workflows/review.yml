@@ -1,0 +1,107 @@
+# The gate and the AI first-pass review.
+# Runs on workflow_run after check (judging) and review-ping (a review was submitted). workflow_run runs this file from the default branch and
+# has write permission and secrets even for PRs from forks, so **PR code is never checked out or run**. Only the GitHub API and the
+# judging job's artifact pack-judge are used (nothing from the contract test job, where PR code ran). The tools (gate.mjs, ai_review.mjs)
+# come from the pinned core version.
+# SECURITY (CI gate): when changing, never check out or run PR code here.
+#
+#   gate  The level label risk/L0 - L4 and the required check kazamap/risk (L2 and up become success when a core reviewer approves; plugin-api/ci/gate.mjs)
+#   ai    The AI first-pass review (Claude through Bedrock, Gemini through its API; overwrites one findings comment; never approves; plugin-api/ci/ai_review.mjs).
+#         The environment ai-review holds the variables AWS_ROLE_ARN (a role that can only call Bedrock; OIDC), AWS_REGION and the secret GEMINI_API_KEY
+#
+# To update the core version, set KAZAMAP_REF to the same SHA as uses in check.yml
+name: review
+
+on:
+  workflow_run:
+    workflows: [check, review-ping]
+    types: [completed]
+
+concurrency:
+  group: review-${{ github.event.workflow_run.head_sha }}
+  cancel-in-progress: false
+
+permissions: {}
+
+env:
+  KAZAMAP_REPOSITORY: kazamap-hq/kazamap
+  KAZAMAP_REF: "0000000000000000000000000000000000000000"
+
+jobs:
+  gate:
+    if: github.event.workflow_run.event == 'pull_request' || github.event.workflow_run.event == 'pull_request_review'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: write
+      issues: write
+      checks: write
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          repository: ${{ env.KAZAMAP_REPOSITORY }}
+          ref: ${{ env.KAZAMAP_REF }}
+          path: kazamap
+          sparse-checkout: plugin-api/ci
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+      - name: Gate
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node kazamap/plugin-api/ci/gate.mjs
+
+  ai:
+    # Only when judging finished (not on every review). Findings are posted even if judging failed
+    if: github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.path == '.github/workflows/check.yml'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment: ai-review
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: write
+      issues: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          repository: ${{ env.KAZAMAP_REPOSITORY }}
+          ref: ${{ env.KAZAMAP_REF }}
+          path: kazamap
+          sparse-checkout: |
+            plugin-api/ci
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+      - uses: aws-actions/configure-aws-credentials@61815dcd50bd041e203e49132bacad1fd04d2708 # v5.1.1
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      # Fetch the artifact (written by the judging job), match the PR number against the PR's head from the API, then write the findings.
+      # The AI does not run for PRs touching .github/ etc. (ai_review.mjs; such a PR can make the artifact). Only regular files from the artifact (github.mjs)
+      - name: AI first-pass review
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          KAZAMAP_AI_CLAUDE_MODEL: ${{ vars.KAZAMAP_AI_CLAUDE_MODEL }}
+          KAZAMAP_AI_GEMINI_MODEL: ${{ vars.KAZAMAP_AI_GEMINI_MODEL }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          dir=$(node --input-type=module -e '
+            import { DownloadArtifact } from "./kazamap/plugin-api/ci/github.mjs"
+            const d = await DownloadArtifact(process.env.RUN_ID, "pack-judge")
+            console.log(d ?? "")
+          ')
+          [ -n "$dir" ] || { echo "no pack-judge artifact"; exit 0; }
+          pr=$(jq -r '.pr // empty | tostring' "$dir/meta.json")
+          [[ "$pr" =~ ^[1-9][0-9]{0,9}$ ]] || { echo "no pull request number"; exit 0; }
+          [ "$(jq -r '.headSha // empty' "$dir/meta.json")" = "$HEAD_SHA" ] || { echo "the artifact is for another head; skip"; exit 0; }
+          head=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$pr" --jq .head.sha)
+          [ "$head" = "$HEAD_SHA" ] || { echo "#$pr has moved on; skip"; exit 0; }
+          node kazamap/plugin-api/ci/ai_review.mjs --artifact "$dir" --design "kazamap/plugin-api/ci/review-rules.md" --post "$pr" --head "$HEAD_SHA"

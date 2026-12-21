@@ -1,0 +1,735 @@
+{
+  "gen": {
+    "all": {
+      "status": 0,
+      "imports": [
+        "./plugins.guarded/aaa/shared/index",
+        "./plugins.guarded/bbb/shared/index"
+      ],
+      "ids": [
+        "aaa",
+        "bbb"
+      ],
+      "stderr": [
+        "[plugins] skip ccc: kazamap-plugin.json is not valid JSON (Expected ',' or '}' after property value in JSON at position 12 (line 2 column 1))"
+      ]
+    },
+    "only_bbb": {
+      "status": 0,
+      "imports": [
+        "./plugins.guarded/bbb/shared/index"
+      ],
+      "ids": [
+        "bbb"
+      ],
+      "stderr": []
+    },
+    "missing": {
+      "status": 0,
+      "imports": [
+        "./plugins.guarded/bbb/shared/index"
+      ],
+      "ids": [
+        "bbb"
+      ],
+      "stderr": [
+        "[plugins] KAZAMAP_PLUGINS lists \"zzz\" but no such pack (or bundle) was found in <fixtures>"
+      ]
+    }
+  },
+  "load": {
+    "ids": [
+      "xx",
+      "wrapped"
+    ],
+    "failures": [
+      {
+        "id": "BAD ID",
+        "error": "id: Invalid string: must match pattern /^[a-z][a-z0-9_]{0,31}$/"
+      },
+      {
+        "id": "old",
+        "error": "apiVersion: Invalid input: expected 1"
+      },
+      {
+        "id": "nopack",
+        "error": "shared/index.ts must export a RegionPack as default"
+      },
+      {
+        "id": "xx",
+        "error": "duplicate id"
+      },
+      {
+        "id": "?",
+        "error": "(root): Invalid input: expected object, received null"
+      }
+    ],
+    "warnings": [
+      "[PLUGINS] plugin \"BAD ID\" is disabled: id: Invalid string: must match pattern /^[a-z][a-z0-9_]{0,31}$/",
+      "[PLUGINS] plugin \"old\" is disabled: apiVersion: Invalid input: expected 1",
+      "[PLUGINS] plugin \"nopack\" is disabled: shared/index.ts must export a RegionPack as default",
+      "[PLUGINS] plugin \"xx\" is disabled: duplicate id",
+      "[PLUGINS] plugin \"?\" is disabled: (root): Invalid input: expected object, received null",
+      "[PLUGINS] plugin \"bb\" is disabled: \"aa.other\" must start with \"bb.\"",
+      "[PLUGINS] plugin \"cc\" is disabled: \"date\" is already used",
+      "[PLUGINS] plugin \"dd\" is disabled: macro must be \"CREATE OR REPLACE TEMP MACRO kz_dd_…\": CREATE OR REPLACE TEMP MACRO kz_date(s) AS s",
+      "[PLUGINS] plugin \"ee\" is disabled: macro must be \"CREATE OR REPLACE TEMP MACRO kz_ee_…\": DROP TABLE x; CREATE OR REPLACE TEMP MACRO kz_ee_date(s) AS s",
+      "[PLUGINS] plugin \"gg\" is disabled: scenario \"gg.a\": unknown group \"ff.g\"",
+      "[PLUGINS] plugin \"hh\" is disabled: scenario \"hh.a\": host must be a plain hostname: example.com:8443",
+      "[PLUGINS] plugin \"ii\" is disabled: scenario \"ii.a\": host must be a plain hostname: 169.254.169.254",
+      "[PLUGINS] plugin \"jj\" is disabled: scenario \"jj.a\": scope \"s\" needs values or pattern",
+      "[PLUGINS] plugin \"ll\" is disabled: \"ll.n\" is already used",
+      "[PLUGINS] plugin \"mm\" is disabled: scenarios.0: Unrecognized key: \"downloads\"",
+      "[PLUGINS] plugin \"nn\" is disabled: scenario \"nn.a\": url must be https://<one of hosts>/…: https://evil.example/a.zip",
+      "[PLUGINS] plugin \"oo\" is disabled: scenario \"oo.a\": placeholder \"{x}\" must be the each scope, a required scope with max 1, or a part every value of it has: https://example.com/{x}.zip",
+      "[PLUGINS] plugin \"pp\" is disabled: scenario \"pp.a\": acquire needs plan or raster",
+      "[PLUGINS] plugin \"qq\" is disabled: scenario \"qq.a\": scope \"s\": unknown code key \"qq.none\"",
+      "[PLUGINS] plugin \"rr\" is disabled: scenario \"rr.a\": invalid pattern: ([",
+      "[PLUGINS] plugin \"tt\" is disabled: scenario \"tt.a\": url must be https://<one of hosts>/…: https://{s}.example.com/a.zip",
+      "[PLUGINS] plugin \"yy\" is disabled: scenario \"yy.a\": only needs values of the each scope: s",
+      "[PLUGINS] plugin \"ww\" is disabled: scenario \"ww.a\": plan.column_case is only for plans without columns",
+      "[PLUGINS] plugin \"vv\" is disabled: scenario \"vv.a\": plan.columns is required with provides or plan.dissolve",
+      "[PLUGINS] plugin \"zb\" is disabled: scenario \"zb.a\": entry with \"*\" is only for shapefile plans without part: *.csv",
+      "[PLUGINS] plugin \"zc\" is disabled: scenario \"zc.a\": entry with \"*\" is only for shapefile plans without part: *.shp",
+      "[PLUGINS] plugin \"ze\" is disabled: scenario \"ze.a\": registration needs guide",
+      "[PLUGINS] plugin \"zf\" is disabled: scenarios.0.guide.url: Invalid string: must match pattern /^https:\\/\\/[^\\s\"'<>]+$/",
+      "[PLUGINS] plugin \"zh\" is disabled: scenario \"zh.a\": plan.transform cannot be used with plan.join",
+      "[PLUGINS] plugin \"tc\" is disabled: scenario \"tc.a\": tables cannot be used with plan or raster",
+      "[PLUGINS] plugin \"td\" is disabled: scenario \"td.a\": tables cannot be used with acquire, ask, provides or detect",
+      "[PLUGINS] plugin \"te\" is disabled: scenario \"te.a\": tables.0.rule: rule must point to one of the 2 series rule groups",
+      "[PLUGINS] plugin \"tf\" is disabled: scenario \"tf.a\": tables.1.rule: rule 0 is used twice",
+      "[PLUGINS] plugin \"tg\" is disabled: scenario \"tg.a\": tables.0: either rule or match is required (not both)",
+      "[PLUGINS] plugin \"th\" is disabled: scenario \"th.a\": tables.0: either rule or match is required (not both)",
+      "[PLUGINS] plugin \"ti\" is disabled: scenario \"ti.a\": tables.0.match.format: match.format must be the same as plan.format",
+      "[PLUGINS] plugin \"tj\" is disabled: scenario \"tj.a\": tables.0.plan.fileImportable: plans of tables must be file importable",
+      "[PLUGINS] plugin \"tk\" is disabled: scenario \"tk.a\": tables.0.plan.join: plans of tables cannot have join",
+      "[PLUGINS] plugin \"tl\" is disabled: scenario \"tl.a\": unknown normalizer \"zz.none\" (core ones or this pack's)",
+      "[PLUGINS] plugin \"tm\" is disabled: scenario \"tm.a\": tables.0.plan.column_case is only for plans without columns",
+      "[PLUGINS] plugin \"tn\" is disabled: scenario \"tn.a\": tables cannot be used with acquire, ask, provides or detect",
+      "[PLUGINS] plugin \"to\" is disabled: scenario \"to.a\": tables.0.plan.geometryWithReference: plans of tables cannot have geometryWithReference",
+      "[PLUGINS] plugin \"tp\" is disabled: scenario \"tp.a\": tables cannot be used with acquire, ask, provides or detect",
+      "[PLUGINS] plugin \"tq\" is disabled: scenarios.0.tables: Too small: expected array to have >=1 items",
+      "[PLUGINS] plugin \"ts\" is disabled: scenario \"ts.a\": tables cannot be used with columnPreset",
+      "[PLUGINS] plugin \"tr\" is disabled: scenario \"tr.a\": seriesRules needs tables",
+      "[PLUGINS] plugin \"kc\" is disabled: kind \"language\" can only have normalizers, words, encodings, eras, dateFormats, texts, reading, parseCoordinate, uiFonts (found: basemaps)",
+      "[PLUGINS] plugin \"kd\" is disabled: kind \"language\" cannot have bbox",
+      "[PLUGINS] plugin \"kf\" is disabled: kind \"crs\" cannot have srid.locateReference (they belong to the region pack)",
+      "[PLUGINS] plugin \"kg\" is disabled: kind \"crs\" can only have srid (found: encodings)",
+      "[PLUGINS] plugin \"ki\" is disabled: kind \"import\" can only have scenarioGroups, scenarios, references, texts (found: normalizers)",
+      "[PLUGINS] plugin \"kj\" is disabled: kind \"import\" can only have scenarioGroups, scenarios, references, texts (found: readers)",
+      "[PLUGINS] plugin \"kk\" is disabled: kind \"import\" cannot have bbox",
+      "[PLUGINS] plugin \"gb\" is disabled: reference \"gb.dict\": unknown use \"other\"",
+      "[PLUGINS] plugin \"gc\" is disabled: reference \"gc.dict\": invalid column \"key\": key col",
+      "[PLUGINS] plugin \"gd\" is disabled: reference \"gd.area\": use \"boundary\" needs the column role \"code\"",
+      "[PLUGINS] plugin \"ge\" is disabled: geocoder \"ge.geo\": references[0] must be required",
+      "[PLUGINS] plugin \"gf\" is disabled: geocoder \"gf.geo\": steps[0]: unknown match [\"key\",\"nothing\"]",
+      "[PLUGINS] plugin \"gg\" is disabled: geocoder \"gg.geo\": steps[0]: unknown level \"gg.nothing\"",
+      "[PLUGINS] plugin \"gh\" is disabled: geocoder \"gh.geo\": invalid fields: k",
+      "[PLUGINS] plugin \"gi\" is disabled: scenario \"gi.a\": unknown reference \"gi.nothing\"",
+      "[PLUGINS] plugin \"gj\" is disabled: code key \"gj.code\": reference.boundary must be a boundary reference",
+      "[PLUGINS] plugin \"gk\" is disabled: scenario \"gk.a\": scope \"s\": unknown list reference or role \"nothing\"",
+      "[PLUGINS] plugin \"gl\" is disabled: geocoder \"gl.geo\": createParser must be a function",
+      "[PLUGINS] plugin \"gm\" is disabled: geocoder \"gm.geo\": steps[0]: invalid address part \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"",
+      "[PLUGINS] plugin \"gn\" is disabled: geocoder \"gn.geo\": level \"gn.point\": unknown rank \"building\"",
+      "[PLUGINS] plugin \"go\" is disabled: geocoder \"go.geo\": steps[0]: range: offset must be a number from 0 to 100",
+      "[PLUGINS] plugin \"gp\" is disabled: geocoder \"gp.geo\": steps[0]: range: offset must be a number from 0 to 100",
+      "[PLUGINS] plugin \"gq\" is disabled: geocoder \"gq.geo\": steps[0]: range: offset must be a number from 0 to 100",
+      "[PLUGINS] plugin \"gs\" is disabled: geocoder \"gs.geo\": steps[0]: range: unknown role \"nothing\"",
+      "[PLUGINS] plugin \"gt\" is disabled: geocoder \"gt.geo\": steps[0]: range: unknown field \"nothing\"",
+      "[PLUGINS] plugin \"gu\" is disabled: geocoder \"gu.geo\": steps[0]: current cannot be used with range",
+      "[PLUGINS] plugin \"gw\" is disabled: reference \"gw.pt\": sameTableAs must be another reference without sameTableAs",
+      "[PLUGINS] plugin \"gx\" is disabled: reference \"gx.b\": sameTableAs must be another reference without sameTableAs",
+      "[PLUGINS] plugin \"gy\" is disabled: scenario \"gy.a\": provides: \"gy.pt\" uses the table of another reference",
+      "[PLUGINS] plugin \"gz\" is disabled: scenario \"gz.a\": reference \"gz.pt\" needs the column \"c\" in plan.columns",
+      "[PLUGINS] plugin \"hn\" is disabled: geocoder \"hn.geo\": unknown master \"hn.nothing\"",
+      "[PLUGINS] plugin \"ho\" is disabled: geocoder \"ho.geo\": master \"ho.area\": unknown level \"ward\"",
+      "[PLUGINS] plugin \"hp\" is disabled: geocoder \"hp.geo\": dictionary: reference \"hp.nothing\" is not in references",
+      "[PLUGINS] plugin \"hq\" is disabled: geocoder \"hq.geo\": steps[1]: a master step must be point \"first\" without current",
+      "[PLUGINS] plugin \"hr\" is disabled: geocoder \"hr.geo\": steps[1]: a master step must be point \"first\" without current",
+      "[PLUGINS] plugin \"hs\" is disabled: geocoder \"hs.geo\": steps[1]: unknown match [\"key\",\"name\"]",
+      "[PLUGINS] plugin \"ht\" is disabled: geocoder \"ht.geo\": steps[1]: point must be first, centroid, surface or range",
+      "[PLUGINS] plugin \"jc\" is disabled: generated basemap \"jc_blank\": layer \"county\": unknown master \"jc.nothing\"",
+      "[PLUGINS] plugin \"jd\" is disabled: generated basemap \"jd_blank\": layer \"county\": unknown level \"ward\" of jd.area",
+      "[PLUGINS] plugin \"je\" is disabled: generated basemap \"je_blank\": layer \"state\": duplicate id",
+      "[PLUGINS] plugin \"jf\" is disabled: generated basemap \"jf_blank\": layer \"label\": a point layer cannot have detail",
+      "[PLUGINS] plugin \"jg\" is disabled: generatedBasemaps.0.layers.1.maxzoom: Too big: expected number to be <=14",
+      "[PLUGINS] plugin \"jh\" is disabled: generated basemap \"jh_blank\": layer \"county\": detail.minzoom must be between minzoom and maxzoom",
+      "[PLUGINS] plugin \"ji\" is disabled: generated basemap \"ji_blank\": layer \"county\": detail.scenario must provide a boundary reference (code and geometry)",
+      "[PLUGINS] plugin \"jj\" is disabled: generated basemap \"jj_blank\": layer \"county\": detail.scenario must be a scenario with a geometry plan",
+      "[PLUGINS] plugin \"jk\" is disabled: generated basemap \"jk_blank\": layer \"county\": unknown scenario \"jk.nothing\"",
+      "[PLUGINS] plugin \"jl\" is disabled: generated basemap \"osm\": the id is already used",
+      "[PLUGINS] plugin \"jm\" is disabled: generated basemap \"ja_blank\": the id is already used",
+      "[PLUGINS] plugin \"jn\" is disabled: generated basemap \"jn_blank\": the id is already used",
+      "[PLUGINS] plugin \"jo\" is disabled: generatedBasemaps.0.style: Invalid string: must match pattern /^data\\/basemaps\\/[a-z0-9][a-z0-9_-]{0,63}\\.json$/",
+      "[PLUGINS] plugin \"jp2\" is disabled: generatedBasemaps.0: Unrecognized key: \"sql\"",
+      "[PLUGINS] plugin \"jr\" is disabled: generated basemap \"jr_blank\": layer \"county\": detail.scenario scope \"s\" is required but its values cannot be listed (use values, list.data or list.master)",
+      "[PLUGINS] plugin \"jq\" is disabled: basemap \"ja_blank\": the id is used by a generated basemap",
+      "[PLUGINS] plugin \"js\" is disabled: generated basemap \"js_blank\": the id \"js_blank\" of variants is already used",
+      "[PLUGINS] plugin \"jt\" is disabled: generated basemap \"jt_blank\": the id \"ja_blank_dark\" of variants is already used",
+      "[PLUGINS] plugin \"ju\" is disabled: generatedBasemaps.0.variants: Too small: expected array to have >=1 items",
+      "[PLUGINS] plugin \"jv\" is disabled: basemap \"ja_blank_dark\": the id is used by a generated basemap"
+    ]
+  },
+  "load_ingest": {
+    "ids": [
+      "aa"
+    ],
+    "failures": [
+      {
+        "id": "bb",
+        "error": "\"aa.other\" must start with \"bb.\""
+      },
+      {
+        "id": "cc",
+        "error": "\"date\" is already used"
+      },
+      {
+        "id": "dd",
+        "error": "macro must be \"CREATE OR REPLACE TEMP MACRO kz_dd_…\": CREATE OR REPLACE TEMP MACRO kz_date(s) AS s"
+      },
+      {
+        "id": "ee",
+        "error": "macro must be \"CREATE OR REPLACE TEMP MACRO kz_ee_…\": DROP TABLE x; CREATE OR REPLACE TEMP MACRO kz_ee_date(s) AS s"
+      }
+    ]
+  },
+  "load_scenarios": {
+    "ids": [
+      "ff",
+      "kk",
+      "uu",
+      "xx",
+      "za",
+      "zd",
+      "zi",
+      "ss"
+    ],
+    "failures": [
+      {
+        "id": "gg",
+        "error": "scenario \"gg.a\": unknown group \"ff.g\""
+      },
+      {
+        "id": "hh",
+        "error": "scenario \"hh.a\": host must be a plain hostname: example.com:8443"
+      },
+      {
+        "id": "ii",
+        "error": "scenario \"ii.a\": host must be a plain hostname: 169.254.169.254"
+      },
+      {
+        "id": "jj",
+        "error": "scenario \"jj.a\": scope \"s\" needs values or pattern"
+      },
+      {
+        "id": "ll",
+        "error": "\"ll.n\" is already used"
+      },
+      {
+        "id": "mm",
+        "error": "scenarios.0: Unrecognized key: \"downloads\""
+      },
+      {
+        "id": "nn",
+        "error": "scenario \"nn.a\": url must be https://<one of hosts>/…: https://evil.example/a.zip"
+      },
+      {
+        "id": "oo",
+        "error": "scenario \"oo.a\": placeholder \"{x}\" must be the each scope, a required scope with max 1, or a part every value of it has: https://example.com/{x}.zip"
+      },
+      {
+        "id": "pp",
+        "error": "scenario \"pp.a\": acquire needs plan or raster"
+      },
+      {
+        "id": "qq",
+        "error": "scenario \"qq.a\": scope \"s\": unknown code key \"qq.none\""
+      },
+      {
+        "id": "rr",
+        "error": "scenario \"rr.a\": invalid pattern: (["
+      },
+      {
+        "id": "tt",
+        "error": "scenario \"tt.a\": url must be https://<one of hosts>/…: https://{s}.example.com/a.zip"
+      },
+      {
+        "id": "yy",
+        "error": "scenario \"yy.a\": only needs values of the each scope: s"
+      },
+      {
+        "id": "ww",
+        "error": "scenario \"ww.a\": plan.column_case is only for plans without columns"
+      },
+      {
+        "id": "vv",
+        "error": "scenario \"vv.a\": plan.columns is required with provides or plan.dissolve"
+      },
+      {
+        "id": "zb",
+        "error": "scenario \"zb.a\": entry with \"*\" is only for shapefile plans without part: *.csv"
+      },
+      {
+        "id": "zc",
+        "error": "scenario \"zc.a\": entry with \"*\" is only for shapefile plans without part: *.shp"
+      },
+      {
+        "id": "ze",
+        "error": "scenario \"ze.a\": registration needs guide"
+      },
+      {
+        "id": "zf",
+        "error": "scenarios.0.guide.url: Invalid string: must match pattern /^https:\\/\\/[^\\s\"'<>]+$/"
+      },
+      {
+        "id": "zh",
+        "error": "scenario \"zh.a\": plan.transform cannot be used with plan.join"
+      }
+    ]
+  },
+  "load_scenario_tables": {
+    "ids": [
+      "ta",
+      "tb"
+    ],
+    "failures": [
+      {
+        "id": "tc",
+        "error": "scenario \"tc.a\": tables cannot be used with plan or raster"
+      },
+      {
+        "id": "td",
+        "error": "scenario \"td.a\": tables cannot be used with acquire, ask, provides or detect"
+      },
+      {
+        "id": "te",
+        "error": "scenario \"te.a\": tables.0.rule: rule must point to one of the 2 series rule groups"
+      },
+      {
+        "id": "tf",
+        "error": "scenario \"tf.a\": tables.1.rule: rule 0 is used twice"
+      },
+      {
+        "id": "tg",
+        "error": "scenario \"tg.a\": tables.0: either rule or match is required (not both)"
+      },
+      {
+        "id": "th",
+        "error": "scenario \"th.a\": tables.0: either rule or match is required (not both)"
+      },
+      {
+        "id": "ti",
+        "error": "scenario \"ti.a\": tables.0.match.format: match.format must be the same as plan.format"
+      },
+      {
+        "id": "tj",
+        "error": "scenario \"tj.a\": tables.0.plan.fileImportable: plans of tables must be file importable"
+      },
+      {
+        "id": "tk",
+        "error": "scenario \"tk.a\": tables.0.plan.join: plans of tables cannot have join"
+      },
+      {
+        "id": "tl",
+        "error": "scenario \"tl.a\": unknown normalizer \"zz.none\" (core ones or this pack's)"
+      },
+      {
+        "id": "tm",
+        "error": "scenario \"tm.a\": tables.0.plan.column_case is only for plans without columns"
+      },
+      {
+        "id": "tn",
+        "error": "scenario \"tn.a\": tables cannot be used with acquire, ask, provides or detect"
+      },
+      {
+        "id": "to",
+        "error": "scenario \"to.a\": tables.0.plan.geometryWithReference: plans of tables cannot have geometryWithReference"
+      },
+      {
+        "id": "tp",
+        "error": "scenario \"tp.a\": tables cannot be used with acquire, ask, provides or detect"
+      },
+      {
+        "id": "tq",
+        "error": "scenarios.0.tables: Too small: expected array to have >=1 items"
+      },
+      {
+        "id": "ts",
+        "error": "scenario \"ts.a\": tables cannot be used with columnPreset"
+      },
+      {
+        "id": "tr",
+        "error": "scenario \"tr.a\": seriesRules needs tables"
+      }
+    ]
+  },
+  "load_kind": {
+    "ids": [
+      "ka",
+      "kb",
+      "ke",
+      "kh"
+    ],
+    "failures": [
+      {
+        "id": "kc",
+        "error": "kind \"language\" can only have normalizers, words, encodings, eras, dateFormats, texts, reading, parseCoordinate, uiFonts (found: basemaps)"
+      },
+      {
+        "id": "kd",
+        "error": "kind \"language\" cannot have bbox"
+      },
+      {
+        "id": "kf",
+        "error": "kind \"crs\" cannot have srid.locateReference (they belong to the region pack)"
+      },
+      {
+        "id": "kg",
+        "error": "kind \"crs\" can only have srid (found: encodings)"
+      },
+      {
+        "id": "ki",
+        "error": "kind \"import\" can only have scenarioGroups, scenarios, references, texts (found: normalizers)"
+      },
+      {
+        "id": "kj",
+        "error": "kind \"import\" can only have scenarioGroups, scenarios, references, texts (found: readers)"
+      },
+      {
+        "id": "kk",
+        "error": "kind \"import\" cannot have bbox"
+      }
+    ]
+  },
+  "load_geocoders": {
+    "ids": [
+      "ga",
+      "gr",
+      "gv"
+    ],
+    "failures": [
+      {
+        "id": "gb",
+        "error": "reference \"gb.dict\": unknown use \"other\""
+      },
+      {
+        "id": "gc",
+        "error": "reference \"gc.dict\": invalid column \"key\": key col"
+      },
+      {
+        "id": "gd",
+        "error": "reference \"gd.area\": use \"boundary\" needs the column role \"code\""
+      },
+      {
+        "id": "ge",
+        "error": "geocoder \"ge.geo\": references[0] must be required"
+      },
+      {
+        "id": "gf",
+        "error": "geocoder \"gf.geo\": steps[0]: unknown match [\"key\",\"nothing\"]"
+      },
+      {
+        "id": "gg",
+        "error": "geocoder \"gg.geo\": steps[0]: unknown level \"gg.nothing\""
+      },
+      {
+        "id": "gh",
+        "error": "geocoder \"gh.geo\": invalid fields: k"
+      },
+      {
+        "id": "gi",
+        "error": "scenario \"gi.a\": unknown reference \"gi.nothing\""
+      },
+      {
+        "id": "gj",
+        "error": "code key \"gj.code\": reference.boundary must be a boundary reference"
+      },
+      {
+        "id": "gk",
+        "error": "scenario \"gk.a\": scope \"s\": unknown list reference or role \"nothing\""
+      },
+      {
+        "id": "gl",
+        "error": "geocoder \"gl.geo\": createParser must be a function"
+      },
+      {
+        "id": "gm",
+        "error": "geocoder \"gm.geo\": steps[0]: invalid address part \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\""
+      },
+      {
+        "id": "gn",
+        "error": "geocoder \"gn.geo\": level \"gn.point\": unknown rank \"building\""
+      },
+      {
+        "id": "go",
+        "error": "geocoder \"go.geo\": steps[0]: range: offset must be a number from 0 to 100"
+      },
+      {
+        "id": "gp",
+        "error": "geocoder \"gp.geo\": steps[0]: range: offset must be a number from 0 to 100"
+      },
+      {
+        "id": "gq",
+        "error": "geocoder \"gq.geo\": steps[0]: range: offset must be a number from 0 to 100"
+      },
+      {
+        "id": "gs",
+        "error": "geocoder \"gs.geo\": steps[0]: range: unknown role \"nothing\""
+      },
+      {
+        "id": "gt",
+        "error": "geocoder \"gt.geo\": steps[0]: range: unknown field \"nothing\""
+      },
+      {
+        "id": "gu",
+        "error": "geocoder \"gu.geo\": steps[0]: current cannot be used with range"
+      },
+      {
+        "id": "gw",
+        "error": "reference \"gw.pt\": sameTableAs must be another reference without sameTableAs"
+      },
+      {
+        "id": "gx",
+        "error": "reference \"gx.b\": sameTableAs must be another reference without sameTableAs"
+      },
+      {
+        "id": "gy",
+        "error": "scenario \"gy.a\": provides: \"gy.pt\" uses the table of another reference"
+      },
+      {
+        "id": "gz",
+        "error": "scenario \"gz.a\": reference \"gz.pt\" needs the column \"c\" in plan.columns"
+      }
+    ]
+  },
+  "load_master_geocoders": {
+    "ids": [
+      "hm"
+    ],
+    "failures": [
+      {
+        "id": "hn",
+        "error": "geocoder \"hn.geo\": unknown master \"hn.nothing\""
+      },
+      {
+        "id": "ho",
+        "error": "geocoder \"ho.geo\": master \"ho.area\": unknown level \"ward\""
+      },
+      {
+        "id": "hp",
+        "error": "geocoder \"hp.geo\": dictionary: reference \"hp.nothing\" is not in references"
+      },
+      {
+        "id": "hq",
+        "error": "geocoder \"hq.geo\": steps[1]: a master step must be point \"first\" without current"
+      },
+      {
+        "id": "hr",
+        "error": "geocoder \"hr.geo\": steps[1]: a master step must be point \"first\" without current"
+      },
+      {
+        "id": "hs",
+        "error": "geocoder \"hs.geo\": steps[1]: unknown match [\"key\",\"name\"]"
+      },
+      {
+        "id": "ht",
+        "error": "geocoder \"ht.geo\": steps[1]: point must be first, centroid, surface or range"
+      }
+    ]
+  },
+  "load_generated_basemaps": {
+    "ids": [
+      "ja",
+      "jb"
+    ],
+    "failures": [
+      {
+        "id": "jc",
+        "error": "generated basemap \"jc_blank\": layer \"county\": unknown master \"jc.nothing\""
+      },
+      {
+        "id": "jd",
+        "error": "generated basemap \"jd_blank\": layer \"county\": unknown level \"ward\" of jd.area"
+      },
+      {
+        "id": "je",
+        "error": "generated basemap \"je_blank\": layer \"state\": duplicate id"
+      },
+      {
+        "id": "jf",
+        "error": "generated basemap \"jf_blank\": layer \"label\": a point layer cannot have detail"
+      },
+      {
+        "id": "jg",
+        "error": "generatedBasemaps.0.layers.1.maxzoom: Too big: expected number to be <=14"
+      },
+      {
+        "id": "jh",
+        "error": "generated basemap \"jh_blank\": layer \"county\": detail.minzoom must be between minzoom and maxzoom"
+      },
+      {
+        "id": "ji",
+        "error": "generated basemap \"ji_blank\": layer \"county\": detail.scenario must provide a boundary reference (code and geometry)"
+      },
+      {
+        "id": "jj",
+        "error": "generated basemap \"jj_blank\": layer \"county\": detail.scenario must be a scenario with a geometry plan"
+      },
+      {
+        "id": "jk",
+        "error": "generated basemap \"jk_blank\": layer \"county\": unknown scenario \"jk.nothing\""
+      },
+      {
+        "id": "jl",
+        "error": "generated basemap \"osm\": the id is already used"
+      },
+      {
+        "id": "jm",
+        "error": "generated basemap \"ja_blank\": the id is already used"
+      },
+      {
+        "id": "jn",
+        "error": "generated basemap \"jn_blank\": the id is already used"
+      },
+      {
+        "id": "jo",
+        "error": "generatedBasemaps.0.style: Invalid string: must match pattern /^data\\/basemaps\\/[a-z0-9][a-z0-9_-]{0,63}\\.json$/"
+      },
+      {
+        "id": "jp2",
+        "error": "generatedBasemaps.0: Unrecognized key: \"sql\""
+      },
+      {
+        "id": "jr",
+        "error": "generated basemap \"jr_blank\": layer \"county\": detail.scenario scope \"s\" is required but its values cannot be listed (use values, list.data or list.master)"
+      },
+      {
+        "id": "jq",
+        "error": "basemap \"ja_blank\": the id is used by a generated basemap"
+      },
+      {
+        "id": "js",
+        "error": "generated basemap \"js_blank\": the id \"js_blank\" of variants is already used"
+      },
+      {
+        "id": "jt",
+        "error": "generated basemap \"jt_blank\": the id \"ja_blank_dark\" of variants is already used"
+      },
+      {
+        "id": "ju",
+        "error": "generatedBasemaps.0.variants: Too small: expected array to have >=1 items"
+      },
+      {
+        "id": "jv",
+        "error": "basemap \"ja_blank_dark\": the id is used by a generated basemap"
+      }
+    ]
+  },
+  "generated_layer_zooms": [
+    {
+      "id": "state",
+      "minzoom": 0,
+      "maxzoom": 14,
+      "detailMinzoom": 11
+    },
+    {
+      "id": "county",
+      "minzoom": 4,
+      "maxzoom": 14,
+      "detailMinzoom": 11
+    },
+    {
+      "id": "label",
+      "minzoom": 0,
+      "maxzoom": 14,
+      "detailMinzoom": null
+    }
+  ],
+  "generated_style": {
+    "ok": {
+      "error": null,
+      "urls": [
+        "https://example.com/{z}/{x}/{y}.png"
+      ]
+    },
+    "no_source": {
+      "error": "sources.kazamap: must be a vector source",
+      "urls": []
+    },
+    "unused": {
+      "error": "layers: no layer reads the source kazamap",
+      "urls": []
+    },
+    "raster": {
+      "error": "sources.kazamap: must be a vector source",
+      "urls": []
+    },
+    "with_url": {
+      "error": "sources.kazamap: do not write url or tiles (kazamap sets them)",
+      "urls": [
+        "https://example.com/a.json"
+      ]
+    },
+    "with_tiles": {
+      "error": "sources.kazamap: do not write url or tiles (kazamap sets them)",
+      "urls": [
+        "https://example.com/{z}/{x}/{y}.pbf"
+      ]
+    },
+    "unknown_layer": {
+      "error": "layers.0: source-layer must be one of state, label",
+      "urls": []
+    },
+    "no_source_layer": {
+      "error": "layers.0: source-layer must be one of state, label",
+      "urls": []
+    },
+    "http": {
+      "error": "sources.hs.tiles.0: must be https://<host>/… (or pmtiles://https://…) or /basemaps/xx/<a file in data/styles>: http://example.com/{z}/{x}/{y}.png",
+      "urls": []
+    }
+  },
+  "scenario_templates": {
+    "none": [
+      "https://example.com/all.zip all.csv",
+      "https://example.com/pos/1.zip pos_1.csv pos",
+      "https://example.com/pos/2.zip pos_2.csv pos"
+    ],
+    "s": [
+      "https://example.com/s/2.zip s_2.csv",
+      "https://example.com/pos/2.zip pos_2.csv pos"
+    ],
+    "c": [
+      "https://example.com/all.zip all.csv",
+      "https://example.com/pos/1.zip pos_1.csv pos",
+      "https://example.com/pos/2.zip pos_2.csv pos",
+      "https://example.com/c/a%2Fb.zip c_a/b.csv"
+    ],
+    "bad": "invalid scopes: s.0 invalid_scope_value"
+  },
+  "scenario_templates_only": {
+    "none": [
+      "https://example.com/v1/1.zip a_1.csv",
+      "https://example.com/v2/2.zip b/2.csv"
+    ],
+    "s2": [
+      "https://example.com/v2/2.zip b/2.csv"
+    ],
+    "both": [
+      "https://example.com/v1/1.zip a_1.csv",
+      "https://example.com/v2/2.zip b/2.csv"
+    ]
+  },
+  "scenario_entry_pattern": {
+    "downloads": [
+      "https://example.com/2.zip d_2/shp/*.shp"
+    ],
+    "matched": [
+      "A09-18_15_GML/shp_file/15202_a.shp",
+      "A09-18_15_GML/shp_file/15210_/ú¬s.shp"
+    ],
+    "regex_chars": [
+      "a.(b)+/x.shp"
+    ]
+  }
+}

@@ -1,0 +1,2 @@
+# Do not convert line endings (the official review signature's contentHash is the raw file bytes; kazamap's plugin-api/signature.mjs)
+* -text

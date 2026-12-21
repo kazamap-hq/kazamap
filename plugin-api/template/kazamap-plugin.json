@@ -1,0 +1,10 @@
+{
+    "id": "template",
+    "apiVersion": 1,
+    "version": "0.1.0",
+    "name": { "en_US": "Template", "ja_JP": "雛形" },
+    "bbox": [-180, -90, 180, 90],
+    "license": "Apache-2.0",
+    "maintainers": [{ "name": "Your Name", "github": "your-github-account" }],
+    "recommended": { "locale": "en_US" }
+}

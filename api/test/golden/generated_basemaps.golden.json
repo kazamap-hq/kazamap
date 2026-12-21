@@ -1,0 +1,873 @@
+{
+  "states_before": [
+    {
+      "id": "zd_blank",
+      "pack": "zd",
+      "label": {
+        "en_US": "Blank",
+        "ja_JP": "白地図"
+      },
+      "built": null,
+      "build": null,
+      "estimate": {
+        "details": true,
+        "details_force": true,
+        "tiles": null
+      },
+      "blocked": null
+    }
+  ],
+  "not_found": "not_found 404",
+  "style_before": 404,
+  "style_variant_before": 404,
+  "map_before": false,
+  "claim_twice": {
+    "second": "building 409",
+    "during": {
+      "status": "building",
+      "stage": null,
+      "progress": null,
+      "error": null,
+      "started_at": "string",
+      "updated_at": "string"
+    },
+    "jobs": [
+      {
+        "id": "zd_blank",
+        "label": {
+          "en_US": "Blank",
+          "ja_JP": "白地図"
+        },
+        "status": "building",
+        "stage": null,
+        "progress": null,
+        "error": null,
+        "started_at": "string",
+        "updated_at": "string"
+      }
+    ]
+  },
+  "build_first": {
+    "claimed": "ok",
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/basemaps/zd_blank/build",
+        "auth": true,
+        "body": {
+          "schema": "kazamap",
+          "prefix": "",
+          "name_locale": "en_US",
+          "layers": [
+            {
+              "id": "county",
+              "kind": "polygon",
+              "master": "zd.area",
+              "levels": [
+                "county"
+              ],
+              "day": "(today)",
+              "minzoom": 0,
+              "maxzoom": 14,
+              "detail": {
+                "source": "zd.county",
+                "minzoom": 11
+              }
+            },
+            {
+              "id": "label",
+              "kind": "point",
+              "master": "zd.area",
+              "levels": [
+                "state",
+                "county"
+              ],
+              "day": "2021-01-01",
+              "minzoom": 0,
+              "maxzoom": 14,
+              "detail": null
+            }
+          ],
+          "destination": null,
+          "mode": "async"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/basemaps/zd_blank/jobs/job1",
+        "auth": true
+      },
+      {
+        "method": "GET",
+        "path": "/basemaps/zd_blank/jobs/job1",
+        "auth": true
+      }
+    ]
+  },
+  "resume_tiles": {
+    "requests": [
+      "GET /basemaps/zd_blank/jobs/job1",
+      "GET /basemaps/zd_blank/jobs/job1"
+    ],
+    "row": {
+      "build_status": null,
+      "tile_job_uid": null,
+      "tile_url": "/basemaps/zd_blank/latest.pmtiles"
+    }
+  },
+  "poll_flaky": {
+    "requests": [
+      "GET /basemaps/zd_blank/jobs/job1",
+      "GET /basemaps/zd_blank/jobs/job1",
+      "GET /basemaps/zd_blank/jobs/job1"
+    ],
+    "row": {
+      "build_status": null,
+      "build_error": null,
+      "tile_url": "/basemaps/zd_blank/latest.pmtiles"
+    }
+  },
+  "tiles_eta": {
+    "start": null,
+    "half_minute": null,
+    "fast_first_minute": 40,
+    "slower": [
+      77,
+      111,
+      141,
+      169,
+      2100,
+      2040
+    ],
+    "window": 6,
+    "stalled": null
+  },
+  "detail_progress": {
+    "downloading": {
+      "scenario": "zd.part",
+      "index": 1,
+      "total": 2,
+      "step": "downloading",
+      "ratio": 0.3125,
+      "chunks": {
+        "labels": [
+          {
+            "ja_JP": "北海道"
+          },
+          {
+            "ja_JP": "青森県"
+          },
+          null,
+          {
+            "ja_JP": "沖縄県"
+          }
+        ],
+        "index": 1
+      },
+      "step_started_at": "2026-11-11T00:00:00.000Z"
+    },
+    "reading": {
+      "scenario": "zd.part",
+      "index": 1,
+      "total": 2,
+      "step": "reading",
+      "ratio": 1,
+      "chunks": {
+        "labels": [
+          {
+            "ja_JP": "北海道"
+          },
+          {
+            "ja_JP": "青森県"
+          },
+          null,
+          {
+            "ja_JP": "沖縄県"
+          }
+        ],
+        "index": 3
+      },
+      "step_started_at": "2026-11-11T00:00:00.000Z"
+    },
+    "reading_unknown": {
+      "scenario": "zd.part",
+      "index": 1,
+      "total": 2,
+      "step": "reading",
+      "ratio": 0.125,
+      "chunks": {
+        "labels": [
+          {
+            "ja_JP": "北海道"
+          },
+          {
+            "ja_JP": "青森県"
+          },
+          null,
+          {
+            "ja_JP": "沖縄県"
+          }
+        ],
+        "index": 0
+      },
+      "step_started_at": "2026-11-11T00:00:00.000Z"
+    },
+    "single": {
+      "scenario": "zd.part",
+      "index": 1,
+      "total": 2,
+      "step": "downloading",
+      "ratio": 0.15,
+      "step_started_at": "2026-11-11T00:00:00.000Z"
+    },
+    "simplifying": {
+      "scenario": "zd.part",
+      "index": 1,
+      "total": 2,
+      "step": "simplifying",
+      "ratio": 0.3333333333333333,
+      "group": "zd.area/county",
+      "zoom": 12,
+      "step_started_at": "2026-11-11T00:00:00.000Z"
+    },
+    "simplified": {
+      "scenario": "zd.part",
+      "index": 1,
+      "total": 2,
+      "step": "simplifying",
+      "ratio": 1,
+      "group": "zd.area/county",
+      "step_started_at": "2026-11-11T00:00:00.000Z"
+    }
+  },
+  "progress_done": [
+    {
+      "id": "zd_blank",
+      "label": {
+        "en_US": "Blank",
+        "ja_JP": "白地図"
+      },
+      "status": "done",
+      "stage": null,
+      "progress": null,
+      "error": null,
+      "started_at": "object",
+      "updated_at": "object"
+    },
+    {
+      "id": "zz_none",
+      "label": {},
+      "status": "error",
+      "stage": null,
+      "progress": null,
+      "error": "not_found",
+      "started_at": "object",
+      "updated_at": "object"
+    }
+  ],
+  "jobs_after": [],
+  "details_rows": 8,
+  "states_built": [
+    {
+      "id": "zd_blank",
+      "pack": "zd",
+      "label": {
+        "en_US": "Blank",
+        "ja_JP": "白地図"
+      },
+      "built": {
+        "built_at": "string",
+        "tile_count": 10,
+        "bytes": 2048,
+        "as_of": "2020-01-01",
+        "stale": []
+      },
+      "build": null,
+      "estimate": {
+        "details": false,
+        "details_force": true,
+        "tiles": true
+      },
+      "blocked": null
+    }
+  ],
+  "map_item": {
+    "id": "zd_blank",
+    "label": {
+      "en_US": "Blank",
+      "ja_JP": "白地図"
+    },
+    "type": "style",
+    "url": "/api/system/basemaps/zd_blank/style.json",
+    "attribution": "zd / TIGER",
+    "uses": [
+      "view"
+    ],
+    "tone": "light",
+    "colors": {
+      "active": "#D6008F",
+      "palette": [
+        "#F28E2B",
+        "#E15759",
+        "#B07AA1",
+        "#FF9DA7",
+        "#59A14F",
+        "#EDC948"
+      ],
+      "halo": "#333333",
+      "fill_opacity": 0.25
+    },
+    "generated": {
+      "stale": false,
+      "as_of": "2020-01-01"
+    }
+  },
+  "map_variant": {
+    "id": "zd_blank_dark",
+    "label": {
+      "en_US": "Blank (dark)",
+      "ja_JP": "白地図（ダーク）"
+    },
+    "type": "style",
+    "url": "/api/system/basemaps/zd_blank_dark/style.json",
+    "attribution": "zd / TIGER",
+    "tone": "dark",
+    "colors": {
+      "active": "#FFD60A",
+      "palette": [
+        "#F28E2B",
+        "#E15759",
+        "#B07AA1",
+        "#FF9DA7",
+        "#59A14F",
+        "#4DD0E1"
+      ],
+      "halo": "#FFFFFF",
+      "fill_opacity": 0.25
+    },
+    "generated": {
+      "stale": false,
+      "as_of": "2020-01-01"
+    }
+  },
+  "map_listed_only": [
+    "osm",
+    "zd_blank",
+    "zd_blank_dark"
+  ],
+  "map_listed_with": [
+    "zd_blank_dark",
+    "osm",
+    "zd_blank"
+  ],
+  "map_listed_hidden": [
+    "osm",
+    "zd_blank"
+  ],
+  "style_ja": {
+    "status": 200,
+    "body": {
+      "version": 8,
+      "sources": {
+        "kazamap": {
+          "type": "vector",
+          "url": "pmtiles:///basemaps/zd_blank/latest.pmtiles",
+          "attribution": "zd / TIGER"
+        }
+      },
+      "layers": [
+        {
+          "id": "bg",
+          "type": "background",
+          "paint": {
+            "background-color": "#ffffff"
+          }
+        },
+        {
+          "id": "county",
+          "type": "line",
+          "source": "kazamap",
+          "source-layer": "county",
+          "paint": {
+            "line-color": "#888888"
+          }
+        },
+        {
+          "id": "label",
+          "type": "symbol",
+          "source": "kazamap",
+          "source-layer": "label",
+          "layout": {
+            "text-field": [
+              "coalesce",
+              [
+                "get",
+                "name_ja_JP"
+              ],
+              [
+                "get",
+                "name"
+              ]
+            ],
+            "text-font": [
+              "Noto Sans Regular"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "style_bad_locale": [
+    "get",
+    "name"
+  ],
+  "style_wrong_path": 404,
+  "style_unknown": 404,
+  "style_variant": {
+    "status": 200,
+    "background": {
+      "background-color": "#202226"
+    },
+    "source": {
+      "type": "vector",
+      "url": "pmtiles:///basemaps/zd_blank/latest.pmtiles",
+      "attribution": "zd / TIGER"
+    }
+  },
+  "closed_simple": 200,
+  "closed_strict_guest": 401,
+  "closed_strict_user": 200,
+  "built_with_keys": {
+    "keys": [
+      "days",
+      "details",
+      "masters",
+      "definition"
+    ],
+    "masters": [
+      "zd.area"
+    ],
+    "details": {
+      "zd.county": "2026"
+    },
+    "days": [
+      "label",
+      "county"
+    ]
+  },
+  "stale_definition": [
+    "definition"
+  ],
+  "stale_master_detail": [
+    "master",
+    "detail"
+  ],
+  "map_stale": {
+    "stale": true,
+    "as_of": "2020-01-01"
+  },
+  "map_stale_variant": {
+    "stale": true,
+    "as_of": "2020-01-01"
+  },
+  "stale_restored": [],
+  "stale_cached": [
+    "days"
+  ],
+  "stale_master_replaced": true,
+  "stale_master_back": false,
+  "build_error": {
+    "claimed": "ok",
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/basemaps/zd_blank/build",
+        "auth": true,
+        "body": {
+          "schema": "kazamap",
+          "prefix": "",
+          "name_locale": "en_US",
+          "layers": [
+            {
+              "id": "county",
+              "kind": "polygon",
+              "master": "zd.area",
+              "levels": [
+                "county"
+              ],
+              "day": "(today)",
+              "minzoom": 0,
+              "maxzoom": 14,
+              "detail": {
+                "source": "zd.county",
+                "minzoom": 11
+              }
+            },
+            {
+              "id": "label",
+              "kind": "point",
+              "master": "zd.area",
+              "levels": [
+                "state",
+                "county"
+              ],
+              "day": "2021-01-01",
+              "minzoom": 0,
+              "maxzoom": 14,
+              "detail": null
+            }
+          ],
+          "destination": null,
+          "mode": "async"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/basemaps/zd_blank/jobs/job1",
+        "auth": true
+      },
+      {
+        "method": "GET",
+        "path": "/basemaps/zd_blank/jobs/job1",
+        "auth": true
+      }
+    ]
+  },
+  "states_error": {
+    "id": "zd_blank",
+    "pack": "zd",
+    "label": {
+      "en_US": "Blank",
+      "ja_JP": "白地図"
+    },
+    "built": {
+      "built_at": "string",
+      "tile_count": 10,
+      "bytes": 2048,
+      "as_of": "2020-01-01",
+      "stale": []
+    },
+    "build": {
+      "status": "error",
+      "stage": "tiles",
+      "progress": {
+        "tiles_done": 4,
+        "tiles_total": 10,
+        "step_started_at": "string"
+      },
+      "error": "tile_build_failed: boom",
+      "started_at": "string",
+      "updated_at": "string"
+    },
+    "estimate": {
+      "details": false,
+      "details_force": true,
+      "tiles": true
+    },
+    "blocked": null
+  },
+  "build_reject": {
+    "claimed": "ok",
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/basemaps/zd_blank/build",
+        "auth": true,
+        "body": {
+          "schema": "kazamap",
+          "prefix": "",
+          "name_locale": "en_US",
+          "layers": [
+            {
+              "id": "county",
+              "kind": "polygon",
+              "master": "zd.area",
+              "levels": [
+                "county"
+              ],
+              "day": "(today)",
+              "minzoom": 0,
+              "maxzoom": 14,
+              "detail": {
+                "source": "zd.county",
+                "minzoom": 11
+              }
+            },
+            {
+              "id": "label",
+              "kind": "point",
+              "master": "zd.area",
+              "levels": [
+                "state",
+                "county"
+              ],
+              "day": "2021-01-01",
+              "minzoom": 0,
+              "maxzoom": 14,
+              "detail": null
+            }
+          ],
+          "destination": null,
+          "mode": "async"
+        }
+      }
+    ]
+  },
+  "states_reject": {
+    "status": "error",
+    "stage": "details",
+    "progress": null,
+    "error": "basemap_source_unreadable (409)",
+    "started_at": "string",
+    "updated_at": "string"
+  },
+  "states_lost": {
+    "status": "error",
+    "stage": "details",
+    "progress": null,
+    "error": "lost: the build stopped without finishing",
+    "started_at": "string",
+    "updated_at": "string"
+  },
+  "unwatched_running": {
+    "build": {
+      "status": "building",
+      "stage": "tiles",
+      "progress": {
+        "tiles_done": 7,
+        "tiles_total": 10,
+        "step_started_at": "string"
+      },
+      "error": null,
+      "started_at": "string",
+      "updated_at": "string"
+    },
+    "built": true,
+    "row": {
+      "build_status": "building",
+      "build_error": null,
+      "tile_job_uid": "job1",
+      "tile_url": "/basemaps/zd_blank/latest.pmtiles",
+      "elapsed": true
+    },
+    "requests": [
+      "GET /basemaps/zd_blank/jobs/job1"
+    ]
+  },
+  "lost_revived": {
+    "build": {
+      "status": "building",
+      "stage": "tiles",
+      "progress": {
+        "tiles_done": 7,
+        "tiles_total": 10,
+        "step_started_at": "string"
+      },
+      "error": null,
+      "started_at": "string",
+      "updated_at": "string"
+    },
+    "built": true,
+    "row": {
+      "build_status": "building",
+      "build_error": null,
+      "tile_job_uid": "job1",
+      "tile_url": "/basemaps/zd_blank/latest.pmtiles",
+      "elapsed": true
+    },
+    "requests": [
+      "GET /basemaps/zd_blank/jobs/job1"
+    ]
+  },
+  "lost_finished": {
+    "build": null,
+    "built": true,
+    "row": {
+      "build_status": null,
+      "build_error": null,
+      "tile_job_uid": null,
+      "tile_url": "/basemaps/zd_blank/latest.pmtiles",
+      "elapsed": true
+    },
+    "requests": [
+      "GET /basemaps/zd_blank/jobs/job1"
+    ]
+  },
+  "lost_gone": {
+    "build": {
+      "status": "error",
+      "stage": "tiles",
+      "progress": {
+        "tiles_done": 3,
+        "tiles_total": 10,
+        "step_started_at": "string"
+      },
+      "error": "lost: the build stopped without finishing",
+      "started_at": "string",
+      "updated_at": "string"
+    },
+    "built": true,
+    "row": {
+      "build_status": "error",
+      "build_error": "lost: the build stopped without finishing",
+      "tile_job_uid": null,
+      "tile_url": "/basemaps/zd_blank/latest.pmtiles",
+      "elapsed": true
+    },
+    "requests": [
+      "GET /basemaps/zd_blank/jobs/job1"
+    ]
+  },
+  "lost_tile_error": {
+    "build": {
+      "status": "error",
+      "stage": "tiles",
+      "progress": {
+        "tiles_done": 3,
+        "tiles_total": 10,
+        "step_started_at": "string"
+      },
+      "error": "tile_build_failed: boom",
+      "started_at": "string",
+      "updated_at": "string"
+    },
+    "built": true,
+    "row": {
+      "build_status": "error",
+      "build_error": "tile_build_failed: boom",
+      "tile_job_uid": "job1",
+      "tile_url": "/basemaps/zd_blank/latest.pmtiles",
+      "elapsed": true
+    },
+    "requests": [
+      "GET /basemaps/zd_blank/jobs/job1"
+    ]
+  },
+  "unwatched_gone": {
+    "build": {
+      "status": "error",
+      "stage": "tiles",
+      "progress": {
+        "tiles_done": 3,
+        "tiles_total": 10,
+        "step_started_at": "string"
+      },
+      "error": "lost: the build stopped without finishing",
+      "started_at": "string",
+      "updated_at": "string"
+    },
+    "built": true,
+    "row": {
+      "build_status": "error",
+      "build_error": "lost: the build stopped without finishing",
+      "tile_job_uid": null,
+      "tile_url": "/basemaps/zd_blank/latest.pmtiles",
+      "elapsed": true
+    },
+    "requests": [
+      "GET /basemaps/zd_blank/jobs/job1"
+    ]
+  },
+  "jobs_done": {
+    "old": [
+      {
+        "key": "generated_basemap:zd_blank",
+        "status": "done",
+        "error": null,
+        "finished_at": "string"
+      }
+    ],
+    "new": [],
+    "no_user": []
+  },
+  "jobs_error": {
+    "old": [
+      {
+        "key": "generated_basemap:zd_blank",
+        "status": "error",
+        "error": "tile_build_failed: x",
+        "finished_at": "string"
+      }
+    ],
+    "new": [
+      {
+        "key": "generated_basemap:zd_blank",
+        "status": "error",
+        "error": "tile_build_failed: x",
+        "finished_at": "string"
+      }
+    ]
+  },
+  "jobs_clear": {
+    "bad_body": 400,
+    "cleared": [],
+    "after": {
+      "old": [],
+      "new": [
+        {
+          "key": "generated_basemap:zd_blank",
+          "status": "error",
+          "error": "tile_build_failed: x",
+          "finished_at": "string"
+        }
+      ]
+    },
+    "rows": [
+      {
+        "user_uid": "GBJO-BOLD-ADMN-0001",
+        "job_key": "generated_basemap:zd_blank"
+      }
+    ]
+  },
+  "jobs_again": [
+    {
+      "key": "generated_basemap:zd_blank",
+      "status": "done",
+      "error": null,
+      "finished_at": "string"
+    }
+  ],
+  "detail_files": {
+    "status": 200,
+    "body": {
+      "result": true,
+      "rows": [
+        {
+          "scenarios": [
+            {
+              "scenario": "zd.county",
+              "title": {
+                "en_US": "county"
+              },
+              "approx_bytes": 1000000,
+              "files": [
+                {
+                  "name": "zd_county.geojson",
+                  "url": "https://example.com/tiger/zd_county.geojson"
+                }
+              ],
+              "whole": []
+            }
+          ],
+          "memory": {
+            "bytes": "<number>",
+            "recommended_bytes": 12884901888
+          }
+        }
+      ]
+    }
+  },
+  "detail_files_bad_path": 404,
+  "uploads_unknown_scenario": "invalid_uploads 400",
+  "uploads_not_found": "upload_not_found 404",
+  "uploads_bad_body": 400,
+  "jobs_end": {
+    "result": true,
+    "rows": [
+      {
+        "jobs": []
+      }
+    ]
+  },
+  "failures": []
+}

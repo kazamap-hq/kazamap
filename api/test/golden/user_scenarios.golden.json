@@ -1,0 +1,948 @@
+{
+  "01 conversion from a Plan (file, destination and guess flags removed; the default table name is the destination)": {
+    "format": "csv",
+    "encoding": "shift_jis",
+    "header_rows": 1,
+    "columns": [
+      {
+        "source": "Shop name",
+        "name": "name",
+        "type": "text",
+        "include": true,
+        "normalize": []
+      },
+      {
+        "source": "Type",
+        "name": "kind",
+        "type": "text",
+        "include": true,
+        "normalize": []
+      },
+      {
+        "source": "Opened on",
+        "name": "opened",
+        "type": "date",
+        "include": true,
+        "normalize": [],
+        "date_format": {
+          "patterns": [
+            "yyyy/M/d"
+          ]
+        }
+      },
+      {
+        "source": "Longitude",
+        "name": "lon",
+        "type": "double precision",
+        "include": true,
+        "normalize": []
+      },
+      {
+        "source": "Latitude",
+        "name": "lat",
+        "type": "double precision",
+        "include": true,
+        "normalize": []
+      }
+    ],
+    "lookups": [
+      {
+        "source": "Type",
+        "name": "kind_name",
+        "values": {
+          "1": "Diner",
+          "2": "Cafe"
+        }
+      }
+    ],
+    "transform": {
+      "sql": "SELECT * FROM source WHERE \"Shop name\" IS NOT NULL"
+    },
+    "table_mode": "plain",
+    "geometry": {
+      "type": "xy",
+      "x": "Longitude",
+      "y": "Latitude",
+      "srid": 4326,
+      "column": "geom",
+      "transform_srid": null
+    },
+    "defaultTable": "shops",
+    "fileImportable": true
+  },
+  "02 create": {
+    "response (whitespace around the title is trimmed)": {
+      "status": 201,
+      "value": {
+        "uid": "<scenario1>",
+        "version": "<time>",
+        "title": "Shop list",
+        "hint": "Monthly CSV",
+        "plan": {
+          "format": "csv",
+          "encoding": "shift_jis",
+          "header_rows": 1,
+          "columns": [
+            {
+              "source": "Shop name",
+              "name": "name",
+              "type": "text",
+              "include": true,
+              "normalize": []
+            },
+            {
+              "source": "Type",
+              "name": "kind",
+              "type": "text",
+              "include": true,
+              "normalize": []
+            },
+            {
+              "source": "Opened on",
+              "name": "opened",
+              "type": "date",
+              "include": true,
+              "normalize": [],
+              "date_format": {
+                "patterns": [
+                  "yyyy/M/d"
+                ]
+              }
+            },
+            {
+              "source": "Longitude",
+              "name": "lon",
+              "type": "double precision",
+              "include": true,
+              "normalize": []
+            },
+            {
+              "source": "Latitude",
+              "name": "lat",
+              "type": "double precision",
+              "include": true,
+              "normalize": []
+            }
+          ],
+          "lookups": [
+            {
+              "source": "Type",
+              "name": "kind_name",
+              "values": {
+                "1": "Diner",
+                "2": "Cafe"
+              }
+            }
+          ],
+          "transform": {
+            "sql": "SELECT * FROM source WHERE \"Shop name\" IS NOT NULL"
+          },
+          "table_mode": "plain",
+          "geometry": {
+            "type": "xy",
+            "x": "Longitude",
+            "y": "Latitude",
+            "srid": 4326,
+            "column": "geom",
+            "transform_srid": null
+          },
+          "defaultTable": "shops",
+          "fileImportable": true
+        },
+        "tables": null,
+        "series_rules": null,
+        "created_user_uid": "<me>",
+        "created_user_name": "Me Tester",
+        "updated_user_uid": "<me>",
+        "created_at": "<time>",
+        "updated_at": "<time>",
+        "editable": true,
+        "schedule_count": 0
+      }
+    },
+    "OTHER sees it in the list too (editable is false)": [
+      {
+        "uid": "<scenario1>",
+        "title": "Shop list",
+        "editable": false,
+        "created_user_name": "Me Tester"
+      }
+    ],
+    "OTHER can open a single record too": {
+      "status": 200,
+      "editable": false
+    },
+    "admin is editable": true,
+    "nonexistent uid -> 404": {
+      "status": 404,
+      "reason": null
+    }
+  },
+  "03 validation": {
+    "no title": {
+      "status": 400,
+      "reason": "invalid_plan",
+      "detail": [
+        {
+          "path": [
+            "title"
+          ],
+          "code": "too_small",
+          "message": "Too small: expected string to have >=1 characters"
+        }
+      ]
+    },
+    "wrong plan shape (no geometry)": {
+      "status": 400,
+      "reason": "invalid_plan",
+      "detail": [
+        {
+          "path": [
+            "plan",
+            "geometry"
+          ],
+          "code": "invalid_union",
+          "message": "Invalid input"
+        }
+      ]
+    },
+    "unknown field": {
+      "status": 400,
+      "reason": "invalid_plan",
+      "detail": [
+        {
+          "path": [
+            "plan"
+          ],
+          "code": "unrecognized_keys",
+          "message": "Unrecognized key: \"foo\""
+        }
+      ]
+    },
+    "join is not allowed": {
+      "status": 400,
+      "reason": "invalid_plan",
+      "detail": [
+        {
+          "path": [
+            "plan",
+            "join"
+          ],
+          "code": "custom",
+          "reason": "not_applicable",
+          "message": "join needs files acquired by a pack"
+        }
+      ]
+    },
+    "fails Plan validation (overlapping column names)": {
+      "status": 400,
+      "reason": "invalid_plan",
+      "detail": [
+        {
+          "path": [
+            "plan",
+            "columns",
+            1,
+            "name"
+          ],
+          "code": "custom",
+          "reason": "duplicate_column",
+          "message": "duplicate column name (same as columns[0])"
+        }
+      ]
+    },
+    "table name too long": {
+      "status": 400,
+      "reason": "invalid_plan",
+      "detail": [
+        {
+          "path": [
+            "plan",
+            "defaultTable"
+          ],
+          "code": "too_big",
+          "message": "Too big: expected string to have <=63 characters"
+        }
+      ]
+    },
+    "unknown body field": {
+      "status": 400,
+      "reason": "invalid_plan",
+      "detail": [
+        {
+          "path": [],
+          "code": "unrecognized_keys",
+          "message": "Unrecognized key: \"owner\""
+        }
+      ]
+    },
+    "saved with defaults filled in (column include, normalize, etc.)": {
+      "format": "geojson",
+      "table_mode": "plain",
+      "geometry": {
+        "type": "native",
+        "column": "geom",
+        "srid": null,
+        "transform_srid": null
+      },
+      "defaultTable": "pts",
+      "fileImportable": true
+    }
+  },
+  "04 update": {
+    "OTHER cannot update (403)": {
+      "status": 403,
+      "reason": "permission_denied"
+    },
+    "the owner can update only the title": {
+      "status": 200,
+      "title": "Shop list (monthly)",
+      "hint": "Monthly CSV"
+    },
+    "clearing the description (empty string becomes null)": null,
+    "overwriting the content (saving again) is validated too": {
+      "status": 400,
+      "reason": "invalid_plan",
+      "detail": [
+        {
+          "path": [
+            "plan",
+            "join"
+          ],
+          "code": "custom",
+          "reason": "not_applicable",
+          "message": "join needs files acquired by a pack"
+        }
+      ]
+    },
+    "admin can update (the creator stays the owner, the latest version's author is admin)": {
+      "status": 200,
+      "defaultTable": "shops_monthly",
+      "created_user_uid": "<me>",
+      "updated_user_uid": "<admin>"
+    },
+    "number of versions": 4
+  },
+  "05 export (pack definition; missing fields stay empty)": {
+    "exported definition": {
+      "id": "",
+      "group": "",
+      "title": {
+        "ja": "Shop list (monthly)"
+      },
+      "publisher": {
+        "ja": ""
+      },
+      "version": "",
+      "licenseClass": "",
+      "license": "",
+      "attribution": "",
+      "homepage": "",
+      "plan": {
+        "format": "csv",
+        "encoding": "shift_jis",
+        "header_rows": 1,
+        "columns": [
+          {
+            "source": "Shop name",
+            "name": "name",
+            "type": "text",
+            "include": true,
+            "normalize": []
+          },
+          {
+            "source": "Type",
+            "name": "kind",
+            "type": "text",
+            "include": true,
+            "normalize": []
+          },
+          {
+            "source": "Opened on",
+            "name": "opened",
+            "type": "date",
+            "include": true,
+            "normalize": [],
+            "date_format": {
+              "patterns": [
+                "yyyy/M/d"
+              ]
+            }
+          },
+          {
+            "source": "Longitude",
+            "name": "lon",
+            "type": "double precision",
+            "include": true,
+            "normalize": []
+          },
+          {
+            "source": "Latitude",
+            "name": "lat",
+            "type": "double precision",
+            "include": true,
+            "normalize": []
+          }
+        ],
+        "lookups": [
+          {
+            "source": "Type",
+            "name": "kind_name",
+            "values": {
+              "1": "Diner",
+              "2": "Cafe"
+            }
+          }
+        ],
+        "transform": {
+          "sql": "SELECT * FROM source WHERE \"Shop name\" IS NOT NULL"
+        },
+        "table_mode": "plain",
+        "geometry": {
+          "type": "xy",
+          "x": "Longitude",
+          "y": "Latitude",
+          "srid": 4326,
+          "column": "geom",
+          "transform_srid": null
+        },
+        "defaultTable": "shops_monthly",
+        "fileImportable": true
+      }
+    },
+    "passes the pack schema once the blanks are filled in": true,
+    "does not pass with blank fields (fields)": [
+      "attribution",
+      "group",
+      "homepage",
+      "id",
+      "license",
+      "licenseClass",
+      "version"
+    ]
+  },
+  "06 delete": {
+    "OTHER cannot delete (403)": {
+      "status": 403,
+      "reason": "permission_denied"
+    },
+    "the owner can delete": {
+      "status": 200,
+      "value": {
+        "uid": "<scenario1>",
+        "stopped_schedules": 0
+      }
+    },
+    "404 after deletion": {
+      "status": 404,
+      "reason": null
+    },
+    "disappears from the list (only Minimal remains)": [
+      "Minimal"
+    ],
+    "the record (version) remains": 5
+  },
+  "07 how a scenario is applied to a file": {
+    "same format and all columns present": true,
+    "the file may have more columns": true,
+    "one column missing (latitude)": false,
+    "different format (xlsx)": false,
+    "only the position column is missing (a column not in the column settings)": false,
+    "a scenario without columns is not applied": false,
+    "a scenario with a transform SQL is not applied": false
+  },
+  "07 scenario flag of a Plan (user_scenario)": {
+    "passes validation": true,
+    "flag": {
+      "uid": "SCENARIO-UID",
+      "version": "2026-11-25T00:00:00.000Z"
+    },
+    "removed when saved as a scenario": false,
+    "a flag of the wrong shape is rejected": false
+  },
+  "08 series rules (not attached to a single table)": {
+    "creating a 1-table scenario with rules -> 400": {
+      "status": 400,
+      "reason": "invalid_plan",
+      "detail": [
+        {
+          "path": [
+            "series_rules"
+          ],
+          "code": "custom",
+          "message": "series_rules needs tables (a scenario of one table has no series rules)"
+        }
+      ]
+    },
+    "adding only rules to a 1-table scenario -> 400": {
+      "status": 400,
+      "reason": "invalid_plan",
+      "detail": [
+        {
+          "path": [
+            "series_rules"
+          ],
+          "code": "custom",
+          "message": "series_rules needs tables (a scenario of one table has no series rules)"
+        }
+      ]
+    },
+    "sending null is fine (the rules stay absent)": null,
+    "a 1-table scenario has tables null": null,
+    "rules of the wrong shape -> 400 (version)": {
+      "status": 400,
+      "reason": "invalid_plan",
+      "detail": [
+        {
+          "path": [
+            "series_rules",
+            "version"
+          ],
+          "code": "invalid_value",
+          "message": "Invalid input: expected 1"
+        }
+      ]
+    },
+    "a rule that is not a valid regular expression -> 400": {
+      "status": 400,
+      "reason": "invalid_plan",
+      "detail": [
+        {
+          "path": [
+            "series_rules",
+            "groups",
+            0,
+            "match_re"
+          ],
+          "code": "custom",
+          "message": "invalid regular expression"
+        }
+      ]
+    },
+    "a regular expression with a repetition inside a repetition -> 400 (ReDoS)": {
+      "status": 400,
+      "reason": "invalid_plan",
+      "detail": [
+        {
+          "path": [
+            "series_rules",
+            "groups",
+            0,
+            "match_re"
+          ],
+          "code": "custom",
+          "message": "nested quantifier (a repetition inside a repetition) is not allowed"
+        }
+      ]
+    },
+    "the pack schema rejects rules of the wrong shape": false
+  },
+  "09 whole scenario (tables)": {
+    "create (plan is null, plan with defaults filled in, rules)": {
+      "status": 201,
+      "plan": null,
+      "tables": [
+        {
+          "rule": 0,
+          "match": null,
+          "plan": {
+            "format": "csv",
+            "encoding": "shift_jis",
+            "header_rows": 1,
+            "columns": [
+              {
+                "source": "Shop name",
+                "name": "name",
+                "type": "text",
+                "include": true,
+                "normalize": []
+              },
+              {
+                "source": "Type",
+                "name": "kind",
+                "type": "text",
+                "include": true,
+                "normalize": []
+              },
+              {
+                "source": "Opened on",
+                "name": "opened",
+                "type": "date",
+                "include": true,
+                "normalize": [],
+                "date_format": {
+                  "patterns": [
+                    "yyyy/M/d"
+                  ]
+                }
+              },
+              {
+                "source": "Longitude",
+                "name": "lon",
+                "type": "double precision",
+                "include": true,
+                "normalize": []
+              },
+              {
+                "source": "Latitude",
+                "name": "lat",
+                "type": "double precision",
+                "include": true,
+                "normalize": []
+              }
+            ],
+            "lookups": [
+              {
+                "source": "Type",
+                "name": "kind_name",
+                "values": {
+                  "1": "Diner",
+                  "2": "Cafe"
+                }
+              }
+            ],
+            "table_mode": "plain",
+            "geometry": {
+              "type": "xy",
+              "x": "Longitude",
+              "y": "Latitude",
+              "srid": 4326,
+              "column": "geom",
+              "transform_srid": null
+            },
+            "defaultTable": "shops_2024",
+            "fileImportable": true
+          }
+        },
+        {
+          "rule": null,
+          "match": {
+            "format": "geojson",
+            "columns": [
+              "name",
+              "kind"
+            ]
+          },
+          "plan": {
+            "format": "geojson",
+            "table_mode": "plain",
+            "geometry": {
+              "type": "native",
+              "column": "geom",
+              "srid": null,
+              "transform_srid": null
+            },
+            "defaultTable": "other",
+            "fileImportable": true
+          }
+        }
+      ],
+      "series_rules": {
+        "version": 1,
+        "groups": [
+          {
+            "match_re": "shops_(\\d{4})_\\d+\\.csv",
+            "series": "shops_{1}"
+          },
+          {
+            "match": "readme.*",
+            "series": null
+          }
+        ]
+      }
+    },
+    "validation": {
+      "both plan and tables -> 400": {
+        "status": 400,
+        "reason": "invalid_plan",
+        "detail": [
+          {
+            "path": [
+              "tables"
+            ],
+            "code": "custom",
+            "message": "either plan or tables (not both)"
+          }
+        ]
+      },
+      "neither -> 400": {
+        "status": 400,
+        "reason": "invalid_plan",
+        "detail": [
+          {
+            "path": [
+              "plan"
+            ],
+            "code": "custom",
+            "message": "either plan or tables is required"
+          }
+        ]
+      },
+      "empty tables -> 400": {
+        "status": 400,
+        "reason": "invalid_plan",
+        "detail": [
+          {
+            "path": [
+              "tables"
+            ],
+            "code": "too_small",
+            "message": "Too small: expected array to have >=1 items"
+          }
+        ]
+      },
+      "both rule and match -> 400": {
+        "status": 400,
+        "reason": "invalid_plan",
+        "detail": [
+          {
+            "path": [
+              "tables",
+              0
+            ],
+            "code": "custom",
+            "message": "either rule or match is required (not both)"
+          }
+        ]
+      },
+      "neither rule nor match -> 400": {
+        "status": 400,
+        "reason": "invalid_plan",
+        "detail": [
+          {
+            "path": [
+              "tables",
+              0
+            ],
+            "code": "custom",
+            "message": "either rule or match is required (not both)"
+          }
+        ]
+      },
+      "rule outside the range of the rules -> 400": {
+        "status": 400,
+        "reason": "invalid_plan",
+        "detail": [
+          {
+            "path": [
+              "tables",
+              0,
+              "rule"
+            ],
+            "code": "custom",
+            "message": "rule must point to one of the 2 series rule groups"
+          }
+        ]
+      },
+      "rule without rules -> 400": {
+        "status": 400,
+        "reason": "invalid_plan",
+        "detail": [
+          {
+            "path": [
+              "tables",
+              0,
+              "rule"
+            ],
+            "code": "custom",
+            "message": "rule must point to one of the 0 series rule groups"
+          }
+        ]
+      },
+      "the same rule twice -> 400": {
+        "status": 400,
+        "reason": "invalid_plan",
+        "detail": [
+          {
+            "path": [
+              "tables",
+              1,
+              "rule"
+            ],
+            "code": "custom",
+            "message": "rule 0 is used twice"
+          }
+        ]
+      },
+      "match format different from the plan -> 400": {
+        "status": 400,
+        "reason": "invalid_plan",
+        "detail": [
+          {
+            "path": [
+              "tables",
+              0,
+              "match",
+              "format"
+            ],
+            "code": "custom",
+            "message": "match.format must be the same as plan.format"
+          }
+        ]
+      },
+      "empty match columns -> 400": {
+        "status": 400,
+        "reason": "invalid_plan",
+        "detail": [
+          {
+            "path": [
+              "tables",
+              0,
+              "match",
+              "columns"
+            ],
+            "code": "too_small",
+            "message": "Too small: expected array to have >=1 items"
+          }
+        ]
+      },
+      "each plan is also validated as a Plan (overlapping column names)": {
+        "status": 400,
+        "reason": "invalid_plan",
+        "detail": [
+          {
+            "path": [
+              "tables",
+              0,
+              "plan",
+              "columns",
+              1,
+              "name"
+            ],
+            "code": "custom",
+            "reason": "duplicate_column",
+            "message": "duplicate column name (same as columns[0])"
+          }
+        ]
+      },
+      "no plan can have a join": {
+        "status": 400,
+        "reason": "invalid_plan",
+        "detail": [
+          {
+            "path": [
+              "tables",
+              0,
+              "plan",
+              "join"
+            ],
+            "code": "custom",
+            "reason": "not_applicable",
+            "message": "join needs files acquired by a pack"
+          }
+        ]
+      },
+      "unknown field -> 400": {
+        "status": 400,
+        "reason": "invalid_plan",
+        "detail": [
+          {
+            "path": [
+              "tables",
+              0
+            ],
+            "code": "unrecognized_keys",
+            "message": "Unrecognized key: \"foo\""
+          }
+        ]
+      }
+    },
+    "changing only the rules re-checks the range of rule (400 if it falls outside)": {
+      "status": 200,
+      "series_rules": {
+        "version": 1,
+        "groups": [
+          {
+            "match": "x",
+            "series": "x"
+          }
+        ]
+      }
+    },
+    "removing the rules makes a table with rule 400": {
+      "status": 400,
+      "reason": "invalid_plan",
+      "detail": [
+        {
+          "path": [
+            "tables",
+            0,
+            "rule"
+          ],
+          "code": "custom",
+          "message": "rule must point to one of the 0 series rule groups"
+        }
+      ]
+    },
+    "updating only the title does not change the content": {
+      "status": 200,
+      "title": "Shop zip (monthly)",
+      "tables": 2,
+      "series_rules": true
+    },
+    "export gives tables and seriesRules (no plan)": {
+      "keys": [
+        "id",
+        "group",
+        "title",
+        "publisher",
+        "version",
+        "licenseClass",
+        "license",
+        "attribution",
+        "homepage",
+        "tables",
+        "seriesRules"
+      ],
+      "tables": 2,
+      "seriesRules": {
+        "version": 1,
+        "groups": [
+          {
+            "match_re": "shops_(\\d{4})_\\d+\\.csv",
+            "series": "shops_{1}"
+          },
+          {
+            "match": "readme.*",
+            "series": null
+          }
+        ]
+      }
+    },
+    "passes the pack schema once the blanks are filled in": true,
+    "cannot be used for a scheduled import of one table": {
+      "ok": false,
+      "reason": "invalid_plan",
+      "issues": [
+        {
+          "path": [
+            "scenario",
+            "uid"
+          ],
+          "code": "custom",
+          "reason": "not_applicable",
+          "message": "a scenario for a whole zip (tables) cannot be used for a schedule of one table"
+        }
+      ]
+    },
+    "sending plan goes back to a 1-table scenario (tables and rules are removed)": {
+      "status": 200,
+      "plan": true,
+      "tables": null,
+      "series_rules": null
+    },
+    "sending tables makes it a whole scenario (the rules are sent together)": {
+      "status": 200,
+      "plan": null,
+      "tables": 2,
+      "series_rules": true
+    },
+    "whole scenario without rules (match only)": {
+      "status": 200,
+      "tables": 1,
+      "series_rules": null
+    },
+    "DB CHECK: both plan and tables": "import_scenarios_plan_or_tables",
+    "DB CHECK: rules on a 1-table scenario": "import_scenarios_rules_with_tables"
+  }
+}

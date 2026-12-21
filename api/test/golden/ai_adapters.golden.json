@@ -1,0 +1,1322 @@
+{
+  "01 round trip: anthropic": {
+    "first request": {
+      "path": "/v1/messages",
+      "headers": {
+        "content-type": "application/json",
+        "x-api-key": "<KEY>",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": {
+        "model": "claude-opus-5-5",
+        "max_tokens": 1024,
+        "system": "You are the kazamap assistant.",
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Which park tables are there?"
+              }
+            ]
+          }
+        ],
+        "tools": {
+          "count": 37,
+          "first": {
+            "name": "list_tables",
+            "description": "List the database tables, views and materialized views the user can read with the current role. Returns metadata only (schema, name, type, geometry columns, tags), never row values. Use `search` to filter by a case-insensitive substring of \"schema.name\", the display name or the group, and `tag` to filter by an exact tag. `display_name` and `group` are the names people use (kazamap's names, or `kz[group,name]` in the database comment); `description` is the rest of the comment. Hidden tables are excluded unless `include_hidden` is true. At most 200 tables are returned; `total` is the number that matched. Use the returned `uid` with describe_table and get_rows.",
+            "input_schema": {
+              "type": "object",
+              "properties": {
+                "search": {
+                  "type": "string",
+                  "description": "Case-insensitive substring of \"schema.table\", the display name or the group."
+                },
+                "tag": {
+                  "type": "string",
+                  "description": "Only tables with this tag."
+                },
+                "include_hidden": {
+                  "type": "boolean",
+                  "description": "Include tables marked hidden. Default false."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "first reply (neutral form)": {
+      "message": {
+        "role": "assistant",
+        "parts": [
+          {
+            "type": "opaque",
+            "provider": "anthropic",
+            "value": {
+              "type": "thinking",
+              "thinking": "The user wants park tables.",
+              "signature": "sig-anthropic-1"
+            }
+          },
+          {
+            "type": "text",
+            "text": "Let me look."
+          },
+          {
+            "type": "tool_call",
+            "id": "toolu_0",
+            "name": "list_tables",
+            "input": {
+              "search": "park"
+            }
+          },
+          {
+            "type": "tool_call",
+            "id": "toolu_1",
+            "name": "describe_table",
+            "input": {}
+          }
+        ]
+      },
+      "stop": "tool_calls",
+      "model": "claude-opus-5-5",
+      "usage": {
+        "input": 1000,
+        "output": 80
+      }
+    },
+    "tool result (neutral form)": {
+      "role": "user",
+      "parts": [
+        {
+          "type": "tool_result",
+          "id": "toolu_0",
+          "name": "list_tables",
+          "output": {
+            "ok": true,
+            "role": "kz_reader",
+            "value": {
+              "tables": [
+                {
+                  "uid": "T1",
+                  "schema": "public",
+                  "name": "parks",
+                  "table_type": "BASE TABLE",
+                  "geom_columns": [
+                    {
+                      "name": "geom",
+                      "geom_type": "MULTIPOLYGON",
+                      "srid": 6668
+                    }
+                  ],
+                  "tags": []
+                }
+              ],
+              "total": 1
+            }
+          }
+        },
+        {
+          "type": "tool_result",
+          "id": "toolu_1",
+          "name": "describe_table",
+          "output": {
+            "role": "kz_reader",
+            "ok": false,
+            "error": {
+              "status": 400,
+              "reason": "invalid_input",
+              "message": "input.uid is required"
+            }
+          },
+          "is_error": true
+        }
+      ]
+    },
+    "second request": {
+      "path": "/v1/messages",
+      "headers": {
+        "content-type": "application/json",
+        "x-api-key": "<KEY>",
+        "anthropic-version": "2023-06-01"
+      },
+      "body": {
+        "model": "claude-opus-5-5",
+        "max_tokens": 1024,
+        "system": "You are the kazamap assistant.",
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Which park tables are there?"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "thinking",
+                "thinking": "The user wants park tables.",
+                "signature": "sig-anthropic-1"
+              },
+              {
+                "type": "text",
+                "text": "Let me look."
+              },
+              {
+                "type": "tool_use",
+                "id": "toolu_0",
+                "name": "list_tables",
+                "input": {
+                  "search": "park"
+                }
+              },
+              {
+                "type": "tool_use",
+                "id": "toolu_1",
+                "name": "describe_table",
+                "input": {}
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "tool_result",
+                "tool_use_id": "toolu_0",
+                "content": "{\"ok\":true,\"role\":\"kz_reader\",\"value\":{\"tables\":[{\"uid\":\"T1\",\"schema\":\"public\",\"name\":\"parks\",\"table_type\":\"BASE TABLE\",\"geom_columns\":[{\"name\":\"geom\",\"geom_type\":\"MULTIPOLYGON\",\"srid\":6668}],\"tags\":[]}],\"total\":1}}"
+              },
+              {
+                "type": "tool_result",
+                "tool_use_id": "toolu_1",
+                "content": "{\"role\":\"kz_reader\",\"ok\":false,\"error\":{\"status\":400,\"reason\":\"invalid_input\",\"message\":\"input.uid is required\"}}",
+                "is_error": true
+              }
+            ]
+          }
+        ],
+        "tools": {
+          "count": 37,
+          "first": {
+            "name": "list_tables",
+            "description": "List the database tables, views and materialized views the user can read with the current role. Returns metadata only (schema, name, type, geometry columns, tags), never row values. Use `search` to filter by a case-insensitive substring of \"schema.name\", the display name or the group, and `tag` to filter by an exact tag. `display_name` and `group` are the names people use (kazamap's names, or `kz[group,name]` in the database comment); `description` is the rest of the comment. Hidden tables are excluded unless `include_hidden` is true. At most 200 tables are returned; `total` is the number that matched. Use the returned `uid` with describe_table and get_rows.",
+            "input_schema": {
+              "type": "object",
+              "properties": {
+                "search": {
+                  "type": "string",
+                  "description": "Case-insensitive substring of \"schema.table\", the display name or the group."
+                },
+                "tag": {
+                  "type": "string",
+                  "description": "Only tables with this tag."
+                },
+                "include_hidden": {
+                  "type": "boolean",
+                  "description": "Include tables marked hidden. Default false."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "second reply (neutral form)": {
+      "message": {
+        "role": "assistant",
+        "parts": [
+          {
+            "type": "text",
+            "text": "There is one park table: public.parks (uid T1)."
+          }
+        ]
+      },
+      "stop": "end",
+      "model": "claude-opus-5-5",
+      "usage": {
+        "input": 1200,
+        "output": 20
+      }
+    }
+  },
+  "01 round trip: openai": {
+    "first request": {
+      "path": "/v1/responses",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "Bearer <KEY>"
+      },
+      "body": {
+        "model": "gpt-golden",
+        "instructions": "You are the kazamap assistant.",
+        "input": [
+          {
+            "role": "user",
+            "content": "Which park tables are there?"
+          }
+        ],
+        "tools": {
+          "count": 37,
+          "first": {
+            "type": "function",
+            "name": "list_tables",
+            "description": "List the database tables, views and materialized views the user can read with the current role. Returns metadata only (schema, name, type, geometry columns, tags), never row values. Use `search` to filter by a case-insensitive substring of \"schema.name\", the display name or the group, and `tag` to filter by an exact tag. `display_name` and `group` are the names people use (kazamap's names, or `kz[group,name]` in the database comment); `description` is the rest of the comment. Hidden tables are excluded unless `include_hidden` is true. At most 200 tables are returned; `total` is the number that matched. Use the returned `uid` with describe_table and get_rows.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "search": {
+                  "type": "string",
+                  "description": "Case-insensitive substring of \"schema.table\", the display name or the group."
+                },
+                "tag": {
+                  "type": "string",
+                  "description": "Only tables with this tag."
+                },
+                "include_hidden": {
+                  "type": "boolean",
+                  "description": "Include tables marked hidden. Default false."
+                }
+              }
+            },
+            "strict": false
+          }
+        },
+        "max_output_tokens": 1024,
+        "store": false,
+        "include": [
+          "reasoning.encrypted_content"
+        ]
+      }
+    },
+    "first reply (neutral form)": {
+      "message": {
+        "role": "assistant",
+        "parts": [
+          {
+            "type": "opaque",
+            "provider": "openai",
+            "value": {
+              "type": "reasoning",
+              "id": "rs_1",
+              "summary": [],
+              "encrypted_content": "enc-openai-1"
+            }
+          },
+          {
+            "type": "tool_call",
+            "id": "call_0",
+            "name": "list_tables",
+            "input": {
+              "search": "park"
+            }
+          },
+          {
+            "type": "tool_call",
+            "id": "call_1",
+            "name": "describe_table",
+            "input": {}
+          }
+        ]
+      },
+      "stop": "tool_calls",
+      "model": "gpt-golden",
+      "usage": {
+        "input": 1000,
+        "output": 80
+      }
+    },
+    "tool result (neutral form)": {
+      "role": "user",
+      "parts": [
+        {
+          "type": "tool_result",
+          "id": "call_0",
+          "name": "list_tables",
+          "output": {
+            "ok": true,
+            "role": "kz_reader",
+            "value": {
+              "tables": [
+                {
+                  "uid": "T1",
+                  "schema": "public",
+                  "name": "parks",
+                  "table_type": "BASE TABLE",
+                  "geom_columns": [
+                    {
+                      "name": "geom",
+                      "geom_type": "MULTIPOLYGON",
+                      "srid": 6668
+                    }
+                  ],
+                  "tags": []
+                }
+              ],
+              "total": 1
+            }
+          }
+        },
+        {
+          "type": "tool_result",
+          "id": "call_1",
+          "name": "describe_table",
+          "output": {
+            "role": "kz_reader",
+            "ok": false,
+            "error": {
+              "status": 400,
+              "reason": "invalid_input",
+              "message": "input.uid is required"
+            }
+          },
+          "is_error": true
+        }
+      ]
+    },
+    "second request": {
+      "path": "/v1/responses",
+      "headers": {
+        "content-type": "application/json",
+        "authorization": "Bearer <KEY>"
+      },
+      "body": {
+        "model": "gpt-golden",
+        "instructions": "You are the kazamap assistant.",
+        "input": [
+          {
+            "role": "user",
+            "content": "Which park tables are there?"
+          },
+          {
+            "type": "reasoning",
+            "id": "rs_1",
+            "summary": [],
+            "encrypted_content": "enc-openai-1"
+          },
+          {
+            "type": "function_call",
+            "call_id": "call_0",
+            "name": "list_tables",
+            "arguments": "{\"search\":\"park\"}"
+          },
+          {
+            "type": "function_call",
+            "call_id": "call_1",
+            "name": "describe_table",
+            "arguments": "{}"
+          },
+          {
+            "type": "function_call_output",
+            "call_id": "call_0",
+            "output": "{\"ok\":true,\"role\":\"kz_reader\",\"value\":{\"tables\":[{\"uid\":\"T1\",\"schema\":\"public\",\"name\":\"parks\",\"table_type\":\"BASE TABLE\",\"geom_columns\":[{\"name\":\"geom\",\"geom_type\":\"MULTIPOLYGON\",\"srid\":6668}],\"tags\":[]}],\"total\":1}}"
+          },
+          {
+            "type": "function_call_output",
+            "call_id": "call_1",
+            "output": "{\"role\":\"kz_reader\",\"ok\":false,\"error\":{\"status\":400,\"reason\":\"invalid_input\",\"message\":\"input.uid is required\"}}"
+          }
+        ],
+        "tools": {
+          "count": 37,
+          "first": {
+            "type": "function",
+            "name": "list_tables",
+            "description": "List the database tables, views and materialized views the user can read with the current role. Returns metadata only (schema, name, type, geometry columns, tags), never row values. Use `search` to filter by a case-insensitive substring of \"schema.name\", the display name or the group, and `tag` to filter by an exact tag. `display_name` and `group` are the names people use (kazamap's names, or `kz[group,name]` in the database comment); `description` is the rest of the comment. Hidden tables are excluded unless `include_hidden` is true. At most 200 tables are returned; `total` is the number that matched. Use the returned `uid` with describe_table and get_rows.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "search": {
+                  "type": "string",
+                  "description": "Case-insensitive substring of \"schema.table\", the display name or the group."
+                },
+                "tag": {
+                  "type": "string",
+                  "description": "Only tables with this tag."
+                },
+                "include_hidden": {
+                  "type": "boolean",
+                  "description": "Include tables marked hidden. Default false."
+                }
+              }
+            },
+            "strict": false
+          }
+        },
+        "max_output_tokens": 1024,
+        "store": false,
+        "include": [
+          "reasoning.encrypted_content"
+        ]
+      }
+    },
+    "second reply (neutral form)": {
+      "message": {
+        "role": "assistant",
+        "parts": [
+          {
+            "type": "text",
+            "text": "There is one park table: public.parks (uid T1)."
+          }
+        ]
+      },
+      "stop": "end",
+      "model": "gpt-golden",
+      "usage": {
+        "input": 1200,
+        "output": 20
+      }
+    }
+  },
+  "01 round trip: gemini": {
+    "first request": {
+      "path": "/v1beta/models/gemini-golden-pro:generateContent",
+      "headers": {
+        "content-type": "application/json",
+        "x-goog-api-key": "<KEY>"
+      },
+      "body": {
+        "systemInstruction": {
+          "parts": [
+            {
+              "text": "You are the kazamap assistant."
+            }
+          ]
+        },
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Which park tables are there?"
+              }
+            ]
+          }
+        ],
+        "tools": [
+          {
+            "functionDeclarations": {
+              "count": 37,
+              "first": {
+                "name": "list_tables",
+                "description": "List the database tables, views and materialized views the user can read with the current role. Returns metadata only (schema, name, type, geometry columns, tags), never row values. Use `search` to filter by a case-insensitive substring of \"schema.name\", the display name or the group, and `tag` to filter by an exact tag. `display_name` and `group` are the names people use (kazamap's names, or `kz[group,name]` in the database comment); `description` is the rest of the comment. Hidden tables are excluded unless `include_hidden` is true. At most 200 tables are returned; `total` is the number that matched. Use the returned `uid` with describe_table and get_rows.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "search": {
+                      "type": "string",
+                      "description": "Case-insensitive substring of \"schema.table\", the display name or the group."
+                    },
+                    "tag": {
+                      "type": "string",
+                      "description": "Only tables with this tag."
+                    },
+                    "include_hidden": {
+                      "type": "boolean",
+                      "description": "Include tables marked hidden. Default false."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "generationConfig": {
+          "maxOutputTokens": 1024
+        }
+      }
+    },
+    "first reply (neutral form)": {
+      "message": {
+        "role": "assistant",
+        "parts": [
+          {
+            "type": "opaque",
+            "provider": "gemini",
+            "value": {
+              "thoughtSignature": "sig-gemini-1"
+            }
+          },
+          {
+            "type": "tool_call",
+            "id": "g0",
+            "name": "list_tables",
+            "input": {
+              "search": "park"
+            }
+          },
+          {
+            "type": "tool_call",
+            "id": "g1",
+            "name": "describe_table",
+            "input": {}
+          }
+        ]
+      },
+      "stop": "tool_calls",
+      "model": "gemini-golden-pro",
+      "usage": {
+        "input": 1000,
+        "output": 80
+      }
+    },
+    "tool result (neutral form)": {
+      "role": "user",
+      "parts": [
+        {
+          "type": "tool_result",
+          "id": "g0",
+          "name": "list_tables",
+          "output": {
+            "ok": true,
+            "role": "kz_reader",
+            "value": {
+              "tables": [
+                {
+                  "uid": "T1",
+                  "schema": "public",
+                  "name": "parks",
+                  "table_type": "BASE TABLE",
+                  "geom_columns": [
+                    {
+                      "name": "geom",
+                      "geom_type": "MULTIPOLYGON",
+                      "srid": 6668
+                    }
+                  ],
+                  "tags": []
+                }
+              ],
+              "total": 1
+            }
+          }
+        },
+        {
+          "type": "tool_result",
+          "id": "g1",
+          "name": "describe_table",
+          "output": {
+            "role": "kz_reader",
+            "ok": false,
+            "error": {
+              "status": 400,
+              "reason": "invalid_input",
+              "message": "input.uid is required"
+            }
+          },
+          "is_error": true
+        }
+      ]
+    },
+    "second request": {
+      "path": "/v1beta/models/gemini-golden-pro:generateContent",
+      "headers": {
+        "content-type": "application/json",
+        "x-goog-api-key": "<KEY>"
+      },
+      "body": {
+        "systemInstruction": {
+          "parts": [
+            {
+              "text": "You are the kazamap assistant."
+            }
+          ]
+        },
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Which park tables are there?"
+              }
+            ]
+          },
+          {
+            "role": "model",
+            "parts": [
+              {
+                "functionCall": {
+                  "id": "g0",
+                  "name": "list_tables",
+                  "args": {
+                    "search": "park"
+                  }
+                },
+                "thoughtSignature": "sig-gemini-1"
+              },
+              {
+                "functionCall": {
+                  "id": "g1",
+                  "name": "describe_table",
+                  "args": {}
+                }
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "parts": [
+              {
+                "functionResponse": {
+                  "id": "g0",
+                  "name": "list_tables",
+                  "response": {
+                    "ok": true,
+                    "role": "kz_reader",
+                    "value": {
+                      "tables": [
+                        {
+                          "uid": "T1",
+                          "schema": "public",
+                          "name": "parks",
+                          "table_type": "BASE TABLE",
+                          "geom_columns": [
+                            {
+                              "name": "geom",
+                              "geom_type": "MULTIPOLYGON",
+                              "srid": 6668
+                            }
+                          ],
+                          "tags": []
+                        }
+                      ],
+                      "total": 1
+                    }
+                  }
+                }
+              },
+              {
+                "functionResponse": {
+                  "id": "g1",
+                  "name": "describe_table",
+                  "response": {
+                    "role": "kz_reader",
+                    "ok": false,
+                    "error": {
+                      "status": 400,
+                      "reason": "invalid_input",
+                      "message": "input.uid is required"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "tools": [
+          {
+            "functionDeclarations": {
+              "count": 37,
+              "first": {
+                "name": "list_tables",
+                "description": "List the database tables, views and materialized views the user can read with the current role. Returns metadata only (schema, name, type, geometry columns, tags), never row values. Use `search` to filter by a case-insensitive substring of \"schema.name\", the display name or the group, and `tag` to filter by an exact tag. `display_name` and `group` are the names people use (kazamap's names, or `kz[group,name]` in the database comment); `description` is the rest of the comment. Hidden tables are excluded unless `include_hidden` is true. At most 200 tables are returned; `total` is the number that matched. Use the returned `uid` with describe_table and get_rows.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "search": {
+                      "type": "string",
+                      "description": "Case-insensitive substring of \"schema.table\", the display name or the group."
+                    },
+                    "tag": {
+                      "type": "string",
+                      "description": "Only tables with this tag."
+                    },
+                    "include_hidden": {
+                      "type": "boolean",
+                      "description": "Include tables marked hidden. Default false."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "generationConfig": {
+          "maxOutputTokens": 1024
+        }
+      }
+    },
+    "second reply (neutral form)": {
+      "message": {
+        "role": "assistant",
+        "parts": [
+          {
+            "type": "text",
+            "text": "There is one park table: public.parks (uid T1)."
+          }
+        ]
+      },
+      "stop": "end",
+      "model": "gemini-golden-pro",
+      "usage": {
+        "input": 1200,
+        "output": 20
+      }
+    }
+  },
+  "01 round trip: openai_compat": {
+    "first request": {
+      "path": "/v1/chat/completions",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": {
+        "model": "qwen3:8b",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the kazamap assistant."
+          },
+          {
+            "role": "user",
+            "content": "Which park tables are there?"
+          }
+        ],
+        "tools": {
+          "count": 37,
+          "first": {
+            "type": "function",
+            "function": {
+              "name": "list_tables",
+              "description": "List the database tables, views and materialized views the user can read with the current role. Returns metadata only (schema, name, type, geometry columns, tags), never row values. Use `search` to filter by a case-insensitive substring of \"schema.name\", the display name or the group, and `tag` to filter by an exact tag. `display_name` and `group` are the names people use (kazamap's names, or `kz[group,name]` in the database comment); `description` is the rest of the comment. Hidden tables are excluded unless `include_hidden` is true. At most 200 tables are returned; `total` is the number that matched. Use the returned `uid` with describe_table and get_rows.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "search": {
+                    "type": "string",
+                    "description": "Case-insensitive substring of \"schema.table\", the display name or the group."
+                  },
+                  "tag": {
+                    "type": "string",
+                    "description": "Only tables with this tag."
+                  },
+                  "include_hidden": {
+                    "type": "boolean",
+                    "description": "Include tables marked hidden. Default false."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "max_tokens": 1024,
+        "stream": false
+      }
+    },
+    "first reply (neutral form)": {
+      "message": {
+        "role": "assistant",
+        "parts": [
+          {
+            "type": "tool_call",
+            "id": "call_1_0",
+            "name": "list_tables",
+            "input": {
+              "search": "park"
+            }
+          },
+          {
+            "type": "tool_call",
+            "id": "call_1_1",
+            "name": "describe_table",
+            "input": {}
+          }
+        ]
+      },
+      "stop": "tool_calls",
+      "model": "qwen3:8b",
+      "usage": {
+        "input": 1000,
+        "output": 80
+      }
+    },
+    "tool result (neutral form)": {
+      "role": "user",
+      "parts": [
+        {
+          "type": "tool_result",
+          "id": "call_1_0",
+          "name": "list_tables",
+          "output": {
+            "ok": true,
+            "role": "kz_reader",
+            "value": {
+              "tables": [
+                {
+                  "uid": "T1",
+                  "schema": "public",
+                  "name": "parks",
+                  "table_type": "BASE TABLE",
+                  "geom_columns": [
+                    {
+                      "name": "geom",
+                      "geom_type": "MULTIPOLYGON",
+                      "srid": 6668
+                    }
+                  ],
+                  "tags": []
+                }
+              ],
+              "total": 1
+            }
+          }
+        },
+        {
+          "type": "tool_result",
+          "id": "call_1_1",
+          "name": "describe_table",
+          "output": {
+            "role": "kz_reader",
+            "ok": false,
+            "error": {
+              "status": 400,
+              "reason": "invalid_input",
+              "message": "input.uid is required"
+            }
+          },
+          "is_error": true
+        }
+      ]
+    },
+    "second request": {
+      "path": "/v1/chat/completions",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": {
+        "model": "qwen3:8b",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are the kazamap assistant."
+          },
+          {
+            "role": "user",
+            "content": "Which park tables are there?"
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_1_0",
+                "type": "function",
+                "function": {
+                  "name": "list_tables",
+                  "arguments": "{\"search\":\"park\"}"
+                }
+              },
+              {
+                "id": "call_1_1",
+                "type": "function",
+                "function": {
+                  "name": "describe_table",
+                  "arguments": "{}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_1_0",
+            "content": "{\"ok\":true,\"role\":\"kz_reader\",\"value\":{\"tables\":[{\"uid\":\"T1\",\"schema\":\"public\",\"name\":\"parks\",\"table_type\":\"BASE TABLE\",\"geom_columns\":[{\"name\":\"geom\",\"geom_type\":\"MULTIPOLYGON\",\"srid\":6668}],\"tags\":[]}],\"total\":1}}"
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_1_1",
+            "content": "{\"role\":\"kz_reader\",\"ok\":false,\"error\":{\"status\":400,\"reason\":\"invalid_input\",\"message\":\"input.uid is required\"}}"
+          }
+        ],
+        "tools": {
+          "count": 37,
+          "first": {
+            "type": "function",
+            "function": {
+              "name": "list_tables",
+              "description": "List the database tables, views and materialized views the user can read with the current role. Returns metadata only (schema, name, type, geometry columns, tags), never row values. Use `search` to filter by a case-insensitive substring of \"schema.name\", the display name or the group, and `tag` to filter by an exact tag. `display_name` and `group` are the names people use (kazamap's names, or `kz[group,name]` in the database comment); `description` is the rest of the comment. Hidden tables are excluded unless `include_hidden` is true. At most 200 tables are returned; `total` is the number that matched. Use the returned `uid` with describe_table and get_rows.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "search": {
+                    "type": "string",
+                    "description": "Case-insensitive substring of \"schema.table\", the display name or the group."
+                  },
+                  "tag": {
+                    "type": "string",
+                    "description": "Only tables with this tag."
+                  },
+                  "include_hidden": {
+                    "type": "boolean",
+                    "description": "Include tables marked hidden. Default false."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "max_tokens": 1024,
+        "stream": false
+      }
+    },
+    "second reply (neutral form)": {
+      "message": {
+        "role": "assistant",
+        "parts": [
+          {
+            "type": "text",
+            "text": "There is one park table: public.parks (uid T1)."
+          }
+        ]
+      },
+      "stop": "end",
+      "model": "qwen3:8b",
+      "usage": {
+        "input": 1200,
+        "output": 20
+      }
+    }
+  },
+  "02 headers for direct browser calls": {
+    "anthropic (browser)": [
+      "anthropic-dangerous-direct-browser-access",
+      "anthropic-version",
+      "content-type",
+      "x-api-key"
+    ],
+    "anthropic (relay)": [
+      "anthropic-version",
+      "content-type",
+      "x-api-key"
+    ],
+    "openai (browser)": [
+      "authorization",
+      "content-type"
+    ],
+    "gemini (browser)": [
+      "content-type",
+      "x-goog-api-key"
+    ],
+    "gemini sends only x-goog-api-key and content-type": true,
+    "openai_compat (browser) does not send": {
+      "ok": false,
+      "reason": "ai_failed",
+      "status": 0,
+      "message": "an OpenAI-compatible endpoint is used only through the kazamap relay"
+    },
+    "openai_compat has no baseUrl": {
+      "ok": false,
+      "reason": "ai_failed",
+      "status": 0,
+      "message": "base_url is required for an OpenAI-compatible endpoint"
+    }
+  },
+  "03 other providers' opaque is dropped": {
+    "no thinking in the request to gemini": true,
+    "contents sent to gemini": [
+      {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Which park tables are there?"
+          }
+        ]
+      },
+      {
+        "role": "model",
+        "parts": [
+          {
+            "text": "Let me look."
+          },
+          {
+            "functionCall": {
+              "id": "toolu_0",
+              "name": "list_tables",
+              "args": {
+                "search": "park"
+              }
+            }
+          },
+          {
+            "functionCall": {
+              "id": "toolu_1",
+              "name": "describe_table",
+              "args": {}
+            }
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "parts": [
+          {
+            "functionResponse": {
+              "id": "toolu_0",
+              "name": "list_tables",
+              "response": {
+                "ok": true,
+                "role": "kz_reader",
+                "value": {
+                  "tables": [
+                    {
+                      "uid": "T1",
+                      "schema": "public",
+                      "name": "parks",
+                      "table_type": "BASE TABLE",
+                      "geom_columns": [
+                        {
+                          "name": "geom",
+                          "geom_type": "MULTIPOLYGON",
+                          "srid": 6668
+                        }
+                      ],
+                      "tags": []
+                    }
+                  ],
+                  "total": 1
+                }
+              }
+            }
+          },
+          {
+            "functionResponse": {
+              "id": "toolu_1",
+              "name": "describe_table",
+              "response": {
+                "role": "kz_reader",
+                "ok": false,
+                "error": {
+                  "status": 400,
+                  "reason": "invalid_input",
+                  "message": "input.uid is required"
+                }
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "no thinking in the request to openai": true,
+    "input sent to openai": [
+      {
+        "role": "user",
+        "content": "Which park tables are there?"
+      },
+      {
+        "role": "assistant",
+        "content": "Let me look."
+      },
+      {
+        "type": "function_call",
+        "call_id": "toolu_0",
+        "name": "list_tables",
+        "arguments": "{\"search\":\"park\"}"
+      },
+      {
+        "type": "function_call",
+        "call_id": "toolu_1",
+        "name": "describe_table",
+        "arguments": "{}"
+      },
+      {
+        "type": "function_call_output",
+        "call_id": "toolu_0",
+        "output": "{\"ok\":true,\"role\":\"kz_reader\",\"value\":{\"tables\":[{\"uid\":\"T1\",\"schema\":\"public\",\"name\":\"parks\",\"table_type\":\"BASE TABLE\",\"geom_columns\":[{\"name\":\"geom\",\"geom_type\":\"MULTIPOLYGON\",\"srid\":6668}],\"tags\":[]}],\"total\":1}}"
+      },
+      {
+        "type": "function_call_output",
+        "call_id": "toolu_1",
+        "output": "{\"role\":\"kz_reader\",\"ok\":false,\"error\":{\"status\":400,\"reason\":\"invalid_input\",\"message\":\"input.uid is required\"}}"
+      }
+    ]
+  },
+  "04 stop reasons": {
+    "refusal: anthropic": {
+      "stop": "refused",
+      "parts": []
+    },
+    "refusal: openai": {
+      "stop": "refused",
+      "parts": [
+        {
+          "type": "text",
+          "text": "I can't help with that."
+        }
+      ]
+    },
+    "refusal: gemini": {
+      "stop": "refused",
+      "parts": []
+    },
+    "refusal: openai_compat": {
+      "stop": "refused",
+      "parts": []
+    },
+    "max_tokens: anthropic": {
+      "stop": "max_tokens",
+      "parts": [
+        {
+          "type": "text",
+          "text": "There are"
+        }
+      ]
+    },
+    "max_tokens: openai": {
+      "stop": "max_tokens",
+      "parts": [
+        {
+          "type": "text",
+          "text": "There are"
+        }
+      ]
+    },
+    "max_tokens: gemini": {
+      "stop": "max_tokens",
+      "parts": [
+        {
+          "type": "text",
+          "text": "There are"
+        }
+      ]
+    },
+    "max_tokens: openai_compat": {
+      "stop": "max_tokens",
+      "parts": [
+        {
+          "type": "text",
+          "text": "There are"
+        }
+      ]
+    }
+  },
+  "05 failure classification": {
+    "wrong key: anthropic": {
+      "ok": false,
+      "reason": "ai_auth_failed",
+      "status": 401,
+      "message": "invalid api key: ***"
+    },
+    "wrong key: openai": {
+      "ok": false,
+      "reason": "ai_auth_failed",
+      "status": 401,
+      "message": "invalid api key: ***"
+    },
+    "wrong key: gemini": {
+      "ok": false,
+      "reason": "ai_auth_failed",
+      "status": 401,
+      "message": "invalid api key: ***"
+    },
+    "wrong key: openai_compat": {
+      "ok": false,
+      "reason": "ai_auth_failed",
+      "status": 401,
+      "message": "invalid api key: ***"
+    },
+    "wrong key: gemini (400 API_KEY_INVALID)": {
+      "ok": false,
+      "reason": "ai_auth_failed",
+      "status": 400,
+      "message": "API key not valid. key=***"
+    },
+    "rate limit: openai": {
+      "ok": false,
+      "reason": "ai_rate_limited",
+      "status": 429,
+      "message": "too many requests"
+    },
+    "too long: anthropic": {
+      "ok": false,
+      "reason": "ai_context_too_long",
+      "status": 400,
+      "message": "prompt is too long: 215000 tokens > 200000 maximum"
+    },
+    "too long: openai": {
+      "ok": false,
+      "reason": "ai_context_too_long",
+      "status": 400,
+      "message": "Your input exceeds the context window of this model."
+    },
+    "too long: gemini": {
+      "ok": false,
+      "reason": "ai_context_too_long",
+      "status": 400,
+      "message": "The input token count (1200000) exceeds the maximum number of tokens allowed (1048576)."
+    },
+    "too long: openai_compat": {
+      "ok": false,
+      "reason": "ai_context_too_long",
+      "status": 400,
+      "message": "the input length exceeds the context length"
+    },
+    "500 (body is HTML): anthropic": {
+      "ok": false,
+      "reason": "ai_failed",
+      "status": 500,
+      "message": "the provider returned 500"
+    },
+    "200 but not JSON: gemini": {
+      "ok": false,
+      "reason": "ai_invalid_output",
+      "status": 200,
+      "message": "the response has no candidates"
+    },
+    "arguments are not JSON: openai": {
+      "ok": false,
+      "reason": "ai_invalid_output",
+      "status": 200,
+      "message": "a tool call had arguments that are not JSON"
+    },
+    "timeout (200ms): anthropic": {
+      "ok": false,
+      "reason": "ai_timeout",
+      "status": 0,
+      "message": "the provider did not answer in time"
+    },
+    "abort (the caller's signal): openai": {
+      "ok": false,
+      "reason": "ai_aborted",
+      "status": 0,
+      "message": "aborted"
+    },
+    "unreachable: gemini": {
+      "ok": false,
+      "reason": "ai_failed",
+      "status": 0,
+      "message": "could not reach the provider (fetch failed)"
+    }
+  },
+  "06 no key in failure messages or replies": true,
+  "07 assigned ids and model names": {
+    "ids": {
+      "openai_compat": [
+        [
+          "call_1_0",
+          "call_1_1"
+        ],
+        [
+          "call_3_0",
+          "call_3_1"
+        ]
+      ],
+      "gemini": [
+        [
+          "kz-gemini-1_0",
+          "kz-gemini-1_1"
+        ],
+        [
+          "kz-gemini-3_0",
+          "kz-gemini-3_1"
+        ]
+      ]
+    },
+    "ids_unique": true,
+    "gemini_models_prefix": "https://generativelanguage.googleapis.com/v1beta/models/gemini-x:generateContent"
+  }
+}

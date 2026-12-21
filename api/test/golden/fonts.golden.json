@@ -1,0 +1,505 @@
+{
+  "installs": {
+    "ok": {
+      "ok": true,
+      "id": "custom_5c812662",
+      "label": {
+        "en_US": "Test Sans Regular"
+      },
+      "fonts": [
+        "Test Sans Regular",
+        "Test Sans Bold"
+      ],
+      "bytes": 84,
+      "license": null,
+      "version": null,
+      "installed_by": "GOLD-ADMIN"
+    },
+    "ok_label_input": {
+      "ok": true,
+      "id": "custom_6aff3d32",
+      "label": {
+        "en_US": "Label Sans (input)"
+      },
+      "fonts": [
+        "Label Sans Regular"
+      ],
+      "bytes": 16,
+      "license": null,
+      "version": null,
+      "installed_by": "GOLD-ADMIN"
+    },
+    "ok_info": {
+      "ok": true,
+      "id": "info_font",
+      "label": {
+        "ja_JP": "情報つき",
+        "en_US": "With info"
+      },
+      "fonts": [
+        "Info Sans Bold"
+      ],
+      "bytes": 6,
+      "license": "OFL-1.1",
+      "version": "1.0",
+      "installed_by": "GOLD-ADMIN"
+    },
+    "conflict_same_zip": {
+      "ok": false,
+      "reason": "conflict",
+      "message": "font id \"custom_5c812662\" already exists"
+    },
+    "conflict_fontstack_added": {
+      "ok": false,
+      "reason": "conflict",
+      "message": "fontstack already exists: Test Sans Regular"
+    },
+    "conflict_fontstack_image": {
+      "ok": false,
+      "reason": "conflict",
+      "message": "fontstack already exists: Noto Sans Regular"
+    },
+    "conflict_id_image": {
+      "ok": false,
+      "reason": "conflict",
+      "message": "font id \"noto_sans\" already exists"
+    },
+    "zip_slip_parent": {
+      "ok": false,
+      "reason": "unexpected_entry",
+      "message": "unexpected entry: ../evil/0-255.pbf"
+    },
+    "zip_slip_absolute": {
+      "ok": false,
+      "reason": "unexpected_entry",
+      "message": "unexpected entry: /etc/0-255.pbf"
+    },
+    "deep_path": {
+      "ok": false,
+      "reason": "unexpected_entry",
+      "message": "unexpected entry: A/B/0-255.pbf (only <fontstack>/<start>-<end>.pbf, a license file and kazamap-font.json are allowed)"
+    },
+    "html_in_fontstack": {
+      "ok": false,
+      "reason": "unexpected_entry",
+      "message": "unexpected entry: A/index.html (only <fontstack>/<start>-<end>.pbf, a license file and kazamap-font.json are allowed)"
+    },
+    "pbf_js": {
+      "ok": false,
+      "reason": "unexpected_entry",
+      "message": "unexpected entry: A/0-255.pbf.js (only <fontstack>/<start>-<end>.pbf, a license file and kazamap-font.json are allowed)"
+    },
+    "root_file": {
+      "ok": false,
+      "reason": "unexpected_entry",
+      "message": "unexpected entry: readme.md (only <fontstack>/<start>-<end>.pbf, a license file and kazamap-font.json are allowed)"
+    },
+    "dot_fontstack": {
+      "ok": false,
+      "reason": "unexpected_entry",
+      "message": "unexpected entry: .installed/0-255.pbf (only <fontstack>/<start>-<end>.pbf, a license file and kazamap-font.json are allowed)"
+    },
+    "no_0_255": {
+      "ok": false,
+      "reason": "no_fontstack",
+      "message": "A/0-255.pbf is not in the zip"
+    },
+    "empty_zip": {
+      "ok": false,
+      "reason": "no_fontstack",
+      "message": "no <fontstack>/<start>-<end>.pbf in the zip"
+    },
+    "not_zip": {
+      "ok": false,
+      "reason": "invalid_zip",
+      "message": "zip is truncated or broken (no central directory)"
+    },
+    "too_many_pbf": {
+      "ok": false,
+      "reason": "too_large",
+      "message": "more than 256 pbf files in A"
+    },
+    "pbf_too_large": {
+      "ok": false,
+      "reason": "too_large",
+      "message": "a pbf in A is larger than 4194304 bytes"
+    },
+    "too_many_entries": {
+      "ok": false,
+      "reason": "too_large",
+      "message": "the zip has more than 10000 entries"
+    },
+    "trailing_space_fontstack": {
+      "ok": false,
+      "reason": "unexpected_entry",
+      "message": "unexpected entry: A /0-255.pbf (only <fontstack>/<start>-<end>.pbf, a license file and kazamap-font.json are allowed)"
+    },
+    "info_trailing_space_font": {
+      "ok": false,
+      "reason": "invalid_info",
+      "message": "kazamap-font.json: fonts must be a non-empty array of distinct fontstack names"
+    },
+    "lying_size": {
+      "ok": false,
+      "reason": "invalid_zip",
+      "message": "a zip entry is broken or larger than its listed size"
+    },
+    "lying_compressed_size": {
+      "ok": false,
+      "reason": "invalid_zip",
+      "message": "A/0-255.pbf: the compressed size is larger than its listed size"
+    },
+    "info_not_json": {
+      "ok": false,
+      "reason": "invalid_info",
+      "message": "kazamap-font.json is not JSON"
+    },
+    "info_bad_id": {
+      "ok": false,
+      "reason": "invalid_info",
+      "message": "kazamap-font.json: id must match /^[a-z0-9][a-z0-9_]{0,63}$/"
+    },
+    "info_fonts_missing": {
+      "ok": false,
+      "reason": "invalid_info",
+      "message": "kazamap-font.json: fonts not in the zip: B"
+    }
+  },
+  "store_after_installs": [
+    ".installed/",
+    ".installed/custom_5c812662.json",
+    ".installed/custom_6aff3d32.json",
+    ".installed/info_font.json",
+    ".tmp/",
+    "Info Sans Bold/",
+    "Info Sans Bold/0-255.pbf",
+    "Label Sans Regular/",
+    "Label Sans Regular/0-255.pbf",
+    "Label Sans Regular/LICENSE.txt",
+    "Test Sans Bold/",
+    "Test Sans Bold/0-255.pbf",
+    "Test Sans Bold/LICENSE.txt",
+    "Test Sans Regular/",
+    "Test Sans Regular/0-255.pbf",
+    "Test Sans Regular/256-511.pbf",
+    "Test Sans Regular/LICENSE.txt"
+  ],
+  "map_fonts": [
+    {
+      "id": "noto_sans",
+      "fonts": [
+        "Noto Sans Regular",
+        "Noto Sans Bold"
+      ]
+    },
+    {
+      "id": "custom_5c812662",
+      "fonts": [
+        "Test Sans Regular",
+        "Test Sans Bold"
+      ]
+    },
+    {
+      "id": "custom_6aff3d32",
+      "fonts": [
+        "Label Sans Regular"
+      ]
+    },
+    {
+      "id": "info_font",
+      "fonts": [
+        "Info Sans Bold"
+      ]
+    }
+  ],
+  "list": [
+    {
+      "id": "noto_sans",
+      "origin": "image",
+      "fonts": [
+        "Noto Sans Regular",
+        "Noto Sans Bold"
+      ],
+      "bytes": null,
+      "license": null,
+      "version": null,
+      "installed_at": null
+    },
+    {
+      "id": "custom_5c812662",
+      "origin": "added",
+      "fonts": [
+        "Test Sans Regular",
+        "Test Sans Bold"
+      ],
+      "bytes": 84,
+      "license": null,
+      "version": null,
+      "installed_at": "<TIME>"
+    },
+    {
+      "id": "custom_6aff3d32",
+      "origin": "added",
+      "fonts": [
+        "Label Sans Regular"
+      ],
+      "bytes": 16,
+      "license": null,
+      "version": null,
+      "installed_at": "<TIME>"
+    },
+    {
+      "id": "info_font",
+      "origin": "added",
+      "fonts": [
+        "Info Sans Bold"
+      ],
+      "bytes": 6,
+      "license": "OFL-1.1",
+      "version": "1.0",
+      "installed_at": "<TIME>"
+    }
+  ],
+  "removes": {
+    "added": true,
+    "again": false,
+    "image": false,
+    "bad_id": false
+  },
+  "store_after_removes": [
+    ".installed/",
+    ".installed/custom_5c812662.json",
+    ".installed/custom_6aff3d32.json",
+    ".tmp/",
+    "Label Sans Regular/",
+    "Label Sans Regular/0-255.pbf",
+    "Label Sans Regular/LICENSE.txt",
+    "Test Sans Bold/",
+    "Test Sans Bold/0-255.pbf",
+    "Test Sans Bold/LICENSE.txt",
+    "Test Sans Regular/",
+    "Test Sans Regular/0-255.pbf",
+    "Test Sans Regular/256-511.pbf",
+    "Test Sans Regular/LICENSE.txt"
+  ],
+  "installed_after_removes": [
+    "custom_5c812662",
+    "custom_6aff3d32"
+  ],
+  "service": {
+    "wrong_type": {
+      "status": 415,
+      "reason": "invalid_zip",
+      "id": null
+    },
+    "too_large_length": {
+      "status": 413,
+      "reason": "too_large",
+      "id": null
+    },
+    "upload": {
+      "status": 200,
+      "reason": null,
+      "id": "custom_c07927ab"
+    },
+    "upload_bad": {
+      "status": 400,
+      "reason": "unexpected_entry",
+      "id": null
+    },
+    "list": [
+      "image:noto_sans",
+      "added:custom_5c812662",
+      "added:custom_6aff3d32",
+      "added:custom_c07927ab"
+    ],
+    "delete_missing": {
+      "status": 404,
+      "reason": "not_found",
+      "id": null
+    },
+    "delete_upload": {
+      "status": 200,
+      "reason": null,
+      "id": "custom_c07927ab"
+    }
+  },
+  "store_after_service": [
+    ".installed/",
+    ".installed/custom_5c812662.json",
+    ".installed/custom_6aff3d32.json",
+    ".tmp/",
+    "Label Sans Regular/",
+    "Label Sans Regular/0-255.pbf",
+    "Label Sans Regular/LICENSE.txt",
+    "Test Sans Bold/",
+    "Test Sans Bold/0-255.pbf",
+    "Test Sans Bold/LICENSE.txt",
+    "Test Sans Regular/",
+    "Test Sans Regular/0-255.pbf",
+    "Test Sans Regular/256-511.pbf",
+    "Test Sans Regular/LICENSE.txt"
+  ],
+  "setup": {
+    "token_shape": true,
+    "stage_inside_tmp": true,
+    "read_uploads": [
+      {
+        "token": "<OK>",
+        "label": "Setup"
+      },
+      {
+        "token": "<BAD>",
+        "label": null
+      }
+    ],
+    "read_not_array": [],
+    "read_max": 16,
+    "installs": [
+      {
+        "token": "<OK>",
+        "id": "<ID>",
+        "fonts": [
+          "Setup Sans Regular"
+        ],
+        "reason": null
+      },
+      {
+        "token": "<BAD>",
+        "id": null,
+        "fonts": [],
+        "reason": "unexpected_entry"
+      },
+      {
+        "token": "00000000000000000000000000000000",
+        "id": null,
+        "fonts": [],
+        "reason": "not_found"
+      }
+    ]
+  },
+  "setup_keep_alive": {
+    "ticked": true,
+    "stopped": true
+  },
+  "setup_tmp_after": [
+    "<NEW>"
+  ],
+  "sweep_tmp": {
+    "unconfigured": [
+      "keep.txt",
+      "setup-cccccccccccccccccccccccccccccccc.zip",
+      "upload-00000000000000cc"
+    ],
+    "configured": [
+      "keep.txt",
+      "upload-00000000000000cc"
+    ]
+  },
+  "stale_cache": {
+    "first": true,
+    "second": {
+      "ok": false,
+      "reason": "conflict"
+    },
+    "kept_pbf_bytes": 11,
+    "removed": true,
+    "dir_left": false
+  },
+  "setup_installed": {
+    "label": {
+      "en_US": "Setup"
+    },
+    "fonts": [
+      "Setup Sans Regular"
+    ]
+  },
+  "store_after_setup": [
+    ".installed/",
+    ".installed/custom_5c812662.json",
+    ".installed/custom_6aff3d32.json",
+    ".tmp/",
+    "Label Sans Regular/",
+    "Label Sans Regular/0-255.pbf",
+    "Label Sans Regular/LICENSE.txt",
+    "Test Sans Bold/",
+    "Test Sans Bold/0-255.pbf",
+    "Test Sans Bold/LICENSE.txt",
+    "Test Sans Regular/",
+    "Test Sans Regular/0-255.pbf",
+    "Test Sans Regular/256-511.pbf",
+    "Test Sans Regular/LICENSE.txt"
+  ],
+  "setup_service": {
+    "get_unconfigured": {
+      "status": 200,
+      "available": true
+    },
+    "upload": {
+      "status": 200,
+      "token": "<TOKEN>",
+      "bytes": true
+    },
+    "wrong_type": {
+      "status": 415,
+      "reason": "invalid_zip",
+      "id": null
+    },
+    "too_large_length": {
+      "status": 413,
+      "reason": "too_large",
+      "id": null
+    },
+    "staged_not_served": [
+      ".installed/",
+      ".installed/custom_5c812662.json",
+      ".installed/custom_6aff3d32.json",
+      "Label Sans Regular/",
+      "Label Sans Regular/0-255.pbf",
+      "Label Sans Regular/LICENSE.txt",
+      "Test Sans Bold/",
+      "Test Sans Bold/0-255.pbf",
+      "Test Sans Bold/LICENSE.txt",
+      "Test Sans Regular/",
+      "Test Sans Regular/0-255.pbf",
+      "Test Sans Regular/256-511.pbf",
+      "Test Sans Regular/LICENSE.txt"
+    ]
+  },
+  "setup_finished_during_upload": {
+    "status": 409,
+    "tmp_left": []
+  },
+  "setup_service_configured": {
+    "get": 409,
+    "post": 409
+  },
+  "store_after_setup_service": [
+    ".installed/",
+    ".installed/custom_5c812662.json",
+    ".installed/custom_6aff3d32.json",
+    ".tmp/",
+    "Label Sans Regular/",
+    "Label Sans Regular/0-255.pbf",
+    "Label Sans Regular/LICENSE.txt",
+    "Test Sans Bold/",
+    "Test Sans Bold/0-255.pbf",
+    "Test Sans Bold/LICENSE.txt",
+    "Test Sans Regular/",
+    "Test Sans Regular/0-255.pbf",
+    "Test Sans Regular/256-511.pbf",
+    "Test Sans Regular/LICENSE.txt"
+  ],
+  "store_unavailable": {
+    "ok": false,
+    "reason": "store_unavailable",
+    "message": "the font store (FONT_STORE_DIR) is not available"
+  },
+  "setup_store_unavailable": "store_unavailable",
+  "setup_install_store_unavailable": [
+    "store_unavailable"
+  ],
+  "map_fonts_without_store": [
+    "noto_sans"
+  ]
+}

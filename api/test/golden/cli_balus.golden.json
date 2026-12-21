@@ -1,0 +1,156 @@
+{
+  "not_builtin_db": {
+    "exit": 1,
+    "lines": [
+      "[kazamap] balus removes only the bundled setup; db.yaml points to a DB of your own (not the bundled db service). Nothing was changed"
+    ]
+  },
+  "not_builtin_redis": {
+    "exit": 1,
+    "lines": [
+      "[kazamap] balus removes only the bundled setup; redis.yaml points to a Redis of your own (not the bundled redis-app). Nothing was changed"
+    ]
+  },
+  "not_superuser": {
+    "exit": 1,
+    "lines": [
+      "[kazamap] golden_bl_app is not a superuser and cannot drop the tile-server's schemas; give the bundled DB's admin user with --su-user (the password from --su-password, PGPASSWORD, .pgpass or a prompt) (the bundled DB's admin user is <su_user>)"
+    ]
+  },
+  "no_tty_without_confirm": {
+    "exit": 1,
+    "lines": [
+      "balus removes this kazamap (the bundled setup). This cannot be undone.",
+      "Step 1 (now, in this container):",
+      "  - pause the api's job queues (running jobs are not stopped)",
+      "  - drop schemas in the bundled DB (<db_host>/golden_balus) with CASCADE (objects of yours that depend on them go too):",
+      "      golden_bl: 2 tables and views",
+      "      golden_bl_tile: 1 table or view",
+      "      golden_bl_tile_cache: 2 tables and views",
+      "  - flush the bundled Redis: <redis> db 4, <redis> db 3 (everyone is signed out; queued jobs are gone)",
+      "  - delete everything in CONFIG_DIR (<config_dir>): INITIAL_ADMIN_CREDENTIALS.txt, auth.yaml, db.yaml, redis.yaml, sub",
+      "Step 2 (afterwards, on the host): docker compose down -v removes the volumes (the tile-server's settings are in tile_config_store):",
+      "      db_store (the bundled DB: every table, including the data you imported)",
+      "      raster_store (imported rasters)",
+      "      config_store, key_store, tile_config_store, tile_key_store (settings and their encryption keys)",
+      "      ingest_temp, import_reports, font_store, tile_pmtiles_store",
+      "Left as they are: the output destinations outside (S3, directories; what you published): public-s3 (s3)",
+      "[kazamap] add --confirm golden_bl when the name cannot be typed (not a TTY). Nothing was changed"
+    ]
+  },
+  "confirm_mismatch": {
+    "exit": 1,
+    "lines": [
+      "balus removes this kazamap (the bundled setup). This cannot be undone.",
+      "Step 1 (now, in this container):",
+      "  - pause the api's job queues (running jobs are not stopped)",
+      "  - drop schemas in the bundled DB (<db_host>/golden_balus) with CASCADE (objects of yours that depend on them go too):",
+      "      golden_bl: 2 tables and views",
+      "      golden_bl_tile: 1 table or view",
+      "      golden_bl_tile_cache: 2 tables and views",
+      "  - flush the bundled Redis: <redis> db 4, <redis> db 3 (everyone is signed out; queued jobs are gone)",
+      "  - delete everything in CONFIG_DIR (<config_dir>): INITIAL_ADMIN_CREDENTIALS.txt, auth.yaml, db.yaml, redis.yaml, sub",
+      "Step 2 (afterwards, on the host): docker compose down -v removes the volumes (the tile-server's settings are in tile_config_store):",
+      "      db_store (the bundled DB: every table, including the data you imported)",
+      "      raster_store (imported rasters)",
+      "      config_store, key_store, tile_config_store, tile_key_store (settings and their encryption keys)",
+      "      ingest_temp, import_reports, font_store, tile_pmtiles_store",
+      "Left as they are: the output destinations outside (S3, directories; what you published): public-s3 (s3)",
+      "[kazamap] --confirm must be the system schema name (golden_bl). Nothing was changed"
+    ]
+  },
+  "yes_is_not_accepted": {
+    "exit": 1,
+    "lines": [
+      "[kazamap] Unknown option '--yes'"
+    ]
+  },
+  "su_password_without_su_user": {
+    "exit": 1,
+    "lines": [
+      "[kazamap] --su-password needs --su-user"
+    ]
+  },
+  "tile_calls_before": [
+    "GET /connection",
+    "GET /destinations",
+    "GET /connection",
+    "GET /destinations",
+    "GET /connection",
+    "GET /destinations"
+  ],
+  "state_after_refusals": {
+    "schemas": [
+      "golden_bl",
+      "golden_bl_tile",
+      "golden_bl_tile_cache",
+      "golden_bl_userdata",
+      "public.golden_bl_user_table"
+    ],
+    "redis": {
+      "app": 2,
+      "tile": 1,
+      "other_kept": true
+    },
+    "config_dir": [
+      "INITIAL_ADMIN_CREDENTIALS.txt",
+      "auth.yaml",
+      "db.yaml",
+      "redis.yaml",
+      "sub"
+    ]
+  },
+  "run": {
+    "exit": 0,
+    "lines": [
+      "balus removes this kazamap (the bundled setup). This cannot be undone.",
+      "Step 1 (now, in this container):",
+      "  - pause the api's job queues (running jobs are not stopped)",
+      "  - drop schemas in the bundled DB (<db_host>/golden_balus) with CASCADE (objects of yours that depend on them go too):",
+      "      golden_bl: 2 tables and views",
+      "      golden_bl_tile: 1 table or view",
+      "      golden_bl_tile_cache: 2 tables and views",
+      "  - flush the bundled Redis: <redis> db 4, <redis> db 3 (everyone is signed out; queued jobs are gone)",
+      "  - delete everything in CONFIG_DIR (<config_dir>): INITIAL_ADMIN_CREDENTIALS.txt, auth.yaml, db.yaml, redis.yaml, sub",
+      "Step 2 (afterwards, on the host): docker compose down -v removes the volumes (the tile-server's settings are in tile_config_store):",
+      "      db_store (the bundled DB: every table, including the data you imported)",
+      "      raster_store (imported rasters)",
+      "      config_store, key_store, tile_config_store, tile_key_store (settings and their encryption keys)",
+      "      ingest_temp, import_reports, font_store, tile_pmtiles_store",
+      "Left as they are: the output destinations outside (S3, directories; what you published): public-s3 (s3)",
+      "[CLI_AUDIT] {\"cli\":\"kazamap\",\"command\":\"balus\",\"schemas\":[\"golden_bl\",\"golden_bl_tile\",\"golden_bl_tile_cache\"],\"su_user\":true,\"results\":[{\"step\":\"queues\",\"ok\":true},{\"step\":\"db\",\"ok\":true},{\"step\":\"redis_app\",\"ok\":true},{\"step\":\"redis_tile\",\"ok\":true},{\"step\":\"config_dir\",\"ok\":true}]}",
+      "[balus] queues paused the api's job queues (running jobs are not stopped)",
+      "[balus] db dropped golden_bl, golden_bl_tile, golden_bl_tile_cache",
+      "[balus] redis_app flushed db 4",
+      "[balus] redis_tile flushed db 3",
+      "[balus] config_dir removed INITIAL_ADMIN_CREDENTIALS.txt, auth.yaml, db.yaml, redis.yaml, sub",
+      "Step 1 is done. The running api and tile-server still hold the old settings in memory. Next, on the host, in the directory of docker-compose.yaml:",
+      "  docker compose down -v",
+      "(Without step 2, restarting them shows the setup again, with the data in other schemas, the DB roles and the volumes left.",
+      " The bundled DB's admin password is then the one saved at the first setup, not the initial one: enter it on the setup screen.)"
+    ]
+  },
+  "app_redis_writes": [
+    "pause ingest",
+    "pause data_export",
+    "pause generated_basemap",
+    "pause geocode_places",
+    "flushdb"
+  ],
+  "tile_calls": [
+    "GET /connection",
+    "GET /destinations"
+  ],
+  "state_after_run": {
+    "schemas": [
+      "golden_bl_userdata",
+      "public.golden_bl_user_table"
+    ],
+    "redis": {
+      "app": 0,
+      "tile": 0,
+      "other_kept": true
+    },
+    "config_dir": []
+  }
+}

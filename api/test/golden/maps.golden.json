@@ -1,0 +1,712 @@
+{
+  "01 create": {
+    "response": {
+      "status": 200,
+      "uid": "<map1>",
+      "name": "Three stacked",
+      "layers": [
+        {
+          "layer_uid": "LY-ME-0000000000001",
+          "visible": true,
+          "opacity": 1,
+          "missing": false
+        },
+        {
+          "layer_uid": "LY-ME-0000000000002",
+          "visible": false,
+          "opacity": 1,
+          "missing": false
+        },
+        {
+          "layer_uid": "LY-ME-0000000000003",
+          "visible": true,
+          "opacity": 0.5,
+          "missing": false
+        }
+      ],
+      "basemap": "osm",
+      "view": {
+        "center": [
+          139.7,
+          35.68
+        ],
+        "zoom": 11.5,
+        "bearing": 0,
+        "pitch": 0
+      },
+      "cover": null,
+      "access": "owner",
+      "owner_name": null,
+      "created_user_uid": "<me>",
+      "created_at": "<time>",
+      "updated_at": "<time>"
+    },
+    "maps_live": [
+      {
+        "name": "Three stacked",
+        "layers": [
+          {
+            "layer_uid": "LY-ME-0000000000001",
+            "visible": true,
+            "opacity": 1
+          },
+          {
+            "layer_uid": "LY-ME-0000000000002",
+            "visible": false,
+            "opacity": 1
+          },
+          {
+            "layer_uid": "LY-ME-0000000000003",
+            "visible": true,
+            "opacity": 0.5
+          }
+        ],
+        "basemap": "osm",
+        "view": {
+          "center": [
+            139.7,
+            35.68
+          ],
+          "zoom": 11.5,
+          "bearing": 0,
+          "pitch": 0
+        },
+        "created_user_uid": "<me>",
+        "updated_user_uid": "<me>"
+      }
+    ],
+    "basemap and view omitted (null)": {
+      "status": 200,
+      "uid": "<map2>",
+      "name": "Empty map",
+      "layers": [],
+      "basemap": null,
+      "view": null,
+      "cover": null,
+      "access": "owner",
+      "owner_name": null,
+      "created_user_uid": "<me>",
+      "created_at": "<time>",
+      "updated_at": "<time>"
+    }
+  },
+  "02 cannot create": {
+    "no name": {
+      "status": 400,
+      "reason": "invalid_name"
+    },
+    "no layers": {
+      "status": 400,
+      "reason": "invalid_layers"
+    },
+    "wrong layers shape (no visible)": {
+      "status": 400,
+      "reason": "invalid_layers"
+    },
+    "opacity is not within 0-1": {
+      "status": 400,
+      "reason": "invalid_layers"
+    },
+    "the same layer twice": {
+      "status": 400,
+      "reason": "invalid_layers"
+    },
+    "too many (101)": {
+      "status": 400,
+      "reason": "invalid_layers"
+    },
+    "another user's layer (uid in detail)": {
+      "status": 400,
+      "reason": "invalid_layers",
+      "detail": [
+        "LY-OTHER-0000000001"
+      ]
+    },
+    "no such layer": {
+      "status": 400,
+      "reason": "invalid_layers",
+      "detail": [
+        "NOPE-NOPE-NOPE-NOPE"
+      ]
+    },
+    "wrong basemap shape": {
+      "status": 400,
+      "reason": "invalid_basemap"
+    },
+    "view out of range (latitude)": {
+      "status": 400,
+      "reason": "invalid_view"
+    },
+    "view is incomplete": {
+      "status": 400,
+      "reason": "invalid_view"
+    },
+    "nothing written": 2
+  },
+  "03 admin's map (can contain other users' layers)": {
+    "response (no missing from admin's view)": [
+      {
+        "layer_uid": "LY-OTHER-0000000001",
+        "visible": true,
+        "opacity": 1,
+        "missing": false
+      },
+      {
+        "layer_uid": "LY-ME-0000000000001",
+        "visible": true,
+        "opacity": 1,
+        "missing": false
+      }
+    ]
+  },
+  "04 list and single get": {
+    "own list (newest first, layer_count)": [
+      {
+        "uid": "<map2>",
+        "name": "Empty map",
+        "layer_count": 0,
+        "symbols": [],
+        "cover": null,
+        "access": "owner",
+        "owner_uid": "<me>",
+        "owner_name": null,
+        "created_at": "<time>",
+        "updated_at": "<time>"
+      },
+      {
+        "uid": "<map1>",
+        "name": "Three stacked",
+        "layer_count": 3,
+        "symbols": [],
+        "cover": null,
+        "access": "owner",
+        "owner_uid": "<me>",
+        "owner_name": null,
+        "created_at": "<time>",
+        "updated_at": "<time>"
+      }
+    ],
+    "one item": {
+      "status": 200,
+      "uid": "<map1>",
+      "name": "Three stacked",
+      "layers": [
+        {
+          "layer_uid": "LY-ME-0000000000001",
+          "visible": true,
+          "opacity": 1,
+          "missing": false
+        },
+        {
+          "layer_uid": "LY-ME-0000000000002",
+          "visible": false,
+          "opacity": 1,
+          "missing": false
+        },
+        {
+          "layer_uid": "LY-ME-0000000000003",
+          "visible": true,
+          "opacity": 0.5,
+          "missing": false
+        }
+      ],
+      "basemap": "osm",
+      "view": {
+        "center": [
+          139.7,
+          35.68
+        ],
+        "zoom": 11.5,
+        "bearing": 0,
+        "pitch": 0
+      },
+      "cover": null,
+      "access": "owner",
+      "owner_name": null,
+      "created_user_uid": "<me>",
+      "created_at": "<time>",
+      "updated_at": "<time>"
+    },
+    "404 for another user": {
+      "status": 404,
+      "reason": null
+    },
+    "not in another user's list": 0,
+    "admin can see one item": "Three stacked",
+    "admin's list has only its own": "Admin map",
+    "unknown subpath -> 404": {
+      "status": 404,
+      "reason": null
+    }
+  },
+  "05 update": {
+    "order, visibility, extent": {
+      "status": 200,
+      "layers": [
+        {
+          "layer_uid": "LY-ME-0000000000003",
+          "visible": true,
+          "opacity": 0.5,
+          "missing": false
+        },
+        {
+          "layer_uid": "LY-ME-0000000000001",
+          "visible": false,
+          "opacity": 1,
+          "missing": false
+        },
+        {
+          "layer_uid": "LY-ME-0000000000002",
+          "visible": true,
+          "opacity": 1,
+          "missing": false
+        }
+      ],
+      "view": {
+        "center": [
+          139.7,
+          35.68
+        ],
+        "zoom": 13,
+        "bearing": 0,
+        "pitch": 0
+      }
+    },
+    "nothing changes (no version added)": {
+      "status": 200,
+      "updated_at_same": true
+    },
+    "name only (layers unchanged)": {
+      "name": "Reordered",
+      "layers": [
+        "LY-ME-0000000000003",
+        "LY-ME-0000000000001",
+        "LY-ME-0000000000002"
+      ]
+    },
+    "basemap back to the default": null,
+    "version count": 3,
+    "stale base_created_at -> 409": {
+      "status": 409,
+      "reason": "conflict"
+    },
+    "no base_created_at -> 400": {
+      "status": 400,
+      "reason": "invalid_body"
+    },
+    "another user -> 404": {
+      "status": 404,
+      "reason": null
+    },
+    "adding another user's layer -> 400": {
+      "status": 400,
+      "reason": "invalid_layers",
+      "detail": [
+        "LY-OTHER-0000000001"
+      ]
+    },
+    "the owner stays the same when admin edits": "<me>"
+  },
+  "06 concurrent saves": {
+    "PUT -> 409 busy": {
+      "status": 409,
+      "reason": "busy"
+    },
+    "DELETE -> 409 busy": {
+      "status": 409,
+      "reason": "busy"
+    }
+  },
+  "07 a placed layer was deleted": {
+    "reads as missing (the row is kept)": [
+      {
+        "layer_uid": "LY-ME-0000000000003",
+        "visible": true,
+        "opacity": 0.5,
+        "missing": false
+      },
+      {
+        "layer_uid": "LY-ME-0000000000001",
+        "visible": false,
+        "opacity": 1,
+        "missing": false
+      },
+      {
+        "layer_uid": "~2",
+        "visible": true,
+        "opacity": 1,
+        "missing": true
+      }
+    ],
+    "layer_count in the list still counts it": 3,
+    "kept by a name-only update (not dropped on its own)": [
+      {
+        "layer_uid": "LY-ME-0000000000003",
+        "visible": true,
+        "opacity": 0.5,
+        "missing": false
+      },
+      {
+        "layer_uid": "LY-ME-0000000000001",
+        "visible": false,
+        "opacity": 1,
+        "missing": false
+      },
+      {
+        "layer_uid": "~2",
+        "visible": true,
+        "opacity": 1,
+        "missing": true
+      }
+    ],
+    "saving with the uid of a deleted layer inserted directly -> 400": {
+      "status": 400,
+      "reason": "invalid_layers",
+      "detail": [
+        "LY-ME-0000000000002"
+      ]
+    },
+    "saving it back as marked -> the row is kept": [
+      {
+        "layer_uid": "LY-ME-0000000000003",
+        "visible": true,
+        "opacity": 0.5,
+        "missing": false
+      },
+      {
+        "layer_uid": "LY-ME-0000000000001",
+        "visible": false,
+        "opacity": 1,
+        "missing": false
+      },
+      {
+        "layer_uid": "~2",
+        "visible": true,
+        "opacity": 1,
+        "missing": true
+      }
+    ],
+    "remove and save": [
+      {
+        "layer_uid": "LY-ME-0000000000003",
+        "visible": true,
+        "opacity": 0.5,
+        "missing": false
+      },
+      {
+        "layer_uid": "LY-ME-0000000000001",
+        "visible": false,
+        "opacity": 1,
+        "missing": false
+      }
+    ]
+  },
+  "08 duplicate": {
+    "duplicate after moving admin's map to an owner (other users' invisible layers are not copied; the name gets a copy suffix)": {
+      "status": 200,
+      "name": "Admin map (copy)",
+      "layers": [
+        {
+          "layer_uid": "LY-ME-0000000000001",
+          "visible": true,
+          "opacity": 1,
+          "missing": false
+        }
+      ],
+      "new_uid": true
+    },
+    "open after moving the owner (other users' layers are missing)": [
+      [
+        "~0",
+        true
+      ],
+      [
+        "LY-ME-0000000000001",
+        false
+      ]
+    ],
+    "how it looked to admin before the move": [
+      [
+        "LY-OTHER-0000000001",
+        false
+      ],
+      [
+        "LY-ME-0000000000001",
+        false
+      ]
+    ],
+    "duplicate with a name": {
+      "name": "Another name",
+      "basemap": null,
+      "view": {
+        "center": [
+          139.7,
+          35.68
+        ],
+        "zoom": 13,
+        "bearing": 0,
+        "pitch": 0
+      },
+      "layers": [
+        "LY-ME-0000000000003",
+        "LY-ME-0000000000001"
+      ]
+    },
+    "name too long -> 400": {
+      "status": 400,
+      "reason": "invalid_name"
+    },
+    "another user -> 404": {
+      "status": 404,
+      "reason": null
+    },
+    "unknown subpath -> 404": {
+      "status": 404,
+      "reason": null
+    }
+  },
+  "09 delete": {
+    "response": {
+      "status": 200,
+      "uid": "<map4>",
+      "deleted_at": "<time>"
+    },
+    "no longer visible": {
+      "status": 404,
+      "reason": null
+    },
+    "not in the list either": false,
+    "again -> 404": {
+      "status": 404,
+      "reason": null
+    },
+    "another user -> 404": {
+      "status": 404,
+      "reason": null
+    },
+    "versions remain (soft delete)": 2,
+    "placed layers are not deleted": 2
+  },
+  "10 map-specific style": {
+    "create (null means no override)": {
+      "status": 200,
+      "layers": [
+        {
+          "layer_uid": "LY-ME-0000000000001",
+          "visible": true,
+          "opacity": 1,
+          "style": {
+            "type": "kazamap",
+            "style": {
+              "version": 1,
+              "layers": [
+                {
+                  "id": "pt",
+                  "type": "circle",
+                  "radius": 4,
+                  "color": "#ff0000"
+                }
+              ]
+            }
+          },
+          "missing": false
+        },
+        {
+          "layer_uid": "LY-ME-0000000000003",
+          "visible": true,
+          "opacity": 1,
+          "missing": false
+        }
+      ]
+    },
+    "fails validation -> 400 invalid_style (layer_uid and issues in detail)": {
+      "status": 400,
+      "reason": "invalid_style",
+      "detail": {
+        "layer_uid": "LY-ME-0000000000001",
+        "issues": [
+          {
+            "layer": 0,
+            "path": [
+              "radius"
+            ],
+            "code": "spec",
+            "message": "number expected, string found"
+          }
+        ]
+      }
+    },
+    "wrong shape -> 400 invalid_layers": {
+      "status": 400,
+      "reason": "invalid_layers"
+    },
+    "not validated on read (mismatched ones are returned as they are)": [
+      {
+        "layer_uid": "LY-ME-0000000000001",
+        "visible": true,
+        "opacity": 1,
+        "style": {
+          "type": "kazamap",
+          "style": {
+            "version": 1,
+            "layers": [
+              {
+                "id": "pt",
+                "type": "circle",
+                "radius": "big"
+              }
+            ]
+          }
+        },
+        "missing": false
+      },
+      {
+        "layer_uid": "LY-ME-0000000000003",
+        "visible": true,
+        "opacity": 1,
+        "missing": false
+      }
+    ],
+    "accepted when equal to the stored value (other changes can be saved)": {
+      "status": 200,
+      "name": "left mismatched",
+      "layers": [
+        {
+          "layer_uid": "LY-ME-0000000000001",
+          "visible": false,
+          "opacity": 1,
+          "style": {
+            "type": "kazamap",
+            "style": {
+              "version": 1,
+              "layers": [
+                {
+                  "id": "pt",
+                  "type": "circle",
+                  "radius": "big"
+                }
+              ]
+            }
+          },
+          "missing": false
+        },
+        {
+          "layer_uid": "LY-ME-0000000000003",
+          "visible": true,
+          "opacity": 1,
+          "missing": false
+        }
+      ]
+    },
+    "a copy carries the style over too": [
+      {
+        "layer_uid": "LY-ME-0000000000001",
+        "visible": false,
+        "opacity": 1,
+        "style": {
+          "type": "kazamap",
+          "style": {
+            "version": 1,
+            "layers": [
+              {
+                "id": "pt",
+                "type": "circle",
+                "radius": "big"
+              }
+            ]
+          }
+        },
+        "missing": false
+      },
+      {
+        "layer_uid": "LY-ME-0000000000003",
+        "visible": true,
+        "opacity": 1,
+        "missing": false
+      }
+    ],
+    "validated when changed -> 400": {
+      "status": 400,
+      "reason": "invalid_style",
+      "detail": {
+        "layer_uid": "LY-ME-0000000000001",
+        "issues": [
+          {
+            "layer": 0,
+            "path": [
+              "radius"
+            ],
+            "code": "spec",
+            "message": "number expected, string found"
+          }
+        ]
+      }
+    },
+    "remove (back to the layer's style)": [
+      {
+        "layer_uid": "LY-ME-0000000000001",
+        "visible": true,
+        "opacity": 1,
+        "missing": false
+      },
+      {
+        "layer_uid": "LY-ME-0000000000003",
+        "visible": true,
+        "opacity": 1,
+        "missing": false
+      }
+    ]
+  },
+  "11 markers in the list": {
+    "created": 200,
+    "up to 3 from the front": [
+      {
+        "kind": "line",
+        "colors": [
+          "#e65100"
+        ],
+        "scheme": "single",
+        "stroke": null,
+        "dashed": true,
+        "opacity": 0.5,
+        "width": 3
+      },
+      {
+        "kind": "point",
+        "colors": [
+          "#ff00ff"
+        ],
+        "scheme": "single",
+        "stroke": null,
+        "dashed": false,
+        "opacity": 1,
+        "width": null
+      },
+      {
+        "kind": "point",
+        "colors": [
+          "#2e7d32"
+        ],
+        "scheme": "single",
+        "stroke": null,
+        "dashed": false,
+        "opacity": 1,
+        "width": null
+      }
+    ],
+    "another user's layers show only the symbol summary": [
+      {
+        "kind": "polygon",
+        "colors": [
+          "#6a1b9a"
+        ],
+        "scheme": "single",
+        "stroke": null,
+        "dashed": false,
+        "opacity": 0.5,
+        "width": null
+      }
+    ],
+    "a map without layers is empty": []
+  }
+}

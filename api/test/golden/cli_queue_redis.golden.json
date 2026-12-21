@@ -1,0 +1,495 @@
+{
+  "direct: queue list (counts)": {
+    "exit": 0,
+    "lines": [
+      "[kazamap] direct (Redis is reachable from here)",
+      "  ingest              waiting 2, active 0, delayed 1, prioritized 0, paused 0, failed 2, completed 0, oldest waiting <n> s",
+      "  data_export         waiting 0, active 0, delayed 0, prioritized 0, paused 0, failed 0, completed 0",
+      "  generated_basemap   waiting 0, active 0, delayed 0, prioritized 0, paused 0, failed 0, completed 0",
+      "  geocode_places      waiting 0, active 0, delayed 0, prioritized 0, paused 0, failed 0, completed 0"
+    ]
+  },
+  "direct: queue list ingest (all but completed)": {
+    "exit": 0,
+    "lines": [
+      "[kazamap] direct (Redis is reachable from here)",
+      "GOLD-Q-WAIT1                             waiting      ingest         <time> attempts 0",
+      "GOLD-Q-WAIT2                             waiting      ingest         <time> attempts 0",
+      "repeat:<id>  delayed      sync           <time> attempts 0",
+      "GOLD-Q-FAIL1                             failed       ingest         <time> attempts 1  boom GOLD-Q-FAIL1",
+      "GOLD-Q-FAIL2                             failed       ingest         <time> attempts 1  boom GOLD-Q-FAIL2"
+    ]
+  },
+  "direct: queue list ingest --state failed --limit 1": {
+    "exit": 0,
+    "lines": [
+      "[kazamap] direct (Redis is reachable from here)",
+      "GOLD-Q-FAIL1                             failed       ingest         <time> attempts 1  boom GOLD-Q-FAIL1",
+      "(up to 1 jobs; raise with --limit)"
+    ]
+  },
+  "direct: queue list --json": {
+    "exit": 0,
+    "before": [
+      "[kazamap] direct (Redis is reachable from here)"
+    ],
+    "ingest": {
+      "waiting": 2,
+      "active": 0,
+      "delayed": 1,
+      "prioritized": 0,
+      "paused": 0,
+      "failed": 2,
+      "completed": 0
+    },
+    "queues": [
+      "ingest",
+      "data_export",
+      "generated_basemap",
+      "geocode_places"
+    ]
+  },
+  "direct: argument errors": {
+    "--state only": {
+      "exit": 1,
+      "lines": [
+        "[kazamap] --state and --limit require a queue name",
+        "Usage:"
+      ]
+    },
+    "unknown state": {
+      "exit": 1,
+      "lines": [
+        "[kazamap] --state must be one of active | waiting | prioritized | delayed | paused | waiting-children | failed | completed"
+      ]
+    },
+    "unknown queue": {
+      "exit": 1,
+      "lines": [
+        "[kazamap] direct (Redis is reachable from here)",
+        "[kazamap] unknown queue \"layer-build\". The api's queues: ingest | data_export | generated_basemap | geocode_places (tile-server queues: kazamap-tile queue in the tile-server container)"
+      ]
+    },
+    "two kinds for clean": {
+      "exit": 1,
+      "lines": [
+        "[kazamap] specify exactly one of: --failed | --completed | --waiting | --all | --active (active jobs are removed only with --active)"
+      ]
+    },
+    "no kind for clean": {
+      "exit": 1,
+      "lines": [
+        "[kazamap] specify exactly one of: --failed | --completed | --waiting | --all | --active (active jobs are removed only with --active)"
+      ]
+    },
+    "flush without --sessions": {
+      "exit": 1,
+      "lines": [
+        "[kazamap] specify what to flush: --sessions (other keys are never flushed by this command)"
+      ]
+    }
+  },
+  "direct: retry needs --yes when not a TTY": {
+    "exit": 1,
+    "lines": [
+      "[kazamap] direct (Redis is reachable from here)",
+      "Retrying 2 failed jobs in queue ingest.",
+      "[kazamap] add --yes when confirmation cannot be entered (not a TTY)"
+    ]
+  },
+  "direct: retry of a job that has not failed": {
+    "exit": 1,
+    "lines": [
+      "[kazamap] direct (Redis is reachable from here)",
+      "[kazamap] no failed job GOLD-Q-WAIT1 in queue ingest"
+    ]
+  },
+  "direct: retry one": {
+    "exit": 0,
+    "lines": [
+      "[kazamap] direct (Redis is reachable from here)",
+      "Retrying 1 failed jobs in queue ingest.",
+      "[CLI_AUDIT] {\"cli\":\"kazamap\",\"command\":\"queue retry\",\"via\":\"direct\",\"queue\":\"ingest\",\"job_id\":\"GOLD-Q-FAIL1\",\"matched\":1,\"retried\":1,\"failed\":0}",
+      "[Queue] retried 1 jobs"
+    ]
+  },
+  "direct: failed after retry": {
+    "exit": 0,
+    "lines": [
+      "[kazamap] direct (Redis is reachable from here)",
+      "GOLD-Q-FAIL2                             failed       ingest         <time> attempts 1  boom GOLD-Q-FAIL2"
+    ]
+  },
+  "direct: clean --waiting (periodic jobs are kept)": {
+    "exit": 0,
+    "lines": [
+      "[kazamap] direct (Redis is reachable from here)",
+      "Removing 3 jobs in queue ingest (waiting, prioritized, delayed, paused, waiting-children). Active jobs are not removed. Recurring jobs (cleanup, schedules) are kept.",
+      "Removed waiting jobs do not run. Imports whose job is gone are marked as failed by the api's cleanup.",
+      "[CLI_AUDIT] {\"cli\":\"kazamap\",\"command\":\"queue clean\",\"via\":\"direct\",\"queue\":\"ingest\",\"kind\":\"waiting\",\"matched\":3,\"removed\":3,\"failed\":0}",
+      "[Queue] removed 3 jobs"
+    ]
+  },
+  "direct: contents after clean": {
+    "exit": 0,
+    "lines": [
+      "[kazamap] direct (Redis is reachable from here)",
+      "repeat:<id>  delayed      sync           <time> attempts 0",
+      "GOLD-Q-FAIL2                             failed       ingest         <time> attempts 1  boom GOLD-Q-FAIL2"
+    ]
+  },
+  "direct: clean --failed": {
+    "exit": 0,
+    "lines": [
+      "[kazamap] direct (Redis is reachable from here)",
+      "Removing 1 jobs in queue ingest (failed). Active jobs are not removed. Recurring jobs (cleanup, schedules) are kept.",
+      "[CLI_AUDIT] {\"cli\":\"kazamap\",\"command\":\"queue clean\",\"via\":\"direct\",\"queue\":\"ingest\",\"kind\":\"failed\",\"matched\":1,\"removed\":1,\"failed\":0}",
+      "[Queue] removed 1 jobs"
+    ]
+  },
+  "direct: nothing to remove with clean": {
+    "exit": 0,
+    "lines": [
+      "[kazamap] direct (Redis is reachable from here)",
+      "no jobs to remove"
+    ]
+  },
+  "direct: redis info --json": {
+    "exit": 0,
+    "before": [
+      "[kazamap] direct (Redis is reachable from here)"
+    ],
+    "ok": true,
+    "version": "string",
+    "used_memory": "number",
+    "prefix": "",
+    "prefixes": [
+      "bull:data_export:",
+      "bull:generated_basemap:",
+      "bull:geocode_places:",
+      "bull:ingest:",
+      "kazamap:golden: 1",
+      "session: 2",
+      "user_sessions: 1"
+    ],
+    "truncated": false
+  },
+  "direct: redis info (top of the display)": {
+    "exit": 0,
+    "lines": [
+      "[kazamap] direct (Redis is reachable from here)",
+      "redis:          ok <n> ms, version <v>"
+    ]
+  },
+  "direct: redis flush --sessions": {
+    "exit": 0,
+    "lines": [
+      "[kazamap] direct (Redis is reachable from here)",
+      "Removing all sessions (2 now):",
+      "  - everyone is signed out, including you if you are signed in; sign-ins in progress must start over",
+      "  - API keys and AI connections (MCP) keep working; other keys in Redis (queues, caches) are not touched",
+      "[CLI_AUDIT] {\"cli\":\"kazamap\",\"command\":\"redis flush --sessions\",\"via\":\"direct\",\"sessions\":2,\"removed_keys\":3}",
+      "[redis] removed 2 sessions (3 keys)"
+    ]
+  },
+  "direct: keys after flush": {
+    "session": [],
+    "user_sessions": [],
+    "other": [
+      "kazamap:golden:keep"
+    ]
+  },
+  "direct: clean --active (imports get a cancel signal)": {
+    "exit": 0,
+    "lines": [
+      "[kazamap] direct (Redis is reachable from here)",
+      "Removing 1 jobs in queue ingest (active). Recurring jobs (cleanup, schedules) are kept.",
+      "Running imports and data exports are cancelled first (the same signal as the UI's cancel; they stop within seconds and are marked as canceled).",
+      "Other running jobs are not stopped (they run to the end; only their completion record is lost). The api running them logs 'Missing key for job … moveToFinished' as an error (because the job is gone; nothing to do).",
+      "[CLI_AUDIT] {\"cli\":\"kazamap\",\"command\":\"queue clean\",\"via\":\"direct\",\"queue\":\"ingest\",\"kind\":\"active\",\"matched\":1,\"removed\":1,\"failed\":0,\"cancel_sent\":1}",
+      "[Queue] sent cancel to 1 running imports / data exports",
+      "[Queue] removed 1 jobs"
+    ]
+  },
+  "direct: after --active": {
+    "cancel_key": [
+      "kazamap:ingest:cancel:GOLD-Q-ACT1"
+    ],
+    "job": "unknown"
+  },
+  "outside: no URL and no key": {
+    "exit": 1,
+    "lines": [
+      "[kazamap] Redis is not reachable from here (ECONNREFUSED). Run this in the api container, or add --api-url and --api-key (or KAZAMAP_API_URL and KAZAMAP_API_KEY) with an admin's API key to go through the api"
+    ]
+  },
+  "outside: URL only": {
+    "exit": 1,
+    "lines": [
+      "[kazamap] give both --api-url and --api-key (or KAZAMAP_API_URL and KAZAMAP_API_KEY)"
+    ]
+  },
+  "outside: not a URL": {
+    "exit": 1,
+    "lines": [
+      "[kazamap] --api-url must start with http:// or https://"
+    ]
+  },
+  "outside: credentials in the URL": {
+    "exit": 1,
+    "lines": [
+      "[kazamap] --api-url must not contain a user name or password; give the key with --api-key"
+    ]
+  },
+  "api: queue list (by environment variables)": {
+    "exit": 0,
+    "lines": [
+      "[kazamap] via the api at http://127.0.0.1:<port> (Redis is not reachable from here: ECONNREFUSED)",
+      "  ingest              waiting 2, active 0, delayed 1, prioritized 0, paused 0, failed 2, completed 0, oldest waiting <n> s",
+      "  data_export         waiting 0, active 0, delayed 0, prioritized 0, paused 0, failed 0, completed 0",
+      "  generated_basemap   waiting 0, active 0, delayed 0, prioritized 0, paused 0, failed 0, completed 0",
+      "  geocode_places      waiting 0, active 0, delayed 0, prioritized 0, paused 0, failed 0, completed 0"
+    ]
+  },
+  "api: sends the key as a Bearer token": true,
+  "api: queue list ingest --state failed (by arguments)": {
+    "exit": 0,
+    "lines": [
+      "[kazamap] via the api at http://127.0.0.1:<port> (Redis is not reachable from here: ECONNREFUSED)",
+      "GOLD-Q-FAIL1                             failed       ingest         <time> attempts 1  boom GOLD-Q-FAIL1",
+      "GOLD-Q-FAIL2                             failed       ingest         <time> attempts 1  boom GOLD-Q-FAIL2"
+    ]
+  },
+  "api: unknown queue": {
+    "exit": 1,
+    "lines": [
+      "[kazamap] via the api at http://127.0.0.1:<port> (Redis is not reachable from here: ECONNREFUSED)",
+      "[kazamap] unknown queue \"layer-build\". The api's queues: ingest | data_export | generated_basemap | geocode_places (tile-server queues: kazamap-tile queue in the tile-server container) (HTTP 404)"
+    ]
+  },
+  "api: retry": {
+    "exit": 0,
+    "lines": [
+      "[kazamap] via the api at http://127.0.0.1:<port> (Redis is not reachable from here: ECONNREFUSED)",
+      "Retrying 2 failed jobs in queue ingest.",
+      "[CLI_AUDIT] {\"cli\":\"kazamap\",\"command\":\"queue retry\",\"via\":\"api\",\"queue\":\"ingest\",\"job_id\":null,\"matched\":2,\"retried\":2,\"failed\":0}",
+      "[Queue] retried 2 jobs"
+    ]
+  },
+  "api: clean --all (periodic jobs are kept)": {
+    "exit": 0,
+    "lines": [
+      "[kazamap] via the api at http://127.0.0.1:<port> (Redis is not reachable from here: ECONNREFUSED)",
+      "Removing 4 jobs in queue ingest (waiting, prioritized, delayed, paused, waiting-children, failed, completed). Active jobs are not removed. Recurring jobs (cleanup, schedules) are kept.",
+      "Removed waiting jobs do not run. Imports whose job is gone are marked as failed by the api's cleanup.",
+      "[CLI_AUDIT] {\"cli\":\"kazamap\",\"command\":\"queue clean\",\"via\":\"api\",\"queue\":\"ingest\",\"kind\":\"all\",\"matched\":4,\"removed\":4,\"failed\":0}",
+      "[Queue] removed 4 jobs"
+    ]
+  },
+  "api: contents after clean": {
+    "exit": 0,
+    "lines": [
+      "[kazamap] via the api at http://127.0.0.1:<port> (Redis is not reachable from here: ECONNREFUSED)",
+      "repeat:<id>  delayed      sync           <time> attempts 0"
+    ]
+  },
+  "api: redis info": {
+    "exit": 0,
+    "before": [
+      "[kazamap] via the api at http://127.0.0.1:<port> (Redis is not reachable from here: ECONNREFUSED)"
+    ],
+    "ok": true,
+    "has_session": true
+  },
+  "api: redis flush --sessions": {
+    "exit": 0,
+    "lines": [
+      "[kazamap] via the api at http://127.0.0.1:<port> (Redis is not reachable from here: ECONNREFUSED)",
+      "Removing all sessions (2 now):",
+      "  - everyone is signed out, including you if you are signed in; sign-ins in progress must start over",
+      "  - API keys and AI connections (MCP) keep working; other keys in Redis (queues, caches) are not touched",
+      "[CLI_AUDIT] {\"cli\":\"kazamap\",\"command\":\"redis flush --sessions\",\"via\":\"api\",\"sessions\":2,\"removed_keys\":3}",
+      "[redis] removed 2 sessions (3 keys)"
+    ]
+  },
+  "api: keys after flush": {
+    "session": [],
+    "other": [
+      "kazamap:golden:keep"
+    ]
+  },
+  "api: status is GET /system/status": {
+    "exit": 1,
+    "before": [
+      "[kazamap] via the api at http://127.0.0.1:<port> (Redis is not reachable from here: ECONNREFUSED)"
+    ],
+    "status": "unknown",
+    "auth": null
+  },
+  "outside: status goes direct as before when there is no URL": {
+    "exit": 1,
+    "before": [],
+    "redis": false
+  },
+  "api: wrong key (401)": {
+    "exit": 1,
+    "lines": [
+      "[kazamap] via the api at http://127.0.0.1:<port> (Redis is not reachable from here: ECONNREFUSED)",
+      "[kazamap] the api did not accept the API key (HTTP 401): it is wrong, revoked or expired, or its owner is not an admin. Check --api-key / KAZAMAP_API_KEY"
+    ]
+  },
+  "api: 403": {
+    "exit": 1,
+    "lines": [
+      "[kazamap] via the api at http://127.0.0.1:<port> (Redis is not reachable from here: ECONNREFUSED)",
+      "[kazamap] the api refused this (HTTP 403, ROUTER permission_denied)"
+    ]
+  },
+  "api audit ([SYSTEM_AUDIT])": [
+    {
+      "tag": "[SYSTEM_AUDIT]",
+      "kind": "queue_retry",
+      "user_uid": "GOLD-ADMIN",
+      "api_key_uid": "<UID>",
+      "pg_role": null,
+      "queue": "ingest",
+      "job_id": null,
+      "matched": 2,
+      "retried": 2,
+      "failed": 0
+    },
+    {
+      "tag": "[SYSTEM_AUDIT]",
+      "kind": "queue_clean",
+      "user_uid": "GOLD-ADMIN",
+      "api_key_uid": "<UID>",
+      "pg_role": null,
+      "queue": "ingest",
+      "clean": "all",
+      "matched": 4,
+      "removed": 4,
+      "failed": 0,
+      "cancel_sent": 0
+    },
+    {
+      "tag": "[SYSTEM_AUDIT]",
+      "kind": "redis_flush_sessions",
+      "user_uid": "GOLD-ADMIN",
+      "api_key_uid": "<UID>",
+      "pg_role": null,
+      "sessions": 2,
+      "removed_keys": 3
+    }
+  ],
+  "endpoint settings": {
+    "get_queues": {
+      "role": "admin",
+      "enableSubPath": true
+    },
+    "post_queues": {
+      "role": "admin",
+      "enableSubPath": true
+    },
+    "get_redis": {
+      "role": "admin",
+      "enableSubPath": true
+    },
+    "post_redis": {
+      "role": "admin",
+      "enableSubPath": true
+    }
+  },
+  "endpoint: dry_run changes nothing": {
+    "clean": {
+      "statusCode": 200,
+      "rows": [
+        {
+          "queue": "ingest",
+          "kind": "waiting",
+          "states": [
+            "waiting",
+            "prioritized",
+            "delayed",
+            "paused",
+            "waiting-children"
+          ],
+          "matched": 2,
+          "removed": 0,
+          "failed": [],
+          "cancel_sent": 0,
+          "dry_run": true
+        }
+      ]
+    },
+    "retry": {
+      "statusCode": 200,
+      "rows": [
+        {
+          "queue": "ingest",
+          "job_id": null,
+          "matched": 2,
+          "retried": 0,
+          "failed": [],
+          "dry_run": true
+        }
+      ]
+    },
+    "flush": {
+      "statusCode": 200,
+      "rows": [
+        {
+          "sessions": 2,
+          "removed_keys": 0,
+          "dry_run": true
+        }
+      ]
+    },
+    "counts": {
+      "waiting": 2,
+      "failed": 2,
+      "delayed": 1
+    },
+    "sessions": [
+      "session:GOLD-S1",
+      "session:GOLD-S2"
+    ],
+    "audit": 0
+  },
+  "endpoint: the deleting POST is 403 with an MCP token": {
+    "clean": {
+      "statusCode": 403,
+      "reason": "mcp_token_not_allowed"
+    },
+    "flush": {
+      "statusCode": 403,
+      "reason": "mcp_token_not_allowed"
+    },
+    "reading is allowed": 200
+  },
+  "endpoint: errors": {
+    "unknown endpoint": {
+      "statusCode": 404,
+      "reason": "not_found"
+    },
+    "unknown kind": {
+      "statusCode": 400,
+      "reason": "invalid_kind"
+    },
+    "unknown queue": {
+      "statusCode": 404,
+      "reason": "unknown_queue"
+    },
+    "job that has not failed": {
+      "statusCode": 404,
+      "reason": "job_not_found"
+    },
+    "unknown endpoint under redis": {
+      "statusCode": 404,
+      "reason": "not_found"
+    },
+    "limit is not a number": {
+      "statusCode": 400,
+      "reason": "invalid_limit"
+    }
+  }
+}

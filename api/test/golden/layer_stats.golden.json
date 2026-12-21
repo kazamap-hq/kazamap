@@ -1,0 +1,551 @@
+{
+  "01 column list": {
+    "table (the key, geometry columns and other geometry columns are not listed)": {
+      "status": 200,
+      "rows": [
+        {
+          "name": "id",
+          "type": "integer",
+          "kind": "integer"
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "kind": "string"
+        },
+        {
+          "name": "kind",
+          "type": "text",
+          "kind": "string"
+        },
+        {
+          "name": "visitors",
+          "type": "integer",
+          "kind": "integer"
+        },
+        {
+          "name": "score",
+          "type": "double precision",
+          "kind": "float"
+        },
+        {
+          "name": "area",
+          "type": "numeric(10,2)",
+          "kind": "decimal"
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "kind": "boolean"
+        },
+        {
+          "name": "doc",
+          "type": "jsonb",
+          "kind": "other"
+        },
+        {
+          "name": "Mixed Case",
+          "type": "integer",
+          "kind": "integer"
+        }
+      ]
+    },
+    "another user -> 404": {
+      "status": 404,
+      "reason": null
+    },
+    "unknown subpath -> 404": {
+      "status": 404,
+      "reason": null
+    },
+    "datasource (sql is null for a table; columns equal columns)": {
+      "status": 200,
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "kind": "integer"
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "kind": "string"
+        },
+        {
+          "name": "kind",
+          "type": "text",
+          "kind": "string"
+        },
+        {
+          "name": "visitors",
+          "type": "integer",
+          "kind": "integer"
+        },
+        {
+          "name": "score",
+          "type": "double precision",
+          "kind": "float"
+        },
+        {
+          "name": "area",
+          "type": "numeric(10,2)",
+          "kind": "decimal"
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "kind": "boolean"
+        },
+        {
+          "name": "doc",
+          "type": "jsonb",
+          "kind": "other"
+        },
+        {
+          "name": "Mixed Case",
+          "type": "integer",
+          "kind": "integer"
+        }
+      ],
+      "sql": null,
+      "proj4": null
+    },
+    "datasource: another user -> 404": {
+      "status": 404,
+      "reason": null
+    },
+    "datasource?srid=4326 (proj4)": "+proj=longlat +datum=WGS84 +no_defs",
+    "datasource?srid=999999 (not in spatial_ref_sys -> null)": null,
+    "datasource?srid=abc -> 400": {
+      "status": 400,
+      "reason": "invalid_srid"
+    }
+  },
+  "02 classification of numbers": {
+    "quantile 4 (visitors; NULL and rows with NULL geometry are not counted)": {
+      "status": 200,
+      "column": "visitors",
+      "method": "quantile",
+      "count": 18,
+      "min": 1,
+      "max": 1000,
+      "breaks": [
+        5.25,
+        9.5,
+        103.75
+      ],
+      "sampled": false
+    },
+    "equal interval 3": {
+      "status": 200,
+      "column": "visitors",
+      "method": "equal",
+      "count": 18,
+      "min": 1,
+      "max": 1000,
+      "breaks": [
+        334,
+        667
+      ],
+      "sampled": false
+    },
+    "Jenks 3 (clusters of 1-10, 101-105 and 1000)": {
+      "status": 200,
+      "column": "visitors",
+      "method": "jenks",
+      "count": 18,
+      "min": 1,
+      "max": 1000,
+      "breaks": [
+        101,
+        1000
+      ],
+      "sampled": false
+    },
+    "Jenks with more classes than distinct values (capped at the number of distinct values)": {
+      "status": 200,
+      "column": "Mixed Case",
+      "method": "jenks",
+      "count": 19,
+      "min": 0,
+      "max": 2,
+      "breaks": [
+        1,
+        2
+      ],
+      "sampled": false
+    },
+    "float8 (NaN excluded)": {
+      "status": 200,
+      "column": "score",
+      "method": "quantile",
+      "count": 18,
+      "min": 0.5,
+      "max": 9,
+      "breaks": [
+        4.75
+      ],
+      "sampled": false
+    },
+    "numeric": {
+      "status": 200,
+      "column": "area",
+      "method": "equal",
+      "count": 19,
+      "min": 1.25,
+      "max": 25,
+      "breaks": [
+        13.125
+      ],
+      "sampled": false
+    },
+    "column with a space and capitals in its name": {
+      "status": 200,
+      "column": "Mixed Case",
+      "method": "quantile",
+      "count": 19,
+      "min": 0,
+      "max": 2,
+      "breaks": [
+        1,
+        2
+      ],
+      "sampled": false
+    }
+  },
+  "03 categories": {
+    "string (most frequent first)": {
+      "status": 200,
+      "column": "kind",
+      "method": "unique",
+      "count": 19,
+      "min": null,
+      "max": null,
+      "values": [
+        {
+          "value": "forest",
+          "count": 10
+        },
+        {
+          "value": "pond",
+          "count": 6
+        },
+        {
+          "value": "plaza",
+          "count": 3
+        }
+      ],
+      "other_count": 0,
+      "sampled": false
+    },
+    "cut at the limit (the rest goes to other_count)": {
+      "status": 200,
+      "column": "kind",
+      "method": "unique",
+      "count": 19,
+      "min": null,
+      "max": null,
+      "values": [
+        {
+          "value": "forest",
+          "count": 10
+        }
+      ],
+      "other_count": 9,
+      "sampled": false
+    },
+    "integer (kept as a number)": {
+      "status": 200,
+      "column": "Mixed Case",
+      "method": "unique",
+      "count": 19,
+      "min": null,
+      "max": null,
+      "values": [
+        {
+          "value": 2,
+          "count": 7
+        },
+        {
+          "value": 0,
+          "count": 6
+        },
+        {
+          "value": 1,
+          "count": 6
+        }
+      ],
+      "other_count": 0,
+      "sampled": false
+    },
+    "boolean (as text)": {
+      "status": 200,
+      "column": "open",
+      "method": "unique",
+      "count": 19,
+      "min": null,
+      "max": null,
+      "values": [
+        {
+          "value": "true",
+          "count": 10
+        },
+        {
+          "value": "false",
+          "count": 9
+        }
+      ],
+      "other_count": 0,
+      "sampled": false
+    },
+    "numeric of a number column (as text)": {
+      "status": 200,
+      "column": "area",
+      "method": "unique",
+      "count": 19,
+      "min": null,
+      "max": null,
+      "values": [
+        {
+          "value": "10.00",
+          "count": 1
+        },
+        {
+          "value": "11.25",
+          "count": 1
+        }
+      ],
+      "other_count": 17,
+      "sampled": false
+    }
+  },
+  "04 rejected inputs": {
+    "quantile on a non-numeric column -> 400": {
+      "status": 400,
+      "reason": "invalid_column"
+    },
+    "jsonb -> 400": {
+      "status": 400,
+      "reason": "invalid_column"
+    },
+    "float as category -> 400 (cannot be compared by equality)": {
+      "status": 400,
+      "reason": "invalid_column"
+    },
+    "geometry column -> 400": {
+      "status": 400,
+      "reason": "invalid_column"
+    },
+    "key column -> 400": {
+      "status": 400,
+      "reason": "invalid_column"
+    },
+    "no such column -> 400": {
+      "status": 400,
+      "reason": "invalid_column"
+    },
+    "string that looks like an identifier -> 400": {
+      "status": 400,
+      "reason": "invalid_column"
+    },
+    "unknown method -> 400": {
+      "status": 400,
+      "reason": "invalid_body"
+    },
+    "class count out of range (1) -> 400": {
+      "status": 400,
+      "reason": "invalid_body"
+    },
+    "class count out of range (11) -> 400": {
+      "status": 400,
+      "reason": "invalid_body"
+    },
+    "category count out of range (21) -> 400": {
+      "status": 400,
+      "reason": "invalid_body"
+    },
+    "class count is not an integer -> 400": {
+      "status": 400,
+      "reason": "invalid_body"
+    },
+    "another user -> 404": {
+      "status": 404,
+      "reason": null
+    },
+    "no such layer -> 404": {
+      "status": 404,
+      "reason": null
+    }
+  },
+  "05 with a filter": {
+    "categories (forest only)": {
+      "status": 200,
+      "column": "kind",
+      "method": "unique",
+      "count": 10,
+      "min": null,
+      "max": null,
+      "values": [
+        {
+          "value": "forest",
+          "count": 10
+        }
+      ],
+      "other_count": 0,
+      "sampled": false
+    },
+    "quantile": {
+      "status": 200,
+      "column": "visitors",
+      "method": "quantile",
+      "count": 9,
+      "min": 1,
+      "max": 1000,
+      "breaks": [
+        8
+      ],
+      "sampled": false
+    }
+  },
+  "06 other geometry column": {
+    "column list (geom is not listed either)": [
+      "id",
+      "name",
+      "kind",
+      "visitors",
+      "score",
+      "area",
+      "open",
+      "doc",
+      "Mixed Case"
+    ],
+    "rows with NULL geometry (19) are counted too": 20
+  },
+  "07 VIEW (not sampled)": {
+    "status": 200,
+    "column": "visitors",
+    "method": "quantile",
+    "count": 10,
+    "min": 1,
+    "max": 10,
+    "breaks": [
+      5.5
+    ],
+    "sampled": false
+  },
+  "08 large table (TABLESAMPLE)": {
+    "sampled": true,
+    "only a part was counted": true,
+    "gives the same result (REPEATABLE)": true,
+    "quantile is sampled too": true
+  },
+  "09 column-level GRANT (golden_reader)": {
+    "column list (secret is not listed)": [
+      "id",
+      "pub"
+    ],
+    "secret -> 400": {
+      "status": 400,
+      "reason": "invalid_column"
+    },
+    "pub": {
+      "status": 200,
+      "column": "pub",
+      "method": "equal",
+      "count": 5,
+      "min": 1,
+      "max": 5,
+      "breaks": [
+        3
+      ],
+      "sampled": false
+    },
+    "without pg_role secret is readable too": 200
+  },
+  "10 query layer": {
+    "column list (other geometry columns are dropped)": {
+      "status": 200,
+      "rows": [
+        {
+          "name": "id",
+          "type": "integer",
+          "kind": "integer"
+        },
+        {
+          "name": "kind",
+          "type": "text",
+          "kind": "string"
+        },
+        {
+          "name": "twice",
+          "type": "integer",
+          "kind": "integer"
+        }
+      ]
+    },
+    "datasource (sql is the same assembled SQL handed to tile-server)": {
+      "status": 200,
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "kind": "integer"
+        },
+        {
+          "name": "kind",
+          "type": "text",
+          "kind": "string"
+        },
+        {
+          "name": "twice",
+          "type": "integer",
+          "kind": "integer"
+        }
+      ],
+      "sql": "SELECT q.\"c1\" AS \"id\", q.\"c2\" AS \"kind\", q.\"c3\" AS \"twice\", q.\"c4\" AS \"geom\" FROM (\nSELECT id, kind, visitors * 2 AS twice, geom, geom2 FROM golden_ls.parks\n) AS q(\"c1\", \"c2\", \"c3\", \"c4\", \"c5\")",
+      "proj4": null
+    },
+    "same as the SQL registered with tile-server": true,
+    "quantile": {
+      "status": 200,
+      "column": "twice",
+      "method": "quantile",
+      "count": 18,
+      "min": 2,
+      "max": 2000,
+      "breaks": [
+        19
+      ],
+      "sampled": false
+    },
+    "categories": {
+      "status": 200,
+      "column": "kind",
+      "method": "unique",
+      "count": 19,
+      "min": null,
+      "max": null,
+      "values": [
+        {
+          "value": "forest",
+          "count": 10
+        },
+        {
+          "value": "pond",
+          "count": 6
+        }
+      ],
+      "other_count": 3,
+      "sampled": false
+    }
+  },
+  "11 timeout -> 504": {
+    "status": 504,
+    "reason": "statement_timeout"
+  },
+  "12 source table dropped -> 409": {
+    "status": 409,
+    "reason": "rescan_required"
+  },
+  "13 tile-server is not called": true
+}

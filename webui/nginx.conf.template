@@ -1,0 +1,360 @@
+# The official nginx image expands this with envsubst into /etc/nginx/conf.d/default.conf at startup (see webui/Dockerfile).
+# envsubst cannot handle `${VAR:-default}`, so defaults live in ENV in the Dockerfile and this file uses only `${VAR}`.
+# Only variables matching NGINX_ENVSUBST_FILTER are substituted; nginx variables such as $uri and $host are left as is.
+
+# Web UI CSP.
+# SECURITY (CSP):
+# - The core protection is script-src 'self' (no inline scripts, eval or external scripts). 'wasm-unsafe-eval' is for DuckDB-WASM (import preview).
+# - connect-src and img-src allow https: broadly: basemaps can be added from any URL in the UI, and export destinations have a base_url. Where data can be
+#   sent after an XSS has run cannot be narrowed anyway. This also lets the browser call the 3 AI providers (api.anthropic.com etc.) directly with personal keys.
+# - worker-src blob: is for MapLibre workers. style-src 'unsafe-inline' is for MUI (emotion) and Monaco, which insert <style>.
+# - fonts.googleapis.com and fonts.gstatic.com are for the font trial in src/main.tsx (remove them when it moves to @fontsource).
+# - The default is Report-Only (violations are logged to the console, not blocked). In strict mode the web UI adds the same policy with <meta> at startup
+#   to enforce it (webui/src/manager/csp.ts; frame-ancestors is dropped there, as it has no effect in meta). vite.config.ts reads this string and bakes it in (one source).
+# - WEBUI_CSP_MODE: report (default), enforce (enforced by header; frame-ancestors also applies), off (none; for setups that add it at a CDN or ALB in front).
+# - Even with report, eval and new Function are always blocked ($kazamap_csp_no_eval: sources and inline scripts are allowed as before; only the absence of
+#   'unsafe-eval' takes effect). Even if region pack code reaches Function through a loophole, it cannot run arbitrary code. Same as the api's
+#   --disallow-code-generation-from-strings. Workers load from /assets/, so they do not inherit this CSP (DuckDB and Monaco workers work as before).
+map $host $kazamap_csp {
+    default "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' https: data: blob:; connect-src 'self' https: data: blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'";
+}
+map $host $kazamap_csp_no_eval {
+    default "script-src * 'unsafe-inline' 'wasm-unsafe-eval' data: blob:";
+}
+# When the value is empty, add_header adds no header
+map "${WEBUI_CSP_MODE}" $kazamap_csp_enforce {
+    enforce $kazamap_csp;
+    off "";
+    default $kazamap_csp_no_eval;
+}
+# Unknown values (typos such as Enforce or reported) are treated as report (so the CSP does not silently disappear)
+map "${WEBUI_CSP_MODE}" $kazamap_csp_report {
+    enforce "";
+    off "";
+    default $kazamap_csp;
+}
+
+# Cards shown when a public link (/p/<token>) is pasted into social media or chat (OGP). The UI is an SPA and cannot output og tags, so
+# card-building bots (link previews) get the api's GET /public/:token/og (HTML with only og tags). People get the SPA as before.
+# SECURITY (public links): bots are told apart by User-Agent. Faking it only yields the og tags (name and cover URL), the same as anyone opening
+# the public link; links that cannot be opened return 404.
+map $http_user_agent $kazamap_og_bot {
+    default 0;
+    "~*(facebookexternalhit|twitterbot|slackbot|discordbot|linkedinbot|line-poker|whatsapp|telegrambot|applebot|mastodon|misskey|bluesky|skypeuripreview|redditbot)" 1;
+}
+
+# Re-resolve the api and tile-server names instead of only once at startup. With a name written directly in proxy_pass, nginx keeps the IP
+# resolved at startup, and when the api or tile-server is recreated with a new IP (crash and auto-restart, upgrade, docker compose restart),
+# everything returned 502 until webui was recreated. The upstream resolve parameter (nginx 1.27.3+) watches the name. DNS comes from
+# NGINX_LOCAL_RESOLVERS, built by the official image's 15-local-resolvers.envsh from /etc/resolv.conf (127.0.0.11 on Docker; see NGINX_ENTRYPOINT_LOCAL_RESOLVERS in the Dockerfile)
+resolver ${NGINX_LOCAL_RESOLVERS} valid=10s;
+upstream kazamap_api {
+    zone kazamap_api 64k;
+    server api:${API_PORT} resolve;
+}
+upstream kazamap_tile {
+    zone kazamap_tile 64k;
+    server tile:${TILE_PORT} resolve;
+}
+
+server {
+    # Always 80 inside the container. The host port (WEBUI_PORT) is mapped by ports in compose
+    listen 80;
+    server_name _;
+
+    root /usr/share/nginx/html;
+    index index.html;
+
+    # SECURITY (same-origin content): responses other than the UI (/api/, /tiles/, /cogs/, /pmtiles/) must not be usable as same-origin scripts
+    # or as documents without a CSP, even where their contents can be influenced from outside (nosniff, and sandbox when opened as a document).
+    # Locations with their own add_header do not inherit these, so they repeat them (/assets/ and /duckdb-extensions/ get no sandbox, because
+    # they load workers and wasm)
+    add_header X-Content-Type-Options nosniff always;
+    add_header Content-Security-Policy "default-src 'none'; sandbox" always;
+
+    # SPA: paths without a real file return index.html (for client-side routing)
+    # The UI CSP is added only to index.html (server-level add_header is not inherited here, as this location has its own add_header)
+    # index.html is revalidated with its ETag every time (no-cache). Without it the browser caches heuristically from Last-Modified, and after an upgrade
+    # the old index.html requests /assets/ names that no longer exist and gets 404
+    location / {
+        add_header Cache-Control no-cache always;
+        add_header X-Content-Type-Options nosniff always;
+        add_header Content-Security-Policy $kazamap_csp_enforce always;
+        add_header Content-Security-Policy-Report-Only $kazamap_csp_report always;
+        try_files $uri $uri/ /index.html;
+    }
+
+    # robots.txt and favicon.ico are not provided (404; the UI icon is /favicon.svg). Leaving them to try_files above returned index.html with 200,
+    # handing HTML to crawlers that read robots.txt first (Twitterbot etc.) and bots that fetch favicon.ico by a fixed path (Slack etc.)
+    location ~ ^/(robots\.txt|favicon\.ico)$ {
+        return 404;
+    }
+
+    # Public links. Bots get the og tag HTML (map above), people get the same SPA as / (with the same CSP)
+    location ~ ^/p/ {
+        if ($kazamap_og_bot) {
+            rewrite ^/p/([A-Za-z0-9_-]+)/?$ /api/public/$1/og last;
+        }
+        # The same URL returns different content to bots and people, so a CDN or cache in front must not serve the people's SPA to bots
+        add_header Vary User-Agent always;
+        add_header Cache-Control no-cache always;
+        add_header X-Content-Type-Options nosniff always;
+        add_header Content-Security-Policy $kazamap_csp_enforce always;
+        add_header Content-Security-Policy-Report-Only $kazamap_csp_report always;
+        try_files /index.html =404;
+    }
+
+    # MCP OAuth consent screen. SECURITY (clickjacking): to stop tricks that get [Allow] clicked inside a frame, it can never be framed, whatever
+    # WEBUI_CSP_MODE is (a separate enforced CSP with frame-ancestors 'none', plus X-Frame-Options for old browsers).
+    # The UI CSP is the same as for / (with enforce, both CSPs apply). Referer is not sent, so the ticket in the URL (?request=) does not leak.
+    # The UI (webui/src/views/login/oauth_consent.tsx) also hides [Allow] inside a frame (for when a front proxy forgets this, or dev with vite)
+    location = /oauth/consent {
+        add_header X-Content-Type-Options nosniff always;
+        add_header Content-Security-Policy $kazamap_csp_enforce always;
+        add_header Content-Security-Policy "frame-ancestors 'none'" always;
+        add_header Content-Security-Policy-Report-Only $kazamap_csp_report always;
+        add_header X-Frame-Options DENY always;
+        add_header Referrer-Policy no-referrer always;
+        add_header Cache-Control no-store always;
+        try_files /index.html =404;
+    }
+
+    # DuckDB-WASM extensions (fetched at build time by bin/fetch_duckdb_extensions.mjs).
+    # The path includes the DuckDB version and the contents never change, so cache for a long time
+    location /duckdb-extensions/ {
+        types { application/wasm wasm; }
+        gzip on;
+        gzip_types application/wasm;
+        add_header Cache-Control "public, max-age=31536000, immutable";
+        add_header X-Content-Type-Options nosniff always;
+        try_files $uri =404;
+    }
+
+    # Map label fonts (pbf built by webui/fonts/build.sh). Contents depend on the font version but names have no version, so
+    # do not cache for long (1 day, so old pbf files do not linger after fonts are replaced).
+    # Fonts added at runtime come from a volume (font_store; written by the api, read-only here) mounted at /srv/kazamap-fonts/fonts, checked before
+    # the image's own (/usr/share/nginx/html/fonts). Names starting with "." in the volume (the .installed index, .tmp work files) are not served (the regex location below)
+    location /fonts/ {
+        root /srv/kazamap-fonts;
+        types { application/x-protobuf pbf; }
+        gzip on;
+        gzip_types application/x-protobuf;
+        add_header Cache-Control "public, max-age=86400";
+        # So exported styles can be read by web apps on other origins (served without authentication, like tile-server's /tiles).
+        # Also on 404 (so readers see a 404 instead of a CORS error)
+        add_header Access-Control-Allow-Origin "*" always;
+        add_header X-Content-Type-Options nosniff always;
+        add_header Content-Security-Policy "default-src 'none'; sandbox" always;
+        try_files $uri @image_fonts;
+    }
+    location @image_fonts {
+        types { application/x-protobuf pbf; }
+        gzip on;
+        gzip_types application/x-protobuf;
+        add_header Cache-Control "public, max-age=86400";
+        add_header Access-Control-Allow-Origin "*" always;
+        add_header X-Content-Type-Options nosniff always;
+        add_header Content-Security-Policy "default-src 'none'; sandbox" always;
+        try_files $uri =404;
+    }
+    location ~ ^/fonts/(?:.*/)?\. {
+        add_header Access-Control-Allow-Origin "*" always;
+        add_header X-Content-Type-Options nosniff always;
+        add_header Content-Security-Policy "default-src 'none'; sandbox" always;
+        return 404;
+    }
+
+    # Region packs' basemap styles. The prebuild of npm run build (plugin-api/gen.mjs --styles-out) copies only the .json and .geojson files
+    # from the packs' data/styles that pass the check (CheckBasemapStyleFile). SECURITY (same-origin content): they are same-origin, so they must not be
+    # treated as anything but JSON (nosniff, sandbox when opened as a document, octet-stream for unknown extensions). Names have no version, so 1 day like fonts.
+    # CORS because exported styles read them from other origins (same as /fonts/)
+    location /basemaps/ {
+        types { application/json json; application/geo+json geojson; }
+        default_type application/octet-stream;
+        gzip on;
+        gzip_types application/json application/geo+json;
+        add_header Cache-Control "public, max-age=86400";
+        add_header Access-Control-Allow-Origin "*" always;
+        add_header X-Content-Type-Options nosniff always;
+        add_header Content-Security-Policy "default-src 'none'; sandbox" always;
+        try_files $uri =404;
+    }
+
+    # Files output by vite (names contain a content hash, so cache for a long time).
+    # The DuckDB-WASM binary (duckdb-eh-*.wasm, for the import preview) is 36 MB, about 8 MB with gzip
+    location /assets/ {
+        gzip on;
+        gzip_types application/wasm application/javascript text/css;
+        add_header Cache-Control "public, max-age=31536000, immutable";
+        add_header X-Content-Type-Options nosniff always;
+        try_files $uri =404;
+        # MapLibre workers (maplibre-gl-worker-*.mjs; module workers only load with a JavaScript MIME type). nginx's mime.types has no
+        # mjs (as of 1.27), so only these are JavaScript (types would replace the whole table, hence a location for .mjs only. add_header is inherited from above)
+        location ~ \.mjs$ {
+            types { }
+            default_type application/javascript;
+            try_files $uri =404;
+        }
+    }
+
+    # Data import uploads. The size limit is checked by the api (import.max_upload_bytes in app.yaml), so
+    # nginx does not limit it (no default 1 MB cap) and streams it through without buffering
+    location /api/imports {
+        client_max_body_size 0;
+        proxy_request_buffering off;
+        proxy_read_timeout 600s;
+        proxy_send_timeout 600s;
+        proxy_pass http://kazamap_api/imports;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    # Font zip uploads (POST /api/system/fonts). The limit is checked by the api (FONT_PACK_LIMITS.zipBytes = 512 MB), so
+    # nginx allows a little more and streams it through without buffering
+    location /api/system/fonts {
+        client_max_body_size 520m;
+        proxy_request_buffering off;
+        proxy_read_timeout 600s;
+        proxy_send_timeout 600s;
+        proxy_pass http://kazamap_api/system/fonts;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    # Font zip upload during initial setup (POST /api/setup/fonts). Same as above (without it, the general /api/ default of 1 MB returns 413)
+    location /api/setup/fonts {
+        client_max_body_size 520m;
+        proxy_request_buffering off;
+        proxy_read_timeout 600s;
+        proxy_send_timeout 600s;
+        proxy_pass http://kazamap_api/setup/fonts;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    # Saving table edits (/api/tables/:uid/rows). The body limit is checked by the api (bodyParser in app.ts = 8 MB), so
+    # nginx allows a little more (with the default 1 MB, saving large geometries or long values the api accepts would get 413 from nginx)
+    location /api/tables {
+        client_max_body_size 9m;
+        proxy_pass http://kazamap_api/tables;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    # Relay for the in-UI chat with the organization key (POST /api/ai/messages). The body limit is checked by the api (AI_RELAY_MAX_BODY_BYTES = 4 MB), so
+    # nginx allows a little more (with the default 1 MB, long conversations get 413). Replies are awaited up to ai.timeout_sec in app.yaml (default 120 s),
+    # so do not cut at the default 60 s
+    location /api/ai/ {
+        client_max_body_size 5m;
+        proxy_read_timeout 600s;
+        proxy_pass http://kazamap_api/ai/;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    # Remote MCP (POST /api/mcp; Streamable HTTP with an API key Bearer). The tool input limit is checked by the api (4 MB), so
+    # nginx allows a little more. Tools can exceed the default 60 s on heavy queries or import inspection, so wait longer, like the in-UI chat relay
+    location = /api/mcp {
+        client_max_body_size 5m;
+        proxy_read_timeout 600s;
+        proxy_pass http://kazamap_api/mcp;
+        # SECURITY (Host): $host drops the port. Without public_url, the api builds the base URL of open_url from Host, so pass $http_host with the port
+        # (/mcp accepts only API key Bearer auth and is not used for the cookie CSRF check)
+        proxy_set_header Host $http_host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    # Authorization server for remote MCP. SECURITY (Host, CSRF): without public_url, the api builds issuer and resource from Host, so pass $http_host
+    # with the port like /api/mcp (otherwise resource matching fails; the cookie CSRF check also compares against Host with its port)
+    location /api/oauth/ {
+        proxy_pass http://kazamap_api/oauth/;
+        proxy_set_header Host $http_host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    # OAuth metadata (RFC 8414, RFC 9728) must be at the origin root. Passed to the api with the path unchanged (/.well-known/oauth-authorization-server,
+    # /.well-known/oauth-protected-resource/api/mcp). Other /.well-known paths go to the UI as before (location /)
+    location ^~ /.well-known/oauth- {
+        proxy_pass http://kazamap_api;
+        proxy_set_header Host $http_host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    # Forward /api/ to the api service (resolved by the compose service name "api")
+    location /api/ {
+        proxy_pass http://kazamap_api/;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    # Imported raster COGs. Forwarded as is to tile-server's /cogs/ (MapLibre reads them with Range).
+    # The generation is in the file name and contents never change, so caching is left to tile-server's Cache-Control
+    location /cogs/ {
+        proxy_pass http://kazamap_tile/cogs/;
+        proxy_set_header Host $host;
+        proxy_set_header Range $http_range;
+        proxy_set_header If-Range $http_if_range;
+    }
+
+    # PMTiles exported without a destination (tile-server GET /pmtiles/<layer_id>/<generation>.pmtiles; no authentication,
+    # read with Range by MapLibre's pmtiles://). Forwarded as is, like COGs. PMTiles for the download destination go through the api (/api/layers/.../file)
+    location /pmtiles/ {
+        proxy_pass http://kazamap_tile/pmtiles/;
+        proxy_set_header Host $host;
+        proxy_set_header Range $http_range;
+        proxy_set_header If-Range $http_if_range;
+    }
+
+    # Blank basemap PMTiles built from region master data (tile-server GET /basemaps/<id>/latest.pmtiles; no authentication, read with Range by MapLibre's pmtiles://).
+    # Under /basemaps/<pack>/ this server serves the pack's data/styles files (.json, .geojson), so only latest.pmtiles is forwarded
+    location ~ ^/basemaps/[^/]+/latest\.pmtiles$ {
+        proxy_pass http://kazamap_tile;
+        proxy_set_header Host $host;
+        proxy_set_header Range $http_range;
+        proxy_set_header If-Range $http_if_range;
+    }
+
+    # Per-map image tiles (tile-server GET /maps/<public_id>/{z}/{x}/{y}.png; no authentication).
+    # Wait even when slow, like /tiles/. UI routes use /map (no UI route starts with /maps/)
+    location /maps/ {
+        proxy_pass http://kazamap_tile/maps/;
+        proxy_read_timeout 3600s;
+        proxy_send_timeout 3600s;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    # Tiles are produced even when slow: cutting at the default 60 s means a heavy tile never shows up.
+    # When the connection is cut, tile-server keeps building the tile and stores it in LocalFS, but MapLibre does not request it again, so wait longer here
+    # Forward /tiles/ to the tile service (the tile-server service included in compose is named "tile").
+    # tile-server serves at GET /tiles/..., so unlike /api the path prefix is not stripped (same as the proxy in vite.config.ts)
+    location /tiles/ {
+        proxy_pass http://kazamap_tile/tiles/;
+        proxy_read_timeout 3600s;
+        proxy_send_timeout 3600s;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}

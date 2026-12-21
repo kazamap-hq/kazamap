@@ -1,0 +1,32 @@
+{
+    "compilerOptions": {
+        "target": "es2025",
+        "module": "esnext",
+        "moduleResolution": "bundler",
+        "allowJs": true,
+        "checkJs": false,
+        // No rootDir: tsc only type-checks (--noEmit in bin/build.sh) and esbuild emits. shared reads ../plugin-api,
+        // so rootDir: ./src would fail with TS6059
+        "strict": false,
+        "strictNullChecks": true,
+        "useUnknownInCatchVariables": true,
+        "esModuleInterop": true,
+        "skipLibCheck": false,
+        "forceConsistentCasingInFileNames": true,
+
+        "paths": {
+            // The region pack contract (packs read only its types)
+            "kazamap-plugin-api": ["../plugin-api/index.ts"],
+            "@src/*": ["./src/*"],
+            "@manager/*": ["./src/manager/*"],
+            "@service/*": ["./src/service/*"],
+            "@resources/*": ["./src/resources/*"],
+            "@gateway/*": ["./src/gateway/*"],
+            "@shared/*": ["./src/shared/*"],
+            // The golden test (style.ts) reads pure webui modules (style_editor/*); this resolves the @_src they use
+            "@_src/*": ["../webui/src/*"],
+        }
+    },
+    "include": ["src/**/*"],
+    "exclude": ["node_modules", "dist"],
+}

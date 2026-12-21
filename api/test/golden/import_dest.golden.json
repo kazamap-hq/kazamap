@@ -1,0 +1,952 @@
+{
+  "01 ASCII names": {
+    "5339": {
+      "ascii": "t_5339",
+      "initial": "t_5339"
+    },
+    "shelter_避難所": {
+      "ascii": "shelter",
+      "initial": "shelter"
+    },
+    "避難所": {
+      "ascii": null,
+      "initial": "table_1"
+    },
+    "13_避難所": {
+      "ascii": "t_13",
+      "initial": "t_13"
+    },
+    "ParkArea": {
+      "ascii": "park_area",
+      "initial": "park_area"
+    },
+    "Ｓｃｈｏｏｌ（学校）": {
+      "ascii": "school",
+      "initial": "school"
+    },
+    "kz_point": {
+      "ascii": "src_kz_point",
+      "initial": "src_kz_point"
+    },
+    "café": {
+      "ascii": "caf",
+      "initial": "caf"
+    },
+    "P05-22_13": {
+      "ascii": "p05_22_13",
+      "initial": "p05_22_13"
+    }
+  },
+  "02 names of the first grouping": {
+    "japanese": [
+      {
+        "table": "shelter",
+        "shadows": null,
+        "files": [
+          "shelter_避難所.shp"
+        ]
+      },
+      {
+        "table": "ikiiki_gis_1",
+        "shadows": null,
+        "files": [
+          "避難所.shp"
+        ]
+      },
+      {
+        "table": "ikiiki_gis_2",
+        "shadows": null,
+        "files": [
+          "公園.shp"
+        ]
+      },
+      {
+        "table": "ikiiki_gis_3",
+        "shadows": null,
+        "files": [
+          "2024/学校.shp"
+        ]
+      }
+    ],
+    "japanese_zip": [
+      {
+        "table": "table_1",
+        "shadows": null,
+        "files": [
+          "避難所.shp"
+        ]
+      },
+      {
+        "table": "table_2",
+        "shadows": null,
+        "files": [
+          "公園.shp"
+        ]
+      }
+    ],
+    "digits": [
+      {
+        "table": "mesh_1",
+        "shadows": null,
+        "files": [
+          "533945.shp",
+          "533946.shp"
+        ]
+      }
+    ],
+    "existing": [
+      {
+        "table": "park_1",
+        "shadows": "park",
+        "files": [
+          "park.shp"
+        ]
+      },
+      {
+        "table": "road_2",
+        "shadows": "road",
+        "files": [
+          "road.shp"
+        ]
+      },
+      {
+        "table": "ikiiki_gis_2",
+        "shadows": null,
+        "files": [
+          "避難所.shp"
+        ]
+      }
+    ]
+  },
+  "03 names when moving a file to a new table": {
+    "same_new": {
+      "name": "park_2",
+      "shadows": null
+    },
+    "existing": {
+      "name": "shelter_1",
+      "shadows": "shelter"
+    },
+    "japanese": {
+      "name": "a_2",
+      "shadows": null
+    },
+    "free_existing": "new_table_2",
+    "free_new": "park_2",
+    "taken_of": [
+      true,
+      false
+    ]
+  },
+  "04 coordinate system of a row": {
+    "shown_unconfirmed": {
+      "state": "unknown",
+      "srid": 6677,
+      "shown": true,
+      "estimated": true
+    },
+    "shown_confirmed": {
+      "state": "unknown",
+      "srid": 6669,
+      "shown": true,
+      "estimated": false
+    },
+    "other_unconfirmed": {
+      "state": "unknown",
+      "srid": 6677,
+      "shown": false,
+      "estimated": true
+    },
+    "other_confirmed": {
+      "state": "unknown",
+      "srid": 6669,
+      "shown": false,
+      "estimated": false
+    },
+    "known": {
+      "state": "known",
+      "srid": 6668
+    }
+  },
+  "05 filling the Plan by estimation": {
+    "merged": [
+      {
+        "problem": null,
+        "excluded": [],
+        "noSrid": [],
+        "plan": {
+          "version": 1,
+          "kind": "table",
+          "format": "csv",
+          "source": {
+            "type": "upload",
+            "filename": "x.zip",
+            "entries": [
+              "a.csv",
+              "b.csv"
+            ],
+            "input_reads": {
+              "a.csv": {
+                "encoding": "utf-8"
+              },
+              "b.csv": {
+                "encoding": "shift_jis"
+              }
+            },
+            "excluded_entries": [
+              "c.csv"
+            ]
+          },
+          "geometry": {
+            "type": "none"
+          },
+          "target": {
+            "schema": "public",
+            "table": "t1",
+            "create_schema": false,
+            "if_exists": "error"
+          },
+          "table_mode": "plain",
+          "column_case": "lower",
+          "estimated": {
+            "encoding": true
+          }
+        }
+      }
+    ],
+    "single": [
+      {
+        "problem": null,
+        "excluded": [],
+        "noSrid": [],
+        "plan": {
+          "version": 1,
+          "kind": "table",
+          "format": "csv",
+          "source": {
+            "type": "upload",
+            "filename": "x.zip",
+            "entry": "b.csv"
+          },
+          "encoding": "shift_jis",
+          "geometry": {
+            "type": "none"
+          },
+          "target": {
+            "schema": "public",
+            "table": "t1",
+            "create_schema": false,
+            "if_exists": "error"
+          },
+          "table_mode": "plain",
+          "column_case": "lower",
+          "estimated": {
+            "encoding": true
+          }
+        }
+      },
+      {
+        "problem": null,
+        "excluded": [],
+        "noSrid": [],
+        "plan": {
+          "version": 1,
+          "kind": "table",
+          "format": "csv",
+          "source": {
+            "type": "upload",
+            "filename": "x.zip",
+            "entry": "c.csv"
+          },
+          "geometry": {
+            "type": "none"
+          },
+          "target": {
+            "schema": "public",
+            "table": "t2",
+            "create_schema": false,
+            "if_exists": "error"
+          },
+          "table_mode": "plain",
+          "column_case": "lower"
+        }
+      }
+    ],
+    "chosen": [
+      {
+        "problem": null,
+        "excluded": [],
+        "noSrid": [],
+        "plan": {
+          "version": 1,
+          "kind": "table",
+          "format": "csv",
+          "source": {
+            "type": "upload",
+            "filename": "x.zip",
+            "entries": [
+              "a.csv",
+              "b.csv"
+            ],
+            "input_reads": {
+              "a.csv": {
+                "encoding": "utf-8"
+              },
+              "b.csv": {
+                "encoding": "shift_jis"
+              }
+            }
+          },
+          "geometry": {
+            "type": "none"
+          },
+          "target": {
+            "schema": "public",
+            "table": "t1",
+            "create_schema": false,
+            "if_exists": "error"
+          },
+          "table_mode": "plain",
+          "column_case": "lower",
+          "estimated": {
+            "encoding": true
+          }
+        }
+      }
+    ],
+    "table_chosen": [
+      {
+        "problem": null,
+        "excluded": [],
+        "noSrid": [],
+        "plan": {
+          "version": 1,
+          "kind": "table",
+          "format": "csv",
+          "source": {
+            "type": "upload",
+            "filename": "x.zip",
+            "entries": [
+              "a.csv",
+              "b.csv"
+            ]
+          },
+          "encoding": "windows-31j",
+          "geometry": {
+            "type": "none"
+          },
+          "target": {
+            "schema": "public",
+            "table": "t1",
+            "create_schema": false,
+            "if_exists": "error"
+          },
+          "table_mode": "plain",
+          "column_case": "lower"
+        }
+      }
+    ]
+  },
+  "06 columns missing in the destination": {
+    "append": [
+      {
+        "problem": null,
+        "excluded": [
+          "capacity"
+        ],
+        "noSrid": [],
+        "plan": {
+          "version": 1,
+          "kind": "table",
+          "format": "csv",
+          "source": {
+            "type": "upload",
+            "filename": "x.zip",
+            "entry": "a.csv"
+          },
+          "encoding": "utf-8",
+          "geometry": {
+            "type": "none"
+          },
+          "target": {
+            "schema": "public",
+            "table": "shelter",
+            "create_schema": false,
+            "if_exists": "append"
+          },
+          "table_mode": "plain",
+          "columns": [
+            {
+              "source": "code",
+              "name": "code",
+              "type": null,
+              "include": true,
+              "normalize": []
+            },
+            {
+              "source": "name",
+              "name": "name",
+              "type": null,
+              "include": true,
+              "normalize": []
+            },
+            {
+              "source": "capacity",
+              "name": "capacity",
+              "type": null,
+              "include": false,
+              "normalize": []
+            }
+          ],
+          "estimated": {
+            "encoding": true,
+            "columns": [
+              "code",
+              "name",
+              "capacity"
+            ]
+          }
+        }
+      }
+    ],
+    "replace": [
+      {
+        "problem": null,
+        "excluded": [],
+        "noSrid": [],
+        "plan": {
+          "version": 1,
+          "kind": "table",
+          "format": "csv",
+          "source": {
+            "type": "upload",
+            "filename": "x.zip",
+            "entry": "a.csv"
+          },
+          "encoding": "utf-8",
+          "geometry": {
+            "type": "none"
+          },
+          "target": {
+            "schema": "public",
+            "table": "shelter",
+            "create_schema": false,
+            "if_exists": "replace"
+          },
+          "table_mode": "plain",
+          "column_case": "lower",
+          "estimated": {
+            "encoding": true
+          }
+        }
+      }
+    ],
+    "fit": [
+      {
+        "problem": null,
+        "excluded": [],
+        "noSrid": [],
+        "plan": {
+          "version": 1,
+          "kind": "table",
+          "format": "csv",
+          "source": {
+            "type": "upload",
+            "filename": "x.zip",
+            "entry": "a.csv"
+          },
+          "encoding": "utf-8",
+          "geometry": {
+            "type": "none"
+          },
+          "target": {
+            "schema": "public",
+            "table": "shelter",
+            "create_schema": false,
+            "if_exists": "append",
+            "fit_columns": true
+          },
+          "table_mode": "plain",
+          "column_case": "lower",
+          "estimated": {
+            "encoding": true
+          }
+        }
+      }
+    ],
+    "external": [
+      {
+        "problem": null,
+        "excluded": [
+          "name",
+          "capacity"
+        ],
+        "noSrid": [],
+        "plan": {
+          "version": 1,
+          "kind": "table",
+          "format": "csv",
+          "source": {
+            "type": "upload",
+            "filename": "x.zip",
+            "entry": "a.csv"
+          },
+          "encoding": "utf-8",
+          "geometry": {
+            "type": "none"
+          },
+          "target": {
+            "schema": "ext",
+            "table": "ext_t",
+            "create_schema": false,
+            "if_exists": "append"
+          },
+          "table_mode": "plain",
+          "columns": [
+            {
+              "source": "code",
+              "name": "code",
+              "type": null,
+              "include": true,
+              "normalize": []
+            },
+            {
+              "source": "name",
+              "name": "name",
+              "type": null,
+              "include": false,
+              "normalize": []
+            },
+            {
+              "source": "capacity",
+              "name": "capacity",
+              "type": null,
+              "include": false,
+              "normalize": []
+            }
+          ],
+          "estimated": {
+            "encoding": true,
+            "columns": [
+              "code",
+              "name",
+              "capacity"
+            ]
+          }
+        }
+      }
+    ],
+    "history_key": [
+      {
+        "problem": null,
+        "excluded": [],
+        "noSrid": [],
+        "plan": {
+          "version": 1,
+          "kind": "table",
+          "format": "csv",
+          "source": {
+            "type": "upload",
+            "filename": "x.zip",
+            "entry": "a.csv"
+          },
+          "encoding": "utf-8",
+          "geometry": {
+            "type": "none"
+          },
+          "target": {
+            "schema": "public",
+            "table": "hist",
+            "create_schema": false,
+            "if_exists": "append"
+          },
+          "table_mode": "append",
+          "key_columns": [
+            "capacity"
+          ],
+          "column_case": "lower",
+          "estimated": {
+            "encoding": true
+          }
+        }
+      }
+    ]
+  },
+  "07 column differences": {
+    "excluded": {
+      "diff": {
+        "unknown": [],
+        "excluded": [
+          "capacity"
+        ],
+        "noMatch": false,
+        "trigger": false,
+        "generated": [],
+        "added": false,
+        "missing": [],
+        "required": [],
+        "types": [],
+        "rebuilt": false
+      },
+      "issues": {
+        "stops": [],
+        "warnings": [
+          {
+            "code": "existing_excluded",
+            "detail": [
+              "capacity"
+            ]
+          }
+        ]
+      }
+    },
+    "added": {
+      "diff": {
+        "unknown": [
+          "capacity"
+        ],
+        "excluded": [],
+        "noMatch": false,
+        "trigger": false,
+        "generated": [],
+        "added": true,
+        "missing": [],
+        "required": [],
+        "types": [],
+        "rebuilt": false
+      },
+      "issues": {
+        "stops": [],
+        "warnings": [
+          {
+            "code": "existing_added",
+            "detail": [
+              "capacity"
+            ]
+          }
+        ]
+      }
+    },
+    "unexcludable": {
+      "diff": {
+        "unknown": [
+          "capacity"
+        ],
+        "excluded": [],
+        "noMatch": false,
+        "trigger": false,
+        "generated": [],
+        "added": false,
+        "missing": [],
+        "required": [],
+        "types": [],
+        "rebuilt": false
+      },
+      "issues": {
+        "stops": [
+          {
+            "code": "columns_unexcludable",
+            "detail": [
+              "capacity"
+            ]
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "required": {
+      "diff": {
+        "unknown": [],
+        "excluded": [
+          "name"
+        ],
+        "noMatch": false,
+        "trigger": false,
+        "generated": [],
+        "added": false,
+        "missing": [],
+        "required": [
+          "kanri_no"
+        ],
+        "types": [],
+        "rebuilt": false
+      },
+      "issues": {
+        "stops": [
+          {
+            "code": "columns_required",
+            "detail": [
+              "kanri_no"
+            ]
+          }
+        ],
+        "warnings": [
+          {
+            "code": "existing_excluded",
+            "detail": [
+              "name"
+            ]
+          }
+        ]
+      }
+    },
+    "required_trigger": {
+      "diff": {
+        "unknown": [],
+        "excluded": [
+          "name"
+        ],
+        "noMatch": false,
+        "trigger": true,
+        "generated": [],
+        "added": false,
+        "missing": [],
+        "required": [
+          "kanri_no"
+        ],
+        "types": [],
+        "rebuilt": false
+      },
+      "issues": {
+        "stops": [],
+        "warnings": [
+          {
+            "code": "existing_excluded",
+            "detail": [
+              "name"
+            ]
+          },
+          {
+            "code": "columns_required_trigger",
+            "detail": [
+              "kanri_no"
+            ]
+          }
+        ]
+      }
+    },
+    "required_kazamap": {
+      "diff": {
+        "unknown": [],
+        "excluded": [],
+        "noMatch": false,
+        "trigger": false,
+        "generated": [],
+        "added": false,
+        "missing": [],
+        "required": [
+          "code"
+        ],
+        "types": [],
+        "rebuilt": false
+      },
+      "issues": {
+        "stops": [
+          {
+            "code": "columns_required",
+            "detail": [
+              "code"
+            ]
+          }
+        ],
+        "warnings": []
+      }
+    },
+    "no_match": {
+      "diff": {
+        "unknown": [],
+        "excluded": [
+          "x",
+          "y"
+        ],
+        "noMatch": true,
+        "trigger": false,
+        "generated": [],
+        "added": false,
+        "missing": [
+          "code",
+          "name"
+        ],
+        "required": [],
+        "types": [],
+        "rebuilt": false
+      },
+      "issues": {
+        "stops": [
+          {
+            "code": "columns_no_match"
+          }
+        ],
+        "warnings": [
+          {
+            "code": "existing_excluded",
+            "detail": [
+              "x",
+              "y"
+            ]
+          },
+          {
+            "code": "existing_missing",
+            "detail": [
+              "code",
+              "name"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "08 destination issues": {
+    "columns_gap": {
+      "issues": [
+        {
+          "code": "encoding",
+          "level": "stop",
+          "owner": "file",
+          "tab": "read",
+          "input": "a.csv"
+        },
+        {
+          "code": "no_srid",
+          "level": "warn",
+          "owner": "file",
+          "tab": "position",
+          "input": "c.csv"
+        },
+        {
+          "code": "srid_unconfirmed",
+          "level": "warn",
+          "owner": "file",
+          "tab": "position",
+          "input": "a.csv"
+        },
+        {
+          "code": "columns_mixed",
+          "level": "warn",
+          "owner": "table",
+          "tab": "columns",
+          "file": "c.csv",
+          "detail": [
+            "capacity"
+          ]
+        }
+      ],
+      "of_file_a": [
+        "encoding",
+        "srid_unconfirmed"
+      ],
+      "of_table_t1": [
+        "columns_mixed"
+      ]
+    },
+    "format_mixed": {
+      "issues": [
+        {
+          "code": "format_mixed",
+          "level": "stop",
+          "owner": "table",
+          "tab": "basic",
+          "detail": [
+            "csv",
+            "tsv"
+          ]
+        },
+        {
+          "code": "columns_mixed",
+          "level": "warn",
+          "owner": "table",
+          "tab": "columns",
+          "file": "c.csv",
+          "detail": [
+            "capacity"
+          ]
+        }
+      ],
+      "of_file_a": [],
+      "of_table_t1": [
+        "format_mixed",
+        "columns_mixed"
+      ]
+    },
+    "shape_new": {
+      "issues": [
+        {
+          "code": "shape_mixed",
+          "level": "warn",
+          "owner": "table",
+          "tab": "position",
+          "detail": [
+            "point",
+            "polygon"
+          ]
+        }
+      ],
+      "of_file_a": [],
+      "of_table_t1": [
+        "shape_mixed"
+      ]
+    },
+    "shape_existing": {
+      "issues": [
+        {
+          "code": "geometry_type",
+          "level": "stop",
+          "owner": "table",
+          "tab": "position",
+          "detail": [
+            "polygon"
+          ]
+        },
+        {
+          "code": "existing_excluded",
+          "level": "warn",
+          "owner": "table",
+          "tab": "columns",
+          "detail": [
+            "capacity"
+          ]
+        }
+      ],
+      "of_file_a": [],
+      "of_table_t1": [
+        "geometry_type",
+        "existing_excluded"
+      ]
+    },
+    "existing": {
+      "issues": [
+        {
+          "code": "existing_excluded",
+          "level": "warn",
+          "owner": "table",
+          "tab": "columns",
+          "detail": [
+            "capacity"
+          ]
+        }
+      ],
+      "of_file_a": [],
+      "of_table_t1": [
+        "existing_excluded"
+      ]
+    }
+  },
+  "09 estimated and excluded_entries of the Plan": {
+    "ok": {
+      "estimated": {
+        "encoding": true,
+        "srid": true,
+        "columns": [
+          "capacity"
+        ]
+      },
+      "excluded_entries": [
+        "c.csv"
+      ]
+    },
+    "bad": [
+      "estimated.srid: invalid_value",
+      "estimated: unrecognized_keys"
+    ]
+  }
+}

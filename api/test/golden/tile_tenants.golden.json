@@ -1,0 +1,203 @@
+{
+  "01 GET /versions (no authentication)": {
+    "status": 200,
+    "supported": [
+      "v0",
+      "v1"
+    ],
+    "server": "string"
+  },
+  "02 v0 (default)": {
+    "create": {
+      "status": 200,
+      "layer": {
+        "layer_id": "golden-tt-default",
+        "tile_url_template": "/tiles/golden-tt-default/{z}/{x}/{y}.pbf",
+        "pg_role_ignored": false
+      }
+    },
+    "tile": {
+      "status": 200,
+      "who": [
+        "tt[kazamap_golden/golden_tt_app]"
+      ]
+    },
+    "GET /connection destination is db.yaml": true
+  },
+  "03 city-a (auth: none, role_mode: ignore)": {
+    "create without a key (pg_role is not used)": {
+      "status": 200,
+      "layer": {
+        "layer_id": "golden-tt-a",
+        "tile_url_template": "/v1/city-a/tiles/golden-tt-a/{z}/{x}/{y}.pbf",
+        "pg_role_ignored": true
+      }
+    },
+    "tile (city-a's DB, connection user)": {
+      "status": 200,
+      "who": [
+        "tt[golden_tt_a/golden_tt_a_app]"
+      ]
+    },
+    "GET /connection without a key": {
+      "status": 200
+    },
+    "GET /connection destination": {
+      "database": "golden_tt_a",
+      "user": "golden_tt_a_app",
+      "system_schema": "golden_tt_tile"
+    },
+    "/v1/city-a/setup (does not exist)": {
+      "status": 404
+    }
+  },
+  "04 city-b (auth: key)": {
+    "create without a key (401)": {
+      "status": 401
+    },
+    "create with city-a's key (401)": {
+      "status": 401
+    },
+    "create with city-b's key": {
+      "status": 200,
+      "layer": {
+        "layer_id": "golden-tt-b",
+        "tile_url_template": "/v1/city-b/tiles/golden-tt-b/{z}/{x}/{y}.pbf",
+        "pg_role_ignored": false
+      }
+    },
+    "create with the admin key": {
+      "status": 200,
+      "layer": {
+        "layer_id": "golden-tt-b2",
+        "tile_url_template": "/v1/city-b/tiles/golden-tt-b2/{z}/{x}/{y}.pbf",
+        "pg_role_ignored": false
+      }
+    },
+    "tile (city-b's DB)": {
+      "status": 200,
+      "who": [
+        "tt[golden_tt_b/golden_tt_b_app]"
+      ]
+    },
+    "v0 endpoint with city-b's key (401)": {
+      "status": 401
+    },
+    "city-a endpoint with city-b's key (passes because auth: none)": {
+      "status": 200,
+      "layer": {
+        "layer_id": "golden-tt-a",
+        "tile_url_template": "/v1/city-a/tiles/golden-tt-a/{z}/{x}/{y}.pbf",
+        "pg_role_ignored": true
+      }
+    }
+  },
+  "05 other tenants' layers are not visible": {
+    "city-a's layer from city-b": {
+      "status": 200,
+      "rows": 0
+    },
+    "tile of city-a's layer from city-b": {
+      "status": 404,
+      "reason": "not_found"
+    },
+    "city-b's layer from default": {
+      "status": 200,
+      "rows": 0
+    },
+    "tile of default's layer from city-a": {
+      "status": 404,
+      "reason": "not_found"
+    }
+  },
+  "06 404": {
+    "unknown tenant": {
+      "status": 404,
+      "reason": "tenant_not_found",
+      "rows": 0
+    },
+    "name with an invalid shape": {
+      "status": 404,
+      "reason": "tenant_not_found",
+      "rows": 0
+    },
+    "default (not in v1)": {
+      "status": 404,
+      "reason": "tenant_not_found",
+      "rows": 0
+    },
+    "/v1 alone": {
+      "status": 404
+    },
+    "tile of an unknown tenant": {
+      "status": 404,
+      "reason": "tenant_not_found"
+    }
+  },
+  "07 configuration error (503 for that tenant only)": {
+    "dup-default": {
+      "status": 503,
+      "reason": "invalid_config",
+      "rows": 0
+    },
+    "dup-port-a": {
+      "status": 503,
+      "reason": "invalid_config",
+      "rows": 0
+    },
+    "dup-port-b": {
+      "status": 503,
+      "reason": "invalid_config",
+      "rows": 0
+    },
+    "bad-env": {
+      "status": 503,
+      "reason": "invalid_config",
+      "rows": 0
+    },
+    "bad-key": {
+      "status": 503,
+      "reason": "invalid_config",
+      "rows": 0
+    }
+  },
+  "08 schema not yet versioned (only city-d stops)": {
+    "create on city-d": {
+      "status": 503,
+      "reason": "db_version_uninitialized",
+      "rows": 0
+    },
+    "city-d tile": {
+      "status": 503,
+      "reason": "db_version_uninitialized"
+    },
+    "default tile afterwards": {
+      "status": 200,
+      "who": [
+        "tt[kazamap_golden/golden_tt_app]"
+      ]
+    },
+    "city-b tile afterwards": {
+      "status": 200,
+      "who": [
+        "tt[golden_tt_b/golden_tt_b_app]"
+      ]
+    }
+  },
+  "09 startup log": [
+    "[SECURITY] tenant \"city-a\": auth: none — anyone who can reach tile-server can run SQL on this tenant's DB (/v1/city-a/layers). Keep it on an internal network or restrict it in front. No render user: the SQL runs as the owner of the tile-server schema and can rewrite other layers. Set db.render.",
+    "[SECURITY] tenant \"city-b\": shares a DB login user (db.user or db.render.user) with \"city-d\" on the same cluster; SQL on one tenant (auth: none without a key) can change that role's password and lock the others out. Use separate users per tenant.",
+    "[SECURITY] tenant \"city-d\": shares a DB login user (db.user or db.render.user) with \"city-b\" on the same cluster; SQL on one tenant (auth: none without a key) can change that role's password and lock the others out. Use separate users per tenant.",
+    "[SERVERS] tenant \"Bad_Name\" is not served: the name must match /^[a-z0-9][a-z0-9_-]{0,39}$/",
+    "[SERVERS] tenant \"bad-env\" is not served (503 invalid_config): environment variables are not set or not allowed (only KZ_ENV_*): KZ_ENV_GOLDEN_TT_NOT_SET",
+    "[SERVERS] tenant \"bad-key\" is not served (503 invalid_config): unknown keys: auht (allowed: db, auth, role_mode, api_key_sha256, render_select)",
+    "[SERVERS] tenant \"city-a\": <host>:<port>/golden_tt_a (schema golden_tt_tile), auth=none, role_mode=ignore",
+    "[SERVERS] tenant \"city-b\": <host>:<port>/golden_tt_b (schema golden_tt_tile), auth=key, role_mode=switch",
+    "[SERVERS] tenant \"city-d\": <host>:<port>/golden_tt_b (schema golden_tt_none), auth=key, role_mode=switch",
+    "[SERVERS] tenant \"default\" is not served: \"default\" is reserved for db.yaml",
+    "[SERVERS] tenant \"dup-default\" is not served (503 invalid_config): db points to the same database and system_schema as default",
+    "[SERVERS] tenant \"dup-port-a\" is not served (503 invalid_config): db points to the same database and system_schema as dup-port-b",
+    "[SERVERS] tenant \"dup-port-b\" is not served (503 invalid_config): db points to the same database and system_schema as dup-port-a"
+  ],
+  "10 no password or key printed": []
+}

@@ -1,0 +1,34 @@
+/* :icon-name: in the guides (scripts/collect.mts): an on-screen icon, the size of the text around it.
+   Starlight's content styles make svg a block and add a top margin between siblings, so both are undone here */
+.sl-markdown-content .ui-icon,
+.sl-markdown-content .ui-icon svg {
+    display: inline-block;
+    margin: 0;
+}
+.ui-icon svg {
+    width: 1.1em;
+    height: 1.1em;
+    vertical-align: -0.15em;
+    fill: currentColor;
+}
+
+/* ![alt](shot:name) in the guides (scripts/collect.mts): a screenshot per theme; show the one for Starlight's theme (data-theme on <html>) */
+.sl-markdown-content .shot img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.5rem;
+}
+:root[data-theme="dark"] .sl-markdown-content .shot-light,
+:root:not([data-theme="dark"]) .sl-markdown-content .shot-dark {
+    display: none;
+}
+
+/* Japanese tables: break at phrase boundaries (auto-phrase), so short words such as 取得 or オープンデータ are not cut on narrow screens.
+   Browsers without auto-phrase keep the usual breaks; the min width still keeps two- and three-character words whole.
+   The guide dialog in the webui does the same (webui/src/components/guide.tsx) */
+.sl-markdown-content :is(th, td):lang(ja) {
+    word-break: auto-phrase;
+    min-width: 3em;
+}

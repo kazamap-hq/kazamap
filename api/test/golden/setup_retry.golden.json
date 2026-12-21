@@ -1,0 +1,68 @@
+{
+  "widest": {
+    "viewer, editor (editor can CREATE)": "golden_rt_editor",
+    "editor, viewer (order does not matter)": "golden_rt_editor",
+    "viewer only (none can CREATE)": null,
+    "a missing role first (skipped)": "golden_rt_editor",
+    "no candidates": null,
+    "no candidates (simple mode)": null,
+    "default schema is public": null,
+    "no default schema": null
+  },
+  "connections": {
+    "bundled, leftover app user, new password (re-granted)": {
+      "status": true,
+      "userPasswordWillBeReset": true
+    },
+    "bundled, leftover app user, previous password (connects)": {
+      "status": true
+    },
+    "bundled, leftover user is a superuser (stops)": {
+      "status": "DB_CONNECT_ERROR"
+    },
+    "bundled, no app user (created)": {
+      "status": true,
+      "userWillBeCreated": true
+    },
+    "not bundled, leftover app user (stops as before)": {
+      "status": "DB_CONNECT_ERROR"
+    }
+  },
+  "reserved": {
+    "tile-server's owner role": {
+      "name": "golden_rt_kz_tile",
+      "result": "db_create_roles_name_conflict"
+    },
+    "tile-server's schema": {
+      "name": "kazamap_tile",
+      "result": "db_create_roles_name_conflict"
+    },
+    "tile-server's cache schema": {
+      "name": "kazamap_tile_cache",
+      "result": "db_create_roles_name_conflict"
+    },
+    "non-overlapping names (created)": [
+      {
+        "pg_role": "golden_rt_reader",
+        "access": "read"
+      }
+    ]
+  },
+  "explicit_tile": {
+    "same DB, same name as the tile schema": true,
+    "same DB, same name as the tile cache schema": true,
+    "different DB in the same cluster, same name as the tile owner role": true,
+    "different DB in the same cluster, same name as the tile schema (schemas are per DB, so no overlap)": false,
+    "same DB, login role and tile owner role have the same name": true,
+    "different cluster, same name as the tile owner role": false,
+    "no overlap (created)": false,
+    "verification stage (CheckTileServerConfig)": "db_create_roles_name_conflict"
+  },
+  "forget": {
+    "before": "kazamap_app",
+    "without_forget": "kazamap_app",
+    "after_forget": "golden_rt_other",
+    "restored": "kazamap_app",
+    "query_after_restore": true
+  }
+}

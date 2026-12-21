@@ -1,0 +1,1634 @@
+{
+  "1 registry": {
+    "id": "global.world_mesh",
+    "in_grids": true,
+    "srid": 4326
+  },
+  "2 Japan (20 + regional mesh)": [
+    {
+      "jp": "5339",
+      "world": "205339",
+      "level": 1,
+      "bounds": {
+        "minX": 139,
+        "minY": 35.333333333,
+        "maxX": 140,
+        "maxY": 36
+      }
+    },
+    {
+      "jp": "533945",
+      "world": "20533945",
+      "level": 2,
+      "bounds": {
+        "minX": 139.625,
+        "minY": 35.666666667,
+        "maxX": 139.75,
+        "maxY": 35.75
+      }
+    },
+    {
+      "jp": "53394511",
+      "world": "2053394511",
+      "level": 3,
+      "bounds": {
+        "minX": 139.6375,
+        "minY": 35.675,
+        "maxX": 139.65,
+        "maxY": 35.683333333
+      }
+    },
+    {
+      "jp": "533945111",
+      "world": "20533945111",
+      "level": 4,
+      "bounds": {
+        "minX": 139.6375,
+        "minY": 35.675,
+        "maxX": 139.64375,
+        "maxY": 35.679166667
+      }
+    },
+    {
+      "jp": "5339451114",
+      "world": "205339451114",
+      "level": 5,
+      "bounds": {
+        "minX": 139.640625,
+        "minY": 35.677083333,
+        "maxX": 139.64375,
+        "maxY": 35.679166667
+      }
+    },
+    {
+      "jp": "53394511142",
+      "world": "2053394511142",
+      "level": 6,
+      "bounds": {
+        "minX": 139.6421875,
+        "minY": 35.677083333,
+        "maxX": 139.64375,
+        "maxY": 35.678125
+      }
+    },
+    {
+      "jp": "6841",
+      "world": "206841",
+      "level": 1,
+      "bounds": {
+        "minX": 141,
+        "minY": 45.333333333,
+        "maxX": 142,
+        "maxY": 46
+      }
+    },
+    {
+      "jp": "3036",
+      "world": "203036",
+      "level": 1,
+      "bounds": {
+        "minX": 136,
+        "minY": 20,
+        "maxX": 137,
+        "maxY": 20.666666667
+      }
+    },
+    {
+      "jp": "362412",
+      "world": "20362412",
+      "level": 2,
+      "bounds": {
+        "minX": 124.25,
+        "minY": 24.083333333,
+        "maxX": 124.375,
+        "maxY": 24.166666667
+      }
+    },
+    {
+      "jp": "3927",
+      "world": "203927",
+      "level": 1,
+      "bounds": {
+        "minX": 127,
+        "minY": 26,
+        "maxX": 128,
+        "maxY": 26.666666667
+      }
+    },
+    {
+      "jp": "45412736",
+      "world": "2045412736",
+      "level": 3,
+      "bounds": {
+        "minX": 141.95,
+        "minY": 30.191666667,
+        "maxX": 141.9625,
+        "maxY": 30.2
+      }
+    }
+  ],
+  "3 hand-calculated examples": [
+    {
+      "name": "Sydney (south, east, 100 or more)",
+      "lon": 151.2093,
+      "lat": -33.8688,
+      "level": 3,
+      "code": "6050516146",
+      "bounds": {
+        "minX": 151.2,
+        "minY": -33.875,
+        "maxX": 151.2125,
+        "maxY": -33.866666667
+      }
+    },
+    {
+      "name": "New York (north, west, under 100)",
+      "lon": -74.006,
+      "lat": 40.7128,
+      "level": 3,
+      "code": "3061740050",
+      "bounds": {
+        "minX": -74.0125,
+        "minY": 40.708333333,
+        "maxX": -74,
+        "maxY": 40.716666667
+      }
+    },
+    {
+      "name": "latitude 0, longitude 0",
+      "lon": 0,
+      "lat": 0,
+      "level": 1,
+      "code": "100000",
+      "bounds": {
+        "minX": 0,
+        "minY": 0,
+        "maxX": 1,
+        "maxY": 0.666666667
+      }
+    },
+    {
+      "name": "longitude exactly 100",
+      "lon": 100,
+      "lat": 35,
+      "level": 1,
+      "code": "205200",
+      "bounds": {
+        "minX": 100,
+        "minY": 34.666666667,
+        "maxX": 101,
+        "maxY": 35.333333333
+      }
+    },
+    {
+      "name": "just before longitude 100",
+      "lon": 99.9999,
+      "lat": 35,
+      "level": 1,
+      "code": "105299",
+      "bounds": {
+        "minX": 99,
+        "minY": 34.666666667,
+        "maxX": 100,
+        "maxY": 35.333333333
+      }
+    },
+    {
+      "name": "south, west, longitude -100",
+      "lon": -100,
+      "lat": -10,
+      "level": 1,
+      "code": "801500",
+      "bounds": {
+        "minX": -101,
+        "minY": -10.666666667,
+        "maxX": -100,
+        "maxY": -10
+      }
+    },
+    {
+      "name": "1/2 in the southern hemisphere (the far side is 3 and 4)",
+      "lon": 0.01,
+      "lat": -0.005,
+      "level": 4,
+      "code": "50000000004",
+      "bounds": {
+        "minX": 0.00625,
+        "minY": -0.008333333,
+        "maxX": 0.0125,
+        "maxY": -0.004166667
+      }
+    },
+    {
+      "name": "north pole, longitude 180",
+      "lon": 180,
+      "lat": 90,
+      "level": 1,
+      "code": "213479",
+      "bounds": {
+        "minX": 179,
+        "minY": 89.333333333,
+        "maxX": 180,
+        "maxY": 90
+      }
+    }
+  ],
+  "4 values that are not codes": [
+    {
+      "value": "",
+      "bounds": null
+    },
+    {
+      "value": "abcd",
+      "bounds": null
+    },
+    {
+      "value": "5339",
+      "bounds": null
+    },
+    {
+      "value": "20533",
+      "bounds": null
+    },
+    {
+      "value": "2053394",
+      "bounds": null
+    },
+    {
+      "value": "913500",
+      "bounds": null
+    },
+    {
+      "value": "213500",
+      "bounds": null
+    },
+    {
+      "value": "213480",
+      "bounds": null
+    },
+    {
+      "value": "113599",
+      "bounds": null
+    },
+    {
+      "value": "20533980",
+      "bounds": null
+    },
+    {
+      "value": "205339458",
+      "bounds": null
+    },
+    {
+      "value": "205339451105",
+      "bounds": null
+    },
+    {
+      "value": "20533945111111",
+      "bounds": null
+    },
+    {
+      "value": "２０-５３３９-４５",
+      "bounds": {
+        "minX": 139.625,
+        "minY": 35.666666667,
+        "maxX": 139.75,
+        "maxY": 35.75
+      }
+    },
+    {
+      "value": "205339　4611",
+      "bounds": {
+        "minX": 139.7625,
+        "minY": 35.675,
+        "maxX": 139.775,
+        "maxY": 35.683333333
+      }
+    }
+  ],
+  "5 JS and SQL": {
+    "points": 654,
+    "code_mismatch": [],
+    "bounds_mismatch": [],
+    "outside": [],
+    "samples": [
+      {
+        "lon": 160.001630634,
+        "lat": 74.778356552,
+        "level": 1,
+        "code": "211260",
+        "bounds": {
+          "minX": 160,
+          "minY": 74.666666667,
+          "maxX": 161,
+          "maxY": 75.333333333
+        }
+      },
+      {
+        "lon": -177.368946075,
+        "lat": 8.085856363,
+        "level": 2,
+        "code": "40127712",
+        "bounds": {
+          "minX": -177.375,
+          "minY": 8.083333333,
+          "maxX": -177.25,
+          "maxY": 8.166666667
+        }
+      },
+      {
+        "lon": 171.294879913,
+        "lat": -52.596960068,
+        "level": 3,
+        "code": "6078717213",
+        "bounds": {
+          "minX": 171.2875,
+          "minY": -52.6,
+          "maxX": 171.3,
+          "maxY": -52.591666667
+        }
+      },
+      {
+        "lon": -150.832489729,
+        "lat": -48.587733507,
+        "level": 4,
+        "code": "80725076064",
+        "bounds": {
+          "minX": -150.8375,
+          "minY": -48.591666667,
+          "maxX": -150.83125,
+          "maxY": -48.5875
+        }
+      },
+      {
+        "lon": 109.713324308,
+        "lat": -3.02726984,
+        "level": 5,
+        "code": "600409453713",
+        "bounds": {
+          "minX": 109.7125,
+          "minY": -3.029166667,
+          "maxX": 109.715625,
+          "maxY": -3.027083333
+        }
+      },
+      {
+        "lon": -118.86610508,
+        "lat": -14.582306743,
+        "level": 6,
+        "code": "8021186699343",
+        "bounds": {
+          "minX": -118.8671875,
+          "minY": -14.583333333,
+          "maxX": -118.865625,
+          "maxY": -14.582291667
+        }
+      },
+      {
+        "lon": 124.400854111,
+        "lat": -58.899979591,
+        "level": 1,
+        "code": "608824",
+        "bounds": {
+          "minX": 124,
+          "minY": -59.333333333,
+          "maxX": 125,
+          "maxY": -58.666666667
+        }
+      },
+      {
+        "lon": 141.471558809,
+        "lat": 59.978506565,
+        "level": 2,
+        "code": "20894173",
+        "bounds": {
+          "minX": 141.375,
+          "minY": 59.916666667,
+          "maxX": 141.5,
+          "maxY": 60
+        }
+      },
+      {
+        "lon": 173.829674721,
+        "lat": 43.878192902,
+        "level": 3,
+        "code": "2065736656",
+        "bounds": {
+          "minX": 173.825,
+          "minY": 43.875,
+          "maxX": 173.8375,
+          "maxY": 43.883333333
+        }
+      },
+      {
+        "lon": 179.959831238,
+        "lat": 69.266910553,
+        "level": 4,
+        "code": "21037977262",
+        "bounds": {
+          "minX": 179.95625,
+          "minY": 69.266666667,
+          "maxX": 179.9625,
+          "maxY": 69.270833333
+        }
+      },
+      {
+        "lon": -61.471595764,
+        "lat": 69.886951447,
+        "level": 5,
+        "code": "310461636723",
+        "bounds": {
+          "minX": -61.471875,
+          "minY": 69.885416667,
+          "maxX": -61.46875,
+          "maxY": 69.8875
+        }
+      },
+      {
+        "lon": 175.650444031,
+        "lat": 9.48343277,
+        "level": 6,
+        "code": "2014751582111",
+        "bounds": {
+          "minX": 175.65,
+          "minY": 9.483333333,
+          "maxX": 175.6515625,
+          "maxY": 9.484375
+        }
+      }
+    ],
+    "edges": [
+      {
+        "lon": 0,
+        "lat": 0,
+        "level": 1,
+        "code": "100000"
+      },
+      {
+        "lon": 0,
+        "lat": 0,
+        "level": 2,
+        "code": "10000000"
+      },
+      {
+        "lon": 0,
+        "lat": 0,
+        "level": 3,
+        "code": "1000000000"
+      },
+      {
+        "lon": 0,
+        "lat": 0,
+        "level": 4,
+        "code": "10000000001"
+      },
+      {
+        "lon": 0,
+        "lat": 0,
+        "level": 5,
+        "code": "100000000011"
+      },
+      {
+        "lon": 0,
+        "lat": 0,
+        "level": 6,
+        "code": "1000000000111"
+      },
+      {
+        "lon": 0,
+        "lat": 0,
+        "level": 1,
+        "code": "100000"
+      },
+      {
+        "lon": 0,
+        "lat": 0,
+        "level": 2,
+        "code": "10000000"
+      },
+      {
+        "lon": 0,
+        "lat": 0,
+        "level": 3,
+        "code": "1000000000"
+      },
+      {
+        "lon": 0,
+        "lat": 0,
+        "level": 4,
+        "code": "10000000001"
+      },
+      {
+        "lon": 0,
+        "lat": 0,
+        "level": 5,
+        "code": "100000000011"
+      },
+      {
+        "lon": 0,
+        "lat": 0,
+        "level": 6,
+        "code": "1000000000111"
+      },
+      {
+        "lon": 100,
+        "lat": 0,
+        "level": 1,
+        "code": "200000"
+      },
+      {
+        "lon": 100,
+        "lat": 0,
+        "level": 2,
+        "code": "20000000"
+      },
+      {
+        "lon": 100,
+        "lat": 0,
+        "level": 3,
+        "code": "2000000000"
+      },
+      {
+        "lon": 100,
+        "lat": 0,
+        "level": 4,
+        "code": "20000000001"
+      },
+      {
+        "lon": 100,
+        "lat": 0,
+        "level": 5,
+        "code": "200000000011"
+      },
+      {
+        "lon": 100,
+        "lat": 0,
+        "level": 6,
+        "code": "2000000000111"
+      },
+      {
+        "lon": -100,
+        "lat": 0,
+        "level": 1,
+        "code": "400000"
+      },
+      {
+        "lon": -100,
+        "lat": 0,
+        "level": 2,
+        "code": "40000000"
+      },
+      {
+        "lon": -100,
+        "lat": 0,
+        "level": 3,
+        "code": "4000000000"
+      },
+      {
+        "lon": -100,
+        "lat": 0,
+        "level": 4,
+        "code": "40000000001"
+      },
+      {
+        "lon": -100,
+        "lat": 0,
+        "level": 5,
+        "code": "400000000011"
+      },
+      {
+        "lon": -100,
+        "lat": 0,
+        "level": 6,
+        "code": "4000000000111"
+      },
+      {
+        "lon": 139.75,
+        "lat": 35.666666666666664,
+        "level": 1,
+        "code": "205339"
+      },
+      {
+        "lon": 139.75,
+        "lat": 35.666666666666664,
+        "level": 2,
+        "code": "20533946"
+      },
+      {
+        "lon": 139.75,
+        "lat": 35.666666666666664,
+        "level": 3,
+        "code": "2053394600"
+      },
+      {
+        "lon": 139.75,
+        "lat": 35.666666666666664,
+        "level": 4,
+        "code": "20533946001"
+      },
+      {
+        "lon": 139.75,
+        "lat": 35.666666666666664,
+        "level": 5,
+        "code": "205339460011"
+      },
+      {
+        "lon": 139.75,
+        "lat": 35.666666666666664,
+        "level": 6,
+        "code": "2053394600111"
+      },
+      {
+        "lon": -139.75,
+        "lat": -35.666666666666664,
+        "level": 1,
+        "code": "805339"
+      },
+      {
+        "lon": -139.75,
+        "lat": -35.666666666666664,
+        "level": 2,
+        "code": "80533946"
+      },
+      {
+        "lon": -139.75,
+        "lat": -35.666666666666664,
+        "level": 3,
+        "code": "8053394600"
+      },
+      {
+        "lon": -139.75,
+        "lat": -35.666666666666664,
+        "level": 4,
+        "code": "80533946001"
+      },
+      {
+        "lon": -139.75,
+        "lat": -35.666666666666664,
+        "level": 5,
+        "code": "805339460011"
+      },
+      {
+        "lon": -139.75,
+        "lat": -35.666666666666664,
+        "level": 6,
+        "code": "8053394600111"
+      },
+      {
+        "lon": 180,
+        "lat": -90,
+        "level": 1,
+        "code": "613479"
+      },
+      {
+        "lon": 180,
+        "lat": -90,
+        "level": 2,
+        "code": "61347977"
+      },
+      {
+        "lon": 180,
+        "lat": -90,
+        "level": 3,
+        "code": "6134797799"
+      },
+      {
+        "lon": 180,
+        "lat": -90,
+        "level": 4,
+        "code": "61347977994"
+      },
+      {
+        "lon": 180,
+        "lat": -90,
+        "level": 5,
+        "code": "613479779944"
+      },
+      {
+        "lon": 180,
+        "lat": -90,
+        "level": 6,
+        "code": "6134797799444"
+      },
+      {
+        "lon": -180,
+        "lat": 90,
+        "level": 1,
+        "code": "413479"
+      },
+      {
+        "lon": -180,
+        "lat": 90,
+        "level": 2,
+        "code": "41347977"
+      },
+      {
+        "lon": -180,
+        "lat": 90,
+        "level": 3,
+        "code": "4134797799"
+      },
+      {
+        "lon": -180,
+        "lat": 90,
+        "level": 4,
+        "code": "41347977994"
+      },
+      {
+        "lon": -180,
+        "lat": 90,
+        "level": 5,
+        "code": "413479779944"
+      },
+      {
+        "lon": -180,
+        "lat": 90,
+        "level": 6,
+        "code": "4134797799444"
+      },
+      {
+        "lon": 12.5,
+        "lat": -7.5,
+        "level": 1,
+        "code": "501112"
+      },
+      {
+        "lon": 12.5,
+        "lat": -7.5,
+        "level": 2,
+        "code": "50111224"
+      },
+      {
+        "lon": 12.5,
+        "lat": -7.5,
+        "level": 3,
+        "code": "5011122400"
+      },
+      {
+        "lon": 12.5,
+        "lat": -7.5,
+        "level": 4,
+        "code": "50111224001"
+      },
+      {
+        "lon": 12.5,
+        "lat": -7.5,
+        "level": 5,
+        "code": "501112240011"
+      },
+      {
+        "lon": 12.5,
+        "lat": -7.5,
+        "level": 6,
+        "code": "5011122400111"
+      }
+    ]
+  },
+  "6 range -> codes": [
+    {
+      "bbox": [
+        -0.3,
+        -0.2,
+        0.3,
+        0.2
+      ],
+      "level": 2,
+      "count": 36,
+      "codes": [
+        "70000022",
+        "70000021",
+        "70000020",
+        "50000020",
+        "50000021",
+        "50000022",
+        "70000012",
+        "70000011",
+        "70000010",
+        "50000010",
+        "…",
+        "30000010",
+        "10000010",
+        "10000011",
+        "10000012",
+        "30000022",
+        "30000021",
+        "30000020",
+        "10000020",
+        "10000021",
+        "10000022"
+      ],
+      "neighbors": 60
+    },
+    {
+      "bbox": [
+        99.8,
+        -0.1,
+        100.2,
+        0.1
+      ],
+      "level": 2,
+      "count": 16,
+      "codes": [
+        "50009916",
+        "50009917",
+        "60000010",
+        "60000011",
+        "50009906",
+        "50009907",
+        "60000000",
+        "60000001",
+        "10009906",
+        "10009907",
+        "20000000",
+        "20000001",
+        "10009916",
+        "10009917",
+        "20000010",
+        "20000011"
+      ],
+      "neighbors": 24
+    },
+    {
+      "bbox": [
+        -100.02,
+        35.99,
+        -99.98,
+        36.01
+      ],
+      "level": 3,
+      "count": 16,
+      "codes": [
+        "4053007081",
+        "4053007080",
+        "3053997789",
+        "3053997788",
+        "4053007091",
+        "4053007090",
+        "3053997799",
+        "3053997798",
+        "4054000001",
+        "4054000000",
+        "3054990709",
+        "3054990708",
+        "4054000011",
+        "4054000010",
+        "3054990719",
+        "3054990718"
+      ],
+      "neighbors": 24
+    },
+    {
+      "bbox": [
+        -0.004,
+        -0.003,
+        0.004,
+        0.003
+      ],
+      "level": 6,
+      "count": 36,
+      "codes": [
+        "7000000000141",
+        "7000000000132",
+        "7000000000131",
+        "5000000000131",
+        "5000000000132",
+        "5000000000141",
+        "7000000000123",
+        "7000000000114",
+        "7000000000113",
+        "5000000000113",
+        "…",
+        "3000000000113",
+        "1000000000113",
+        "1000000000114",
+        "1000000000123",
+        "3000000000141",
+        "3000000000132",
+        "3000000000131",
+        "1000000000131",
+        "1000000000132",
+        "1000000000141"
+      ],
+      "neighbors": 60
+    },
+    {
+      "bbox": [
+        139.7,
+        35.6,
+        139.8,
+        35.7
+      ],
+      "level": 1,
+      "count": 1,
+      "codes": [
+        "205339"
+      ],
+      "neighbors": 0
+    },
+    {
+      "bbox": [
+        179.5,
+        89.5,
+        180,
+        90
+      ],
+      "level": 1,
+      "count": 1,
+      "codes": [
+        "213479"
+      ],
+      "neighbors": 0
+    }
+  ],
+  "6 range crossing the antimeridian": [
+    {
+      "bbox": [
+        179.5,
+        51,
+        -179.5,
+        52
+      ],
+      "level": 1,
+      "count": 6,
+      "codes": [
+        "207679",
+        "407679",
+        "207779",
+        "407779",
+        "207879",
+        "407879"
+      ]
+    },
+    {
+      "bbox": [
+        172,
+        51.2,
+        -178.8,
+        51.4
+      ],
+      "level": 2,
+      "count": 222,
+      "codes": [
+        "20767260",
+        "20767261",
+        "20767262",
+        "20767263",
+        "20767264",
+        "20767265",
+        "20767266",
+        "20767267",
+        "20767360",
+        "20767361",
+        "…",
+        "40777907",
+        "40777906",
+        "40777905",
+        "40777904",
+        "40777903",
+        "40777902",
+        "40777901",
+        "40777900",
+        "40777807",
+        "40777806"
+      ]
+    },
+    {
+      "bbox": [
+        180,
+        0,
+        -179.9,
+        0.1
+      ],
+      "level": 2,
+      "count": 4,
+      "codes": [
+        "20007907",
+        "40007907",
+        "20007917",
+        "40007917"
+      ]
+    }
+  ],
+  "6 count for the whole world": [
+    {
+      "level": 1,
+      "count": 97200
+    },
+    {
+      "level": 2,
+      "count": 6220800
+    },
+    {
+      "level": 3,
+      "count": 622080000
+    },
+    {
+      "level": 4,
+      "count": 2488320000
+    },
+    {
+      "level": 5,
+      "count": 9953280000
+    },
+    {
+      "level": 6,
+      "count": 39813120000
+    }
+  ],
+  "7 column guess": [
+    {
+      "name": "world_mesh",
+      "values": [
+        "2053394611",
+        "2053394612",
+        "3061740050"
+      ],
+      "looksLike": true
+    },
+    {
+      "name": "mesh_code",
+      "values": [
+        "6050516146",
+        "6050516147"
+      ],
+      "looksLike": true
+    },
+    {
+      "name": "grid_square",
+      "values": [
+        "205339",
+        "205340"
+      ],
+      "looksLike": true
+    },
+    {
+      "name": "code",
+      "values": [
+        "2053394611",
+        "2053394612"
+      ],
+      "looksLike": false
+    },
+    {
+      "name": "mesh",
+      "values": [
+        "53394611",
+        "53394612"
+      ],
+      "looksLike": false
+    },
+    {
+      "name": "mesh",
+      "values": [
+        "2053394611",
+        "20533946"
+      ],
+      "looksLike": false
+    },
+    {
+      "name": "mesh",
+      "values": [
+        "2053394611",
+        "abc",
+        "2053394612"
+      ],
+      "looksLike": false
+    },
+    {
+      "name": "mesh",
+      "values": [
+        "2053394611",
+        "2053394612",
+        "2053394613",
+        "2053394614",
+        "2053394615",
+        "2053394616",
+        "2053394617",
+        "2053394618",
+        "2053394619",
+        "abc"
+      ],
+      "looksLike": true
+    }
+  ],
+  "8 guess": [
+    {
+      "name": "world_mesh",
+      "values": [
+        "2053394611",
+        "6050516146",
+        "3061740050"
+      ],
+      "guess": {
+        "type": "grid",
+        "source": "world_mesh",
+        "grid": "global.world_mesh"
+      }
+    },
+    {
+      "name": "mesh",
+      "values": [
+        "20533946",
+        "20533947"
+      ],
+      "guess": {
+        "type": "grid",
+        "source": "mesh",
+        "grid": "global.world_mesh"
+      }
+    },
+    {
+      "name": "KEY_CODE",
+      "values": [
+        "2053394611",
+        "2053394612"
+      ],
+      "guess": null
+    }
+  ],
+  "8 Plan alias": {
+    "type": "grid",
+    "source": "world_mesh",
+    "grid": "global.world_mesh",
+    "column": "geom"
+  },
+  "8 read text": {
+    "columns": [
+      {
+        "name": "world_mesh",
+        "type": "text"
+      },
+      {
+        "name": "value",
+        "type": "integer"
+      }
+    ],
+    "geometry": {
+      "column": "geom",
+      "geomType": "Polygon",
+      "srid": 4326
+    },
+    "rows": 8,
+    "null_geometry_rows": 3,
+    "values": [
+      {
+        "code": "2053394611",
+        "bounds": {
+          "minX": 139.7625,
+          "minY": 35.675,
+          "maxX": 139.775,
+          "maxY": 35.683333333
+        }
+      },
+      {
+        "code": "6050516146",
+        "bounds": {
+          "minX": 151.2,
+          "minY": -33.875,
+          "maxX": 151.2125,
+          "maxY": -33.866666667
+        }
+      },
+      {
+        "code": "3061740050",
+        "bounds": {
+          "minX": -74.0125,
+          "minY": 40.708333333,
+          "maxX": -74,
+          "maxY": 40.716666667
+        }
+      },
+      {
+        "code": "205339　4611",
+        "bounds": {
+          "minX": 139.7625,
+          "minY": 35.675,
+          "maxX": 139.775,
+          "maxY": 35.683333333
+        }
+      },
+      {
+        "code": "801500",
+        "bounds": {
+          "minX": -101,
+          "minY": -10.666666667,
+          "maxX": -100,
+          "maxY": -10
+        }
+      },
+      {
+        "code": "abc",
+        "bounds": null
+      },
+      {
+        "code": null,
+        "bounds": null
+      },
+      {
+        "code": "2053394611999",
+        "bounds": null
+      }
+    ]
+  },
+  "8 read number": {
+    "columns": [
+      {
+        "name": "mesh",
+        "type": "bigint"
+      },
+      {
+        "name": "value",
+        "type": "bigint"
+      }
+    ],
+    "geometry": {
+      "column": "geom",
+      "geomType": "Polygon",
+      "srid": 4326
+    },
+    "rows": 3,
+    "null_geometry_rows": 0,
+    "values": [
+      {
+        "code": "2053394611",
+        "bounds": {
+          "minX": 139.7625,
+          "minY": 35.675,
+          "maxX": 139.775,
+          "maxY": 35.683333333
+        }
+      },
+      {
+        "code": "6050516146",
+        "bounds": {
+          "minX": 151.2,
+          "minY": -33.875,
+          "maxX": 151.2125,
+          "maxY": -33.866666667
+        }
+      },
+      {
+        "code": "105299",
+        "bounds": {
+          "minX": 99,
+          "minY": 34.666666667,
+          "maxX": 100,
+          "maxY": 35.333333333
+        }
+      }
+    ]
+  },
+  "9 institute statistics": {
+    "guess": {
+      "type": "grid",
+      "source": "#meshcode",
+      "grid": "global.world_mesh"
+    },
+    "read": {
+      "columns": [
+        {
+          "name": "#meshcode",
+          "type": "bigint"
+        },
+        {
+          "name": "lat0",
+          "type": "double precision"
+        },
+        {
+          "name": "long0",
+          "type": "double precision"
+        },
+        {
+          "name": "lat1",
+          "type": "double precision"
+        },
+        {
+          "name": "long1",
+          "type": "double precision"
+        }
+      ],
+      "geometry": {
+        "column": "geom",
+        "geomType": "Polygon",
+        "srid": 4326
+      },
+      "rows": 9,
+      "null_geometry_rows": 0,
+      "values": [
+        {
+          "code": "1065075304",
+          "bounds": {
+            "minX": 7.425,
+            "minY": 43.75,
+            "maxX": 7.4375,
+            "maxY": 43.758333333
+          }
+        },
+        {
+          "code": "1065075305",
+          "bounds": {
+            "minX": 7.4375,
+            "minY": 43.75,
+            "maxX": 7.45,
+            "maxY": 43.758333333
+          }
+        },
+        {
+          "code": "1065074393",
+          "bounds": {
+            "minX": 7.4125,
+            "minY": 43.741666667,
+            "maxX": 7.425,
+            "maxY": 43.75
+          }
+        },
+        {
+          "code": "1065074394",
+          "bounds": {
+            "minX": 7.425,
+            "minY": 43.741666667,
+            "maxX": 7.4375,
+            "maxY": 43.75
+          }
+        },
+        {
+          "code": "1065074395",
+          "bounds": {
+            "minX": 7.4375,
+            "minY": 43.741666667,
+            "maxX": 7.45,
+            "maxY": 43.75
+          }
+        },
+        {
+          "code": "1065074383",
+          "bounds": {
+            "minX": 7.4125,
+            "minY": 43.733333333,
+            "maxX": 7.425,
+            "maxY": 43.741666667
+          }
+        },
+        {
+          "code": "1065074384",
+          "bounds": {
+            "minX": 7.425,
+            "minY": 43.733333333,
+            "maxX": 7.4375,
+            "maxY": 43.741666667
+          }
+        },
+        {
+          "code": "1065074373",
+          "bounds": {
+            "minX": 7.4125,
+            "minY": 43.725,
+            "maxX": 7.425,
+            "maxY": 43.733333333
+          }
+        },
+        {
+          "code": "1065074374",
+          "bounds": {
+            "minX": 7.425,
+            "minY": 43.725,
+            "maxX": 7.4375,
+            "maxY": 43.733333333
+          }
+        }
+      ]
+    }
+  },
+  "10 split": {
+    "columns": [
+      {
+        "name": "name",
+        "type": "text"
+      },
+      {
+        "name": "world_mesh",
+        "type": "text"
+      },
+      {
+        "name": "src_no",
+        "type": "bigint"
+      }
+    ],
+    "geometry": {
+      "column": "geom",
+      "geomType": "Geometry",
+      "srid": 4326
+    },
+    "rows": 79,
+    "null_geometry_rows": 1,
+    "shapes": [
+      {
+        "name": "antimeridian",
+        "pieces": 2,
+        "codes": [
+          "20157907",
+          "40157907"
+        ],
+        "max_points": 5,
+        "area": 0.005,
+        "length": 0,
+        "sym_area": 0
+      },
+      {
+        "name": "bowtie",
+        "pieces": 4,
+        "codes": [
+          "20533935",
+          "20533936",
+          "20533945",
+          "20533946"
+        ],
+        "max_points": 5,
+        "area": 0.005,
+        "length": 0,
+        "sym_area": 0
+      },
+      {
+        "name": "box",
+        "pieces": 6,
+        "codes": [
+          "20533935",
+          "20533936",
+          "20533937",
+          "20533945",
+          "20533946",
+          "20533947"
+        ],
+        "max_points": 5,
+        "area": 0.02,
+        "length": 0,
+        "sym_area": 0
+      },
+      {
+        "name": "circle",
+        "pieces": 42,
+        "codes": [
+          "20533936",
+          "20533946"
+        ],
+        "max_points": 58,
+        "area": 0.002827415,
+        "length": 0,
+        "sym_area": 0
+      },
+      {
+        "name": "edge",
+        "pieces": 1,
+        "codes": [
+          "20533936"
+        ],
+        "max_points": 2,
+        "area": 0,
+        "length": 0.05,
+        "sym_area": 0
+      },
+      {
+        "name": "hole",
+        "pieces": 6,
+        "codes": [
+          "20533935",
+          "20533936",
+          "20533937",
+          "20533945",
+          "20533946",
+          "20533947"
+        ],
+        "max_points": 7,
+        "area": 0.0194,
+        "length": 0,
+        "sym_area": 0
+      },
+      {
+        "name": "line",
+        "pieces": 4,
+        "codes": [
+          "20533935",
+          "20533936",
+          "20533946",
+          "20533947"
+        ],
+        "max_points": 2,
+        "area": 0,
+        "length": 0.223606798,
+        "sym_area": 0
+      },
+      {
+        "name": "mixed",
+        "pieces": 4,
+        "codes": [
+          "20533935",
+          "20533936",
+          "20533946"
+        ],
+        "max_points": 4,
+        "area": 0.0002,
+        "length": 0.01,
+        "sym_area": 0
+      },
+      {
+        "name": "multi",
+        "pieces": 2,
+        "codes": [
+          "20533935",
+          "20533946"
+        ],
+        "max_points": 4,
+        "area": 0.0001,
+        "length": 0,
+        "sym_area": 0
+      },
+      {
+        "name": "multipoint",
+        "pieces": 2,
+        "codes": [
+          "20533935",
+          "20533946"
+        ],
+        "max_points": 1,
+        "area": 0,
+        "length": 0,
+        "sym_area": 0
+      },
+      {
+        "name": "origin",
+        "pieces": 4,
+        "codes": [
+          "10000000",
+          "30000000",
+          "50000000",
+          "70000000"
+        ],
+        "max_points": 5,
+        "area": 0.01,
+        "length": 0,
+        "sym_area": 0
+      },
+      {
+        "name": "plane",
+        "pieces": 4,
+        "codes": [
+          "20533936",
+          "20533937",
+          "20533946",
+          "20533947"
+        ],
+        "max_points": 5,
+        "area": 0.009958543,
+        "length": 0,
+        "sym_area": 0
+      },
+      {
+        "name": "point",
+        "pieces": 1,
+        "codes": [
+          "20533946"
+        ],
+        "max_points": 1,
+        "area": 0,
+        "length": 0,
+        "sym_area": 0
+      }
+    ],
+    "plane": {
+      "geometry": {
+        "column": "geom",
+        "geomType": "Polygon",
+        "srid": 4326
+      },
+      "pieces": 4
+    }
+  },
+  "10 Plan": {
+    "ok": [],
+    "no_geometry": [
+      "split:split needs a geometry"
+    ],
+    "code_join": [],
+    "append": [
+      "split:split cannot be combined with append (split rows would share keys)"
+    ],
+    "level_7": [
+      "split.level:Too big: expected number to be <=6"
+    ],
+    "vertices_4": [
+      "split.max_vertices:Too small: expected number to be >=8"
+    ],
+    "reserved": [
+      "split.code_column:names starting with kz_ are reserved for kazamap"
+    ],
+    "duplicate": [
+      "split.part_column:the column name is used by another column"
+    ]
+  },
+  "10 properties.split": {
+    "grid": "global.world_mesh",
+    "level": 3,
+    "max_vertices": 256,
+    "code_column": "world_mesh",
+    "part_column": "src_no"
+  }
+}

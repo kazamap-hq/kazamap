@@ -1,0 +1,1293 @@
+{
+  "1 format parsing": {
+    "ymd": {
+      "tokens": [
+        {
+          "kind": "field",
+          "symbol": "y",
+          "count": 4
+        },
+        {
+          "kind": "literal",
+          "text": "/"
+        },
+        {
+          "kind": "field",
+          "symbol": "M",
+          "count": 2
+        },
+        {
+          "kind": "literal",
+          "text": "/"
+        },
+        {
+          "kind": "field",
+          "symbol": "d",
+          "count": 2
+        }
+      ],
+      "info": {
+        "hasYear": true,
+        "hasDate": true,
+        "hasHour": false,
+        "hasTime": false,
+        "hasTimeZone": false,
+        "hasEra": false
+      }
+    },
+    "era": {
+      "tokens": [
+        {
+          "kind": "field",
+          "symbol": "g",
+          "count": 3
+        },
+        {
+          "kind": "field",
+          "symbol": "e",
+          "count": 1
+        },
+        {
+          "kind": "literal",
+          "text": "年"
+        },
+        {
+          "kind": "field",
+          "symbol": "M",
+          "count": 1
+        },
+        {
+          "kind": "literal",
+          "text": "月"
+        },
+        {
+          "kind": "field",
+          "symbol": "d",
+          "count": 1
+        },
+        {
+          "kind": "literal",
+          "text": "日"
+        }
+      ],
+      "info": {
+        "hasYear": true,
+        "hasDate": true,
+        "hasHour": false,
+        "hasTime": false,
+        "hasTimeZone": false,
+        "hasEra": true
+      }
+    },
+    "quoted": {
+      "tokens": [
+        {
+          "kind": "field",
+          "symbol": "y",
+          "count": 4
+        },
+        {
+          "kind": "literal",
+          "text": "-"
+        },
+        {
+          "kind": "field",
+          "symbol": "M",
+          "count": 2
+        },
+        {
+          "kind": "literal",
+          "text": "-"
+        },
+        {
+          "kind": "field",
+          "symbol": "d",
+          "count": 2
+        },
+        {
+          "kind": "literal",
+          "text": "T"
+        },
+        {
+          "kind": "field",
+          "symbol": "H",
+          "count": 2
+        },
+        {
+          "kind": "literal",
+          "text": ":"
+        },
+        {
+          "kind": "field",
+          "symbol": "m",
+          "count": 2
+        },
+        {
+          "kind": "literal",
+          "text": ":"
+        },
+        {
+          "kind": "field",
+          "symbol": "s",
+          "count": 2
+        }
+      ],
+      "info": {
+        "hasYear": true,
+        "hasDate": true,
+        "hasHour": true,
+        "hasTime": true,
+        "hasTimeZone": false,
+        "hasEra": false
+      }
+    },
+    "quote_char": {
+      "tokens": [
+        {
+          "kind": "field",
+          "symbol": "h",
+          "count": 1
+        },
+        {
+          "kind": "literal",
+          "text": " o'clock "
+        },
+        {
+          "kind": "field",
+          "symbol": "a",
+          "count": 1
+        }
+      ],
+      "info": {
+        "hasYear": false,
+        "hasDate": false,
+        "hasHour": true,
+        "hasTime": true,
+        "hasTimeZone": false,
+        "hasEra": false
+      }
+    },
+    "full_width": {
+      "tokens": [
+        {
+          "kind": "field",
+          "symbol": "y",
+          "count": 4
+        },
+        {
+          "kind": "literal",
+          "text": "-"
+        },
+        {
+          "kind": "field",
+          "symbol": "M",
+          "count": 2
+        },
+        {
+          "kind": "literal",
+          "text": "-"
+        },
+        {
+          "kind": "field",
+          "symbol": "d",
+          "count": 2
+        }
+      ],
+      "info": {
+        "hasYear": true,
+        "hasDate": true,
+        "hasHour": false,
+        "hasTime": false,
+        "hasTimeZone": false,
+        "hasEra": false
+      }
+    },
+    "prolonged": {
+      "tokens": [
+        {
+          "kind": "field",
+          "symbol": "y",
+          "count": 4
+        },
+        {
+          "kind": "literal",
+          "text": "ー"
+        },
+        {
+          "kind": "field",
+          "symbol": "M",
+          "count": 1
+        },
+        {
+          "kind": "literal",
+          "text": "ー"
+        },
+        {
+          "kind": "field",
+          "symbol": "d",
+          "count": 1
+        }
+      ],
+      "info": {
+        "hasYear": true,
+        "hasDate": true,
+        "hasHour": false,
+        "hasTime": false,
+        "hasTimeZone": false,
+        "hasEra": false
+      }
+    },
+    "prolonged_text": {
+      "tokens": [
+        {
+          "kind": "field",
+          "symbol": "d",
+          "count": 1
+        },
+        {
+          "kind": "literal",
+          "text": "日ー"
+        }
+      ],
+      "info": {
+        "hasYear": false,
+        "hasDate": true,
+        "hasHour": false,
+        "hasTime": false,
+        "hasTimeZone": false,
+        "hasEra": false
+      }
+    },
+    "unknown": {
+      "issue": {
+        "code": "unknown_symbol",
+        "symbol": "Q"
+      }
+    },
+    "bad_count": {
+      "issue": {
+        "code": "bad_count",
+        "symbol": "yyy"
+      }
+    },
+    "bad_month": {
+      "issue": {
+        "code": "bad_count",
+        "symbol": "MMMMM"
+      }
+    },
+    "unclosed": {
+      "issue": {
+        "code": "unclosed_quote"
+      }
+    },
+    "duplicate": {
+      "issue": {
+        "code": "duplicate_symbol",
+        "symbol": "M"
+      }
+    },
+    "h_and_H": {
+      "issue": {
+        "code": "conflict_symbol",
+        "symbol": "h"
+      }
+    },
+    "y_and_era": {
+      "issue": {
+        "code": "conflict_symbol",
+        "symbol": "g"
+      }
+    },
+    "era_alone": {
+      "issue": {
+        "code": "era_needs_both",
+        "symbol": "e"
+      }
+    },
+    "ampm_alone": {
+      "issue": {
+        "code": "ampm_needs_hour",
+        "symbol": "a"
+      }
+    },
+    "no_symbol": {
+      "issue": {
+        "code": "no_symbol"
+      }
+    },
+    "minute_only": {
+      "tokens": [
+        {
+          "kind": "field",
+          "symbol": "m",
+          "count": 1
+        },
+        {
+          "kind": "literal",
+          "text": "分"
+        }
+      ],
+      "info": {
+        "hasYear": false,
+        "hasDate": false,
+        "hasHour": false,
+        "hasTime": true,
+        "hasTimeZone": false,
+        "hasEra": false
+      }
+    }
+  },
+  "2 validation": {
+    "ok": [],
+    "none": [
+      {
+        "code": "no_patterns"
+      }
+    ],
+    "many": [
+      {
+        "code": "too_many_patterns"
+      }
+    ],
+    "no_year": [
+      {
+        "code": "year_required",
+        "pattern": 1
+      }
+    ],
+    "with_year": [],
+    "no_eras": [
+      {
+        "code": "eras_required",
+        "pattern": 0,
+        "symbol": "g"
+      }
+    ],
+    "eras": [],
+    "time_no_hour": [
+      {
+        "code": "time_needs_hour",
+        "pattern": 0
+      }
+    ],
+    "today_on_time": [
+      {
+        "code": "today_on_time"
+      }
+    ],
+    "now_on_time": [],
+    "bad": [
+      {
+        "code": "unknown_symbol",
+        "symbol": "Q",
+        "pattern": 1
+      }
+    ]
+  },
+  "3 Gregorian year-month-day": {
+    "slash": {
+      "2023/4/1": "2023-04-01",
+      "2023/04/01": "2023-04-01",
+      "2023 / 4 / 1": "2023-04-01",
+      "2023/4/1(土)": "2023-04-01",
+      "2023/4/1 10:30": "2023-04-01",
+      "2023/4/123": null,
+      "(土)2023/4/1": null,
+      "２０２３／４／１": "2023-04-01",
+      "2023/13/1": null,
+      "2023/2/29": null,
+      "2024/2/29": "2024-02-29",
+      "2023/4/31": null,
+      "2023/0/1": null,
+      "23/4/1": null,
+      "12023/4/1": null
+    },
+    "hyphen": {
+      "2023-04-01": "2023-04-01",
+      "2023-4-1": "2023-04-01",
+      "2023−4−1": "2023-04-01",
+      "2023－4－1": "2023-04-01",
+      "2023‐4‐1": "2023-04-01",
+      "2023ー4ー1": null,
+      "2023/04/01": null
+    },
+    "hyphen_written": {
+      "2023-04-01": "2023-04-01",
+      "2023−04−01": "2023-04-01"
+    },
+    "compact": {
+      "2023041": null,
+      "20230401": "2023-04-01",
+      "20231301": null,
+      "202304011": null,
+      "20230401x": "2023-04-01",
+      " 20230401 ": "2023-04-01"
+    },
+    "kanji": {
+      "2023年4月1日": "2023-04-01",
+      "2023年 4月 1日": "2023-04-01",
+      "2023 年 4 月 1 日": "2023-04-01",
+      "2023年04月01日(土)": "2023-04-01",
+      "二〇二三年四月一日": null,
+      "2023年4月1": null,
+      "2023年4月1日頃": "2023-04-01"
+    },
+    "year_month": {
+      "2023年4月": "2023-04-01",
+      "2023年13月": null
+    },
+    "space": {
+      "202341": null,
+      "2023 4 1": "2023-04-01",
+      "2023   4  1": "2023-04-01"
+    }
+  },
+  "4 filling in the year": {
+    "fixed": {
+      "4月1日": "2024-04-01",
+      "2月29日": "2024-02-29",
+      "12月31日": "2024-12-31"
+    },
+    "fixed_non_leap": {
+      "2月29日": null
+    },
+    "import": {
+      "4月1日": "2026-04-01",
+      "2月29日": null
+    },
+    "yy": {
+      "26年4月1日": "2026-04-01",
+      "27年4月1日": "1927-04-01",
+      "00年1月1日": "2000-01-01",
+      "99年1月1日": "1999-01-01",
+      "5年4月1日": null
+    },
+    "yy_compact": {
+      "260401": "2026-04-01",
+      "990101": "1999-01-01"
+    }
+  },
+  "5 era names": {
+    "full": {
+      "令和5年4月1日": "2023-04-01",
+      "令和元年5月1日": "2019-05-01",
+      "令和元年4月30日": null,
+      "平成31年4月30日": "2019-04-30",
+      "平成31年5月1日": null,
+      "平成32年3月31日": null,
+      "昭和64年1月7日": "1989-01-07",
+      "昭和64年1月8日": null,
+      "明治45年7月29日": "1912-07-29",
+      "明治45年7月30日": null,
+      "大正元年7月30日": "1912-07-30",
+      "令和0年1月1日": null,
+      "令和 5年 4月 1日": "2023-04-01",
+      "慶応4年1月1日": null
+    },
+    "abbr": {
+      "R5.4.1": "2023-04-01",
+      "r5.4.1": "2023-04-01",
+      "Ｒ５．４．１": "2023-04-01",
+      "H31.4.30": "2019-04-30",
+      "h31.5.1": null,
+      "S64.1.7": "1989-01-07",
+      "R 5.4.1": "2023-04-01",
+      "5.4.1": null
+    },
+    "one": {
+      "令5/4/1": "2023-04-01",
+      "平31/4/30": "2019-04-30"
+    },
+    "year_only": {
+      "平成31年": "2019-01-01",
+      "平成32年": null,
+      "令和元年": "2019-01-01",
+      "昭和64年": "1989-01-01",
+      "昭和65年": null
+    },
+    "year_month": {
+      "平成31年4月": "2019-04-01",
+      "平成31年5月": "2019-05-01",
+      "令和元年4月": null,
+      "令和元年5月": "2019-05-01"
+    }
+  },
+  "6 time": {
+    "hms": {
+      "2023/4/1 9:05:07": "2023-04-01 09:05:07",
+      "2023/4/1 23:59:59": "2023-04-01 23:59:59",
+      "2023/4/1 24:00:00": null,
+      "2023/4/1 9:60:00": null,
+      "2023/4/1 9:05": null,
+      "2023/4/1  9:05:07": "2023-04-01 09:05:07"
+    },
+    "iso": {
+      "2023-04-01T09:05:07.123+09:00": "2023-04-01 09:05:07.123+09:00",
+      "2023-04-01T09:05:07.1Z": "2023-04-01 09:05:07.1+00:00",
+      "2023-04-01T09:05:07.123+0900": null
+    },
+    "tz_x": {
+      "2023-04-01 09:05+09": "2023-04-01 09:05:00+09:00",
+      "2023-04-01 09:05+0930": "2023-04-01 09:05:00+09:30",
+      "2023-04-01 09:05Z": "2023-04-01 09:05:00+00:00",
+      "2023-04-01 09:05 +09": "2023-04-01 09:05:00+09:00"
+    },
+    "compact": {
+      "20230401090507": "2023-04-01 09:05:07",
+      "2023040190507": null
+    },
+    "ampm": {
+      "2023/4/1 午前9:05": "2023-04-01 09:05:00",
+      "2023/4/1 午後9:05": "2023-04-01 21:05:00",
+      "2023/4/1 午前12:00": "2023-04-01 00:00:00",
+      "2023/4/1 午後12:00": "2023-04-01 12:00:00",
+      "2023/4/1 午前0:30": "2023-04-01 00:30:00",
+      "2023/4/1 午後0:30": "2023-04-01 12:30:00",
+      "2023/4/1 午後13:00": null,
+      "2023/4/1 pm 1:00": "2023-04-01 13:00:00",
+      "2023/4/1 AM 11:59": "2023-04-01 11:59:00",
+      "2023/4/1 午後 1:00": "2023-04-01 13:00:00"
+    },
+    "ampm_after": {
+      "9:05 PM": "21:05:00",
+      "9:05pm": "21:05:00",
+      "12:00 AM": "00:00:00"
+    },
+    "kanji_time": {
+      "2023年4月1日 13時30分": "2023-04-01 13:30:00",
+      "2023年4月1日13時30分": "2023-04-01 13:30:00",
+      "2023年4月1日 13時30分頃": "2023-04-01 13:30:00"
+    },
+    "weekday_time": {
+      "2024年11月27日(水) 08:22:12": "2024-11-27"
+    }
+  },
+  "7 column types": {
+    "date": {
+      "date_time": "2023-04-01",
+      "date_only": "2023-04-01",
+      "time_only": "09:05:00"
+    },
+    "timestamp": {
+      "date_time": "2023-04-01 09:05:00",
+      "date_only": "2023-04-01",
+      "time_only": "09:05:00"
+    },
+    "timestamptz": {
+      "date_time": "2023-04-01 09:05:00",
+      "date_only": "2023-04-01",
+      "time_only": "09:05:00"
+    },
+    "time": {
+      "date_time": "09:05:00",
+      "date_only": "00:00:00",
+      "time_only": "09:05:00"
+    },
+    "text": {
+      "date_time": "2023-04-01 09:05:00",
+      "date_only": "2023-04-01",
+      "time_only": "09:05:00"
+    }
+  },
+  "7 type casts": {
+    "date": "2023-04-01",
+    "timestamp": "2023-04-01 09:05:07.5",
+    "timestamptz": "2023-04-01 00:05:00",
+    "time": "13:05:00"
+  },
+  "8 multiple formats": {
+    "longest": [
+      [
+        "2023/4/1",
+        "2023-04-01",
+        0
+      ],
+      [
+        "2023/4/1 10:30",
+        "2023-04-01 10:30:00",
+        1
+      ],
+      [
+        "2023/4/1 25:30",
+        "2023-04-01",
+        0
+      ],
+      [
+        "2023/4/1(土) 10:30",
+        "2023-04-01",
+        0
+      ]
+    ],
+    "reversed": [
+      [
+        "2023/4/1",
+        "2023-04-01",
+        1
+      ],
+      [
+        "2023/4/1 10:30",
+        "2023-04-01 10:30:00",
+        0
+      ]
+    ],
+    "same_length": [
+      [
+        "2023/4/1",
+        "2023-04-01",
+        0
+      ],
+      [
+        "2023/4/13",
+        "2023-04-13",
+        0
+      ],
+      [
+        "2023/13/4",
+        "2023-04-13",
+        1
+      ]
+    ],
+    "mixed": [
+      [
+        "2023年4月1日",
+        "2023-04-01",
+        0
+      ],
+      [
+        "令和5年4月1日",
+        "2023-04-01",
+        1
+      ],
+      [
+        "R5.4.1",
+        "2023-04-01",
+        2
+      ],
+      [
+        "4月1日",
+        "2025-04-01",
+        3
+      ],
+      [
+        "平成32年1月1日",
+        "平成32年1月1日",
+        null
+      ],
+      [
+        "x",
+        "x",
+        null
+      ]
+    ]
+  },
+  "9 unmatched values": {
+    "error": [
+      "x",
+      null,
+      null,
+      null,
+      "2023年"
+    ],
+    "null": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "today_date": [
+      "2026-10-27",
+      null,
+      null,
+      null,
+      "2026-10-27"
+    ],
+    "today_ts": [
+      "2026-10-27 00:00:00",
+      null,
+      null,
+      null,
+      "2026-10-27 00:00:00"
+    ],
+    "now_date": [
+      "2026-10-27",
+      null,
+      null,
+      null,
+      "2026-10-27"
+    ],
+    "now_ts": [
+      "2026-10-27 13:45:06",
+      null,
+      null,
+      null,
+      "2026-10-27 13:45:06"
+    ],
+    "now_time": [
+      "13:45:06",
+      null,
+      null,
+      null,
+      "13:45:06"
+    ],
+    "fixed": [
+      "1900-01-01",
+      null,
+      null,
+      null,
+      "1900-01-01"
+    ]
+  },
+  "10 without a pack, and the base date": {
+    "eras_required": "date_format: eras_required (g)",
+    "no_words": [
+      [
+        "午後1:00",
+        null,
+        null
+      ],
+      [
+        "PM 1:00",
+        "13:00:00",
+        0
+      ]
+    ],
+    "base": {
+      "tokyo": {
+        "today": "2027-01-01",
+        "now": "2027-01-01 00:30:00"
+      },
+      "utc": {
+        "today": "2026-12-31",
+        "now": "2026-12-31 15:30:00"
+      },
+      "la": {
+        "today": "2026-12-31",
+        "now": "2026-12-31 07:30:00"
+      },
+      "midnight": {
+        "today": "2027-01-01",
+        "now": "2027-01-01 00:00:00"
+      }
+    }
+  },
+  "10 across new year": {
+    "md": "2027-12-31",
+    "yy": [
+      "2027-01-01",
+      "1928-01-01"
+    ]
+  },
+  "11 regular expressions": [
+    [
+      "yyyy/M/d",
+      "^(([0-9]{4})[\\t\\n\\v\\f\\r ]*\\/[\\t\\n\\v\\f\\r ]*([0-9]{1,2})[\\t\\n\\v\\f\\r ]*\\/[\\t\\n\\v\\f\\r ]*([0-9]{1,2}))(?:[^0-9]|$)"
+    ],
+    [
+      "yyyy年 M月 d日",
+      "^(([0-9]{4})[\\t\\n\\v\\f\\r ]*年[\\t\\n\\v\\f\\r ]*([0-9]{1,2})[\\t\\n\\v\\f\\r ]*月[\\t\\n\\v\\f\\r ]*([0-9]{1,2})[\\t\\n\\v\\f\\r ]*日)"
+    ],
+    [
+      "ge.M.d",
+      "^(([Mm]|[Tt]|[Ss]|[Hh]|[Rr])[\\t\\n\\v\\f\\r ]*(元|[0-9]{1,2})[\\t\\n\\v\\f\\r ]*\\.[\\t\\n\\v\\f\\r ]*([0-9]{1,2})[\\t\\n\\v\\f\\r ]*\\.[\\t\\n\\v\\f\\r ]*([0-9]{1,2}))(?:[^0-9]|$)"
+    ],
+    [
+      "a h:mm",
+      "^(([Aa][Mm]|[Pp][Mm]|午前|午後)[\\t\\n\\v\\f\\r ]*([0-9]{1,2})[\\t\\n\\v\\f\\r ]*:[\\t\\n\\v\\f\\r ]*([0-9]{1,2}))(?:[^0-9]|$)"
+    ],
+    [
+      "yyyy M d",
+      "^(([0-9]{4})[\\t\\n\\v\\f\\r ]+([0-9]{1,2})[\\t\\n\\v\\f\\r ]+([0-9]{1,2}))(?:[^0-9]|$)"
+    ],
+    [
+      "M月d日",
+      "^(([0-9]{1,2})[\\t\\n\\v\\f\\r ]*月[\\t\\n\\v\\f\\r ]*([0-9]{1,2})[\\t\\n\\v\\f\\r ]*日)"
+    ],
+    [
+      "yyyyMMdd",
+      "^(([0-9]{4})([0-9]{2})([0-9]{2}))(?:[^0-9]|$)"
+    ]
+  ],
+  "11 long whitespace": "ok",
+  "12 parsing": {
+    "skip": {
+      "tokens": [
+        {
+          "kind": "field",
+          "symbol": "y",
+          "count": 4
+        },
+        {
+          "kind": "literal",
+          "text": "年"
+        },
+        {
+          "kind": "field",
+          "symbol": "M",
+          "count": 1
+        },
+        {
+          "kind": "literal",
+          "text": "月"
+        },
+        {
+          "kind": "field",
+          "symbol": "d",
+          "count": 1
+        },
+        {
+          "kind": "literal",
+          "text": "日("
+        },
+        {
+          "kind": "skip"
+        },
+        {
+          "kind": "literal",
+          "text": ") "
+        },
+        {
+          "kind": "field",
+          "symbol": "H",
+          "count": 2
+        },
+        {
+          "kind": "literal",
+          "text": ":"
+        },
+        {
+          "kind": "field",
+          "symbol": "m",
+          "count": 2
+        },
+        {
+          "kind": "literal",
+          "text": ":"
+        },
+        {
+          "kind": "field",
+          "symbol": "s",
+          "count": 2
+        }
+      ],
+      "info": {
+        "hasYear": true,
+        "hasDate": true,
+        "hasHour": true,
+        "hasTime": true,
+        "hasTimeZone": false,
+        "hasEra": false
+      }
+    },
+    "double": {
+      "tokens": [
+        {
+          "kind": "field",
+          "symbol": "y",
+          "count": 4
+        },
+        {
+          "kind": "literal",
+          "text": "/"
+        },
+        {
+          "kind": "field",
+          "symbol": "M",
+          "count": 1
+        },
+        {
+          "kind": "literal",
+          "text": "/"
+        },
+        {
+          "kind": "field",
+          "symbol": "d",
+          "count": 1
+        },
+        {
+          "kind": "skip"
+        },
+        {
+          "kind": "field",
+          "symbol": "H",
+          "count": 1
+        },
+        {
+          "kind": "literal",
+          "text": ":"
+        },
+        {
+          "kind": "field",
+          "symbol": "m",
+          "count": 2
+        }
+      ],
+      "info": {
+        "hasYear": true,
+        "hasDate": true,
+        "hasHour": true,
+        "hasTime": true,
+        "hasTimeZone": false,
+        "hasEra": false
+      }
+    },
+    "quoted": {
+      "tokens": [
+        {
+          "kind": "field",
+          "symbol": "y",
+          "count": 4
+        },
+        {
+          "kind": "literal",
+          "text": "/"
+        },
+        {
+          "kind": "field",
+          "symbol": "M",
+          "count": 1
+        },
+        {
+          "kind": "literal",
+          "text": "/"
+        },
+        {
+          "kind": "field",
+          "symbol": "d",
+          "count": 1
+        },
+        {
+          "kind": "literal",
+          "text": "*"
+        }
+      ],
+      "info": {
+        "hasYear": true,
+        "hasDate": true,
+        "hasHour": false,
+        "hasTime": false,
+        "hasTimeZone": false,
+        "hasEra": false
+      }
+    },
+    "full_width": {
+      "tokens": [
+        {
+          "kind": "field",
+          "symbol": "y",
+          "count": 4
+        },
+        {
+          "kind": "literal",
+          "text": "/"
+        },
+        {
+          "kind": "field",
+          "symbol": "M",
+          "count": 1
+        },
+        {
+          "kind": "literal",
+          "text": "/"
+        },
+        {
+          "kind": "field",
+          "symbol": "d",
+          "count": 1
+        },
+        {
+          "kind": "skip"
+        },
+        {
+          "kind": "field",
+          "symbol": "H",
+          "count": 1
+        },
+        {
+          "kind": "literal",
+          "text": ":"
+        },
+        {
+          "kind": "field",
+          "symbol": "m",
+          "count": 2
+        }
+      ],
+      "info": {
+        "hasYear": true,
+        "hasDate": true,
+        "hasHour": true,
+        "hasTime": true,
+        "hasTimeZone": false,
+        "hasEra": false
+      }
+    },
+    "weekday": {
+      "tokens": [
+        {
+          "kind": "field",
+          "symbol": "y",
+          "count": 4
+        },
+        {
+          "kind": "literal",
+          "text": "/"
+        },
+        {
+          "kind": "field",
+          "symbol": "M",
+          "count": 1
+        },
+        {
+          "kind": "literal",
+          "text": "/"
+        },
+        {
+          "kind": "field",
+          "symbol": "d",
+          "count": 1
+        },
+        {
+          "kind": "literal",
+          "text": " ("
+        },
+        {
+          "kind": "field",
+          "symbol": "E",
+          "count": 3
+        },
+        {
+          "kind": "literal",
+          "text": ")"
+        }
+      ],
+      "info": {
+        "hasYear": true,
+        "hasDate": true,
+        "hasHour": false,
+        "hasTime": false,
+        "hasTimeZone": false,
+        "hasEra": false
+      }
+    },
+    "weekday_no_day": {
+      "issue": {
+        "code": "weekday_needs_day",
+        "symbol": "E"
+      }
+    },
+    "weekday_count": {
+      "issue": {
+        "code": "bad_count",
+        "symbol": "EEEEE"
+      }
+    }
+  },
+  "12 * and E": {
+    "weekday_skip": {
+      "2024年11月27日(水) 08:22:12": "2024-11-27 08:22:12",
+      "2024年11月27日(水・祝) 08:22:12": "2024-11-27 08:22:12",
+      "2024年11月27日() 08:22:12": "2024-11-27 08:22:12",
+      "2024年11月27日(水)  08:22:12": "2024-11-27 08:22:12",
+      "2024年11月27日(Wed) 08:22:12": "2024-11-27 08:22:12",
+      "2024年11月27日(3) 08:22:12": null,
+      "2024年11月27日 08:22:12": null
+    },
+    "skip_between": {
+      "2024/11/27 8:22": "2024-11-27 08:22:00",
+      "2024/11/27(水)8:22": "2024-11-27 08:22:00",
+      "2024/11/27T8:22": "2024-11-27 08:22:00",
+      "2024/11/278:22": null,
+      "2024/11/27 08:22": "2024-11-27 08:22:00"
+    },
+    "skip_head": {
+      "西暦2024年11月27日": "2024-11-27",
+      "2024年11月27日": "2024-11-27",
+      "第3回2024年11月27日": null
+    },
+    "weekday": {
+      "2024年11月27日(水) 08:22:12": "2024-11-27 08:22:12",
+      "2024年11月27日(水曜日) 08:22:12": "2024-11-27 08:22:12",
+      "2024年11月27日(木) 08:22:12": null,
+      "2024年11月27日(Wed) 08:22:12": "2024-11-27 08:22:12",
+      "2024年11月27日(wednesday) 08:22:12": "2024-11-27 08:22:12",
+      "2024年11月27日(Thu) 08:22:12": null,
+      "2024年11月27日(祝) 08:22:12": null
+    },
+    "weekday_en": {
+      "Wed, 27/11/2024": "2024-11-27",
+      "Tue, 27/11/2024": null,
+      "Sun, 1/1/2023": "2023-01-01",
+      "Sat, 29/2/2020": "2020-02-29",
+      "Sat, 1/1/1": null
+    },
+    "weekday_era": {
+      "令和6年11月27日(水)": "2024-11-27",
+      "令和6年11月27日(火)": null
+    }
+  },
+  "12 edge years": {
+    "Mon 0001/1/1": "0001-01-01",
+    "Sun 0001/1/1": null,
+    "Fri 9999/12/31": "9999-12-31"
+  },
+  "12 regular expressions": [
+    [
+      "yyyy年M月d日 (*) H:mm",
+      "^(([0-9]{4})[\\t\\n\\v\\f\\r ]*年[\\t\\n\\v\\f\\r ]*([0-9]{1,2})[\\t\\n\\v\\f\\r ]*月[\\t\\n\\v\\f\\r ]*([0-9]{1,2})[\\t\\n\\v\\f\\r ]*日[\\t\\n\\v\\f\\r ]*\\([^0-9]*\\)[\\t\\n\\v\\f\\r ]*([0-9]{1,2})[\\t\\n\\v\\f\\r ]*:[\\t\\n\\v\\f\\r ]*([0-9]{1,2}))(?:[^0-9]|$)"
+    ],
+    [
+      "yyyy/M/d * H:mm",
+      "^(([0-9]{4})[\\t\\n\\v\\f\\r ]*\\/[\\t\\n\\v\\f\\r ]*([0-9]{1,2})[\\t\\n\\v\\f\\r ]*\\/[\\t\\n\\v\\f\\r ]*([0-9]{1,2})[^0-9]+([0-9]{1,2})[\\t\\n\\v\\f\\r ]*:[\\t\\n\\v\\f\\r ]*([0-9]{1,2}))(?:[^0-9]|$)"
+    ],
+    [
+      "* yyyy/M/d",
+      "^([^0-9]*([0-9]{4})[\\t\\n\\v\\f\\r ]*\\/[\\t\\n\\v\\f\\r ]*([0-9]{1,2})[\\t\\n\\v\\f\\r ]*\\/[\\t\\n\\v\\f\\r ]*([0-9]{1,2}))(?:[^0-9]|$)"
+    ],
+    [
+      "yyyy/M/d (E) H:mm",
+      "^(([0-9]{4})[\\t\\n\\v\\f\\r ]*\\/[\\t\\n\\v\\f\\r ]*([0-9]{1,2})[\\t\\n\\v\\f\\r ]*\\/[\\t\\n\\v\\f\\r ]*([0-9]{1,2})[\\t\\n\\v\\f\\r ]*\\([\\t\\n\\v\\f\\r ]*([Ww][Ee][Dd][Nn][Ee][Ss][Dd][Aa][Yy]|[Tt][Hh][Uu][Rr][Ss][Dd][Aa][Yy]|[Ss][Aa][Tt][Uu][Rr][Dd][Aa][Yy]|[Tt][Uu][Ee][Ss][Dd][Aa][Yy]|[Ss][Uu][Nn][Dd][Aa][Yy]|[Mm][Oo][Nn][Dd][Aa][Yy]|[Ff][Rr][Ii][Dd][Aa][Yy]|[Tt][Hh][Uu][Rr][Ss]|[Tt][Uu][Ee][Ss]|[Tt][Hh][Uu][Rr]|[Ss][Uu][Nn]|[Mm][Oo][Nn]|[Tt][Uu][Ee]|[Ww][Ee][Dd]|[Tt][Hh][Uu]|[Ff][Rr][Ii]|[Ss][Aa][Tt]|日曜日|月曜日|火曜日|水曜日|木曜日|金曜日|土曜日|日曜|月曜|火曜|水曜|木曜|金曜|土曜|日|月|火|水|木|金|土)[\\t\\n\\v\\f\\r ]*\\)[\\t\\n\\v\\f\\r ]*([0-9]{1,2})[\\t\\n\\v\\f\\r ]*:[\\t\\n\\v\\f\\r ]*([0-9]{1,2}))(?:[^0-9]|$)"
+    ]
+  ],
+  "13 parsing": {
+    "short": {
+      "tokens": [
+        {
+          "kind": "field",
+          "symbol": "d",
+          "count": 1
+        },
+        {
+          "kind": "literal",
+          "text": "-"
+        },
+        {
+          "kind": "field",
+          "symbol": "M",
+          "count": 3
+        },
+        {
+          "kind": "literal",
+          "text": "-"
+        },
+        {
+          "kind": "field",
+          "symbol": "y",
+          "count": 4
+        }
+      ],
+      "info": {
+        "hasYear": true,
+        "hasDate": true,
+        "hasHour": false,
+        "hasTime": false,
+        "hasTimeZone": false,
+        "hasEra": false
+      }
+    },
+    "full": {
+      "tokens": [
+        {
+          "kind": "field",
+          "symbol": "M",
+          "count": 4
+        },
+        {
+          "kind": "literal",
+          "text": " "
+        },
+        {
+          "kind": "field",
+          "symbol": "d",
+          "count": 1
+        },
+        {
+          "kind": "literal",
+          "text": ", "
+        },
+        {
+          "kind": "field",
+          "symbol": "y",
+          "count": 4
+        }
+      ],
+      "info": {
+        "hasYear": true,
+        "hasDate": true,
+        "hasHour": false,
+        "hasTime": false,
+        "hasTimeZone": false,
+        "hasEra": false
+      }
+    },
+    "packed": {
+      "tokens": [
+        {
+          "kind": "field",
+          "symbol": "y",
+          "count": 4
+        },
+        {
+          "kind": "field",
+          "symbol": "M",
+          "count": 3
+        },
+        {
+          "kind": "field",
+          "symbol": "d",
+          "count": 2
+        }
+      ],
+      "info": {
+        "hasYear": true,
+        "hasDate": true,
+        "hasHour": false,
+        "hasTime": false,
+        "hasTimeZone": false,
+        "hasEra": false
+      }
+    }
+  },
+  "13 MMM": {
+    "dmy": {
+      "27-Nov-2024": "2024-11-27",
+      "27-nov-2024": "2024-11-27",
+      "27-NOVEMBER-2024": "2024-11-27",
+      "1-Sept-2024": "2024-09-01",
+      "1-Sep-2024": "2024-09-01",
+      "29-Feb-2023": null,
+      "27-Nob-2024": null,
+      "27-11-2024": null
+    },
+    "mdy": {
+      "Nov 27, 2024": "2024-11-27",
+      "November 27, 2024": "2024-11-27",
+      "May 1, 2024": "2024-05-01",
+      "Nov 27 , 2024": "2024-11-27",
+      "Nov27, 2024": "2024-11-27"
+    },
+    "full": {
+      "November 27, 2024 8:22 PM": "2024-11-27 20:22:00",
+      "Nov 27, 2024 8:22 am": "2024-11-27 08:22:00"
+    },
+    "packed": {
+      "2024Nov27": "2024-11-27",
+      "2024nov7": "2024-11-07"
+    },
+    "yy": {
+      "27-NOV-24": "2024-11-27",
+      "1-Jan-99": "1999-01-01"
+    },
+    "weekday": {
+      "Wed Nov 27 08:22:12 JST 2024": "2024-11-27 08:22:12",
+      "Thu Nov 27 08:22:12 JST 2024": null
+    }
+  },
+  "13 pack words": {
+    "27 noviembre 2024": "2024-11-27",
+    "27 Nov 2024": "2024-11-27",
+    "27 enero 2024": "2024-01-27"
+  },
+  "js_sql_mismatches": []
+}

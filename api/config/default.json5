@@ -1,0 +1,22 @@
+
+{
+    tables: {
+        users: "$T{users}",
+        maps: "$T{maps}",
+        map_layers: "$T{map_layers}",
+        tables_info: "$T{tables_info}",
+        user_api_keys: "$T{user_api_keys}",
+    },
+    views: {
+        users: "$V{users}",
+        maps: "$V{maps}",
+        map_layers: "$V{map_layers}",
+        tables_info: "$V{tables_info}",
+        user_api_keys: "$V{user_api_keys}",
+    },
+    client: {
+        db: {
+            default_schema: "${schema}",
+        }
+    },
+}

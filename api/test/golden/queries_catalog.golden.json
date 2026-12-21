@@ -1,0 +1,358 @@
+{
+  "01 tables and columns": {
+    "golden_reader (tables without schema USAGE or without GRANT are not shown; PUBLIC is shown)": [
+      {
+        "schema": "golden_qc",
+        "name": "colgrant",
+        "table_type": "table",
+        "is_hidden": false,
+        "columns": [
+          {
+            "name": "id",
+            "type": "integer",
+            "comment": null
+          },
+          {
+            "name": "pub",
+            "type": "text",
+            "comment": null
+          },
+          {
+            "name": "secret",
+            "type": "text",
+            "comment": null
+          }
+        ]
+      },
+      {
+        "schema": "golden_qc",
+        "name": "hidden_meta",
+        "table_type": "table",
+        "is_hidden": true,
+        "columns": [
+          {
+            "name": "id",
+            "type": "integer",
+            "comment": null
+          }
+        ]
+      },
+      {
+        "schema": "golden_qc",
+        "name": "narrowed",
+        "table_type": "table",
+        "is_hidden": false,
+        "columns": [
+          {
+            "name": "id",
+            "type": "integer",
+            "comment": null
+          },
+          {
+            "name": "keep",
+            "type": "text",
+            "comment": null
+          },
+          {
+            "name": "gone",
+            "type": "text",
+            "comment": null
+          }
+        ]
+      },
+      {
+        "schema": "golden_qc",
+        "name": "pub",
+        "table_type": "table",
+        "is_hidden": false,
+        "columns": [
+          {
+            "name": "id",
+            "type": "integer",
+            "comment": null
+          }
+        ]
+      },
+      {
+        "schema": "golden_qc",
+        "name": "revoked",
+        "table_type": "table",
+        "is_hidden": false,
+        "columns": [
+          {
+            "name": "id",
+            "type": "integer",
+            "comment": null
+          }
+        ]
+      },
+      {
+        "schema": "golden_qc",
+        "name": "road_names",
+        "table_type": "view",
+        "is_hidden": false,
+        "columns": [
+          {
+            "name": "id",
+            "type": "integer",
+            "comment": null
+          },
+          {
+            "name": "名前",
+            "type": "text",
+            "comment": null
+          }
+        ]
+      },
+      {
+        "schema": "golden_qc",
+        "name": "roads",
+        "table_type": "table",
+        "is_hidden": false,
+        "columns": [
+          {
+            "name": "id",
+            "type": "integer",
+            "comment": null
+          },
+          {
+            "name": "名前",
+            "type": "text",
+            "comment": "road name"
+          },
+          {
+            "name": "Mixed",
+            "type": "text",
+            "comment": null
+          },
+          {
+            "name": "select",
+            "type": "integer",
+            "comment": null
+          },
+          {
+            "name": "geom",
+            "type": "geometry(LineString,4326)",
+            "comment": null
+          }
+        ]
+      }
+    ],
+    "golden_blind (PUBLIC only)": [
+      {
+        "schema": "golden_qc",
+        "name": "pub",
+        "table_type": "table",
+        "is_hidden": false,
+        "columns": [
+          {
+            "name": "id",
+            "type": "integer",
+            "comment": null
+          }
+        ]
+      }
+    ],
+    "golden_cat_col (a table with only column-level GRANT is not shown, same as GET /tables; PUBLIC is shown)": [
+      {
+        "schema": "golden_qc",
+        "name": "pub",
+        "table_type": "table",
+        "is_hidden": false,
+        "columns": [
+          {
+            "name": "id",
+            "type": "integer",
+            "comment": null
+          }
+        ]
+      }
+    ],
+    "no pg_role (connection role kazamap_app; everything)": [
+      "golden_qc.colgrant",
+      "golden_qc.hidden_from_reader",
+      "golden_qc.hidden_meta",
+      "golden_qc.narrowed",
+      "golden_qc.pub",
+      "golden_qc.revoked",
+      "golden_qc.road_names",
+      "golden_qc.roads",
+      "golden_qc_blind.t"
+    ]
+  },
+  "02 after REVOKE (before a scan)": {
+    "narrowed to columns / REVOKE on the whole table": [
+      {
+        "schema": "golden_qc",
+        "name": "narrowed",
+        "table_type": "table",
+        "is_hidden": false,
+        "columns": [
+          {
+            "name": "id",
+            "type": "integer",
+            "comment": null
+          },
+          {
+            "name": "keep",
+            "type": "text",
+            "comment": null
+          }
+        ]
+      }
+    ],
+    "dropped (snapshot stays)": [
+      {
+        "schema": "golden_qc",
+        "name": "narrowed",
+        "table_type": "table",
+        "is_hidden": false,
+        "columns": [
+          {
+            "name": "id",
+            "type": "integer",
+            "comment": null
+          },
+          {
+            "name": "keep",
+            "type": "text",
+            "comment": null
+          },
+          {
+            "name": "gone",
+            "type": "text",
+            "comment": null
+          }
+        ]
+      }
+    ]
+  },
+  "03 functions": {
+    "postgis_version is major.minor": true,
+    "count is 300 to 500 (only names that have a manual page)": true,
+    "only extension schemas": [
+      "public"
+    ],
+    "no names starting with _": true,
+    "(schema, name) is unique": true,
+    "labels keep letter case": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "internal functions (box2d_in, geometry_gist_*) and tiger are not shown": [],
+    "ST_Buffer (overloads are merged)": [
+      {
+        "schema": "public",
+        "name": "ST_Buffer",
+        "pages": [
+          "ST_Buffer"
+        ],
+        "signatures": [
+          {
+            "args": "geom public.geometry, radius double precision, options text DEFAULT ''::text",
+            "result": "public.geometry",
+            "strict": true
+          },
+          {
+            "args": "geom public.geometry, radius double precision, quadsegs integer",
+            "result": "public.geometry",
+            "strict": true
+          },
+          {
+            "args": "public.geography, double precision",
+            "result": "public.geography",
+            "strict": true
+          },
+          {
+            "args": "public.geography, double precision, integer",
+            "result": "public.geography",
+            "strict": true
+          },
+          {
+            "args": "public.geography, double precision, text",
+            "result": "public.geography",
+            "strict": true
+          },
+          {
+            "args": "text, double precision",
+            "result": "public.geometry",
+            "strict": true
+          },
+          {
+            "args": "text, double precision, integer",
+            "result": "public.geometry",
+            "strict": true
+          },
+          {
+            "args": "text, double precision, text",
+            "result": "public.geometry",
+            "strict": true
+          }
+        ]
+      }
+    ],
+    "ST_Intersects (RT_ pages are dropped without raster)": [
+      [
+        "ST_Intersects"
+      ]
+    ],
+    "ST_Simplify (TP_ pages are dropped without postgis_topology; the verification DB has none)": [
+      {
+        "schema": "public",
+        "pages": [
+          "ST_Simplify"
+        ]
+      }
+    ],
+    "non-STRICT functions exist (aggregates such as ST_Collect)": true
+  },
+  "04 not usable": {
+    "sql_access: none -> 403": {
+      "status": 403,
+      "reason": "forbidden"
+    },
+    "user with sql_access: admin -> 403": {
+      "status": 403,
+      "reason": "forbidden"
+    },
+    "admin with sql_access: admin -> 200": 200,
+    "strict mode without connection info -> 403": {
+      "status": 403,
+      "reason": "sql_role_not_configured"
+    },
+    "strict mode without pg_role -> 403": {
+      "status": 403,
+      "reason": "role_required"
+    },
+    "router: guest -> 401": 401
+  },
+  "05 quoting": {
+    "keyword count (PG)": 491,
+    "count per quote/no-quote category (PG catcode)": {
+      "U": 327,
+      "C": 63,
+      "T": 23,
+      "R": 78
+    },
+    "names that differ from PG quote_ident": [],
+    "examples": {
+      "名前": "\"名前\"",
+      "Mixed": "\"Mixed\"",
+      "select": "\"select\"",
+      "a$b": "\"a$b\"",
+      "a\"b": "\"a\"\"b\"",
+      "user": "\"user\"",
+      "geom": "geom"
+    },
+    "qualified": "\"golden qc\".\"名前\""
+  },
+  "06 manual URLs": {
+    "3.5 ja": "https://postgis.net/docs/manual-3.5/ja/ST_Buffer.html",
+    "3.5 en": "https://postgis.net/docs/manual-3.5/en/ST_Buffer.html",
+    "3.4 ja": "https://postgis.net/docs/manual-3.4/ja/RT_ST_Intersects.html",
+    "3.3 ja (no translation)": "https://postgis.net/docs/manual-3.3/ST_Buffer.html",
+    "4.0 ja": "https://postgis.net/docs/manual-4.0/ja/ST_Buffer.html"
+  }
+}

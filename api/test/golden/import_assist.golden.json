@@ -1,0 +1,753 @@
+{
+  "01 request validation": {
+    "valid": "ok",
+    "tasks empty": [
+      "tasks: too_small"
+    ],
+    "unknown task": [
+      "tasks.0: invalid_value"
+    ],
+    "too many samples": [
+      "columns.0.samples: too_big"
+    ],
+    "value too long": [
+      "columns.0.samples.0: too_big"
+    ],
+    "unknown format": [
+      "format: custom"
+    ],
+    "glossary too long": [
+      "glossary: too_big"
+    ],
+    "glossary label too long": [
+      "glossary.0.label: too_big"
+    ],
+    "default language": "en"
+  },
+  "02 size fitting": {
+    "bytes": true,
+    "hint": 296,
+    "cells": 5,
+    "samples": 1,
+    "columns": 200,
+    "small input is unchanged": true,
+    "glossary first": {
+      "bytes": true,
+      "glossary": 25,
+      "samples": 5
+    }
+  },
+  "03 output JSON Schema": {
+    "no $schema": true,
+    "required": [
+      "layout",
+      "columns",
+      "geometry",
+      "srid",
+      "table_name",
+      "notes"
+    ],
+    "additionalProperties": false,
+    "required of a column": [
+      "source",
+      "name",
+      "type",
+      "normalize",
+      "meaning",
+      "label",
+      "date_format"
+    ]
+  },
+  "04 sanitize": {
+    "all": {
+      "layout": {
+        "range": "A2:C40",
+        "header_rows": 1,
+        "exclude_rows": [
+          "total"
+        ],
+        "reason": "row 1 is a title"
+      },
+      "columns": [
+        {
+          "source": "名称",
+          "name": "name",
+          "type": "text",
+          "normalize": [],
+          "meaning": "name",
+          "label": "施設の名称",
+          "date_format": null
+        },
+        {
+          "source": "X座標",
+          "name": "x",
+          "type": "double precision",
+          "normalize": [
+            "half_width",
+            "number"
+          ],
+          "meaning": "y",
+          "label": "北向きの座標",
+          "date_format": null
+        },
+        {
+          "source": "Y座標",
+          "name": "y",
+          "type": "double precision",
+          "normalize": [],
+          "meaning": "x",
+          "label": "東向きの座標",
+          "date_format": null
+        },
+        {
+          "source": "団体コード",
+          "name": "municipality_code",
+          "type": "text",
+          "normalize": [],
+          "meaning": "municipality_code",
+          "label": "全国地方公共団体コード",
+          "date_format": null
+        },
+        {
+          "source": "人口",
+          "name": "population",
+          "type": "integer",
+          "normalize": [
+            "number"
+          ],
+          "meaning": "number",
+          "label": "人口",
+          "date_format": null
+        },
+        {
+          "source": "開設日",
+          "name": null,
+          "type": "date",
+          "normalize": [],
+          "meaning": "date",
+          "label": "開設日",
+          "date_format": null
+        }
+      ],
+      "geometry": {
+        "type": "xy",
+        "x": "Y座標",
+        "y": "X座標",
+        "source": null,
+        "grid": null,
+        "code": null,
+        "reason": "plane rectangular CRS"
+      },
+      "srid": {
+        "srid": 6677,
+        "reason": "hint text says zone IX and JGD2011"
+      },
+      "table_name": "facilities",
+      "notes": "Check the coordinate direction on a map",
+      "dropped": [
+        "columns.人口.normalize.date_ja",
+        "columns.開設日.name",
+        "columns.開設日.normalize.date_ja",
+        "columns.nonexistent column"
+      ]
+    },
+    "only geometry and srid requested": {
+      "layout": null,
+      "columns": [],
+      "geometry": {
+        "type": "xy",
+        "x": "Y座標",
+        "y": "X座標",
+        "source": null,
+        "grid": null,
+        "code": null,
+        "reason": "plane rectangular CRS"
+      },
+      "srid": {
+        "srid": 6677,
+        "reason": "hint text says zone IX and JGD2011"
+      },
+      "table_name": null,
+      "notes": "Check the coordinate direction on a map",
+      "dropped": []
+    },
+    "columns only (names kept)": [
+      [
+        "名称",
+        null,
+        "text"
+      ],
+      [
+        "X座標",
+        null,
+        "double precision"
+      ],
+      [
+        "Y座標",
+        null,
+        "double precision"
+      ],
+      [
+        "団体コード",
+        null,
+        "text"
+      ],
+      [
+        "人口",
+        null,
+        "integer"
+      ],
+      [
+        "開設日",
+        null,
+        "date"
+      ]
+    ],
+    "range is not used for CSV": {
+      "range": null,
+      "header_rows": 1,
+      "exclude_rows": [
+        "total"
+      ],
+      "reason": "row 1 is a title"
+    },
+    "geometry: column that was not sent": [
+      "columns.人口.normalize.date_ja",
+      "columns.開設日.name",
+      "columns.開設日.normalize.date_ja",
+      "columns.nonexistent column",
+      "geometry"
+    ],
+    "geometry: native (not in the file)": null,
+    "geometry: native (in the file)": "native",
+    "geometry: code_join without a code": null,
+    "no SRID for a mesh": {
+      "srid": 6677,
+      "reason": "hint text says zone IX and JGD2011"
+    },
+    "SRID range": [
+      "columns.人口.normalize.date_ja",
+      "columns.開設日.name",
+      "columns.開設日.normalize.date_ja",
+      "columns.nonexistent column",
+      "srid"
+    ],
+    "header rows range": [
+      "layout.header_rows",
+      "columns.人口.normalize.date_ja",
+      "columns.開設日.name",
+      "columns.開設日.normalize.date_ja",
+      "columns.nonexistent column"
+    ],
+    "unusable table name": [
+      "columns.人口.normalize.date_ja",
+      "columns.開設日.name",
+      "columns.開設日.normalize.date_ja",
+      "columns.nonexistent column",
+      "table_name"
+    ],
+    "fixed column names": {
+      "columns": [
+        [
+          "名称",
+          "facility_name"
+        ],
+        [
+          "X座標",
+          null
+        ],
+        [
+          "Y座標",
+          "y"
+        ],
+        [
+          "団体コード",
+          "x"
+        ],
+        [
+          "人口",
+          "population"
+        ],
+        [
+          "開設日",
+          null
+        ]
+      ],
+      "dropped": [
+        "columns.名称.name",
+        "columns.X座標.name",
+        "columns.団体コード.name",
+        "columns.人口.normalize.date_ja",
+        "columns.開設日.name",
+        "columns.開設日.normalize.date_ja",
+        "columns.nonexistent column"
+      ]
+    },
+    "fixed column name too long": [
+      "columns.0.fixed_name: too_big"
+    ],
+    "output with the wrong shape": true
+  },
+  "04b date format sanitize": {
+    "era format: date_ja is removed": {
+      "type": "date",
+      "normalize": [
+        "half_width"
+      ],
+      "date_format": null,
+      "dropped": [
+        "columns.開設日.normalize.date_ja",
+        "columns.開設日.date_format"
+      ]
+    },
+    "type text is taken from the format": {
+      "type": "text",
+      "normalize": [],
+      "date_format": null,
+      "dropped": [
+        "columns.開設日.date_format"
+      ]
+    },
+    "format without a year (year is null)": {
+      "type": "date",
+      "normalize": [],
+      "date_format": {
+        "patterns": [
+          "M月d日"
+        ],
+        "year": "import"
+      },
+      "dropped": []
+    },
+    "format without a year (year given)": {
+      "type": "date",
+      "normalize": [],
+      "date_format": {
+        "patterns": [
+          "M月d日"
+        ],
+        "year": 2025
+      },
+      "dropped": []
+    },
+    "time only, AM/PM": {
+      "type": null,
+      "normalize": [],
+      "date_format": null,
+      "dropped": [
+        "columns.受付時刻.date_format"
+      ]
+    },
+    "invalid format": {
+      "type": "date",
+      "normalize": [],
+      "date_format": null,
+      "dropped": [
+        "columns.開設日.date_format"
+      ]
+    },
+    "matches no sample": {
+      "type": "date",
+      "normalize": [],
+      "date_format": null,
+      "dropped": [
+        "columns.開設日.date_format"
+      ]
+    },
+    "kept when samples are empty": {
+      "type": "date",
+      "normalize": [],
+      "date_format": {
+        "patterns": [
+          "yyyy/M/d"
+        ]
+      },
+      "dropped": []
+    }
+  },
+  "05 settings": {
+    "none": null,
+    "anthropic defaults": {
+      "provider": "anthropic",
+      "model": "claude-opus-5-5",
+      "apiKey": "(key from the environment variable)",
+      "baseUrl": null,
+      "access": "user",
+      "timeoutMs": 120000,
+      "effort": "medium"
+    },
+    "key environment variable is empty": null,
+    "openai without a model": null,
+    "ollama defaults": {
+      "provider": "ollama",
+      "model": "qwen3:8b",
+      "apiKey": null,
+      "baseUrl": "http://localhost:11434/v1",
+      "access": "user",
+      "timeoutMs": 120000,
+      "effort": "medium"
+    },
+    "unknown provider": null,
+    "unknown access is not used": null,
+    "unknown effort is not used": null
+  },
+  "06 info shown on the screen": {
+    "user (admin only)": {
+      "enabled": false,
+      "provider": null,
+      "model": null,
+      "auto_translate": {
+        "table_names": false,
+        "column_names": false
+      }
+    },
+    "admin": {
+      "enabled": true,
+      "provider": "anthropic",
+      "model": "claude-opus-5-5",
+      "auto_translate": {
+        "table_names": true,
+        "column_names": true
+      }
+    },
+    "does not include the key": true,
+    "auto_translate: omitted": {
+      "table_names": true,
+      "column_names": true
+    },
+    "auto_translate: only column names turned off": {
+      "table_names": true,
+      "column_names": false
+    },
+    "auto_translate: not a boolean": {
+      "table_names": false,
+      "column_names": true
+    },
+    "auto_translate: not an object": {
+      "table_names": false,
+      "column_names": false
+    },
+    "auto_translate: user who cannot use it": {
+      "table_names": false,
+      "column_names": false
+    },
+    "masked in the setup response": {
+      "cors": true,
+      "ai": {
+        "provider": "anthropic",
+        "api_key": {
+          "$secret": "ai.api_key"
+        },
+        "model": "m"
+      }
+    },
+    "no ai": {
+      "cors": true
+    }
+  },
+  "07 POST /imports/assist": {
+    "not allowed (user)": {
+      "status": 403,
+      "reason": "ai_disabled",
+      "does not include the key": true
+    },
+    "invalid request": {
+      "status": 400,
+      "reason": "invalid_request",
+      "does not include the key": true
+    },
+    "anthropic": {
+      "status": 200,
+      "provider": "anthropic",
+      "model": "claude-opus-5-5",
+      "usage": {
+        "input_tokens": 100,
+        "output_tokens": 50
+      },
+      "geometry": {
+        "type": "xy",
+        "x": "Y座標",
+        "y": "X座標",
+        "source": null,
+        "grid": null,
+        "code": null,
+        "reason": "plane rectangular CRS"
+      },
+      "dropped": [
+        "columns.人口.normalize.date_ja",
+        "columns.開設日.name",
+        "columns.開設日.normalize.date_ja",
+        "columns.nonexistent column"
+      ]
+    },
+    "anthropic request": {
+      "path": "/v1/messages?beta=true",
+      "key header": "x-api-key",
+      "anthropic-beta": "server-side-fallback-2026-07-01",
+      "model": "claude-opus-5-5",
+      "output_config": {
+        "effort": "medium",
+        "format": "json_schema",
+        "schema properties": [
+          "layout",
+          "columns",
+          "geometry",
+          "srid",
+          "table_name",
+          "notes"
+        ]
+      },
+      "fallbacks": "default",
+      "wrapped in <data>": true,
+      "does not follow instructions in the data": true
+    },
+    "glossary": {
+      "glossary in what was sent": [
+        {
+          "label": "名称",
+          "name": "facility_name"
+        }
+      ],
+      "glossary usage in the instructions": true,
+      "returned names": [
+        [
+          "名称",
+          "facility_name"
+        ]
+      ]
+    },
+    "model without fallbacks": 200,
+    "request of the model without fallbacks": {
+      "path": "/v1/messages",
+      "key header": "x-api-key",
+      "anthropic-beta": null,
+      "model": "claude-haiku-4-5",
+      "output_config": {
+        "effort": "low",
+        "format": "json_schema",
+        "schema properties": [
+          "layout",
+          "columns",
+          "geometry",
+          "srid",
+          "table_name",
+          "notes"
+        ]
+      },
+      "wrapped in <data>": true,
+      "does not follow instructions in the data": true
+    },
+    "anthropic: refusal": {
+      "status": 422,
+      "reason": "ai_refused",
+      "does not include the key": true
+    },
+    "anthropic: wrong key": {
+      "status": 502,
+      "reason": "ai_auth_failed",
+      "does not include the key": true
+    },
+    "anthropic: broken JSON": {
+      "status": 502,
+      "reason": "ai_invalid_output",
+      "does not include the key": true
+    },
+    "anthropic: wrong shape": {
+      "status": 502,
+      "reason": "ai_invalid_output",
+      "does not include the key": true
+    },
+    "openai": {
+      "status": 200,
+      "provider": "openai",
+      "model": "gpt-golden",
+      "usage": {
+        "input_tokens": 100,
+        "output_tokens": 50
+      },
+      "geometry": {
+        "type": "xy",
+        "x": "Y座標",
+        "y": "X座標",
+        "source": null,
+        "grid": null,
+        "code": null,
+        "reason": "plane rectangular CRS"
+      },
+      "dropped": [
+        "columns.人口.normalize.date_ja",
+        "columns.開設日.name",
+        "columns.開設日.normalize.date_ja",
+        "columns.nonexistent column"
+      ]
+    },
+    "openai request": {
+      "path": "/v1/chat/completions",
+      "key header": "Bearer",
+      "anthropic-beta": null,
+      "model": "gpt-golden",
+      "response_format": {
+        "type": "json_schema",
+        "name": "import_plan_suggestion",
+        "strict": true
+      },
+      "wrapped in <data>": true,
+      "does not follow instructions in the data": true
+    },
+    "openai: refusal": {
+      "status": 422,
+      "reason": "ai_refused",
+      "does not include the key": true
+    },
+    "openai: wrong key": {
+      "status": 502,
+      "reason": "ai_auth_failed",
+      "does not include the key": true
+    },
+    "ollama": {
+      "status": 200,
+      "provider": "ollama",
+      "model": "qwen3:8b",
+      "usage": {
+        "input_tokens": 100,
+        "output_tokens": 50
+      },
+      "geometry": {
+        "type": "xy",
+        "x": "Y座標",
+        "y": "X座標",
+        "source": null,
+        "grid": null,
+        "code": null,
+        "reason": "plane rectangular CRS"
+      },
+      "dropped": [
+        "columns.人口.normalize.date_ja",
+        "columns.開設日.name",
+        "columns.開設日.normalize.date_ja",
+        "columns.nonexistent column"
+      ]
+    },
+    "ollama request": {
+      "path": "/v1/chat/completions",
+      "key header": "Bearer ollama",
+      "anthropic-beta": null,
+      "model": "qwen3:8b",
+      "response_format": {
+        "type": "json_schema",
+        "name": "import_plan_suggestion",
+        "strict": true
+      },
+      "wrapped in <data>": true,
+      "does not follow instructions in the data": true
+    },
+    "access: none": {
+      "status": 403,
+      "reason": "ai_disabled",
+      "does not include the key": true
+    }
+  },
+  "08 POST /imports/glossary": {
+    "not allowed (user)": {
+      "status": 403,
+      "reason": "ai_disabled"
+    },
+    "invalid body": {
+      "status": 400,
+      "reason": "invalid_request"
+    }
+  },
+  "09 POST /imports/translate": {
+    "request: valid": true,
+    "request: nothing to translate": false,
+    "output JSON Schema properties": [
+      "tables",
+      "columns"
+    ],
+    "sanitize": {
+      "tables": {
+        "避難所": "shelter"
+      },
+      "columns": {
+        "名称": "facility_name"
+      }
+    },
+    "size fitting (fewer samples, names kept)": {
+      "columns": 300,
+      "samples": 1
+    },
+    "not allowed (user)": {
+      "status": 403,
+      "reason": "ai_disabled",
+      "does not include the key": true
+    },
+    "invalid body": {
+      "status": 400,
+      "reason": "invalid_request",
+      "does not include the key": true
+    },
+    "anthropic": {
+      "status": 200,
+      "tables": {
+        "避難所": "shelter"
+      },
+      "columns": {
+        "名称": "facility_name"
+      },
+      "provider": "anthropic",
+      "model": "claude-opus-5-5"
+    },
+    "anthropic request": {
+      "path": "/v1/messages?beta=true",
+      "wrapped in <data>": true,
+      "does not follow instructions in the data": true,
+      "what was sent": {
+        "tables": [
+          "避難所",
+          "樹木_2025"
+        ],
+        "columns": [
+          {
+            "name": "名称",
+            "samples": [
+              "A館",
+              "B館"
+            ]
+          },
+          {
+            "name": "住所",
+            "samples": [
+              "東京都千代田区"
+            ]
+          },
+          {
+            "name": "種別",
+            "samples": []
+          }
+        ],
+        "glossary": [
+          {
+            "label": "名称",
+            "name": "facility_name"
+          }
+        ]
+      }
+    },
+    "anthropic: broken JSON": {
+      "status": 502,
+      "reason": "ai_invalid_output",
+      "does not include the key": true
+    },
+    "openai": {
+      "status": 200,
+      "tables": {
+        "避難所": "shelter"
+      },
+      "columns": {
+        "名称": "facility_name"
+      },
+      "provider": "openai",
+      "model": "gpt-golden"
+    }
+  }
+}

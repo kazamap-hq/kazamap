@@ -1,0 +1,33 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# DuckDB-WASM extensions (fetched at build time by bin/fetch_duckdb_extensions.mjs)
+public/duckdb-extensions/
+
+# Map label fonts (built by webui/fonts/build.sh; for dev, run npm run fonts)
+public/fonts/
+
+# Region packs' basemap styles (copied from the packs' data/styles by plugin-api/gen.mjs --styles-out in predev and prebuild)
+public/basemaps/

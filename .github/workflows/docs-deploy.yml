@@ -1,0 +1,137 @@
+# Builds the docs site (docs.kazamap.com) and puts it on S3 (the bucket is set up from the website repository, kazamap-hq/site).
+# Stacked per version: a v0.1.x tag goes to /v0.1/, and if it is the newest version it is also built with base "/" for the root.
+# Older versions are not rebuilt (nor deleted).
+# Exception to "CI is manual until release": runs automatically on a tag push. Until there are tags, run it by hand from main for the root only.
+# The Japanese guides and the region pack guides (jp-data etc.) are collected from the pack repositories (collect). The packs are private repositories
+# of kazamap-hq (the bundling repositories kazamap-plugin-jp and kazamap-plugin-us and their 6 submodules), so a read-only fine-grained PAT
+# (secret PLUGINS_READ_TOKEN) checks them out into plugins/all_jp and plugins/us_all. Pack version: on a tag push, the tag of the same name in the
+# bundling repositories (also added to both at release); by hand, main. Stops here if the token is missing or cannot read, or the tag is missing
+# (never publishes without the packs)
+name: docs-deploy
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version directory (e.g. v0.1). Empty: do not put it in a version directory"
+        required: false
+        default: ""
+      latest:
+        description: "Also put it at the root (/) as the newest version"
+        type: boolean
+        default: true
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: docs-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      BUCKET: ${{ vars.SITE_DOCS_BUCKET }}
+      DISTRIBUTION: ${{ vars.SITE_DOCS_DISTRIBUTION }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # to find the newest tag
+
+      - name: Choose the destination
+        id: target
+        env:
+          EVENT: ${{ github.event_name }}
+          REF_NAME: ${{ github.ref_name }}
+          INPUT_VERSION: ${{ inputs.version }}
+          INPUT_LATEST: ${{ inputs.latest }}
+        run: |
+          if [ "$EVENT" = "push" ]; then
+            # v0.1.3 -> v0.1 (patches overwrite the same directory)
+            version="$(sed -E 's/^(v[0-9]+\.[0-9]+).*/\1/' <<<"$REF_NAME")"
+            newest="$(git tag --list 'v*' --sort=-v:refname | head -1)"
+            latest=$([ "$newest" = "$REF_NAME" ] && echo true || echo false)
+          else
+            version="$INPUT_VERSION"
+            latest="$INPUT_LATEST"
+          fi
+          if [ -n "$version" ] && ! grep -Eq '^v[0-9]+\.[0-9]+$' <<<"$version"; then
+            echo "Bad version format: $version (expected the form v0.1)" >&2; exit 1
+          fi
+          [ -n "$version" ] || [ "$latest" = true ] || { echo "No destination (neither a version nor the root)" >&2; exit 1; }
+          # Pack version: on a tag push, the tag of the same name in both bundling repositories (checkout fails without it); by hand, main
+          pack_ref=$([ "$EVENT" = "push" ] && echo "$REF_NAME" || echo main)
+          echo "version=$version" >>"$GITHUB_OUTPUT"
+          echo "latest=$latest" >>"$GITHUB_OUTPUT"
+          echo "pack_ref=$pack_ref" >>"$GITHUB_OUTPUT"
+          echo "version: ${version:-(none)}, root: $latest, packs: $pack_ref"
+
+      - name: Packs (Japan)
+        uses: actions/checkout@v4
+        with:
+          repository: kazamap-hq/kazamap-plugin-jp
+          path: plugins/all_jp
+          ref: ${{ steps.target.outputs.pack_ref }}
+          token: ${{ secrets.PLUGINS_READ_TOKEN }}
+          submodules: recursive
+          persist-credentials: false
+
+      - name: Packs (United States)
+        uses: actions/checkout@v4
+        with:
+          repository: kazamap-hq/kazamap-plugin-us
+          path: plugins/us_all
+          ref: ${{ steps.target.outputs.pack_ref }}
+          token: ${{ secrets.PLUGINS_READ_TOKEN }}
+          submodules: recursive
+          persist-credentials: false
+
+      - name: Check the pack guides are present
+        run: |
+          for f in plugins/all_jp/ja_jp/guides/ja_JP/docs-site.json plugins/all_jp/jp/guides/en_US plugins/us_all/us/guides/en_US; do
+            [ -e "$f" ] || { echo "Pack guide missing: $f" >&2; exit 1; }
+          done
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: docs-site/package-lock.json
+
+      - name: npm ci
+        working-directory: docs-site
+        run: npm ci
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.SITE_DEPLOY_ROLE_ARN }}
+          aws-region: ap-northeast-1
+
+      # Hashed assets (_astro/) are cached for a year, everything else (HTML, images) for 5 minutes. Invalidated at the end.
+      # _astro/ is never deleted (old HTML left in caches points to the previous assets; the names differ, so nothing is overwritten either)
+      - name: Version directory
+        if: steps.target.outputs.version != ''
+        working-directory: docs-site
+        env:
+          VERSION: ${{ steps.target.outputs.version }}
+        run: |
+          DOCS_BASE="/$VERSION/" npm run build
+          aws s3 sync dist/ "s3://$BUCKET/$VERSION/" --delete --exclude "_astro/*" --cache-control "public, max-age=300"
+          aws s3 sync dist/_astro/ "s3://$BUCKET/$VERSION/_astro/" --cache-control "public, max-age=31536000, immutable"
+
+      - name: Root (newest version)
+        if: steps.target.outputs.latest == 'true'
+        working-directory: docs-site
+        run: |
+          DOCS_BASE="/" npm run build
+          # Do not delete the version directories (v0.1/ etc.)
+          aws s3 sync dist/ "s3://$BUCKET/" --delete --exclude "_astro/*" --exclude "v[0-9]*/*" --cache-control "public, max-age=300"
+          aws s3 sync dist/_astro/ "s3://$BUCKET/_astro/" --cache-control "public, max-age=31536000, immutable"
+
+      - name: Invalidate
+        run: aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION" --paths "/*" --query Invalidation.Id --output text

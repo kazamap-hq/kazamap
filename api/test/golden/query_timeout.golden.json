@@ -1,0 +1,27 @@
+{
+  "01 statement_timeout_sec": {
+    "query_timeout is statement_timeout + 5 seconds": 6000,
+    "no guard -> PG cuts off first (57014)": "PG 57014",
+    "guarded (scan: 120s) -> not cut off": "ok",
+    "restored when borrowed next": 6000,
+    "no guard after restore -> 57014": "PG 57014"
+  },
+  "02 pool_options.query_timeout_sec": {
+    "query_timeout": 1000,
+    "no guard -> node-pg cuts off": "client: Query read timeout",
+    "guarded (scan: 120s) -> not cut off": "ok",
+    "guarded (rows: 10s) -> not cut off": "ok",
+    "restored when borrowed next": 1000,
+    "no guard after restore -> node-pg cuts off": "client: Query read timeout"
+  },
+  "03 timers after the query tab": {
+    "read to the end": "10 rows",
+    "stopped at the limit": "100 rows",
+    "error midway": "error 22012",
+    "number of leftover timers": 0
+  },
+  "04 reasons for 57014 in the query tab": {
+    "timed out": "statement_timeout 504",
+    "stopped": "canceled 503"
+  }
+}

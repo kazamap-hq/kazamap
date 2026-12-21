@@ -1,0 +1,24 @@
+[package]
+name = "kazamap-render"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "kazamap raster tile rendering worker (MapLibre Native)"
+publish = false
+
+[dependencies]
+# Rendering uses MapLibre Native, drawn headless through EGL (no X needed). The prebuilt core is used (MLN_PRECOMPILE=1).
+maplibre_native = { version = "=0.10.0", default-features = false, features = ["opengl", "log", "json"] }
+image = { version = "0.25", default-features = false, features = ["png"] }
+png = "0.17"
+quantizr = "1.4"
+webp = { version = "0.3", default-features = false }
+tiny_http = "0.12"
+ureq = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+log = "0.4"
+env_logger = "0.11"
+
+[profile.release]
+lto = "thin"

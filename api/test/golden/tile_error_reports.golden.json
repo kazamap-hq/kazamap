@@ -1,0 +1,273 @@
+{
+  "01 what is recorded and what is not": {
+    "TypeError: recorded": true,
+    "XX000: kazamap bug, recorded": true,
+    "secret in the message: recorded redacted": true,
+    "23505: unique violation, not recorded": false,
+    "42P01: missing table, not recorded": false,
+    "deliberately thrown error: version mismatch, not recorded": false,
+    "DB switch: not recorded": false,
+    "BullMQ DelayedError: not recorded": false,
+    "null: not recorded": false
+  },
+  "01b once more (same row)": {
+    "again": true
+  },
+  "01c no db.yaml (not recorded)": {
+    "again": false
+  },
+  "01d 500 from an admin endpoint (whether it is recorded)": {
+    "TypeError: recorded": true,
+    "XX000: kazamap bug, recorded": true,
+    "secret in the message: recorded redacted": true,
+    "23505: unique violation, not recorded": false,
+    "42P01: missing table, not recorded": false,
+    "deliberately thrown error: version mismatch, not recorded": true,
+    "DB switch: not recorded": true,
+    "BullMQ DelayedError: not recorded": true,
+    "null: not recorded": false
+  },
+  "02 tile-server table": [
+    {
+      "version": "dev",
+      "count": 2,
+      "payload": {
+        "env": {
+          "pg": "17",
+          "mode": "simple",
+          "postgis": "3.6"
+        },
+        "kind": "TypeError",
+        "stack": [
+          "boom@api/test/golden/tile_error_reports_driver.ts",
+          "thrown@api/test/golden/tile_error_reports_driver.ts",
+          "?@api/test/golden/tile_error_reports_driver.ts",
+          "?@api/test/golden/tile_error_reports_driver.ts"
+        ],
+        "schema": 3,
+        "source": "tile-server",
+        "message": "Cannot read properties of null (reading ‹s›)",
+        "version": {
+          "build": "dev"
+        }
+      }
+    },
+    {
+      "version": "dev",
+      "count": 1,
+      "payload": {
+        "env": {
+          "pg": "17",
+          "mode": "simple",
+          "postgis": "3.6"
+        },
+        "kind": "Error",
+        "stack": [
+          "withCode@api/test/golden/tile_error_reports_driver.ts",
+          "?@api/test/golden/tile_error_reports_driver.ts",
+          "?@api/test/golden/tile_error_reports_driver.ts"
+        ],
+        "schema": 3,
+        "source": "tile-server",
+        "message": "internal error in tile build",
+        "version": {
+          "build": "dev"
+        }
+      }
+    },
+    {
+      "version": "dev",
+      "count": 1,
+      "payload": {
+        "env": {
+          "pg": "17",
+          "mode": "simple",
+          "postgis": "3.6"
+        },
+        "kind": "Error",
+        "stack": [
+          "?@api/test/golden/tile_error_reports_driver.ts",
+          "?@api/test/golden/tile_error_reports_driver.ts"
+        ],
+        "schema": 3,
+        "source": "tile-server",
+        "message": "connect failed host=‹s› password=‹s› user ‹t› at ‹path›",
+        "version": {
+          "build": "dev"
+        }
+      }
+    }
+  ],
+  "03 original values do not remain": [],
+  "04 GET /errors permissions and malformed requests": {
+    "no key": 401,
+    "wrong key": 401,
+    "with key": 200,
+    "sub path": 404,
+    "malformed since": {
+      "status": 400,
+      "reason": "invalid_since"
+    },
+    "limit is not a number (default)": 3
+  },
+  "05 GET /errors contents": {
+    "row fields": [
+      "count",
+      "first_at",
+      "last_at",
+      "payload"
+    ],
+    "rows (oldest first)": [
+      {
+        "kind": "Error",
+        "code": null,
+        "count": 1
+      },
+      {
+        "kind": "Error",
+        "code": null,
+        "count": 1
+      },
+      {
+        "kind": "TypeError",
+        "code": null,
+        "count": 2
+      }
+    ],
+    "next is last_at of the last row": true,
+    "first row of limit=1 is the first row overall": true,
+    "first row of since=next is the second row overall": true,
+    "rest after that": 1,
+    "from the last next (0 rows, next unchanged)": {
+      "rows": 0,
+      "same_next": true
+    }
+  },
+  "06 collection by the api": {
+    "taken count": 3,
+    "api rows": [
+      {
+        "source": "tile-server",
+        "version": "dev",
+        "count": 2,
+        "last_user_uid": null,
+        "payload": {
+          "env": {
+            "pg": "17",
+            "mode": "simple",
+            "postgis": "3.6"
+          },
+          "kind": "TypeError",
+          "stack": [
+            "boom@api/test/golden/tile_error_reports_driver.ts",
+            "thrown@api/test/golden/tile_error_reports_driver.ts",
+            "?@api/test/golden/tile_error_reports_driver.ts",
+            "?@api/test/golden/tile_error_reports_driver.ts"
+          ],
+          "schema": 3,
+          "source": "tile-server",
+          "message": "Cannot read properties of null (reading ‹s›)",
+          "version": {
+            "build": "dev"
+          }
+        }
+      },
+      {
+        "source": "tile-server",
+        "version": "dev",
+        "count": 1,
+        "last_user_uid": null,
+        "payload": {
+          "env": {
+            "pg": "17",
+            "mode": "simple",
+            "postgis": "3.6"
+          },
+          "kind": "Error",
+          "stack": [
+            "withCode@api/test/golden/tile_error_reports_driver.ts",
+            "?@api/test/golden/tile_error_reports_driver.ts",
+            "?@api/test/golden/tile_error_reports_driver.ts"
+          ],
+          "schema": 3,
+          "source": "tile-server",
+          "message": "internal error in tile build",
+          "version": {
+            "build": "dev"
+          }
+        }
+      },
+      {
+        "source": "tile-server",
+        "version": "dev",
+        "count": 1,
+        "last_user_uid": null,
+        "payload": {
+          "env": {
+            "pg": "17",
+            "mode": "simple",
+            "postgis": "3.6"
+          },
+          "kind": "Error",
+          "stack": [
+            "?@api/test/golden/tile_error_reports_driver.ts",
+            "?@api/test/golden/tile_error_reports_driver.ts"
+          ],
+          "schema": 3,
+          "source": "tile-server",
+          "message": "connect failed host=‹s› password=‹s› user ‹t› at ‹path›",
+          "version": {
+            "build": "dev"
+          }
+        }
+      }
+    ],
+    "original values do not remain": [],
+    "counts and times match tile-server": {
+      "ok": true,
+      "n": 3
+    },
+    "continue (nothing new)": 0,
+    "count advanced in tile-server": {
+      "again": true
+    },
+    "continue (1 advanced row)": 1,
+    "counts match": [
+      {
+        "kind": "TypeError",
+        "count": 3
+      },
+      {
+        "kind": "Error",
+        "count": 1
+      },
+      {
+        "kind": "Error",
+        "count": 1
+      }
+    ],
+    "cursor lost (take everything again)": 3,
+    "same after taking again": true,
+    "counts and times still match after taking again": {
+      "ok": true,
+      "n": 3
+    }
+  },
+  "07 unreachable or not configured (does not throw)": {
+    "unreachable": 0,
+    "not configured": 0
+  },
+  "08 serve-only mode": 404,
+  "09 tile-server retention": {
+    "removed": 1,
+    "remaining": 2
+  },
+  "09b env is not a number (default 90 days)": {
+    "removed": 0,
+    "remaining": 2
+  },
+  "09c 60 days by env": {
+    "removed": 1,
+    "remaining": 1
+  }
+}

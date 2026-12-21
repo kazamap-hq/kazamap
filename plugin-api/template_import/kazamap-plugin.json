@@ -1,0 +1,9 @@
+{
+    "id": "template_import",
+    "apiVersion": 1,
+    "version": "0.1.0",
+    "kind": "import",
+    "name": { "en_US": "Import template", "ja_JP": "取り込みのパックの雛形" },
+    "license": "Apache-2.0",
+    "maintainers": [{ "name": "Your Name", "github": "your-github-account" }]
+}

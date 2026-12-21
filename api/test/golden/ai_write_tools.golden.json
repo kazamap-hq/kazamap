@@ -1,0 +1,1445 @@
+{
+  "00 write and draft tools": [
+    {
+      "name": "edit_rows",
+      "confirm": "two_step",
+      "sends": "rows",
+      "input has confirm": true
+    },
+    {
+      "name": "update_table_meta",
+      "confirm": "two_step",
+      "sends": "meta",
+      "input has confirm": true
+    },
+    {
+      "name": "rename_layer",
+      "confirm": "two_step",
+      "sends": "meta",
+      "input has confirm": true
+    },
+    {
+      "name": "cancel_import",
+      "confirm": "two_step",
+      "sends": "meta",
+      "input has confirm": true
+    },
+    {
+      "name": "refresh_table",
+      "confirm": "two_step",
+      "sends": "meta",
+      "input has confirm": true
+    },
+    {
+      "name": "scan_tables",
+      "confirm": "two_step",
+      "sends": "meta",
+      "input has confirm": true
+    },
+    {
+      "name": "save_query_layer",
+      "confirm": "two_step",
+      "sends": "meta",
+      "input has confirm": true
+    },
+    {
+      "name": "create_layer",
+      "confirm": "two_step",
+      "sends": "meta",
+      "input has confirm": true
+    },
+    {
+      "name": "update_layer_tags",
+      "confirm": "two_step",
+      "sends": "meta",
+      "input has confirm": true
+    },
+    {
+      "name": "duplicate_layer",
+      "confirm": "two_step",
+      "sends": "meta",
+      "input has confirm": true
+    },
+    {
+      "name": "delete_layer",
+      "confirm": "two_step",
+      "sends": "meta",
+      "input has confirm": true
+    },
+    {
+      "name": "create_map",
+      "confirm": "two_step",
+      "sends": "meta",
+      "input has confirm": true
+    },
+    {
+      "name": "update_map",
+      "confirm": "two_step",
+      "sends": "meta",
+      "input has confirm": true
+    },
+    {
+      "name": "delete_map",
+      "confirm": "two_step",
+      "sends": "meta",
+      "input has confirm": true
+    },
+    {
+      "name": "get_import_plan_schema",
+      "confirm": "none",
+      "sends": "meta",
+      "input has confirm": false
+    },
+    {
+      "name": "try_date_format",
+      "confirm": "none",
+      "sends": "meta",
+      "input has confirm": false
+    },
+    {
+      "name": "inspect_source",
+      "confirm": "none",
+      "sends": "rows",
+      "input has confirm": false
+    },
+    {
+      "name": "draft_import",
+      "confirm": "draft",
+      "sends": "meta",
+      "input has confirm": false
+    },
+    {
+      "name": "draft_create_table",
+      "confirm": "draft",
+      "sends": "meta",
+      "input has confirm": false
+    },
+    {
+      "name": "draft_schedule_import",
+      "confirm": "draft",
+      "sends": "meta",
+      "input has confirm": false
+    },
+    {
+      "name": "draft_sql",
+      "confirm": "draft",
+      "sends": "meta",
+      "input has confirm": false
+    },
+    {
+      "name": "draft_style",
+      "confirm": "draft",
+      "sends": "meta",
+      "input has confirm": false
+    },
+    {
+      "name": "draft_share",
+      "confirm": "draft",
+      "sends": "meta",
+      "input has confirm": false
+    }
+  ],
+  "01 setup": {
+    "scan": 200,
+    "API key issue": 200
+  },
+  "10 edit_rows dry-run": {
+    "ok": true,
+    "role": "golden_aiw_r",
+    "value": {
+      "dry_run": true,
+      "table": "golden_aiw.items",
+      "privileges": {
+        "select": true,
+        "insert": true,
+        "update": true,
+        "delete": true
+      },
+      "inserts": [
+        {
+          "id": "4",
+          "name": "four",
+          "attrs": "{\"b\":[1,2]}"
+        }
+      ],
+      "updates": [
+        {
+          "key": [
+            "1"
+          ],
+          "found": true,
+          "changes": [
+            {
+              "column": "name",
+              "current": "one",
+              "new": "ONE",
+              "old_matches": true
+            },
+            {
+              "column": "note",
+              "current": null,
+              "new": "edited",
+              "old_matches": true
+            }
+          ]
+        },
+        {
+          "key": [
+            "2"
+          ],
+          "found": true,
+          "changes": [
+            {
+              "column": "note",
+              "current": "n2",
+              "new": null,
+              "old_matches": false
+            }
+          ]
+        }
+      ],
+      "deletes": [
+        {
+          "key": [
+            "3"
+          ],
+          "found": true,
+          "current": {
+            "id": 3,
+            "name": "three",
+            "note": null,
+            "attrs": null,
+            "geom": null
+          }
+        },
+        {
+          "key": [
+            "99"
+          ],
+          "found": false
+        }
+      ],
+      "next": "Nothing was changed. Show this to the user; if they agree, call again with the same input, this preview_token and confirm: true.",
+      "preview_token": "<token>"
+    },
+    "open_url": "https://kazamap.example.jp/table/<items>",
+    "rows_sent": 3
+  },
+  "11 a dry-run changes nothing": true,
+  "12 a row with a stale old gives conflict on the second call (nothing changes)": {
+    "result": "409 conflict",
+    "unchanged": true
+  },
+  "13 the second call changes": {
+    "ok": true,
+    "role": "golden_aiw_r",
+    "value": {
+      "inserted": 1,
+      "updated": 1,
+      "deleted": 1,
+      "inserted_keys": [
+        [
+          "4"
+        ]
+      ]
+    },
+    "open_url": "https://kazamap.example.jp/table/<items>"
+  },
+  "14 changed rows": [
+    {
+      "id": 1,
+      "name": "ONE",
+      "note": "edited",
+      "attrs": {
+        "a": 1
+      }
+    },
+    {
+      "id": 2,
+      "name": "two",
+      "note": "n2",
+      "attrs": null
+    },
+    {
+      "id": 4,
+      "name": "four",
+      "note": null,
+      "attrs": {
+        "b": [
+          1,
+          2
+        ]
+      }
+    }
+  ],
+  "14b linking the preview to the second call": {
+    "skipping the preview": "409 preview_mismatch",
+    "input differing from the preview": "409 preview_mismatch",
+    "bogus token": "409 preview_mismatch",
+    "shape of the preview token": true,
+    "stale preview": "409 preview_mismatch",
+    "token with the time rewritten": "409 preview_mismatch",
+    "unchanged": [
+      1,
+      2,
+      4
+    ]
+  },
+  "14c empty and dot uids": {
+    "empty": "400 invalid_input",
+    "dot": "400 invalid_input",
+    "double dot": "400 invalid_input"
+  },
+  "15 edit_rows input errors": {
+    "empty": "400 invalid_input",
+    "21 rows": "400 invalid_input",
+    "key length": "400 invalid_input",
+    "non-GeoJSON value in a geometry column": "400 invalid_input",
+    "old of a geometry column is not a hash": "400 invalid_input",
+    "unknown column": "400 invalid_input",
+    "both value and is_null": "400 invalid_input",
+    "old is missing": "400 invalid_input",
+    "non-JSON value in a json column": "400 invalid_input",
+    "table without a PK": "400 not_writable",
+    "constraint violation on the second call": "409 constraint_violation"
+  },
+  "16 geometry column dry-run": {
+    "ok": true,
+    "role": "golden_aiw_r",
+    "value": {
+      "dry_run": true,
+      "table": "golden_aiw.items",
+      "privileges": {
+        "select": true,
+        "insert": true,
+        "update": true,
+        "delete": true
+      },
+      "inserts": [
+        {
+          "id": "5",
+          "name": "five",
+          "geom": {
+            "geometry": "Point",
+            "points": 1
+          }
+        }
+      ],
+      "updates": [
+        {
+          "key": [
+            "1"
+          ],
+          "found": true,
+          "changes": [
+            {
+              "column": "geom",
+              "current": {
+                "geometry": "POINT",
+                "points": 1,
+                "srid": 4326
+              },
+              "new": {
+                "geometry": "Point",
+                "points": 1
+              },
+              "current_hash": true,
+              "old_matches": false
+            }
+          ]
+        }
+      ],
+      "deletes": [],
+      "next": "Nothing was changed. Show this to the user; if they agree, call again with the same input, this preview_token and confirm: true.",
+      "preview_token": "<token>"
+    },
+    "open_url": "https://kazamap.example.jp/table/<items>",
+    "rows_sent": 1
+  },
+  "17 geometry column second call": {
+    "stale old (null) is conflict": "409 conflict",
+    "passing current_hash": {
+      "ok": true,
+      "role": "golden_aiw_r",
+      "value": {
+        "inserted": 1,
+        "updated": 1,
+        "deleted": 0,
+        "inserted_keys": [
+          [
+            "5"
+          ]
+        ]
+      },
+      "open_url": "https://kazamap.example.jp/table/<items>"
+    },
+    "changed geometry": [
+      {
+        "id": 1,
+        "geom": "POINT(140.5 36.25)"
+      },
+      {
+        "id": 5,
+        "geom": "POINT(141 37)"
+      }
+    ]
+  },
+  "18 append _live": {
+    "describe_table of _live": {
+      "edit_key_columns": [
+        "kz_uid"
+      ],
+      "row_history": true,
+      "live_uid": null
+    },
+    "describe_table of the base": {
+      "edit_key_columns": [],
+      "row_history": false,
+      "live_uid": "<logs_live>"
+    },
+    "editing the base is not_writable": "400 not_writable",
+    "_live dry-run": {
+      "ok": true,
+      "role": "golden_aiw_r",
+      "value": {
+        "dry_run": true,
+        "table": "golden_aiw.logs_live",
+        "privileges": {
+          "select": true,
+          "insert": true,
+          "update": true,
+          "delete": true
+        },
+        "inserts": [],
+        "updates": [
+          {
+            "key": [
+              "AIWL-0000-0000-0001"
+            ],
+            "found": true,
+            "changes": [
+              {
+                "column": "v",
+                "current": "first",
+                "new": "second",
+                "old_matches": true
+              }
+            ]
+          }
+        ],
+        "deletes": [],
+        "next": "Nothing was changed. Show this to the user; if they agree, call again with the same input, this preview_token and confirm: true.",
+        "preview_token": "<token>"
+      },
+      "open_url": "https://kazamap.example.jp/table/<logs_live>",
+      "rows_sent": 1
+    },
+    "_live second call": {
+      "ok": true,
+      "role": "golden_aiw_r",
+      "value": {
+        "inserted": 0,
+        "updated": 1,
+        "deleted": 0,
+        "inserted_keys": []
+      },
+      "open_url": "https://kazamap.example.jp/table/<logs_live>"
+    },
+    "versions": [
+      {
+        "kz_uid": "AIWL-0000-0000-0001",
+        "v": "first"
+      },
+      {
+        "kz_uid": "AIWL-0000-0000-0001",
+        "v": "second"
+      }
+    ],
+    "_live values": [
+      {
+        "kz_uid": "AIWL-0000-0000-0001",
+        "v": "second"
+      }
+    ]
+  },
+  "20 update_table_meta dry-run": {
+    "ok": true,
+    "role": "golden_aiw_r",
+    "value": {
+      "dry_run": true,
+      "table": "golden_aiw.items",
+      "current": {
+        "tags": [],
+        "is_hidden": false,
+        "key_columns": null,
+        "label": null,
+        "group": null,
+        "column_labels": {},
+        "column_filters": {}
+      },
+      "change": {
+        "tags": [
+          "ai",
+          "golden"
+        ]
+      },
+      "can_edit_meta": true,
+      "base_updated_at": "string",
+      "next": "Nothing was changed. Show this to the user; if they agree, call again with the same input, this preview_token and confirm: true.",
+      "preview_token": "<token>"
+    },
+    "open_url": "https://kazamap.example.jp/table/<items>"
+  },
+  "21 second call without base_updated_at": "409 preview_mismatch",
+  "22 the second call changes": {
+    "ok": true,
+    "role": "golden_aiw_r",
+    "value": {
+      "updated": true,
+      "tags": [
+        "ai",
+        "golden"
+      ],
+      "is_hidden": false,
+      "key_columns": null,
+      "label": null,
+      "group": null,
+      "column_labels": {},
+      "column_filters": {}
+    },
+    "open_url": "https://kazamap.example.jp/table/<items>"
+  },
+  "23 a stale base (differing from the preview's base) is preview_mismatch": "409 preview_mismatch",
+  "24 nothing to change": "400 invalid_input",
+  "25 update_table_meta display name, group and column aliases": {
+    "dry-run change": {
+      "label": "AI items",
+      "group": "AI group",
+      "column_labels": {
+        "name": "item name",
+        "note": ""
+      }
+    },
+    "second call": {
+      "ok": true,
+      "role": "golden_aiw_r",
+      "value": {
+        "updated": true,
+        "tags": [
+          "ai",
+          "golden"
+        ],
+        "is_hidden": false,
+        "key_columns": null,
+        "label": "AI items",
+        "group": "AI group",
+        "column_labels": {
+          "name": "item name"
+        },
+        "column_filters": {}
+      },
+      "open_url": "https://kazamap.example.jp/table/<items>"
+    },
+    "nonexistent column": "400 invalid_column_labels"
+  },
+  "26 display names show in the read tools": {
+    "describe_table": {
+      "display_name": "AI items",
+      "group": "AI group"
+    },
+    "describe_table columns": [
+      [
+        "name",
+        "item name"
+      ]
+    ],
+    "searching list_tables by display name": [
+      {
+        "schema": "golden_aiw",
+        "name": "items",
+        "display_name": "AI items",
+        "group": "AI group"
+      }
+    ],
+    "searching list_tables by group": 1
+  },
+  "30 save_query_layer dry-run (creates nothing)": {
+    "ok": true,
+    "role": "golden_aiw_r",
+    "value": {
+      "dry_run": true,
+      "name": "golden ai write layer",
+      "geom_column": 1,
+      "syntax_checked": true,
+      "next": "Nothing was changed. Show this to the user; if they agree, call again with the same input, this preview_token and confirm: true.",
+      "preview_token": "<token>"
+    },
+    "layer count": 0
+  },
+  "31 save_query_layer syntax error": {
+    "status": 400,
+    "reason": "query_error"
+  },
+  "32 creating with save_query_layer (tile_url is not returned)": {
+    "ok": true,
+    "role": "golden_aiw_r",
+    "value": {
+      "uid": "<layer>",
+      "name": "golden ai write layer",
+      "geom_column": "geom",
+      "srid": 4326
+    },
+    "open_url": "https://kazamap.example.jp/layer/<layer>"
+  },
+  "33 rename_layer dry-run": {
+    "ok": true,
+    "role": "golden_aiw_r",
+    "value": {
+      "dry_run": true,
+      "current_name": "golden ai write layer",
+      "new_name": "renamed by ai",
+      "base_updated_at": "string",
+      "next": "Nothing was changed. Show this to the user; if they agree, call again with the same input, this preview_token and confirm: true.",
+      "preview_token": "<token>"
+    },
+    "open_url": "https://kazamap.example.jp/layer/<layer>"
+  },
+  "34 rename_layer second call": {
+    "ok": true,
+    "role": "golden_aiw_r",
+    "value": {
+      "uid": "<layer>",
+      "name": "renamed by ai"
+    },
+    "open_url": "https://kazamap.example.jp/layer/<layer>"
+  },
+  "35 another user's layer": "404 not_found",
+  "40 refresh_table dry-run": {
+    "ok": true,
+    "role": "golden_aiw_r",
+    "value": {
+      "dry_run": true,
+      "table": "golden_aiw.items_mv",
+      "refresh": [
+        "concurrently",
+        "finished_at",
+        "message",
+        "reason",
+        "started_at",
+        "status"
+      ],
+      "next": "Nothing was changed. Show this to the user; if they agree, call again with the same input, this preview_token and confirm: true.",
+      "preview_token": "<token>"
+    },
+    "open_url": "https://kazamap.example.jp/table/<items_mv>"
+  },
+  "41 not an MVIEW": "400 not_mview",
+  "42 scan_tables dry-run": {
+    "ok": true,
+    "role": "golden_aiw_r",
+    "value": {
+      "dry_run": true,
+      "action": "scan the database catalog for tables, views and materialized views the current role can read",
+      "next": "Nothing was changed. Show this to the user; if they agree, call again with the same input, this preview_token and confirm: true.",
+      "preview_token": "<token>"
+    },
+    "open_url": "https://kazamap.example.jp/tables"
+  },
+  "43 scan_tables second call": [
+    "added",
+    "removed",
+    "unchanged",
+    "updated"
+  ],
+  "44 cancel_import (unknown import)": "404 not_found",
+  "50 draft_import": {
+    "ok": true,
+    "role": "golden_aiw_r",
+    "value": {
+      "draft_uid": "<draft>",
+      "kind": "import",
+      "expires_at": "string",
+      "next": "Nothing was run. Give `open_url` to the user: they open it in kazamap, check the draft and run it themselves (with their current role; `role` is the role the draft was made with)."
+    },
+    "open_url": "https://kazamap.example.jp/draft/<draft>"
+  },
+  "51 stored draft (own)": {
+    "status": 200,
+    "kind": "import",
+    "body": {
+      "plan": {
+        "kind": "table",
+        "format": "csv",
+        "source": {
+          "url": "https://example.com/a.csv",
+          "type": "url"
+        },
+        "target": {
+          "table": "golden_ai_draft",
+          "schema": "public"
+        },
+        "version": 1,
+        "geometry": {
+          "x": "lon",
+          "y": "lat",
+          "srid": 4326,
+          "type": "xy"
+        }
+      }
+    },
+    "pg_role": "golden_aiw_r"
+  },
+  "52 another user gets 404": 404,
+  "53 draft_import errors": {
+    "not JSON": "400 invalid_input",
+    "Plan shape": {
+      "status": 400,
+      "reason": "invalid_plan",
+      "returns the location": true
+    }
+  },
+  "54 draft_schedule_import": {
+    "open_url": true,
+    "role": "golden_aiw_r"
+  },
+  "55 draft_schedule_import errors": {
+    "if_exists is error": "400 invalid_schedule",
+    "cron": "400 invalid_schedule"
+  },
+  "56 draft_sql (API key; the role is the key's use_role)": {
+    "open_url": true,
+    "role": "golden_aiw_r",
+    "not executed": "n2"
+  },
+  "57 draft_sql syntax error": "400 query_error",
+  "57b draft_sql takes one statement only": "400 multiple_statements",
+  "57c get_layer": {
+    "ok": true,
+    "role": "golden_aiw_r",
+    "value": {
+      "uid": "<layer>",
+      "name": "renamed by ai",
+      "access": "owner",
+      "source": "query",
+      "geom_column": "geom",
+      "geom_type": null,
+      "style": null,
+      "columns": [
+        {
+          "name": "id",
+          "kind": "integer"
+        }
+      ],
+      "tile_columns": null,
+      "fonts": [
+        "Noto Sans Regular",
+        "Noto Sans Bold"
+      ],
+      "updated_at": "string"
+    },
+    "open_url": "https://kazamap.example.jp/layer/<layer>"
+  },
+  "57d get_layer (another user's layer)": "404 not_found",
+  "57e draft_style (MapLibre array)": {
+    "ok": true,
+    "kind": "style",
+    "open_url": true,
+    "role": "golden_aiw_r",
+    "stored body (kazamap format)": {
+      "style": {
+        "type": "kazamap",
+        "style": {
+          "layers": [
+            {
+              "id": "pts",
+              "type": "circle",
+              "color": "#e53935",
+              "radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                5,
+                2,
+                14,
+                6
+              ]
+            }
+          ],
+          "version": 1
+        }
+      },
+      "layer_uid": "<layer>",
+      "base_updated_at": "string"
+    },
+    "the layer is unchanged": null
+  },
+  "57f draft_style (style document, get_layer shape)": {
+    "document": true,
+    "get_layer shape": true
+  },
+  "57g draft_style errors": {
+    "not JSON": "400 invalid_input",
+    "empty": "400 invalid_input",
+    "unknown type": {
+      "status": 400,
+      "reason": "invalid_style",
+      "message": "style is invalid: layers[0].type: unknown layer type \"nope\""
+    },
+    "font not distributed": {
+      "status": 400,
+      "reason": "invalid_style",
+      "message": "style is invalid: layers[0].textFont: font \"No Such Font\" is not served. Available: Noto Sans Regular, Noto Sans Bold"
+    },
+    "another user's layer": "404 not_found"
+  },
+  "60 create_layer": {
+    "dry-run (the column can be omitted when there is one; the name is the table's display name)": {
+      "ok": true,
+      "role": "golden_aiw_r",
+      "value": {
+        "dry_run": true,
+        "table": "golden_aiw.items",
+        "geom_column": "geom",
+        "geom_type": "Point",
+        "name": "AI items",
+        "next": "Nothing was changed. Show this to the user; if they agree, call again with the same input, this preview_token and confirm: true.",
+        "preview_token": "<token>"
+      },
+      "open_url": "https://kazamap.example.jp/table/<items>"
+    },
+    "second call": {
+      "ok": true,
+      "role": "golden_aiw_r",
+      "value": {
+        "uid": "<table_layer>",
+        "name": "items by ai",
+        "source": "table",
+        "geom_column": "geom",
+        "geom_type": "Point",
+        "tags": []
+      },
+      "open_url": "https://kazamap.example.jp/layer/<table_layer>"
+    },
+    "unknown column": "400 invalid_input",
+    "table without geometry": "400 no_geometry"
+  },
+  "61 update_layer_tags": {
+    "dry-run": {
+      "ok": true,
+      "role": "golden_aiw_r",
+      "value": {
+        "dry_run": true,
+        "name": "items by ai",
+        "current_tags": [],
+        "new_tags": [
+          "ai"
+        ],
+        "access": "owner",
+        "base_updated_at": "<time>",
+        "next": "Nothing was changed. Show this to the user; if they agree, call again with the same input, this preview_token and confirm: true.",
+        "preview_token": "<token>"
+      },
+      "open_url": "https://kazamap.example.jp/layer/<table_layer>"
+    },
+    "second call": {
+      "ok": true,
+      "role": "golden_aiw_r",
+      "value": {
+        "uid": "<table_layer>",
+        "tags": [
+          "ai"
+        ]
+      },
+      "open_url": "https://kazamap.example.jp/layer/<table_layer>"
+    },
+    "another user": "404 not_found"
+  },
+  "62 duplicate_layer": {
+    "second call": {
+      "ok": true,
+      "role": "golden_aiw_r",
+      "value": {
+        "uid": "<copy_layer>",
+        "name": "copy by ai",
+        "source": "table",
+        "geom_column": "geom",
+        "geom_type": "Point",
+        "tags": [
+          "ai"
+        ]
+      },
+      "open_url": "https://kazamap.example.jp/layer/<copy_layer>"
+    },
+    "empty name": "400 invalid_input"
+  },
+  "63 create_map": {
+    "dry-run": {
+      "ok": true,
+      "role": "golden_aiw_r",
+      "value": {
+        "dry_run": true,
+        "name": "map by ai",
+        "layers": [
+          {
+            "layer_uid": "<table_layer>",
+            "name": "items by ai",
+            "added": true,
+            "visible": true,
+            "opacity": 1
+          },
+          {
+            "layer_uid": "<layer>",
+            "name": "renamed by ai",
+            "added": true,
+            "visible": false,
+            "opacity": 0.5
+          }
+        ],
+        "basemap": null,
+        "view": {
+          "center": [
+            139.7,
+            35.7
+          ],
+          "zoom": 10,
+          "bearing": 0,
+          "pitch": 0
+        },
+        "next": "Nothing was changed. Show this to the user; if they agree, call again with the same input, this preview_token and confirm: true.",
+        "preview_token": "<token>"
+      },
+      "open_url": "https://kazamap.example.jp/map"
+    },
+    "second call": {
+      "ok": true,
+      "role": "golden_aiw_r",
+      "value": {
+        "uid": "<map>",
+        "name": "map by ai",
+        "layers": [
+          {
+            "layer_uid": "<table_layer>",
+            "visible": true,
+            "opacity": 1
+          },
+          {
+            "layer_uid": "<layer>",
+            "visible": false,
+            "opacity": 0.5
+          }
+        ],
+        "basemap": null,
+        "view": {
+          "center": [
+            139.7,
+            35.7
+          ],
+          "zoom": 10,
+          "bearing": 0,
+          "pitch": 0
+        },
+        "updated_at": "<time>"
+      },
+      "open_url": "https://kazamap.example.jp/map/<map>"
+    },
+    "errors": {
+      "invisible layer": "400 invalid_input",
+      "same layer twice": "400 invalid_input",
+      "opacity": "400 invalid_input",
+      "range": "400 invalid_input",
+      "unknown basemap": "400 invalid_input"
+    }
+  },
+  "64 list_maps and get_map": {
+    "list_maps": [
+      {
+        "uid": "<map>",
+        "name": "map by ai",
+        "layer_count": 2,
+        "access": "owner",
+        "updated_at": "string"
+      }
+    ],
+    "get_map": {
+      "ok": true,
+      "value": {
+        "uid": "<map>",
+        "name": "map by ai",
+        "access": "owner",
+        "layers": [
+          {
+            "layer_uid": "<table_layer>",
+            "name": "items by ai",
+            "visible": true,
+            "opacity": 1,
+            "map_style": false
+          },
+          {
+            "layer_uid": "<layer>",
+            "name": "renamed by ai",
+            "visible": false,
+            "opacity": 0.5,
+            "map_style": true
+          }
+        ],
+        "basemap": null,
+        "view": {
+          "center": [
+            139.7,
+            35.7
+          ],
+          "zoom": 10,
+          "bearing": 0,
+          "pitch": 0
+        },
+        "updated_at": "<time>",
+        "has basemaps": true
+      },
+      "open_url": "https://kazamap.example.jp/map/<map>"
+    },
+    "another user": "404 not_found"
+  },
+  "65 update_map": {
+    "dry-run (removed layers; map-specific styles carry over)": {
+      "ok": true,
+      "role": "golden_aiw_r",
+      "value": {
+        "dry_run": true,
+        "current": {
+          "uid": "<map>",
+          "name": "map by ai",
+          "layers": [
+            {
+              "layer_uid": "<table_layer>",
+              "visible": true,
+              "opacity": 1
+            },
+            {
+              "layer_uid": "<layer>",
+              "visible": false,
+              "opacity": 0.5,
+              "map_style": true
+            }
+          ],
+          "basemap": null,
+          "view": {
+            "center": [
+              139.7,
+              35.7
+            ],
+            "zoom": 10,
+            "bearing": 0,
+            "pitch": 0
+          },
+          "updated_at": "<time>"
+        },
+        "change": {
+          "name": "map by ai (2)",
+          "layers": [
+            {
+              "layer_uid": "<layer>",
+              "visible": true,
+              "opacity": 0.5,
+              "map_style": true
+            },
+            {
+              "layer_uid": "<copy_layer>",
+              "name": "copy by ai",
+              "added": true,
+              "visible": true,
+              "opacity": 0.8
+            }
+          ],
+          "view": null
+        },
+        "removed_layers": [
+          "<table_layer>"
+        ],
+        "base_updated_at": "<time>",
+        "next": "Nothing was changed. Show this to the user; if they agree, call again with the same input, this preview_token and confirm: true.",
+        "preview_token": "<token>"
+      },
+      "open_url": "https://kazamap.example.jp/map/<map>"
+    },
+    "second call": {
+      "ok": true,
+      "role": "golden_aiw_r",
+      "value": {
+        "uid": "<map>",
+        "name": "map by ai (2)",
+        "layers": [
+          {
+            "layer_uid": "<layer>",
+            "visible": true,
+            "opacity": 0.5,
+            "map_style": true
+          },
+          {
+            "layer_uid": "<copy_layer>",
+            "visible": true,
+            "opacity": 0.8
+          }
+        ],
+        "basemap": null,
+        "view": null,
+        "updated_at": "<time>"
+      },
+      "open_url": "https://kazamap.example.jp/map/<map>"
+    },
+    "saved map-specific style": [
+      {
+        "layer_uid": "<layer>",
+        "visible": true,
+        "opacity": 0.5,
+        "style": {
+          "type": "kazamap",
+          "style": {
+            "version": 1,
+            "layers": [
+              {
+                "id": "pts",
+                "type": "circle",
+                "color": "#1e88e5"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "layer_uid": "<copy_layer>",
+        "visible": true,
+        "opacity": 0.8
+      }
+    ],
+    "stale base (differing from the preview's base) is preview_mismatch": "409 preview_mismatch",
+    "changed after the preview (preview's base) is conflict": "409 conflict",
+    "re-reading only the base after the preview is preview_mismatch": "409 preview_mismatch",
+    "nothing to change": "400 invalid_input",
+    "another user": "404 not_found"
+  },
+  "66 get_layer (map-specific style)": {
+    "in the map": {
+      "map": {
+        "uid": "<map>",
+        "name": "map by ai (4)",
+        "access": "owner",
+        "updated_at": "<time>"
+      },
+      "map_style": {
+        "type": "kazamap",
+        "style": {
+          "version": 1,
+          "layers": [
+            {
+              "id": "pts",
+              "type": "circle",
+              "color": "#1e88e5"
+            }
+          ]
+        }
+      },
+      "open_url": "https://kazamap.example.jp/map/<map>"
+    },
+    "not in the map": "404 not_in_map"
+  },
+  "67 draft_style (map only)": {
+    "ok": true,
+    "stored body": {
+      "style": {
+        "type": "kazamap",
+        "style": {
+          "layers": [
+            {
+              "id": "pts",
+              "type": "circle",
+              "color": "#e53935",
+              "radius": [
+                "interpolate",
+                [
+                  "linear"
+                ],
+                [
+                  "zoom"
+                ],
+                5,
+                2,
+                14,
+                6
+              ]
+            }
+          ],
+          "version": 1
+        }
+      },
+      "map_uid": "<map>",
+      "layer_uid": "<layer>",
+      "base_updated_at": "string"
+    },
+    "layer not in the map": "404 not_in_map",
+    "another user's map": "404 not_found"
+  },
+  "68 draft_share": {
+    "map (recipient by email)": {
+      "value": {
+        "kind": "share",
+        "next": "Nothing was run. Give `open_url` to the user: they open it in kazamap, check the draft and run it themselves (with their current role; `role` is the role the draft was made with).",
+        "name": "map by ai (4)",
+        "users": [
+          {
+            "name": "o",
+            "email": "o@example.jp",
+            "access": "view"
+          }
+        ]
+      },
+      "role": "golden_aiw_r"
+    },
+    "stored body": {
+      "uid": "<map>",
+      "target": "map",
+      "add_users": [
+        {
+          "name": "o",
+          "email": "o@example.jp",
+          "access": "view",
+          "user_uid": "GOLD-AIWR-OTHR-0001"
+        }
+      ],
+      "public_link": "enable"
+    },
+    "shares are unchanged": 0,
+    "query layer to everyone (SQL hidden)": true,
+    "errors": {
+      "nothing to change": "400 invalid_input",
+      "everyone plus adding a recipient": "400 invalid_input",
+      "hide_sql on a map": "400 invalid_input",
+      "nonexistent recipient": {
+        "status": 400,
+        "reason": "invalid_input",
+        "message": "add_users[0]: no user matches \"nobody@example.jp\" exactly. Users who are disabled or yourself cannot be added."
+      },
+      "removing a recipient who is not shared with": "400 invalid_input",
+      "not the owner": "404 not_found",
+      "disabling a public link that does not exist": "400 invalid_input",
+      "regenerating a public link that does not exist": "400 invalid_input"
+    }
+  },
+  "69 delete_map and delete_layer": {
+    "delete_layer dry-run (number of maps using it)": {
+      "ok": true,
+      "role": "golden_aiw_r",
+      "value": {
+        "dry_run": true,
+        "name": "copy by ai",
+        "source": "table",
+        "used_in_maps": 1,
+        "next": "Nothing was changed. Show this to the user; if they agree, call again with the same input, this preview_token and confirm: true.",
+        "preview_token": "<token>"
+      },
+      "open_url": "https://kazamap.example.jp/layer/<copy_layer>"
+    },
+    "another user's layer": "404 not_found",
+    "delete_layer second call": {
+      "ok": true,
+      "role": "golden_aiw_r",
+      "value": {
+        "uid": "<copy_layer>",
+        "name": "copy by ai",
+        "deleted": true,
+        "deleted_at": "<time>"
+      },
+      "open_url": "https://kazamap.example.jp/layers"
+    },
+    "a deleted layer is invisible": "404 not_found",
+    "missing in get_map": [
+      {
+        "layer_uid": "<layer>"
+      },
+      {
+        "layer_uid": "~1",
+        "missing": true
+      }
+    ],
+    "specifying opacity on an invisible layer is an error": {
+      "missing": "~1",
+      "result": "400 invalid_input"
+    },
+    "delete_map dry-run": {
+      "ok": true,
+      "role": "golden_aiw_r",
+      "value": {
+        "dry_run": true,
+        "name": "map by ai (4)",
+        "layer_count": 2,
+        "next": "Nothing was changed. Show this to the user; if they agree, call again with the same input, this preview_token and confirm: true.",
+        "preview_token": "<token>"
+      },
+      "open_url": "https://kazamap.example.jp/map/<map>"
+    },
+    "another user's map": "404 not_found",
+    "delete_map second call": {
+      "ok": true,
+      "role": "golden_aiw_r",
+      "value": {
+        "uid": "<map>",
+        "name": "map by ai (4)",
+        "deleted": true
+      },
+      "open_url": "https://kazamap.example.jp/map"
+    },
+    "a deleted map is invisible": "404 not_found"
+  },
+  "58 get_import_plan_schema": {
+    "schema fields": [
+      "$schema",
+      "oneOf"
+    ],
+    "body_version": 1
+  },
+  "58b try_date_format": {
+    "multiple patterns, trailing characters, blank": {
+      "issues": [],
+      "type": "timestamp",
+      "today": true,
+      "matched": 3,
+      "total": 5,
+      "results": [
+        {
+          "value": "2023/4/1",
+          "matched": true,
+          "result": "2023-04-01",
+          "pattern": "yyyy/M/d"
+        },
+        {
+          "value": "2023/4/1 10:30",
+          "matched": true,
+          "result": "2023-04-01 10:30:00",
+          "pattern": "yyyy/M/d H:mm"
+        },
+        {
+          "value": "2023/4/1(土)",
+          "matched": true,
+          "result": "2023-04-01",
+          "pattern": "yyyy/M/d",
+          "ignored": "(土)"
+        },
+        {
+          "value": "2023/4/123",
+          "matched": false,
+          "result": null,
+          "pattern": null
+        },
+        {
+          "value": "４月１日",
+          "matched": false,
+          "result": null,
+          "pattern": null
+        },
+        {
+          "value": " ",
+          "matched": false,
+          "empty": true,
+          "result": null,
+          "pattern": null
+        }
+      ]
+    },
+    "eras and patterns without a year": {
+      "issues": [
+        {
+          "code": "eras_required",
+          "pattern": "ggge年M月d日",
+          "symbol": "g",
+          "message": "Era symbols need a region pack with eras (Japanese), which this server does not have."
+        }
+      ],
+      "type": "date",
+      "today": true,
+      "matched": 0,
+      "total": 0,
+      "results": []
+    },
+    "time column and AM/PM": {
+      "issues": [],
+      "type": "time",
+      "today": true,
+      "matched": 1,
+      "total": 2,
+      "results": [
+        {
+          "value": "午後1時30分",
+          "matched": false,
+          "result": null,
+          "pattern": null
+        },
+        {
+          "value": "PM 2時5分",
+          "matched": true,
+          "result": "14:05:00",
+          "pattern": "ah時m分"
+        }
+      ]
+    },
+    "pattern error": {
+      "issues": [
+        {
+          "code": "unknown_symbol",
+          "symbol": "Q",
+          "pattern": "yyyy年Q月",
+          "message": "Unknown letter; quote literal letters with ' ('T')."
+        }
+      ],
+      "type": "date",
+      "today": true,
+      "matched": 0,
+      "total": 0,
+      "results": []
+    },
+    "time column without a time": {
+      "issues": [
+        {
+          "code": "time_needs_hour",
+          "pattern": "yyyy/M/d",
+          "message": "A time column needs an hour (H or h) in every pattern."
+        }
+      ],
+      "type": "time",
+      "today": true,
+      "matched": 0,
+      "total": 0,
+      "results": []
+    },
+    "input error (type)": {
+      "status": 400,
+      "reason": "invalid_input",
+      "message": "input.type must be one of date, timestamp, timestamptz, time"
+    },
+    "input error (too many values)": {
+      "status": 400,
+      "reason": "invalid_request",
+      "message": "input is invalid: values: Too big: expected array to have <=100 items"
+    }
+  },
+  "59 draft counts (own)": [
+    {
+      "kind": "import",
+      "n": 2
+    },
+    {
+      "kind": "share",
+      "n": 2
+    },
+    {
+      "kind": "sql",
+      "n": 1
+    },
+    {
+      "kind": "style",
+      "n": 4
+    }
+  ]
+}

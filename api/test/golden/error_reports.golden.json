@@ -1,0 +1,1702 @@
+{
+  "00 endpoint settings": {
+    "POST /error_reports": {
+      "role": "user",
+      "denyApiKey": true,
+      "enableSubPath": true
+    },
+    "GET /error_reports[/:uid]": {
+      "role": "admin"
+    },
+    "DELETE /error_reports/:uid": {
+      "role": "admin"
+    },
+    "default retention (days)": 90
+  },
+  "01 screen records": {
+    "A records": {
+      "status": 200,
+      "ref": {
+        "uid": "R1",
+        "can_send": false,
+        "send_token": "<token>"
+      }
+    },
+    "A again (same row; count advances)": {
+      "status": 200,
+      "ref": {
+        "uid": "R1",
+        "can_send": false,
+        "send_token": "<token>"
+      }
+    },
+    "B sends the same (same row; last user is B)": {
+      "status": 200,
+      "ref": {
+        "uid": "R1",
+        "can_send": false,
+        "send_token": "<token>"
+      }
+    },
+    "different version (another row)": {
+      "status": 200,
+      "ref": {
+        "uid": "R2",
+        "can_send": false,
+        "send_token": "<token>"
+      }
+    },
+    "only the bundle hash differs (same row)": {
+      "status": 200,
+      "ref": {
+        "uid": "R1",
+        "can_send": false,
+        "send_token": "<token>"
+      }
+    },
+    "source forged as api, plus comment, install, server_stack and server env (source reset to webui; comment and install not kept; server_stack dropped; env overwritten by the api)": {
+      "status": 200,
+      "ref": {
+        "uid": "R3",
+        "can_send": false,
+        "send_token": "<token>"
+      }
+    }
+  },
+  "02 wrong shapes": {
+    "no payload": {
+      "status": 400,
+      "reason": "invalid_request"
+    },
+    "payload is an array": {
+      "status": 400,
+      "reason": "invalid_request"
+    },
+    "payload is a string": {
+      "status": 400,
+      "reason": "invalid_request"
+    },
+    "no version": {
+      "status": 400,
+      "reason": "invalid_request"
+    },
+    "wrong shape of version": {
+      "status": 400,
+      "reason": "invalid_request"
+    },
+    "sub path": {
+      "status": 404
+    },
+    "not signed in (401 before the router; this is the case where it is called anyway)": {
+      "status": 401
+    }
+  },
+  "03 DB rows (screen records)": [
+    {
+      "uid": "R1",
+      "source": "webui",
+      "version": "0.9.0",
+      "count": 4,
+      "last_user_uid": "GOLD-ERRR-USER-0001",
+      "payload": {
+        "env": {
+          "os": "macOS",
+          "pg": "17",
+          "auth": "none",
+          "mode": "simple",
+          "browser": "Chrome 141",
+          "postgis": "3.6"
+        },
+        "kind": "TypeError",
+        "route": "/table/:uid",
+        "stack": [
+          "TableGrid@assets/index-3f2aB9c1.js",
+          "renderWithHooks@assets/index-3f2aB9c1.js"
+        ],
+        "schema": 3,
+        "source": "webui",
+        "message": "Cannot read properties of undefined (reading ‹s›)",
+        "version": {
+          "build": "0.9.0"
+        }
+      }
+    },
+    {
+      "uid": "R2",
+      "source": "webui",
+      "version": "0.9.1",
+      "count": 1,
+      "last_user_uid": "GOLD-ERRR-USER-0001",
+      "payload": {
+        "env": {
+          "os": "macOS",
+          "pg": "17",
+          "auth": "none",
+          "mode": "simple",
+          "browser": "Chrome 141",
+          "postgis": "3.6"
+        },
+        "kind": "TypeError",
+        "route": "/table/:uid",
+        "stack": [
+          "TableGrid@assets/index-3f2aB9c1.js",
+          "renderWithHooks@assets/index-3f2aB9c1.js"
+        ],
+        "schema": 3,
+        "source": "webui",
+        "message": "Cannot read properties of undefined (reading ‹s›)",
+        "version": {
+          "build": "0.9.1"
+        }
+      }
+    },
+    {
+      "uid": "R3",
+      "source": "webui",
+      "version": "0.9.0",
+      "count": 1,
+      "last_user_uid": "GOLD-ERRR-USER-0001",
+      "payload": {
+        "env": {
+          "os": "macOS",
+          "pg": "17",
+          "auth": "none",
+          "mode": "simple",
+          "browser": "Chrome 141",
+          "postgis": "3.6"
+        },
+        "kind": "RangeError",
+        "route": "/table/:uid",
+        "stack": [
+          "TableGrid@assets/index-3f2aB9c1.js",
+          "renderWithHooks@assets/index-3f2aB9c1.js"
+        ],
+        "schema": 3,
+        "source": "webui",
+        "message": "Cannot read properties of undefined (reading ‹s›)",
+        "version": {
+          "build": "0.9.0"
+        }
+      }
+    }
+  ],
+  "04 server records": {
+    "TypeError (recorded)": "R4",
+    "the same exception again (same row)": "R4",
+    "XX000 (a kazamap bug; recorded)": "R5",
+    "error carrying a kazamap code": "R6",
+    "23505 (unique violation; not recorded)": null,
+    "42P01 (missing table; not recorded)": null,
+    "P0001 (RAISE in a user's function; not recorded)": null,
+    "57014 (canceled / timeout; not recorded)": null
+  },
+  "04b kind and code of server records": {
+    "XX000": {
+      "kind": "Error",
+      "code": "query_error",
+      "message": null,
+      "stack": [
+        "WrapQueryError@shared/helpers/db.ts",
+        "?@test/golden/error_reports.ts"
+      ]
+    },
+    "error carrying a code": {
+      "kind": "Error",
+      "code": "plan_broken",
+      "message": null,
+      "stack": [
+        "?@test/golden/error_reports.ts"
+      ]
+    }
+  },
+  "05 contents of a server record (after redaction)": {
+    "count": 2,
+    "last_user_uid": "GOLD-ERRR-USER-0002",
+    "payload": {
+      "env": {
+        "pg": "17",
+        "auth": "none",
+        "mode": "simple",
+        "postgis": "3.6"
+      },
+      "kind": "TypeError",
+      "stack": [
+        "boom@test/golden/error_reports.ts",
+        "?@test/golden/error_reports.ts",
+        "?@test/golden/error_reports.ts"
+      ],
+      "schema": 3,
+      "source": "api",
+      "message": "Cannot read properties of null (reading ‹s›) at ‹path› password=‹s›",
+      "version": {
+        "build": "dev"
+      }
+    },
+    "original values do not remain": true
+  },
+  "06 token": {
+    "response shape (signed-in user)": {
+      "uid": "R4",
+      "can_send": false,
+      "send_token": "<token>"
+    },
+    "response shape (not signed in = no token)": {
+      "uid": "R4",
+      "can_send": false,
+      "send_token": null
+    },
+    "A sends with A's token (server_stack is added)": {
+      "status": 200,
+      "server_stack": [
+        "boom@test/golden/error_reports.ts",
+        "?@test/golden/error_reports.ts",
+        "?@test/golden/error_reports.ts"
+      ]
+    },
+    "B sends with A's token (not added)": {
+      "status": 200,
+      "server_stack": null
+    },
+    "B sends with B's token (added)": {
+      "status": 200,
+      "server_stack": [
+        "boom@test/golden/error_reports.ts",
+        "?@test/golden/error_reports.ts",
+        "?@test/golden/error_reports.ts"
+      ]
+    },
+    "token of the wrong shape (not added)": {
+      "status": 200,
+      "server_stack": null
+    },
+    "token is a number (not added)": {
+      "status": 200,
+      "server_stack": null
+    },
+    "POST with an API key (the router makes it 403; endpoint setting)": true
+  },
+  "06b add counts in bulk": {
+    "right after recording": {
+      "count": 1,
+      "last_user_uid": "GOLD-ERRR-USER-0001"
+    },
+    "add 3 with A's token": {
+      "status": 200
+    },
+    "after adding (4; last user is A)": {
+      "count": 4,
+      "last_user_uid": "GOLD-ERRR-USER-0001"
+    },
+    "B with A's token (404)": {
+      "status": 404
+    },
+    "no token (404)": {
+      "status": 404
+    },
+    "A's token on another record (404)": {
+      "status": 404
+    },
+    "n is 0 (400)": {
+      "status": 400,
+      "reason": "invalid_request"
+    },
+    "n is negative (400)": {
+      "status": 400,
+      "reason": "invalid_request"
+    },
+    "n is a fraction (400)": {
+      "status": 400,
+      "reason": "invalid_request"
+    },
+    "n is a string (400)": {
+      "status": 400,
+      "reason": "invalid_request"
+    },
+    "not the shape of a uid (404)": {
+      "status": 404
+    },
+    "sub path other than count (404)": {
+      "status": 404
+    },
+    "not signed in (401)": {
+      "status": 401
+    },
+    "unchanged (4)": {
+      "count": 4,
+      "last_user_uid": "GOLD-ERRR-USER-0001"
+    }
+  },
+  "07 router 5xx": {
+    "TypeError (report is attached)": {
+      "status": 500,
+      "body": {
+        "result": false,
+        "position": "ROUTER",
+        "reason": "internal_error",
+        "report": {
+          "uid": "R7",
+          "can_send": false,
+          "send_token": "<token>"
+        }
+      }
+    },
+    "the same exception again (same report number)": {
+      "status": 500,
+      "body": {
+        "result": false,
+        "position": "ROUTER",
+        "reason": "internal_error",
+        "report": {
+          "uid": "R7",
+          "can_send": false,
+          "send_token": "<token>"
+        }
+      }
+    },
+    "DB XX000 (report added to position, reason and code)": {
+      "status": 500,
+      "body": {
+        "position": "DB_HELPER",
+        "reason": "query_error",
+        "code": "XX000",
+        "report": {
+          "uid": "R5",
+          "can_send": false,
+          "send_token": "<token>"
+        }
+      }
+    },
+    "user SQL error 22P02 (no report)": {
+      "status": 500,
+      "body": {
+        "position": "DB_HELPER",
+        "reason": "query_error",
+        "code": "22P02"
+      }
+    },
+    "JSON error (report added to the body)": {
+      "status": 500,
+      "body": {
+        "result": false,
+        "position": "GOLDEN",
+        "reason": "broken",
+        "report": {
+          "uid": "R8",
+          "can_send": false,
+          "send_token": "<token>"
+        }
+      }
+    },
+    "not signed in (recorded; no token attached)": {
+      "status": 500,
+      "body": {
+        "result": false,
+        "position": "GOLDEN",
+        "reason": "broken",
+        "report": {
+          "uid": "R8",
+          "can_send": false,
+          "send_token": null
+        }
+      }
+    },
+    "raw pg error 28P01 (contents not returned; report attached)": {
+      "status": 500,
+      "body": {
+        "result": false,
+        "position": "ROUTER",
+        "reason": "internal_error",
+        "report": {
+          "uid": "R9",
+          "can_send": false,
+          "send_token": "<token>"
+        }
+      }
+    },
+    "raw pg user SQL error 22P02 (not recorded; contents not returned)": {
+      "status": 500,
+      "body": {
+        "result": false,
+        "position": "ROUTER",
+        "reason": "internal_error"
+      }
+    }
+  },
+  "08 admin list and contents": {
+    "list count": 15,
+    "fields of one list row": [
+      "code",
+      "count",
+      "fingerprint",
+      "first_at",
+      "import_reason",
+      "kind",
+      "last_at",
+      "last_send",
+      "last_user_uid",
+      "sent_count",
+      "source",
+      "uid",
+      "version"
+    ],
+    "limit=2": 2,
+    "first of limit=2 offset=1 is the 2nd of the list": true,
+    "limit is not a number (default)": 15,
+    "contents": {
+      "uid": "R4",
+      "kind": "TypeError",
+      "code": null,
+      "count": 2,
+      "payload": {
+        "env": {
+          "pg": "17",
+          "auth": "none",
+          "mode": "simple",
+          "postgis": "3.6"
+        },
+        "kind": "TypeError",
+        "stack": [
+          "boom@test/golden/error_reports.ts",
+          "?@test/golden/error_reports.ts",
+          "?@test/golden/error_reports.ts"
+        ],
+        "schema": 3,
+        "source": "api",
+        "message": "Cannot read properties of null (reading ‹s›) at ‹path› password=‹s›",
+        "version": {
+          "build": "dev"
+        }
+      }
+    },
+    "missing uid": 404,
+    "not the shape of a uid": 404,
+    "sub path": 404
+  },
+  "09 delete": {
+    "delete": {
+      "status": 200
+    },
+    "again (404)": {
+      "status": 404
+    },
+    "not the shape of a uid": {
+      "status": 404
+    },
+    "audit log": [
+      {
+        "tag": "[ERROR_REPORTS_AUDIT]",
+        "kind": "error_report_delete",
+        "user_uid": "GOLD-ERRR-ADMN-0001",
+        "api_key_uid": null,
+        "pg_role": null,
+        "report_uid": "<UID>"
+      }
+    ]
+  },
+  "10 retention": {
+    "number removed with the default (90 days)": 1,
+    "retention_days: 5": 5,
+    "number removed with 5 days": 2,
+    "remaining": true,
+    "wrong shape of retention_days (default)": 90
+  },
+  "11 send: off": {
+    "errorReportSend in /auth/me (absent when off)": null,
+    "record response (can_send is false)": {
+      "uid": "R10",
+      "can_send": false,
+      "send_token": "<token>"
+    },
+    "preview (403)": {
+      "status": 403,
+      "reason": "send_disabled"
+    },
+    "send (403)": {
+      "status": 403,
+      "reason": "send_disabled"
+    },
+    "even admin cannot preview (403)": {
+      "status": 403,
+      "reason": "send_disabled"
+    },
+    "number received by the receiver": 0
+  },
+  "12 send: preview": {
+    "errorReportSend in /auth/me (true when users)": true,
+    "record response (can_send is true)": {
+      "uid": "R11",
+      "can_send": true,
+      "send_token": "<token>"
+    },
+    "A previews with the token (the exact contents to send; comment and install ID are added; the record itself is unchanged)": {
+      "payload": {
+        "schema": 3,
+        "version": {
+          "build": "0.9.0"
+        },
+        "source": "webui",
+        "kind": "SendError",
+        "message": "Cannot read properties of null",
+        "stack": [
+          "TableGrid@assets/index-3f2aB9c1.js",
+          "renderWithHooks@assets/index-3f2aB9c1.js"
+        ],
+        "route": "/table/:uid",
+        "env": {
+          "browser": "Chrome 141",
+          "os": "macOS",
+          "pg": "17",
+          "postgis": "3.6",
+          "auth": "none",
+          "mode": "simple"
+        },
+        "comment": "It crashed when I opened the table. Smith",
+        "install": "<install>"
+      },
+      "preview_token": "<token>"
+    },
+    "no comment": {
+      "payload": {
+        "schema": 3,
+        "version": {
+          "build": "0.9.0"
+        },
+        "source": "webui",
+        "kind": "SendError",
+        "message": "Cannot read properties of null",
+        "stack": [
+          "TableGrid@assets/index-3f2aB9c1.js",
+          "renderWithHooks@assets/index-3f2aB9c1.js"
+        ],
+        "route": "/table/:uid",
+        "env": {
+          "browser": "Chrome 141",
+          "os": "macOS",
+          "pg": "17",
+          "postgis": "3.6",
+          "auth": "none",
+          "mode": "simple"
+        },
+        "install": "<install>"
+      },
+      "preview_token": "<token>"
+    },
+    "control characters in the comment are dropped": "abc",
+    "comment of 501 characters (400)": {
+      "status": 400,
+      "reason": "invalid_request"
+    },
+    "comment of 500 characters (accepted)": 500,
+    "comment is not a string (400)": {
+      "status": 400,
+      "reason": "invalid_request"
+    },
+    "B with A's token (404)": {
+      "status": 404,
+      "reason": null
+    },
+    "A without a token (404)": {
+      "status": 404,
+      "reason": null
+    },
+    "A's token on another record (404)": {
+      "status": 404,
+      "reason": null
+    },
+    "admin can preview without a token": true,
+    "admin on a missing record (404)": {
+      "status": 404,
+      "reason": null
+    },
+    "not signed in (401)": {
+      "status": 401,
+      "reason": null
+    },
+    "number received by the receiver (preview does not send)": 0,
+    "the record itself has no comment or install ID": {
+      "comment": null,
+      "install": null
+    }
+  },
+  "13 send: verification": {
+    "comment changed (409)": {
+      "status": 409,
+      "reason": "preview_mismatch"
+    },
+    "preview token rewritten (409)": {
+      "status": 409,
+      "reason": "preview_mismatch"
+    },
+    "no preview token (409)": {
+      "status": 409,
+      "reason": "preview_mismatch"
+    },
+    "preview token of another record (409)": {
+      "status": 409,
+      "reason": "preview_mismatch"
+    },
+    "past 10 minutes (409)": {
+      "status": 409,
+      "reason": "preview_expired"
+    },
+    "B with A's token (404)": {
+      "status": 404,
+      "reason": null
+    },
+    "number received by the receiver": 0,
+    "audit log (only the fact that it could not be sent)": [
+      {
+        "tag": "[ERROR_REPORTS_AUDIT]",
+        "kind": "error_report_send_failed",
+        "user_uid": "GOLD-ERRR-USER-0001",
+        "api_key_uid": null,
+        "pg_role": null,
+        "report_uid": "<UID>",
+        "reason": "preview_expired"
+      },
+      {
+        "tag": "[ERROR_REPORTS_AUDIT]",
+        "kind": "error_report_send_failed",
+        "user_uid": "GOLD-ERRR-USER-0001",
+        "api_key_uid": null,
+        "pg_role": null,
+        "report_uid": "<UID>",
+        "reason": "preview_mismatch"
+      },
+      {
+        "tag": "[ERROR_REPORTS_AUDIT]",
+        "kind": "error_report_send_failed",
+        "user_uid": "GOLD-ERRR-USER-0001",
+        "api_key_uid": null,
+        "pg_role": null,
+        "report_uid": "<UID>",
+        "reason": "preview_mismatch"
+      },
+      {
+        "tag": "[ERROR_REPORTS_AUDIT]",
+        "kind": "error_report_send_failed",
+        "user_uid": "GOLD-ERRR-USER-0001",
+        "api_key_uid": null,
+        "pg_role": null,
+        "report_uid": "<UID>",
+        "reason": "preview_mismatch"
+      },
+      {
+        "tag": "[ERROR_REPORTS_AUDIT]",
+        "kind": "error_report_send_failed",
+        "user_uid": "GOLD-ERRR-ADMN-0001",
+        "api_key_uid": null,
+        "pg_role": null,
+        "report_uid": "<UID>",
+        "reason": "preview_mismatch"
+      }
+    ]
+  },
+  "14 send: sent": {
+    "goes through HTTPS_PROXY (an unreachable proxy) (502)": {
+      "status": 502,
+      "reason": "send_failed"
+    },
+    "direct with NO_PROXY (receipt)": {
+      "receipt": "RCPT-0001",
+      "fixed_in": null
+    },
+    "what the receiver got": {
+      "method": "POST",
+      "path": "/v1/reports",
+      "type": "application/json",
+      "body": {
+        "schema": 3,
+        "version": {
+          "build": "0.9.0"
+        },
+        "source": "webui",
+        "kind": "SendError",
+        "message": "Cannot read properties of null",
+        "stack": [
+          "TableGrid@assets/index-3f2aB9c1.js",
+          "renderWithHooks@assets/index-3f2aB9c1.js"
+        ],
+        "route": "/table/:uid",
+        "env": {
+          "browser": "Chrome 141",
+          "os": "macOS",
+          "pg": "17",
+          "postgis": "3.6",
+          "auth": "none",
+          "mode": "simple"
+        },
+        "comment": "It crashed when I opened the table. Smith",
+        "install": "<install>"
+      }
+    },
+    "same as what was shown": true,
+    "send history (the HTTPS_PROXY failure and the one that was sent)": [
+      {
+        "sent_by": "GOLD-ERRR-USER-0001",
+        "ok": false,
+        "receipt": null,
+        "reason": "send_failed",
+        "why": "ECONNREFUSED"
+      },
+      {
+        "sent_by": "GOLD-ERRR-USER-0001",
+        "ok": true,
+        "receipt": "RCPT-0001",
+        "reason": null,
+        "why": null
+      }
+    ],
+    "audit log": [
+      {
+        "tag": "[ERROR_REPORTS_AUDIT]",
+        "kind": "error_report_send_failed",
+        "user_uid": "GOLD-ERRR-USER-0001",
+        "api_key_uid": null,
+        "pg_role": null,
+        "report_uid": "<UID>",
+        "reason": "send_failed",
+        "why": "ECONNREFUSED"
+      },
+      {
+        "tag": "[ERROR_REPORTS_AUDIT]",
+        "kind": "error_report_send",
+        "user_uid": "GOLD-ERRR-USER-0001",
+        "api_key_uid": null,
+        "pg_role": null,
+        "report_uid": "<UID>",
+        "receipt": "RCPT-0001"
+      }
+    ],
+    "the token is gone (cannot add counts = 404)": {
+      "status": 404
+    }
+  },
+  "15 send: not sent": {
+    "receiver is 500 (502)": {
+      "status": 502,
+      "reason": "send_failed"
+    },
+    "receiver is bad_receipt (502)": {
+      "status": 502,
+      "reason": "send_failed"
+    },
+    "receiver is not_json (502)": {
+      "status": 502,
+      "reason": "send_failed"
+    },
+    "unreachable (502)": {
+      "status": 502,
+      "reason": "send_failed"
+    },
+    "http written by hand in YAML (502; not sent)": {
+      "status": 502,
+      "reason": "endpoint_invalid"
+    },
+    "send history (5 failures; the receiver's text is not kept)": [
+      {
+        "sent_by": "GOLD-ERRR-ADMN-0001",
+        "ok": false,
+        "receipt": null,
+        "reason": "send_failed",
+        "why": "status_500"
+      },
+      {
+        "sent_by": "GOLD-ERRR-ADMN-0001",
+        "ok": false,
+        "receipt": null,
+        "reason": "send_failed",
+        "why": "invalid_response"
+      },
+      {
+        "sent_by": "GOLD-ERRR-ADMN-0001",
+        "ok": false,
+        "receipt": null,
+        "reason": "send_failed",
+        "why": "invalid_response"
+      },
+      {
+        "sent_by": "GOLD-ERRR-ADMN-0001",
+        "ok": false,
+        "receipt": null,
+        "reason": "send_failed",
+        "why": "ECONNREFUSED"
+      },
+      {
+        "sent_by": "GOLD-ERRR-ADMN-0001",
+        "ok": false,
+        "receipt": null,
+        "reason": "endpoint_invalid",
+        "why": null
+      }
+    ],
+    "audit log (reason only; the receiver's text is not shown)": [
+      {
+        "tag": "[ERROR_REPORTS_AUDIT]",
+        "kind": "error_report_send_failed",
+        "user_uid": "GOLD-ERRR-ADMN-0001",
+        "api_key_uid": null,
+        "pg_role": null,
+        "report_uid": "<UID>",
+        "reason": "send_failed",
+        "why": "status_500"
+      },
+      {
+        "tag": "[ERROR_REPORTS_AUDIT]",
+        "kind": "error_report_send_failed",
+        "user_uid": "GOLD-ERRR-ADMN-0001",
+        "api_key_uid": null,
+        "pg_role": null,
+        "report_uid": "<UID>",
+        "reason": "send_failed",
+        "why": "invalid_response"
+      },
+      {
+        "tag": "[ERROR_REPORTS_AUDIT]",
+        "kind": "error_report_send_failed",
+        "user_uid": "GOLD-ERRR-ADMN-0001",
+        "api_key_uid": null,
+        "pg_role": null,
+        "report_uid": "<UID>",
+        "reason": "send_failed",
+        "why": "invalid_response"
+      },
+      {
+        "tag": "[ERROR_REPORTS_AUDIT]",
+        "kind": "error_report_send_failed",
+        "user_uid": "GOLD-ERRR-ADMN-0001",
+        "api_key_uid": null,
+        "pg_role": null,
+        "report_uid": "<UID>",
+        "reason": "send_failed",
+        "why": "ECONNREFUSED"
+      },
+      {
+        "tag": "[ERROR_REPORTS_AUDIT]",
+        "kind": "error_report_send_failed",
+        "user_uid": "GOLD-ERRR-ADMN-0001",
+        "api_key_uid": null,
+        "pg_role": null,
+        "report_uid": "<UID>",
+        "reason": "endpoint_invalid"
+      }
+    ],
+    "admin can send without a token": {
+      "receipt": "RCPT-0005",
+      "fixed_in": null
+    },
+    "admin can send again (not overwritten)": {
+      "receipt": "RCPT-0006",
+      "fixed_in": null
+    },
+    "send history (the 2 successes are added)": [
+      {
+        "sent_by": "GOLD-ERRR-ADMN-0001",
+        "ok": false,
+        "receipt": null,
+        "reason": "send_failed",
+        "why": "status_500"
+      },
+      {
+        "sent_by": "GOLD-ERRR-ADMN-0001",
+        "ok": false,
+        "receipt": null,
+        "reason": "send_failed",
+        "why": "invalid_response"
+      },
+      {
+        "sent_by": "GOLD-ERRR-ADMN-0001",
+        "ok": false,
+        "receipt": null,
+        "reason": "send_failed",
+        "why": "invalid_response"
+      },
+      {
+        "sent_by": "GOLD-ERRR-ADMN-0001",
+        "ok": false,
+        "receipt": null,
+        "reason": "send_failed",
+        "why": "ECONNREFUSED"
+      },
+      {
+        "sent_by": "GOLD-ERRR-ADMN-0001",
+        "ok": false,
+        "receipt": null,
+        "reason": "endpoint_invalid",
+        "why": null
+      },
+      {
+        "sent_by": "GOLD-ERRR-ADMN-0001",
+        "ok": true,
+        "receipt": "RCPT-0005",
+        "reason": null,
+        "why": null
+      },
+      {
+        "sent_by": "GOLD-ERRR-ADMN-0001",
+        "ok": true,
+        "receipt": "RCPT-0006",
+        "reason": null,
+        "why": null
+      }
+    ],
+    "list row (number of sends and the last one)": {
+      "sent_count": 2,
+      "last_send": {
+        "sent_at": "<at>",
+        "sent_by": "GOLD-ERRR-ADMN-0001",
+        "ok": true,
+        "receipt": "RCPT-0006",
+        "reason": null,
+        "why": null
+      }
+    },
+    "contents (can_send; history count, newest first)": {
+      "can_send": true,
+      "sends": [
+        "RCPT-0006",
+        "RCPT-0005",
+        "endpoint_invalid:-",
+        "send_failed:ECONNREFUSED",
+        "send_failed:invalid_response",
+        "send_failed:invalid_response",
+        "send_failed:status_500"
+      ]
+    },
+    "deleting also deletes the history": 0
+  },
+  "16 install ID and config check": {
+    "16 hex characters": true,
+    "same within a month": true,
+    "different when the month changes": true,
+    "different when the secret is regenerated": true,
+    "check: empty": true,
+    "check: off": true,
+    "check: users and https": true,
+    "check: send is all": "invalid_parameter",
+    "check: http": "ERROR_REPORT_ENDPOINT_INVALID",
+    "check: https with credentials": "ERROR_REPORT_ENDPOINT_INVALID",
+    "check: not a URL": "ERROR_REPORT_ENDPOINT_INVALID",
+    "check: retention_days is 0": "invalid_parameter"
+  },
+  "17 send: sealing": {
+    "with public_key: sent": "<receipt>",
+    "number received by the receiver": 1,
+    "the receiver got only the envelope fields": [
+      "v",
+      "kid",
+      "enc_key",
+      "nonce",
+      "ct"
+    ],
+    "envelope shape": true,
+    "the envelope kid is the public key id": true,
+    "no plaintext in the envelope (schema, install, text)": true,
+    "opened, it is the same as what was shown": true,
+    "without public_key: plaintext as before": {
+      "result": {
+        "receipt": "RCPT-0008",
+        "fixed_in": null
+      },
+      "number received by the receiver": 1,
+      "plaintext schema": 3,
+      "not an envelope": true
+    },
+    "public_key is RSA 2048 (written by hand in YAML; not sent)": {
+      "result": {
+        "status": 502,
+        "reason": "endpoint_invalid"
+      },
+      "number received by the receiver": 0
+    },
+    "public_key is garbage (not sent)": {
+      "result": {
+        "status": 502,
+        "reason": "endpoint_invalid"
+      },
+      "number received by the receiver": 0
+    },
+    "default endpoint with no key yet (not sent = no_public_key)": {
+      "result": {
+        "status": 502,
+        "reason": "endpoint_invalid"
+      },
+      "number received by the receiver": 0
+    },
+    "public_key written for the default endpoint is not used (not sent)": {
+      "result": {
+        "status": 502,
+        "reason": "endpoint_invalid"
+      },
+      "number received by the receiver": 0
+    },
+    "send history (failures are kept too)": [
+      "ok",
+      "ok",
+      "endpoint_invalid:public_key_invalid",
+      "endpoint_invalid:public_key_invalid",
+      "endpoint_invalid:no_public_key",
+      "endpoint_invalid:no_public_key"
+    ],
+    "check: public_key is RSA 3072": true,
+    "check: public_key is RSA 2048": "ERROR_REPORT_PUBLIC_KEY_INVALID",
+    "check: private key as public_key": "ERROR_REPORT_PUBLIC_KEY_INVALID",
+    "check: public_key is empty": true
+  },
+  "18 import failures: record": {
+    "A records a CSV failure (with token)": {
+      "uid": "R12",
+      "can_send": true,
+      "send_token": "<token>"
+    },
+    "the same import again (same row; count advances)": {
+      "status": 200,
+      "ref": {
+        "uid": "R12",
+        "can_send": true,
+        "send_token": "<token>"
+      }
+    },
+    "A's URL failure": {
+      "uid": "R13",
+      "can_send": true,
+      "send_token": "<token>"
+    },
+    "A's internal URL failure": {
+      "uid": "R14",
+      "can_send": true,
+      "send_token": "<token>"
+    },
+    "A's scenario failure": {
+      "uid": "R15",
+      "can_send": true,
+      "send_token": "<token>"
+    },
+    "A's raster failure": {
+      "status": 200,
+      "ref": {
+        "uid": "R16",
+        "can_send": true,
+        "send_token": "<token>"
+      }
+    },
+    "A's table split failure": {
+      "status": 200,
+      "ref": {
+        "uid": "R17",
+        "can_send": true,
+        "send_token": "<token>"
+      }
+    },
+    "B's failure with the same reason and format (another row)": {
+      "status": 200,
+      "ref": {
+        "uid": "R18",
+        "can_send": true,
+        "send_token": "<token>"
+      }
+    },
+    "B on A's import (403)": {
+      "status": 403,
+      "reason": "forbidden"
+    },
+    "admin can record others' imports too (same row; count advances; last_user_uid is admin)": {
+      "status": 200,
+      "ref": {
+        "uid": "R12",
+        "can_send": true,
+        "send_token": "<token>"
+      }
+    },
+    "succeeded import (409)": {
+      "status": 409,
+      "reason": "not_failed"
+    },
+    "canceled import (409)": {
+      "status": 409,
+      "reason": "not_failed"
+    },
+    "running import (409)": {
+      "status": 409,
+      "reason": "not_failed"
+    },
+    "missing import (404)": {
+      "status": 404
+    },
+    "uid of the wrong shape (404)": {
+      "status": 404
+    },
+    "import_uid is not a string (400)": {
+      "status": 400,
+      "reason": "invalid_request"
+    },
+    "not signed in (401)": {
+      "status": 401
+    },
+    "number received by the receiver (recording does not send)": 0,
+    "record rows (one per import; column names, values, file names and table names do not remain in message; raw_message and origin are kept in the record)": [
+      {
+        "uid": "R12",
+        "count": 3,
+        "last_user_uid": "GOLD-ERRR-ADMN-0001",
+        "payload": {
+          "env": {
+            "pg": "17",
+            "auth": "none",
+            "mode": "simple",
+            "postgis": "3.6"
+          },
+          "kind": "IngestError",
+          "stack": [],
+          "import": {
+            "kind": "table",
+            "srid": 4326,
+            "input": "upload",
+            "format": "csv",
+            "reason": "invalid_value",
+            "columns": 2,
+            "geometry": "xy",
+            "sqlstate": "22P02",
+            "if_exists": "error",
+            "table_mode": "plain",
+            "raw_message": "Conversion Error: Could not convert string '1,234,567' to INT32 when casting from source column population_total (COPY jumin, line 3, column population: \"1,234,567\")",
+            "column_types": [
+              "integer",
+              "auto"
+            ]
+          },
+          "schema": 3,
+          "source": "import",
+          "message": "Conversion Error: Could not convert string ‹s› to INT32 when casting from source column ‹t› (COPY ‹t›, line 3, column ‹t›: ‹s›)",
+          "version": {
+            "build": "dev"
+          }
+        }
+      },
+      {
+        "uid": "R13",
+        "count": 1,
+        "last_user_uid": "GOLD-ERRR-USER-0001",
+        "payload": {
+          "env": {
+            "pg": "17",
+            "auth": "none",
+            "mode": "simple",
+            "postgis": "3.6"
+          },
+          "kind": "IngestError",
+          "stack": [],
+          "import": {
+            "kind": "table",
+            "input": "url",
+            "split": true,
+            "format": "shapefile",
+            "inputs": 2,
+            "origin": {
+              "url": {
+                "host": "nlftp.mlit.go.jp",
+                "path": "/ksj/gml/data/N03/N03-20240101_13_GML.zip"
+              }
+            },
+            "reason": "read_failed",
+            "lookups": 1,
+            "dissolve": true,
+            "geometry": "native",
+            "if_exists": "replace",
+            "transform": true,
+            "table_mode": "plain",
+            "raw_message": "IO Error: Could not open GDAL dataset /tmp/kazamap-ingest/GOLD-ERRR-IMPT-0002/N03-20240101_13_GML.zip: not recognized as a supported file format"
+          },
+          "schema": 3,
+          "source": "import",
+          "message": "IO Error: Could not open GDAL dataset ‹path› not recognized as a supported file format",
+          "version": {
+            "build": "dev"
+          }
+        }
+      },
+      {
+        "uid": "R14",
+        "count": 1,
+        "last_user_uid": "GOLD-ERRR-USER-0001",
+        "payload": {
+          "env": {
+            "pg": "17",
+            "auth": "none",
+            "mode": "simple",
+            "postgis": "3.6"
+          },
+          "kind": "IngestError",
+          "stack": [],
+          "import": {
+            "kind": "table",
+            "srid": 4326,
+            "input": "url",
+            "format": "csv",
+            "reason": "fetch_failed",
+            "columns": 2,
+            "geometry": "xy",
+            "if_exists": "error",
+            "table_mode": "plain",
+            "raw_message": "fetch failed: ENOTFOUND fileserver.city.local",
+            "column_types": [
+              "integer",
+              "auto"
+            ]
+          },
+          "schema": 3,
+          "source": "import",
+          "message": "fetch failed: ENOTFOUND ‹host›",
+          "version": {
+            "build": "dev"
+          }
+        }
+      },
+      {
+        "uid": "R15",
+        "count": 1,
+        "last_user_uid": "GOLD-ERRR-USER-0001",
+        "payload": {
+          "env": {
+            "pg": "17",
+            "auth": "none",
+            "mode": "simple",
+            "postgis": "3.6"
+          },
+          "kind": "IngestError",
+          "stack": [],
+          "import": {
+            "kind": "table",
+            "srid": 6668,
+            "input": "scenario",
+            "format": "custom",
+            "origin": {
+              "scenario": {
+                "custom": true
+              }
+            },
+            "reason": "read_failed",
+            "geometry": "native",
+            "if_exists": "error",
+            "table_mode": "plain",
+            "raw_message": "FG-GML-533945-AdmArea-20240101-0001.xml: unexpected element"
+          },
+          "schema": 3,
+          "source": "import",
+          "message": "‹file›: unexpected element",
+          "version": {
+            "build": "dev"
+          }
+        }
+      },
+      {
+        "uid": "R16",
+        "count": 1,
+        "last_user_uid": "GOLD-ERRR-USER-0001",
+        "payload": {
+          "env": {
+            "pg": "17",
+            "auth": "none",
+            "mode": "simple",
+            "postgis": "3.6"
+          },
+          "kind": "IngestError",
+          "stack": [],
+          "import": {
+            "kind": "raster",
+            "srid": 6668,
+            "input": "upload",
+            "format": "geotiff",
+            "reason": "unsupported_source",
+            "raw_message": "dem_secret.tif: band 1 has type CFloat32"
+          },
+          "schema": 3,
+          "source": "import",
+          "message": "‹file›: band 1 has type CFloat32",
+          "version": {
+            "build": "dev"
+          }
+        }
+      },
+      {
+        "uid": "R17",
+        "count": 1,
+        "last_user_uid": "GOLD-ERRR-USER-0001",
+        "payload": {
+          "env": {
+            "pg": "17",
+            "auth": "none",
+            "mode": "simple",
+            "postgis": "3.6"
+          },
+          "kind": "IngestError",
+          "stack": [],
+          "import": {
+            "kind": "split",
+            "input": "table",
+            "split": true,
+            "reason": "permission_denied",
+            "sqlstate": "42501",
+            "if_exists": "error",
+            "raw_message": "permission denied for schema golden_i"
+          },
+          "schema": 3,
+          "source": "import",
+          "message": "permission denied for schema ‹t›",
+          "version": {
+            "build": "dev"
+          }
+        }
+      },
+      {
+        "uid": "R18",
+        "count": 1,
+        "last_user_uid": "GOLD-ERRR-USER-0002",
+        "payload": {
+          "env": {
+            "pg": "17",
+            "auth": "none",
+            "mode": "simple",
+            "postgis": "3.6"
+          },
+          "kind": "IngestError",
+          "stack": [],
+          "import": {
+            "kind": "table",
+            "srid": 4326,
+            "input": "upload",
+            "format": "csv",
+            "reason": "invalid_value",
+            "columns": 2,
+            "geometry": "xy",
+            "sqlstate": "23505",
+            "if_exists": "error",
+            "table_mode": "plain",
+            "raw_message": "duplicate key value violates unique constraint \"customers_pkey\" (COPY customers, line 9, column id: \"C-0042\")",
+            "column_types": [
+              "integer",
+              "auto"
+            ]
+          },
+          "schema": 3,
+          "source": "import",
+          "message": "duplicate key value violates unique constraint ‹s› (COPY ‹t›, line 9, column ‹t›: ‹s›)",
+          "version": {
+            "build": "dev"
+          }
+        }
+      }
+    ],
+    "fingerprints differ per import (A's CSV and B's CSV)": true,
+    "redaction of names in import messages (RedactImportMessage; applied before the general redaction)": [
+      [
+        "columns not in the table: pop, name (the table has: id integer, geom geometry)",
+        "columns not in the table: pop, name (the table has: id integer, geom geometry)"
+      ],
+      [
+        "cannot add columns (pop): permission denied for schema sales",
+        "cannot add columns (pop): permission denied for schema ‹t›"
+      ],
+      [
+        "duplicate key: 13101 (city_code)",
+        "duplicate key: 13101 (city_code)"
+      ],
+      [
+        "date_format: no pattern matched (column \"c\"): \"v\"",
+        "date_format: no pattern matched (column \"c\"): \"v\""
+      ],
+      [
+        "invalid input syntax for type integer: \"abc\" (COPY jumin, line 3, column population: \"abc\")",
+        "invalid input syntax for type integer: \"abc\" (COPY ‹t›, line 3, column ‹t›: \"abc\")"
+      ],
+      [
+        "relation golden_i.n03 does not exist",
+        "relation ‹t› does not exist"
+      ]
+    ]
+  },
+  "19 import failures: show": {
+    "CSV: default (unredacted text is not included)": {
+      "message": "Conversion Error: Could not convert string ‹s› to INT32 when casting from source column ‹t› (COPY ‹t›, line 3, column ‹t›: ‹s›)",
+      "import": {
+        "reason": "invalid_value",
+        "kind": "table",
+        "format": "csv",
+        "input": "upload",
+        "table_mode": "plain",
+        "if_exists": "error",
+        "columns": 2,
+        "column_types": [
+          "integer",
+          "auto"
+        ],
+        "geometry": "xy",
+        "srid": 4326,
+        "sqlstate": "22P02"
+      }
+    },
+    "CSV: with_raw_message (text with column names and values as is)": {
+      "message": "Conversion Error: Could not convert string ‹s› to INT32 when casting from source column ‹t› (COPY ‹t›, line 3, column ‹t›: ‹s›)",
+      "import": {
+        "reason": "invalid_value",
+        "kind": "table",
+        "format": "csv",
+        "input": "upload",
+        "table_mode": "plain",
+        "if_exists": "error",
+        "columns": 2,
+        "column_types": [
+          "integer",
+          "auto"
+        ],
+        "geometry": "xy",
+        "srid": 4326,
+        "sqlstate": "22P02",
+        "raw_message": "Conversion Error: Could not convert string '1,234,567' to INT32 when casting from source column population_total (COPY jumin, line 3, column population: \"1,234,567\")"
+      }
+    },
+    "CSV: the preview token changes with the choice": true,
+    "CSV: with_origin changes nothing for an import without an origin": true,
+    "URL: default (the origin URL is not included)": {
+      "message": "IO Error: Could not open GDAL dataset ‹path› not recognized as a supported file format",
+      "import": {
+        "reason": "read_failed",
+        "kind": "table",
+        "format": "shapefile",
+        "input": "url",
+        "table_mode": "plain",
+        "if_exists": "replace",
+        "geometry": "native",
+        "transform": true,
+        "dissolve": true,
+        "split": true,
+        "lookups": 1,
+        "inputs": 2
+      }
+    },
+    "URL: with_origin (host and path only; the signed query is dropped)": {
+      "message": "IO Error: Could not open GDAL dataset ‹path› not recognized as a supported file format",
+      "import": {
+        "reason": "read_failed",
+        "kind": "table",
+        "format": "shapefile",
+        "input": "url",
+        "table_mode": "plain",
+        "if_exists": "replace",
+        "geometry": "native",
+        "transform": true,
+        "dissolve": true,
+        "split": true,
+        "lookups": 1,
+        "inputs": 2,
+        "origin": {
+          "url": {
+            "host": "nlftp.mlit.go.jp",
+            "path": "/ksj/gml/data/N03/N03-20240101_13_GML.zip"
+          }
+        }
+      }
+    },
+    "internal URL: not shown even with with_origin": {
+      "message": "fetch failed: ENOTFOUND ‹host›",
+      "import": {
+        "reason": "fetch_failed",
+        "kind": "table",
+        "format": "csv",
+        "input": "url",
+        "table_mode": "plain",
+        "if_exists": "error",
+        "columns": 2,
+        "column_types": [
+          "integer",
+          "auto"
+        ],
+        "geometry": "xy",
+        "srid": 4326
+      }
+    },
+    "scenario: id and version are not shown even with with_origin (custom)": {
+      "message": "‹file›: unexpected element",
+      "import": {
+        "reason": "read_failed",
+        "kind": "table",
+        "format": "custom",
+        "input": "scenario",
+        "table_mode": "plain",
+        "if_exists": "error",
+        "geometry": "native",
+        "srid": 6668,
+        "origin": {
+          "scenario": {
+            "custom": true
+          }
+        }
+      }
+    },
+    "with_origin is not a boolean (400)": {
+      "status": 400,
+      "reason": "invalid_request"
+    },
+    "with_raw_message is not a boolean (400)": {
+      "status": 400,
+      "reason": "invalid_request"
+    },
+    "admin can preview without a token (default)": {
+      "message": "Conversion Error: Could not convert string ‹s› to INT32 when casting from source column ‹t› (COPY ‹t›, line 3, column ‹t›: ‹s›)",
+      "import": {
+        "reason": "invalid_value",
+        "kind": "table",
+        "format": "csv",
+        "input": "upload",
+        "table_mode": "plain",
+        "if_exists": "error",
+        "columns": 2,
+        "column_types": [
+          "integer",
+          "auto"
+        ],
+        "geometry": "xy",
+        "srid": 4326,
+        "sqlstate": "22P02"
+      }
+    },
+    "number received by the receiver (preview does not send)": 0
+  },
+  "20 import failures: send": {
+    "different from the choice shown (with_raw_message) (409)": {
+      "status": 409,
+      "reason": "preview_mismatch"
+    },
+    "sent with the same choice": "<receipt>",
+    "what the receiver got (the unredacted text as is)": {
+      "schema": 3,
+      "version": {
+        "build": "dev"
+      },
+      "source": "import",
+      "kind": "IngestError",
+      "message": "Conversion Error: Could not convert string ‹s› to INT32 when casting from source column ‹t› (COPY ‹t›, line 3, column ‹t›: ‹s›)",
+      "stack": [],
+      "env": {
+        "pg": "17",
+        "postgis": "3.6",
+        "auth": "none",
+        "mode": "simple"
+      },
+      "import": {
+        "reason": "invalid_value",
+        "kind": "table",
+        "format": "csv",
+        "input": "upload",
+        "table_mode": "plain",
+        "if_exists": "error",
+        "columns": 2,
+        "column_types": [
+          "integer",
+          "auto"
+        ],
+        "geometry": "xy",
+        "srid": 4326,
+        "sqlstate": "22P02",
+        "raw_message": "Conversion Error: Could not convert string '1,234,567' to INT32 when casting from source column population_total (COPY jumin, line 3, column population: \"1,234,567\")"
+      },
+      "install": "<install>"
+    },
+    "same as what was shown": true,
+    "URL: sent with with_origin": "<receipt>",
+    "origin the receiver got": {
+      "url": {
+        "host": "nlftp.mlit.go.jp",
+        "path": "/ksj/gml/data/N03/N03-20240101_13_GML.zip"
+      }
+    },
+    "number received by the receiver": 2,
+    "audit log": [
+      {
+        "tag": "[ERROR_REPORTS_AUDIT]",
+        "kind": "error_report_send_failed",
+        "user_uid": "GOLD-ERRR-USER-0001",
+        "api_key_uid": null,
+        "pg_role": null,
+        "report_uid": "<UID>",
+        "reason": "preview_mismatch"
+      },
+      {
+        "tag": "[ERROR_REPORTS_AUDIT]",
+        "kind": "error_report_send",
+        "user_uid": "GOLD-ERRR-USER-0001",
+        "api_key_uid": null,
+        "pg_role": null,
+        "report_uid": "<UID>",
+        "receipt": "RCPT-0009"
+      },
+      {
+        "tag": "[ERROR_REPORTS_AUDIT]",
+        "kind": "error_report_send",
+        "user_uid": "GOLD-ERRR-USER-0001",
+        "api_key_uid": null,
+        "pg_role": null,
+        "report_uid": "<UID>",
+        "receipt": "RCPT-0010"
+      }
+    ],
+    "list (source import; reason)": [
+      {
+        "source": "import",
+        "kind": "IngestError",
+        "code": null,
+        "import_reason": "invalid_value",
+        "count": 3,
+        "sent_count": 1
+      },
+      {
+        "source": "import",
+        "kind": "IngestError",
+        "code": null,
+        "import_reason": "invalid_value",
+        "count": 1,
+        "sent_count": 0
+      },
+      {
+        "source": "import",
+        "kind": "IngestError",
+        "code": null,
+        "import_reason": "permission_denied",
+        "count": 1,
+        "sent_count": 0
+      },
+      {
+        "source": "import",
+        "kind": "IngestError",
+        "code": null,
+        "import_reason": "unsupported_source",
+        "count": 1,
+        "sent_count": 0
+      },
+      {
+        "source": "import",
+        "kind": "IngestError",
+        "code": null,
+        "import_reason": "read_failed",
+        "count": 1,
+        "sent_count": 0
+      },
+      {
+        "source": "import",
+        "kind": "IngestError",
+        "code": null,
+        "import_reason": "fetch_failed",
+        "count": 1,
+        "sent_count": 0
+      },
+      {
+        "source": "import",
+        "kind": "IngestError",
+        "code": null,
+        "import_reason": "read_failed",
+        "count": 1,
+        "sent_count": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,998 @@
+{
+  "01 addresses": {
+    "8.8.8.8": {
+      "default": true,
+      "loopback, 169.254 and fd00::/8 opened": true
+    },
+    "1.1.1.1": {
+      "default": true,
+      "loopback, 169.254 and fd00::/8 opened": true
+    },
+    "133.1.2.3": {
+      "default": true,
+      "loopback, 169.254 and fd00::/8 opened": true
+    },
+    "127.0.0.1": {
+      "default": false,
+      "loopback, 169.254 and fd00::/8 opened": true
+    },
+    "127.255.255.254": {
+      "default": false,
+      "loopback, 169.254 and fd00::/8 opened": true
+    },
+    "10.1.2.3": {
+      "default": false,
+      "loopback, 169.254 and fd00::/8 opened": false
+    },
+    "172.16.0.1": {
+      "default": false,
+      "loopback, 169.254 and fd00::/8 opened": false
+    },
+    "172.31.255.255": {
+      "default": false,
+      "loopback, 169.254 and fd00::/8 opened": false
+    },
+    "172.32.0.1": {
+      "default": true,
+      "loopback, 169.254 and fd00::/8 opened": true
+    },
+    "192.168.1.1": {
+      "default": false,
+      "loopback, 169.254 and fd00::/8 opened": false
+    },
+    "100.64.0.1": {
+      "default": false,
+      "loopback, 169.254 and fd00::/8 opened": false
+    },
+    "169.254.169.254": {
+      "default": false,
+      "loopback, 169.254 and fd00::/8 opened": false
+    },
+    "0.0.0.0": {
+      "default": false,
+      "loopback, 169.254 and fd00::/8 opened": false
+    },
+    "224.0.0.1": {
+      "default": false,
+      "loopback, 169.254 and fd00::/8 opened": false
+    },
+    "255.255.255.255": {
+      "default": false,
+      "loopback, 169.254 and fd00::/8 opened": false
+    },
+    "192.0.2.1": {
+      "default": false,
+      "loopback, 169.254 and fd00::/8 opened": false
+    },
+    "198.18.0.1": {
+      "default": false,
+      "loopback, 169.254 and fd00::/8 opened": false
+    },
+    "::1": {
+      "default": false,
+      "loopback, 169.254 and fd00::/8 opened": true
+    },
+    "::": {
+      "default": false,
+      "loopback, 169.254 and fd00::/8 opened": false
+    },
+    "fe80::1": {
+      "default": false,
+      "loopback, 169.254 and fd00::/8 opened": false
+    },
+    "fc00::1": {
+      "default": false,
+      "loopback, 169.254 and fd00::/8 opened": false
+    },
+    "fd00:ec2::254": {
+      "default": false,
+      "loopback, 169.254 and fd00::/8 opened": false
+    },
+    "fd00:ec2::23": {
+      "default": false,
+      "loopback, 169.254 and fd00::/8 opened": false
+    },
+    "::ffff:127.0.0.1": {
+      "default": false,
+      "loopback, 169.254 and fd00::/8 opened": true
+    },
+    "::ffff:169.254.169.254": {
+      "default": false,
+      "loopback, 169.254 and fd00::/8 opened": false
+    },
+    "::ffff:8.8.8.8": {
+      "default": true,
+      "loopback, 169.254 and fd00::/8 opened": true
+    },
+    "::ffff:10.0.0.1": {
+      "default": false,
+      "loopback, 169.254 and fd00::/8 opened": false
+    },
+    "2001:db8::1": {
+      "default": false,
+      "loopback, 169.254 and fd00::/8 opened": false
+    },
+    "2404:6800:4004:80f::200e": {
+      "default": true,
+      "loopback, 169.254 and fd00::/8 opened": true
+    },
+    "64:ff9b::7f00:1": {
+      "default": false,
+      "loopback, 169.254 and fd00::/8 opened": false
+    },
+    "2002:7f00:1::1": {
+      "default": false,
+      "loopback, 169.254 and fd00::/8 opened": false
+    },
+    "ff02::1": {
+      "default": false,
+      "loopback, 169.254 and fd00::/8 opened": false
+    }
+  },
+  "02 URL checks": {
+    "allow list *.go.jp and example.com / deny bad.go.jp / https only": {
+      "https://www.gsi.go.jp/a.csv": null,
+      "https://go.jp/a.csv": null,
+      "https://bad.go.jp/a.csv": "host denied: bad.go.jp",
+      "https://sub.example.com/a.csv": "host not in allow list: sub.example.com",
+      "https://example.com/a.csv": null,
+      "http://www.gsi.go.jp/a.csv": "protocol not allowed: http:",
+      "https://evilgo.jp/a.csv": "host not in allow list: evilgo.jp",
+      "https://www.gsi.go.jp./a.csv": null
+    },
+    "literal IPs (default)": {
+      "http://127.0.0.1/": "address not allowed: 127.0.0.1",
+      "http://2130706433/": "address not allowed: 127.0.0.1",
+      "http://0x7f.1/": "address not allowed: 127.0.0.1",
+      "http://0177.0.0.1/": "address not allowed: 127.0.0.1",
+      "http://127.1/": "address not allowed: 127.0.0.1",
+      "http://[::1]/": "address not allowed: ::1",
+      "http://[::ffff:7f00:1]/": "address not allowed: ::ffff:7f00:1",
+      "http://169.254.169.254/latest/meta-data/": "address not allowed: 169.254.169.254",
+      "http://[fd00:ec2::254]/": "address not allowed: fd00:ec2::254",
+      "http://user:pass@example.com/": "credentials in url",
+      "ftp://example.com/a.csv": "protocol not allowed: ftp:",
+      "file:///etc/passwd": "protocol not allowed: file:",
+      "https://localhost/": null,
+      "http://8.8.8.8/": null
+    },
+    "literal IPs (loopback and 169.254 opened)": {
+      "http://127.0.0.1/": null,
+      "http://2130706433/": null,
+      "http://0x7f.1/": null,
+      "http://0177.0.0.1/": null,
+      "http://127.1/": null,
+      "http://[::1]/": null,
+      "http://[::ffff:7f00:1]/": null,
+      "http://169.254.169.254/latest/meta-data/": "address not allowed: 169.254.169.254",
+      "http://[fd00:ec2::254]/": "address not allowed: fd00:ec2::254",
+      "http://user:pass@example.com/": "credentials in url",
+      "ftp://example.com/a.csv": "protocol not allowed: ftp:",
+      "file:///etc/passwd": "protocol not allowed: file:",
+      "https://localhost/": null,
+      "http://8.8.8.8/": null
+    },
+    "allow_private_cidrs typo": "invalid CIDR: 10.0.0.0/33"
+  },
+  "03 fetching": {
+    "404": {
+      "reason": "fetch_failed",
+      "message": "HTTP 404 127.0.0.1:<port>"
+    },
+    "127.0.0.1 (default -> rejected)": {
+      "reason": "url_not_allowed",
+      "message": "address not allowed: 127.0.0.1"
+    },
+    "localhost (default -> rejected by the DNS verdict)": {
+      "reason": "url_not_allowed",
+      "message": "address not allowed: localhost"
+    },
+    "localhost (loopback opened)": {
+      "ok": {
+        "url": "http://localhost:<port>/file.csv",
+        "body": "name,lon,lat\nA,139.1,35.1\nB,13"
+      }
+    },
+    "redirect to the same host": {
+      "ok": {
+        "url": "http://127.0.0.1:<port>/file.csv",
+        "body": "name,lon,lat\nA,139.1,35.1\nB,13"
+      }
+    },
+    "redirect to metadata (rejected even with 169.254 opened)": {
+      "reason": "url_not_allowed",
+      "message": "address not allowed: 169.254.169.254"
+    },
+    "redirect to a private address": {
+      "reason": "url_not_allowed",
+      "message": "address not allowed: 10.0.0.1"
+    },
+    "redirect loop": {
+      "reason": "fetch_failed",
+      "message": "too many redirects"
+    },
+    "broken redirect target": {
+      "reason": "fetch_failed",
+      "message": "invalid redirect location (302)"
+    },
+    "cannot connect": {
+      "reason": "fetch_failed",
+      "message": "ECONNREFUSED"
+    },
+    "time limit": {
+      "reason": "fetch_failed",
+      "message": "timeout"
+    },
+    "size limit (file)": {
+      "reason": "fetch_failed",
+      "message": "too large: > 5000 bytes"
+    },
+    "requested": [
+      "/file.csv",
+      "/redirect-local",
+      "/file.csv",
+      "/redirect-meta",
+      "/redirect-private",
+      "/redirect-loop",
+      "/redirect-loop",
+      "/redirect-loop",
+      "/redirect-loop",
+      "/redirect-loop",
+      "/redirect-loop",
+      "/redirect-broken",
+      "/nothing",
+      "/slow",
+      "/huge"
+    ]
+  },
+  "04 building URLs": {
+    "guessing the service": {
+      "https://example.com/a.csv": "file",
+      "https://docs.google.com/spreadsheets/d/1AbC_d-E/edit#gid=12": "google_sheets",
+      "https://services.arcgis.com/x/arcgis/rest/services/Parks/FeatureServer/0": "arcgis_feature_server",
+      "https://gis.city.example.jp/arcgis/rest/services/Base/MapServer": "arcgis_feature_server",
+      "https://example.jp/geoserver/ows?service=WFS&request=GetCapabilities": "wfs",
+      "https://example.jp/geoserver/wfs": "wfs",
+      "https://demo.ldproxy.net/daraa/collections/AeronauticCrv/items": "ogc_api_features",
+      "https://www.geospatial.jp/ckan/dataset/tokyo-shelters": "ckan"
+    },
+    "Google Sheets": {
+      "share link (#gid)": "https://docs.google.com/spreadsheets/d/1AbC_d-E/export?format=csv&gid=12",
+      "share link (gid given)": "https://docs.google.com/spreadsheets/d/1AbC_d-E/export?format=csv&gid=345",
+      "published to the web": "https://docs.google.com/spreadsheets/d/e/2PACX-1vT/pub?output=csv&gid=0",
+      "non-digit gid": "https://docs.google.com/spreadsheets/d/1AbC/export?format=csv",
+      "not Google": null
+    },
+    "CKAN": [
+      {
+        "api": "https://www.geospatial.jp/ckan/api/3/action/",
+        "dataset": "tokyo-shelters",
+        "resource": null
+      },
+      {
+        "api": "https://data.city.example.jp/api/3/action/",
+        "dataset": "避難所",
+        "resource": "abc-123"
+      }
+    ],
+    "ArcGIS": [
+      {
+        "root": "https://x/arcgis/rest/services/P/FeatureServer",
+        "layer": "12"
+      },
+      {
+        "root": "https://x/arcgis/rest/services/P/MapServer",
+        "layer": null
+      }
+    ],
+    "WFS": {
+      "entry": {
+        "base": "https://example.jp/geoserver/ows?map=%2Fx.map",
+        "typeName": "ns:pts"
+      },
+      "2.0 GetFeature": "https://example.jp/wfs?map=a&service=WFS&version=2.0.0&request=GetFeature&typeNames=ns%3Apts&outputFormat=application%2Fjson&count=100&startIndex=200",
+      "1.1 GetFeature": "https://example.jp/wfs?service=WFS&version=1.1.0&request=GetFeature&typeName=ns%3Apts&maxFeatures=100"
+    },
+    "OGC API": [
+      {
+        "base": "https://demo.ldproxy.net/daraa",
+        "collection": "AeronauticCrv"
+      },
+      {
+        "base": "https://demo.example/ogc",
+        "collection": null
+      }
+    ],
+    "file name": [
+      "施設.csv",
+      "download.geojson",
+      "a_.._b.csv"
+    ]
+  },
+  "05 inspecting": {
+    "file": {
+      "ok": {
+        "service": "file",
+        "url": "http://127.0.0.1:<port>/file.csv",
+        "resources": [],
+        "resource": null,
+        "download_url": "http://127.0.0.1:<port>/file.csv",
+        "title": null
+      }
+    },
+    "ArcGIS (service)": {
+      "ok": {
+        "service": "arcgis_feature_server",
+        "url": "http://127.0.0.1:<port>/arcgis/rest/services/Test/FeatureServer",
+        "resources": [
+          {
+            "id": "0",
+            "name": "points",
+            "format": "Point",
+            "url": null,
+            "size": null
+          },
+          {
+            "id": "1",
+            "name": "table",
+            "format": null,
+            "url": null,
+            "size": null
+          }
+        ],
+        "resource": null,
+        "download_url": null,
+        "title": "Golden FS"
+      }
+    },
+    "ArcGIS (layer URL)": {
+      "ok": {
+        "service": "arcgis_feature_server",
+        "url": "http://127.0.0.1:<port>/arcgis/rest/services/Test/FeatureServer",
+        "resources": [
+          {
+            "id": "0",
+            "name": "points",
+            "format": "Point",
+            "url": null,
+            "size": null
+          },
+          {
+            "id": "1",
+            "name": "table",
+            "format": null,
+            "url": null,
+            "size": null
+          }
+        ],
+        "resource": "0",
+        "download_url": null,
+        "title": "Golden FS"
+      }
+    },
+    "OGC API": {
+      "ok": {
+        "service": "ogc_api_features",
+        "url": "http://127.0.0.1:<port>/ogc",
+        "resources": [
+          {
+            "id": "pts",
+            "name": "Points",
+            "format": null,
+            "url": null,
+            "size": null
+          },
+          {
+            "id": "evil",
+            "name": "evil",
+            "format": null,
+            "url": null,
+            "size": null
+          }
+        ],
+        "resource": "pts",
+        "download_url": null,
+        "title": null
+      }
+    },
+    "WFS 2.0": {
+      "ok": {
+        "service": "wfs",
+        "url": "http://127.0.0.1:<port>/wfs",
+        "resources": [
+          {
+            "id": "ns:pts",
+            "name": "Points",
+            "format": "GeoJSON",
+            "url": null,
+            "size": null
+          }
+        ],
+        "resource": null,
+        "download_url": null,
+        "title": "Golden & WFS"
+      }
+    },
+    "WFS 1.1 (DOCTYPE entities are not expanded)": {
+      "ok": {
+        "service": "wfs",
+        "url": "http://127.0.0.1:<port>/wfs11",
+        "resources": [
+          {
+            "id": "ns:pts",
+            "name": "&lol2;",
+            "format": "GML",
+            "url": null,
+            "size": null
+          }
+        ],
+        "resource": null,
+        "download_url": null,
+        "title": null
+      }
+    },
+    "CKAN": {
+      "ok": {
+        "service": "ckan",
+        "url": "http://127.0.0.1:<port>/ckan/dataset/golden",
+        "resources": [
+          {
+            "id": "r1",
+            "name": "facilities.csv",
+            "format": "CSV",
+            "url": "http://127.0.0.1:<port>/file.csv",
+            "size": 52,
+            "unsupported": null
+          },
+          {
+            "id": "r2",
+            "name": "evil",
+            "format": "CSV",
+            "url": "http://169.254.169.254/",
+            "size": null,
+            "unsupported": null
+          }
+        ],
+        "resource": null,
+        "download_url": null,
+        "title": "Golden dataset"
+      }
+    },
+    "not a WFS": {
+      "reason": "fetch_failed",
+      "message": "not a WFS"
+    },
+    "requested": [
+      "/arcgis/rest/services/Test/FeatureServer?f=json",
+      "/arcgis/rest/services/Test/FeatureServer?f=json",
+      "/ogc/collections",
+      "/wfs?service=WFS&request=GetCapabilities",
+      "/wfs11?service=WFS&request=GetCapabilities",
+      "/ckan/api/3/action/package_show?id=golden",
+      "/file.csv?service=WFS&request=GetCapabilities"
+    ]
+  },
+  "06 sample": {
+    "CSV": {
+      "ok": {
+        "filename": "file.csv",
+        "truncated": false,
+        "size": null,
+        "bytes": 52,
+        "head": "name,lon,lat\nA,139.1,35.1\nB,139.2,35.2\nC,139.3,35.3\n",
+        "features": null
+      }
+    },
+    "big CSV (cut at the last newline, head only)": {
+      "ok": {
+        "filename": "big.csv",
+        "truncated": true,
+        "size": null,
+        "bytes": 1991,
+        "head": "name,value\nrow0,0\nrow1,1\nrow2,2\nrow3,3\nrow4,4\nrow5,5\nrow6,6\n",
+        "features": null
+      }
+    },
+    "big zip (cannot be previewed)": {
+      "reason": "preview_too_large",
+      "message": "> 2000 bytes"
+    },
+    "Content-Disposition name": {
+      "ok": {
+        "filename": "施設.csv",
+        "truncated": false,
+        "size": null,
+        "bytes": 52,
+        "head": "name,lon,lat\nA,139.1,35.1\nB,139.2,35.2\nC,139.3,35.3\n",
+        "features": null
+      }
+    },
+    "ArcGIS (first page)": {
+      "ok": {
+        "filename": "0.geojson",
+        "truncated": true,
+        "size": null,
+        "bytes": 287,
+        "head": "{\"type\":\"FeatureCollection\",\"features\":[{\"type\":\"Feature\",\"i",
+        "features": 2
+      }
+    },
+    "ArcGIS (objectIds)": {
+      "ok": {
+        "filename": "3.geojson",
+        "truncated": true,
+        "size": null,
+        "bytes": 287,
+        "head": "{\"type\":\"FeatureCollection\",\"features\":[{\"type\":\"Feature\",\"i",
+        "features": 2
+      }
+    },
+    "ArcGIS (cannot return GeoJSON)": {
+      "reason": "unsupported_source",
+      "message": "this ArcGIS layer cannot return GeoJSON (ArcGIS Server 10.4 or later is required)"
+    },
+    "ArcGIS (error response)": {
+      "reason": "fetch_failed",
+      "message": "ArcGIS: Token Required"
+    },
+    "OGC API (first page)": {
+      "ok": {
+        "filename": "pts.geojson",
+        "truncated": true,
+        "size": null,
+        "bytes": 287,
+        "head": "{\"type\":\"FeatureCollection\",\"features\":[{\"type\":\"Feature\",\"i",
+        "features": 2
+      }
+    },
+    "WFS 2.0 (GeoJSON)": {
+      "ok": {
+        "filename": "ns_pts.geojson",
+        "truncated": true,
+        "size": null,
+        "bytes": 360,
+        "head": "{\"type\":\"FeatureCollection\",\"crs\":{\"type\":\"name\",\"properties",
+        "features": 2
+      }
+    },
+    "WFS 1.1 (GML)": {
+      "ok": {
+        "filename": "ns_pts.gml",
+        "truncated": true,
+        "size": null,
+        "bytes": 807,
+        "head": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<wfs:FeatureCollectio",
+        "features": null
+      }
+    },
+    "CKAN": {
+      "ok": {
+        "filename": "file.csv",
+        "truncated": false,
+        "size": null,
+        "bytes": 52,
+        "head": "name,lon,lat\nA,139.1,35.1\nB,139.2,35.2\nC,139.3,35.3\n",
+        "features": null
+      }
+    },
+    "CKAN (resource URL is metadata)": {
+      "reason": "url_not_allowed",
+      "message": "address not allowed: 169.254.169.254"
+    },
+    "requested": [
+      "/file.csv",
+      "/big.csv",
+      "/big.zip",
+      "/download",
+      "/arcgis/rest/services/Test/FeatureServer/0?f=json",
+      "/arcgis/rest/services/Test/FeatureServer/0/query?where=1%3D1&outFields=*&outSR=4326&f=geojson&resultOffset=0&resultRecordCount=2&orderByFields=OBJECTID",
+      "/arcgis/rest/services/Old/MapServer/3?f=json",
+      "/arcgis/rest/services/Old/MapServer/3/query?where=1%3D1&returnIdsOnly=true&f=json",
+      "/arcgis/rest/services/Old/MapServer/3/query?outFields=*&outSR=4326&f=geojson&objectIds=1%2C2",
+      "/arcgis/rest/services/Ancient/FeatureServer/0?f=json",
+      "/arcgis/rest/services/Broken/FeatureServer/0?f=json",
+      "/ogc/collections/pts/items?limit=1000",
+      "/wfs?service=WFS&request=GetCapabilities",
+      "/wfs?service=WFS&request=GetCapabilities",
+      "/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=ns%3Apts&outputFormat=application%2Fjson&count=1000",
+      "/wfs11?service=WFS&request=GetCapabilities",
+      "/wfs11?service=WFS&request=GetCapabilities",
+      "/wfs11?service=WFS&version=1.1.0&request=GetFeature&typeName=ns%3Apts&maxFeatures=1000",
+      "/ckan/api/3/action/resource_show?id=r1",
+      "/file.csv",
+      "/ckan/api/3/action/resource_show?id=r2"
+    ]
+  },
+  "07 fetching into the temp directory": {
+    "ArcGIS (offset paging)": {
+      "ok": [
+        {
+          "file": "download.geojson",
+          "entry": null,
+          "features": 5,
+          "bytes": 663
+        }
+      ]
+    },
+    "ArcGIS (objectIds)": {
+      "ok": [
+        {
+          "file": "download.geojson",
+          "entry": null,
+          "features": 5,
+          "bytes": 663
+        }
+      ]
+    },
+    "OGC API (next)": {
+      "ok": [
+        {
+          "file": "download.geojson",
+          "entry": null,
+          "features": 5,
+          "bytes": 663
+        }
+      ]
+    },
+    "OGC API (next is metadata -> rejected)": {
+      "reason": "url_not_allowed",
+      "message": "address not allowed: 169.254.169.254"
+    },
+    "WFS 2.0 (GeoJSON paging)": {
+      "ok": [
+        {
+          "file": "download.geojson",
+          "entry": null,
+          "features": 5,
+          "bytes": 736
+        }
+      ]
+    },
+    "WFS 1.1 (GML, no paging)": {
+      "ok": [
+        {
+          "file": "response.gml",
+          "entry": null,
+          "features": null,
+          "bytes": 807
+        }
+      ]
+    },
+    "asking WFS 1.1 for GeoJSON": {
+      "reason": "unsupported_source",
+      "message": "this WFS cannot return GeoJSON (use GML)"
+    },
+    "zip is saved as .zip": {
+      "ok": [
+        {
+          "file": "download.zip",
+          "entry": "a/b.shp",
+          "features": null,
+          "bytes": 5004
+        }
+      ]
+    },
+    "Plan validation (format mismatch, missing resource, userinfo)": [
+      [
+        "format: not_applicable",
+        "source.resource: resource_required"
+      ],
+      [
+        "source.url: url_credentials"
+      ],
+      [
+        "source.service: not_applicable",
+        "format: not_applicable"
+      ]
+    ],
+    "requested": [
+      "/arcgis/rest/services/Test/FeatureServer/0?f=json",
+      "/arcgis/rest/services/Test/FeatureServer/0/query?where=1%3D1&outFields=*&outSR=4326&f=geojson&resultOffset=0&resultRecordCount=2&orderByFields=OBJECTID",
+      "/arcgis/rest/services/Test/FeatureServer/0/query?where=1%3D1&outFields=*&outSR=4326&f=geojson&resultOffset=2&resultRecordCount=2&orderByFields=OBJECTID",
+      "/arcgis/rest/services/Test/FeatureServer/0/query?where=1%3D1&outFields=*&outSR=4326&f=geojson&resultOffset=4&resultRecordCount=2&orderByFields=OBJECTID",
+      "/arcgis/rest/services/Old/MapServer/3?f=json",
+      "/arcgis/rest/services/Old/MapServer/3/query?where=1%3D1&returnIdsOnly=true&f=json",
+      "/arcgis/rest/services/Old/MapServer/3/query?outFields=*&outSR=4326&f=geojson&objectIds=1%2C2",
+      "/arcgis/rest/services/Old/MapServer/3/query?outFields=*&outSR=4326&f=geojson&objectIds=3%2C4",
+      "/arcgis/rest/services/Old/MapServer/3/query?outFields=*&outSR=4326&f=geojson&objectIds=5",
+      "/ogc/collections/pts/items?limit=1000",
+      "/ogc/collections/pts/items?limit=1000&offset=2",
+      "/ogc/collections/pts/items?limit=1000&offset=4",
+      "/ogc/collections/evil/items?limit=1000",
+      "/wfs?service=WFS&request=GetCapabilities",
+      "/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=ns%3Apts&outputFormat=application%2Fjson&count=1000&startIndex=0",
+      "/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=ns%3Apts&outputFormat=application%2Fjson&count=1000&startIndex=2",
+      "/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=ns%3Apts&outputFormat=application%2Fjson&count=1000&startIndex=4",
+      "/wfs11?service=WFS&request=GetCapabilities",
+      "/wfs11?service=WFS&version=1.1.0&request=GetFeature&typeName=ns%3Apts",
+      "/wfs11?service=WFS&request=GetCapabilities",
+      "/big.zip"
+    ]
+  },
+  "08 import": {
+    "CSV (file)": {
+      "status": "succeeded",
+      "row_count": 3,
+      "error": null,
+      "source_name": "http://127.0.0.1:<port>/redirect-local",
+      "geometry": {
+        "column": "geom",
+        "geom_type": "Point",
+        "srid": 4326
+      },
+      "columns": [
+        {
+          "name": "name",
+          "type": "text"
+        },
+        {
+          "name": "lon",
+          "type": "double precision"
+        },
+        {
+          "name": "lat",
+          "type": "double precision"
+        }
+      ]
+    },
+    "CSV (CKAN)": {
+      "status": "succeeded",
+      "row_count": 3,
+      "error": null,
+      "source_name": "http://127.0.0.1:<port>/ckan/dataset/golden",
+      "geometry": {
+        "column": "geom",
+        "geom_type": "Point",
+        "srid": 4326
+      },
+      "columns": [
+        {
+          "name": "name",
+          "type": "text"
+        },
+        {
+          "name": "lon",
+          "type": "double precision"
+        },
+        {
+          "name": "lat",
+          "type": "double precision"
+        }
+      ]
+    },
+    "ArcGIS": {
+      "status": "succeeded",
+      "row_count": 5,
+      "error": null,
+      "source_name": "http://127.0.0.1:<port>/arcgis/rest/services/Test/FeatureServer",
+      "geometry": {
+        "column": "geom",
+        "geom_type": "Point",
+        "srid": 4326
+      },
+      "columns": [
+        {
+          "name": "OBJECTID",
+          "type": "integer"
+        },
+        {
+          "name": "name",
+          "type": "text"
+        }
+      ]
+    },
+    "OGC API": {
+      "status": "succeeded",
+      "row_count": 5,
+      "error": null,
+      "source_name": "http://127.0.0.1:<port>/ogc",
+      "geometry": {
+        "column": "geom",
+        "geom_type": "Point",
+        "srid": 4326
+      },
+      "columns": [
+        {
+          "name": "OBJECTID",
+          "type": "integer"
+        },
+        {
+          "name": "name",
+          "type": "text"
+        }
+      ]
+    },
+    "WFS 2.0 (GeoJSON)": {
+      "status": "succeeded",
+      "row_count": 5,
+      "error": null,
+      "source_name": "http://127.0.0.1:<port>/wfs",
+      "geometry": {
+        "column": "geom",
+        "geom_type": "Point",
+        "srid": 4326
+      },
+      "columns": [
+        {
+          "name": "OBJECTID",
+          "type": "integer"
+        },
+        {
+          "name": "name",
+          "type": "text"
+        }
+      ]
+    },
+    "WFS 1.1 (GML)": {
+      "status": "succeeded",
+      "row_count": 3,
+      "error": null,
+      "source_name": "http://127.0.0.1:<port>/wfs11",
+      "geometry": {
+        "column": "geom",
+        "geom_type": "Point",
+        "srid": 6668
+      },
+      "columns": [
+        {
+          "name": "gml_id",
+          "type": "text"
+        },
+        {
+          "name": "name",
+          "type": "text"
+        }
+      ]
+    },
+    "redirect to metadata (rejected when fetching)": {
+      "status": "failed",
+      "row_count": null,
+      "error": {
+        "reason": "url_not_allowed",
+        "message": "address not allowed: 169.254.169.254"
+      },
+      "source_name": "http://127.0.0.1:<port>/redirect-meta",
+      "geometry": null,
+      "columns": null
+    },
+    "rejected at intake: private": {
+      "accepted": {
+        "status": 400,
+        "reason": "url_not_allowed",
+        "message": "address not allowed: 10.0.0.1"
+      }
+    },
+    "rejected at intake: metadata (even if opened in the config)": {
+      "accepted": {
+        "status": 400,
+        "reason": "url_not_allowed",
+        "message": "address not allowed: 169.254.169.254"
+      }
+    },
+    "rejected at intake: denied host": {
+      "accepted": {
+        "status": 400,
+        "reason": "url_not_allowed",
+        "message": "host denied: data.denied.example"
+      }
+    },
+    "tables": [
+      {
+        "relname": "u_arcgis",
+        "n": 5
+      },
+      {
+        "relname": "u_ckan",
+        "n": 3
+      },
+      {
+        "relname": "u_csv",
+        "n": 3
+      },
+      {
+        "relname": "u_ogc",
+        "n": 5
+      },
+      {
+        "relname": "u_wfs",
+        "n": 5
+      },
+      {
+        "relname": "u_wfs_gml",
+        "n": 3
+      }
+    ],
+    "recorded source_name": [
+      "http://127.0.0.1:<port>/arcgis/rest/services/Test/FeatureServer",
+      "http://127.0.0.1:<port>/ckan/dataset/golden",
+      "http://127.0.0.1:<port>/ogc",
+      "http://127.0.0.1:<port>/redirect-local",
+      "http://127.0.0.1:<port>/redirect-meta",
+      "http://127.0.0.1:<port>/wfs",
+      "http://127.0.0.1:<port>/wfs11"
+    ]
+  },
+  "09 API": {
+    "targets url": {
+      "url_fetch": true,
+      "url_preview_max_bytes": 2000
+    },
+    "inspect": {
+      "service": "arcgis_feature_server",
+      "url": "http://127.0.0.1:<port>/arcgis/rest/services/Test/FeatureServer",
+      "resources": [
+        {
+          "id": "0",
+          "name": "points",
+          "format": "Point",
+          "url": null,
+          "size": null
+        },
+        {
+          "id": "1",
+          "name": "table",
+          "format": null,
+          "url": null,
+          "size": null
+        }
+      ],
+      "resource": "0",
+      "download_url": null,
+      "title": "Golden FS"
+    },
+    "inspect (rejected at intake)": {
+      "status": 400,
+      "reason": "url_not_allowed"
+    },
+    "inspect (invalid service)": 400,
+    "sample": {
+      "status": 200,
+      "headers": {
+        "Content-Type": "application/octet-stream",
+        "X-Import-Filename": "big.csv",
+        "X-Import-Truncated": "1"
+      },
+      "bytes": 1991
+    },
+    "sample (cannot fetch)": {
+      "status": 400,
+      "body": {
+        "result": false,
+        "rows": [],
+        "position": "IMPORTS",
+        "reason": "url_not_allowed",
+        "message": "address not allowed: 169.254.169.254"
+      }
+    },
+    "concurrent samples": {
+      "running": [
+        200,
+        200
+      ],
+      "third": {
+        "status": 429,
+        "reason": "url_busy"
+      }
+    }
+  },
+  "10 import.url.access": {
+    "admin: targets url_fetch (user / admin)": [
+      false,
+      true
+    ],
+    "admin: inspect (user)": {
+      "status": 403,
+      "reason": "url_fetch_disabled"
+    },
+    "admin: sample (user)": {
+      "status": 403,
+      "reason": "url_fetch_disabled"
+    },
+    "admin: import intake (user)": {
+      "status": 403,
+      "reason": "url_fetch_disabled"
+    },
+    "admin: inspect (admin)": 200,
+    "none: targets url_fetch (admin)": false
+  }
+}

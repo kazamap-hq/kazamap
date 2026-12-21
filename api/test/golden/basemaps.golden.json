@@ -1,0 +1,442 @@
+{
+  "1 not specified": {
+    "basemaps": [
+      {
+        "id": "openfreemap_positron",
+        "label": {
+          "en_US": "OpenFreeMap Positron"
+        },
+        "tone": "light"
+      },
+      {
+        "id": "openfreemap_liberty",
+        "label": {
+          "en_US": "OpenFreeMap Liberty"
+        },
+        "tone": "light"
+      },
+      {
+        "id": "openfreemap_bright",
+        "label": {
+          "en_US": "OpenFreeMap Bright"
+        },
+        "tone": "light"
+      },
+      {
+        "id": "openfreemap_dark",
+        "label": {
+          "en_US": "OpenFreeMap Dark"
+        },
+        "tone": "dark"
+      },
+      {
+        "id": "openfreemap_fiord",
+        "label": {
+          "en_US": "OpenFreeMap Fiord"
+        },
+        "tone": "dark"
+      },
+      {
+        "id": "osm",
+        "label": {
+          "en_US": "OpenStreetMap"
+        },
+        "tone": "light"
+      },
+      {
+        "id": "osm_dark",
+        "label": {
+          "en_US": "OpenStreetMap (dark)"
+        },
+        "tone": "dark"
+      },
+      {
+        "id": "s2cloudless_2016",
+        "label": {
+          "en_US": "Satellite (Sentinel-2 cloudless 2016)"
+        },
+        "tone": "imagery"
+      }
+    ],
+    "default_basemap": "openfreemap_dark",
+    "default_dark_basemap": "openfreemap_dark",
+    "purpose_defaults": {
+      "view": {
+        "light": "openfreemap_dark",
+        "dark": "openfreemap_dark"
+      },
+      "import": {
+        "light": "openfreemap_dark",
+        "dark": "openfreemap_dark"
+      },
+      "edit": {
+        "light": "openfreemap_dark",
+        "dark": "openfreemap_dark"
+      }
+    }
+  },
+  "2 default per purpose": {
+    "basemaps": [
+      {
+        "id": "osm",
+        "label": {
+          "ja_JP": "OSM（標準）"
+        },
+        "uses": [
+          "view",
+          "edit"
+        ],
+        "tone": "light"
+      },
+      {
+        "id": "osm_dark",
+        "label": {
+          "en_US": "OpenStreetMap (dark)"
+        },
+        "tone": "dark"
+      },
+      {
+        "id": "photo",
+        "label": {
+          "ja_JP": "航空写真"
+        },
+        "uses": [
+          "import",
+          "edit"
+        ],
+        "tone": "light"
+      },
+      {
+        "id": "vector",
+        "label": {
+          "en_US": "Vector"
+        },
+        "tone": "light"
+      }
+    ],
+    "default_basemap": "osm",
+    "default_dark_basemap": "osm_dark",
+    "purpose_defaults": {
+      "view": {
+        "light": "osm",
+        "dark": "osm_dark"
+      },
+      "import": {
+        "light": "photo",
+        "dark": "osm_dark"
+      },
+      "edit": {
+        "light": "osm",
+        "dark": "photo"
+      }
+    }
+  },
+  "3 nothing can be chosen for a purpose": {
+    "basemaps": [
+      {
+        "id": "photo",
+        "label": {
+          "ja_JP": "航空写真"
+        },
+        "uses": [
+          "import"
+        ],
+        "tone": "light"
+      },
+      {
+        "id": "hidden",
+        "label": {
+          "ja_JP": "隠す"
+        },
+        "uses": [],
+        "tone": "light"
+      }
+    ],
+    "default_basemap": "photo",
+    "default_dark_basemap": "photo",
+    "purpose_defaults": {
+      "view": {
+        "light": null,
+        "dark": null
+      },
+      "import": {
+        "light": "photo",
+        "dark": "photo"
+      },
+      "edit": {
+        "light": null,
+        "dark": null
+      }
+    }
+  },
+  "4 definitions with a wrong shape": {
+    "basemaps": [
+      {
+        "id": "ok",
+        "label": {
+          "ja_JP": "x"
+        },
+        "tone": "light"
+      },
+      {
+        "id": "osm",
+        "label": {
+          "en_US": "OpenStreetMap"
+        },
+        "uses": [
+          "edit"
+        ],
+        "tone": "light"
+      }
+    ],
+    "default_basemap": "ok",
+    "default_dark_basemap": "ok",
+    "purpose_defaults": {
+      "view": {
+        "light": "ok",
+        "dark": "ok"
+      },
+      "import": {
+        "light": "ok",
+        "dark": "ok"
+      },
+      "edit": {
+        "light": "ok",
+        "dark": "ok"
+      }
+    }
+  },
+  "5 save validation": {
+    "not specified": [],
+    "built-in id, definition, override, unknown id": [],
+    "javascript: URL": [
+      "map.basemaps[0] (js) tiles.0: Invalid string: must match pattern /^(?:https?:\\/\\/[^\\s\"'<>]+|\\/(?!\\/)[^\\s\"'<>]*)$/"
+    ],
+    "unknown key in a definition": [
+      "map.basemaps[0] (typo): unknown key(s): tileszie"
+    ],
+    "unknown purpose": [
+      "map.basemaps[0] (uses) uses.1: Invalid option: expected one of \"view\"|\"import\"|\"edit\""
+    ],
+    "definition with the same id as a built-in": [
+      "map.basemaps[0] (osm): a built-in basemap can override only uses, label, tone, colors, hidden (the id is taken): type, attribution, tiles"
+    ],
+    "same id": [
+      "duplicate basemap id(s) in map.basemaps: osm, a"
+    ],
+    "override with a wrong shape": [
+      "map.basemaps[0] (osm): invalid uses",
+      "map.basemaps[0] (osm): invalid label"
+    ],
+    "not an array": [
+      "map.basemaps must be an array"
+    ],
+    "shape of purpose_defaults": [
+      "map.purpose_defaults.view: must be { light?: id, dark?: id }",
+      "map.purpose_defaults.print: unknown purpose",
+      "map.purpose_defaults.edit: must be { light?: id, dark?: id }"
+    ],
+    "unknown id in purpose_defaults passes": []
+  },
+  "5 CheckAppConfig": {
+    "ok": true,
+    "bad": "invalid_parameter"
+  },
+  "6 tone and colors": [
+    {
+      "id": "osm",
+      "tone": "imagery",
+      "colors": {
+        "active": "#112233",
+        "palette": [
+          "#FF1744",
+          "#00E5FF",
+          "#FF00E5",
+          "#FF9100",
+          "#76FF03",
+          "#FF80AB"
+        ],
+        "halo": "#606060",
+        "fill_opacity": 0.5
+      }
+    },
+    {
+      "id": "osm_dark",
+      "tone": "dark",
+      "colors": {
+        "active": "#FFD60A",
+        "palette": [
+          "#111111",
+          "#222222"
+        ],
+        "halo": "#0A0A0A",
+        "fill_opacity": 0.25
+      }
+    },
+    {
+      "id": "s2cloudless_2016",
+      "tone": "imagery",
+      "colors": {
+        "active": "#FFE600",
+        "palette": [
+          "#FF1744",
+          "#00E5FF",
+          "#FF00E5",
+          "#FF9100",
+          "#76FF03",
+          "#FF80AB"
+        ],
+        "halo": "#606060",
+        "fill_opacity": 0.5
+      }
+    },
+    {
+      "id": "night",
+      "tone": "dark",
+      "colors": {
+        "active": "#ABCDEF",
+        "palette": [
+          "#111111",
+          "#222222"
+        ],
+        "halo": "#000000",
+        "fill_opacity": 0.6
+      }
+    },
+    {
+      "id": "sepia",
+      "tone": "light",
+      "colors": {
+        "active": "#D6008F",
+        "palette": [
+          "#F28E2B",
+          "#E15759",
+          "#B07AA1",
+          "#FF9DA7",
+          "#59A14F",
+          "#EDC948"
+        ],
+        "halo": "#333333",
+        "fill_opacity": 0.25
+      }
+    },
+    {
+      "id": "plain",
+      "tone": "light",
+      "colors": {
+        "active": "#D6008F",
+        "palette": [
+          "#F28E2B",
+          "#E15759",
+          "#B07AA1",
+          "#FF9DA7",
+          "#59A14F",
+          "#EDC948"
+        ],
+        "halo": "#333333",
+        "fill_opacity": 0.25
+      }
+    }
+  ],
+  "6 save validation": {
+    "passing": [],
+    "override tone": [
+      "map.basemaps[0] (osm): tone must be one of dark, light, imagery"
+    ],
+    "override colors": [
+      "map.basemaps[0] (osm) colors: active: must be #rrggbb",
+      "map.basemaps[0] (osm) colors: palette: Too small: expected array to have >=2 items",
+      "map.basemaps[0] (osm) colors: halo: must be #rrggbb",
+      "map.basemaps[0] (osm) colors: fill_opacity: Too big: expected number to be <=1",
+      "map.basemaps[0] (osm) colors: unknown key: glow"
+    ],
+    "colors is not an object": [
+      "map.basemaps[0] (osm) colors: must be { active?, palette?, halo?, fill_opacity? }"
+    ],
+    "definition tone": [
+      "map.basemaps[0] (a) tone: Invalid option: expected one of \"dark\"|\"light\"|\"imagery\""
+    ],
+    "definition colors": [
+      "map.basemaps[0] (a) colors: palette: Too big: expected array to have <=10 items",
+      "map.basemaps[0] (a) colors: active: must be #rrggbb"
+    ],
+    "shape of map.colors": [
+      "map.colors.dark: halo: must be #rrggbb",
+      "map.colors.sepia: unknown tone (dark, light, imagery)",
+      "map.colors.imagery: must be { active?, palette?, halo?, fill_opacity? }"
+    ],
+    "map.colors is an array": [
+      "map.colors must be an object"
+    ]
+  },
+  "7 hide: list": [
+    "osm"
+  ],
+  "7 hide: save validation": {
+    "ok": [],
+    "ng": [
+      "map.basemaps[0] (osm_dark): hidden must be true or false"
+    ]
+  },
+  "7 hide: notation": {
+    "hidden": [
+      "osm",
+      {
+        "id": "osm_dark",
+        "uses": [
+          "view"
+        ],
+        "hidden": true
+      }
+    ],
+    "shownAgain": [
+      "osm",
+      {
+        "id": "osm_dark",
+        "uses": [
+          "view"
+        ]
+      }
+    ],
+    "added": [
+      "osm",
+      {
+        "id": "zz_blank",
+        "hidden": true
+      }
+    ],
+    "removed": [
+      "osm"
+    ],
+    "ids": [
+      "zz_blank"
+    ]
+  },
+  "warnings (the same one only once)": [
+    "[SYSTEM] map.basemaps can override only uses, label, tone, colors, hidden of a built-in basemap (ignored) osm tiles",
+    "[SYSTEM] unknown purpose(s) in map.basemaps uses (ignored) photo [\"future\"]",
+    "[SYSTEM] unknown key(s) in map.basemaps definition (ignored) vector color",
+    "[SYSTEM] unknown purpose(s) in map.purpose_defaults (ignored) other",
+    "[SYSTEM] map.purpose_defaults.view.light is not usable for view (uses) \"photo\"",
+    "[SYSTEM] unknown basemap id in map.purpose_defaults.edit.light \"gsi_unknown\"",
+    "[SYSTEM] invalid basemap definition in app.yaml (ignored) js_url tiles.0: Invalid string: must match pattern /^(?:https?:\\/\\/[^\\s\"'<>]+|\\/(?!\\/)[^\\s\"'<>]*)$/",
+    "[SYSTEM] invalid basemap definition in app.yaml (ignored) protocol_relative tiles.0: Invalid string: must match pattern /^(?:https?:\\/\\/[^\\s\"'<>]+|\\/(?!\\/)[^\\s\"'<>]*)$/",
+    "[SYSTEM] invalid basemap definition in app.yaml (ignored) no_tiles type: raster needs tiles, style needs url",
+    "[SYSTEM] invalid basemap definition in app.yaml (ignored) zoom minzoom: minzoom > maxzoom",
+    "[SYSTEM] invalid basemap definition in app.yaml (ignored) no_label label: label is empty",
+    "[SYSTEM] invalid basemap definition in app.yaml (ignored) bad_uses uses: Invalid input: expected array, received string",
+    "[SYSTEM] invalid basemap definition in app.yaml (ignored)  spaced id: Invalid string: must match pattern /^\\S(?:.*\\S)?$/",
+    "[SYSTEM] invalid basemap definition in app.yaml (ignored) style_no_url type: raster needs tiles, style needs url",
+    "[SYSTEM] invalid basemap definition in app.yaml (ignored) unknown_type type: Invalid option: expected one of \"raster\"|\"style\"",
+    "[SYSTEM] invalid map.basemaps item in app.yaml (ignored) 42",
+    "[SYSTEM] invalid map.basemaps item in app.yaml (ignored) {\"label\":{\"ja_JP\":\"id が無い\"}}",
+    "[SYSTEM] invalid uses or label for a built-in basemap in map.basemaps (ignored) osm",
+    "[SYSTEM] duplicate basemap id in map.basemaps (ignored) ok",
+    "[SYSTEM] unknown basemap id in app.yaml gone_overlay",
+    "[SYSTEM] unknown tone(s) in map.colors (ignored) sepia",
+    "[SYSTEM] invalid colors in map.basemaps (osm_dark) (ignored) osm_dark active: must be #rrggbb",
+    "[SYSTEM] invalid colors in map.basemaps (night) (ignored) night palette: Too small: expected array to have >=2 items; halo: must be #rrggbb; unknown key: glow",
+    "[SYSTEM] invalid tone (dark, light, imagery) in map.basemaps (sepia) (ignored) sepia \"sepia\"",
+    "[SYSTEM] invalid colors in map.colors.imagery (ignored) palette: Too small: expected array to have >=2 items"
+  ]
+}

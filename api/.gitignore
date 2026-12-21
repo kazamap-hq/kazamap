@@ -1,0 +1,5 @@
+dist/
+auth.yaml
+node_modules/
+.vscode/
+duckdb_extensions/

@@ -1,0 +1,86 @@
+name: kazamap-tile-server
+
+# Standalone compose that starts tile-server by itself.
+# The kazamap stack pulls it in with include:.
+#
+#   Standalone start: docker compose up
+#   Environment variables: pass them in .env (or through the parent compose's env_file)
+
+services:
+  tile:
+    build:
+      # The repository root is the context, to bundle kazamap-shared (../shared)
+      context: ..
+      dockerfile: tile-server/Dockerfile
+    environment:
+      NODE_ENV: production
+      # DB connection. Two options:
+      #   A) the same DB as the kazamap api -> DATABASE_URL in stack/.env is passed through as is (when included)
+      #   B) a DB dedicated to tile-server  -> set another endpoint in DATABASE_URL of tile-server/.env
+      # DATABASE_URL: ${DATABASE_URL:?DATABASE_URL is required.} may also be defined at setup time
+      REDIS_URL: ${REDIS_URL:-redis://redis-tile:6379}
+      TILE_PORT: ${TILE_PORT:-3030}
+      # Management schema name dedicated to tile-server. Independent of the api's system_schema ("kazamap_tile" when unset)
+      TILE_SERVER_SYSTEM_SCHEMA: ${TILE_SERVER_SYSTEM_SCHEMA:-kazamap_tile}
+      # Bearer key for the layer management endpoints (including /setup). When included from the stack,
+      # it must share the same value as the api side (see stack/docker-compose.yaml)
+      TILE_SERVER_API_KEY: ${TILE_SERVER_API_KEY:-}
+      # Public keys that verify the permission for tiles of private layers in strict mode (pairs with the api's TILE_SIGN_KEY; list old and new when rotating). When empty, no permission is required
+      TILE_VERIFY_KEYS: ${TILE_VERIFY_KEYS:-}
+      # Where db.yaml / redis.yaml are stored (the bootstrap result from DATABASE_URL, or the result of POST /setup).
+      # Kept in a volume: without persistence a restart returns to the not-set-up state while the api side stays set up, and the two disagree.
+      CONFIG_DIR: /var/lib/kazamap-tile
+      # COGs of imported rasters. The kazamap api converts and writes them; tile-server only serves them at GET /cogs/<uid>/<generation>.tif
+      RASTER_DIR: /var/lib/kazamap-raster
+      # Encryption of config secrets. In the kazamap stack, the api setup decides it (encrypt_secrets in db.yaml).
+      # To encrypt when starting standalone from DATABASE_URL, set TILE_SERVER_ENCRYPT_SECRETS=true. The key is created automatically in tile_key_store below (separate from the api's key).
+      # To pass the key from outside use KZ_CONFIG_KEY; to stop it from being created automatically use KZ_CONFIG_KEY_AUTOGEN=off
+      # TILE_SERVER_ENCRYPT_SECRETS: ${TILE_SERVER_ENCRYPT_SECRETS:-}
+      # Worker that renders raster tiles (.png, .webp) (render below). When empty, raster requests return 501 and only MVT works
+      RENDER_URL: ${RENDER_URL-http://render:3040}
+      # tile-server as seen from the worker (where the worker fetches MVT). Defaults to match TILE_PORT
+      RENDER_TILE_BASE_URL: ${RENDER_TILE_BASE_URL:-http://tile:${TILE_PORT:-3030}}
+      # Fonts and sprites for rasters are fetched and kept by tile-server from the style URL (made absolute by the api with the UI's URL).
+      # When the UI's URL is unreachable from inside, remap with `UI origin=internal origin` (comma-separated). Example: http://localhost:5174=http://webui:5174
+      RENDER_ASSET_ORIGINS: ${RENDER_ASSET_ORIGINS:-}
+      # Days until fetched fonts and sprites are fetched again (default 7). RENDER_ASSET_DIR changes the location (default ./render-assets inside the container)
+      RENDER_ASSET_MAX_AGE_DAYS: ${RENDER_ASSET_MAX_AGE_DAYS:-}
+    volumes:
+      - tile_config_store:/var/lib/kazamap-tile
+      - tile_key_store:/var/lib/kazamap-keys  # Key that encrypts config secrets (back it up separately from tile_config_store)
+      # Shared with the api (the api in stack/docker-compose.yaml mounts the same name). tile-server only reads it
+      - raster_store:/var/lib/kazamap-raster:ro
+      # Default PMTILES_DIR (generated basemaps and automatic layer exports). Inside the container it would vanish when the container is recreated,
+      # and the registry would still say "created" while requests return 404. Whatever is written to an output target (s3, dir) passes through here and is deleted
+      - tile_pmtiles_store:/app/pmtiles
+    depends_on:
+      - redis-tile
+    # By default published only on the host's 127.0.0.1. In the kazamap stack, the webui (nginx) relays /tiles over the internal network
+    # and the api calls it through an internal URL (TILE_SERVER_INTERNAL_URL), so it need not be exposed (so the layer management API cannot be called from outside).
+    # Set TILE_BIND_ADDRESS=0.0.0.0 only when exposing tile-server standalone
+    ports:
+      - "${TILE_BIND_ADDRESS:-127.0.0.1}:${TILE_PORT:-3030}:${TILE_PORT:-3030}"
+    restart: unless-stopped
+
+  # Raster tile rendering worker (MapLibre Native; a separate Ubuntu 24.04 image). Stateless and called only from tile-server (not exposed).
+  # Tiles rendered at once: RENDER_THREADS (default CPU count, at most 4). Memory depends on the size of the MVT being drawn (about 700 MB per thread for a heavy layer)
+  render:
+    build:
+      context: ../render
+    environment:
+      RENDER_THREADS: ${RENDER_THREADS:-}
+      RENDER_MAX_RSS_MB: ${RENDER_MAX_RSS_MB:-0}
+      # Margin drawn on all four sides (ratio to the tile width; default 0.5). Reduces labels on a tile edge being drawn on only one tile and cut off. 0 means no margin
+      RENDER_MARGIN: ${RENDER_MARGIN:-}
+    restart: unless-stopped
+
+  # Redis dedicated to tile-server (separate namespace from redis-app on the kazamap side)
+  redis-tile:
+    image: valkey/valkey:9-alpine
+    restart: unless-stopped
+
+volumes:
+  tile_config_store:  # Persistent store of tile-server's db.yaml / redis.yaml (separate from the api's config_store)
+  tile_key_store:     # Key for encrypting tile-server's config secrets (separate from the api's key_store; back it up in a different place from tile_config_store)
+  raster_store:       # COGs of imported rasters (shared with the api)
+  tile_pmtiles_store: # PMTiles built by tile-server (default PMTILES_DIR; basemaps and automatic layer exports)

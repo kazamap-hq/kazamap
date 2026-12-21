@@ -1,0 +1,74 @@
+{
+  "00 role exists": {
+    "GET /tables": 200,
+    "GET /auth/me": {
+      "status": 200,
+      "body": {
+        "result": true,
+        "pgRoleMissing": null
+      }
+    }
+  },
+  "01 after DROPping the role (user)": {
+    "GET /tables": "403 PG_ROLE_GATEWAY pg_role_missing",
+    "GET /system/env (not allowed for user)": "403 PG_ROLE_GATEWAY pg_role_missing",
+    "GET /auth/me (re-read and returned)": {
+      "status": 200,
+      "body": {
+        "result": true,
+        "pgRoleMissing": true
+      }
+    },
+    "also written back to the session": true,
+    "GET /auth/password/policy is usable": 200
+  },
+  "02 after DROPping the role (admin)": {
+    "GET /tables": "403 PG_ROLE_GATEWAY pg_role_missing",
+    "GET /system/env": 200,
+    "GET /system/privileges": "403 PG_ROLE_GATEWAY pg_role_missing",
+    "GET /users": {
+      "status": 200,
+      "body": {
+        "result": true,
+        "users": [
+          {
+            "uid": "GOLD-PGRM-USER-0001",
+            "pg_role": "golden_pgrm_role",
+            "pg_role_missing": true
+          },
+          {
+            "uid": "GOLD-PGRM-ADMN-0001",
+            "pg_role": "golden_pgrm_role",
+            "pg_role_missing": true
+          },
+          {
+            "uid": "GOLD-PGRM-USER-0002",
+            "pg_role": null,
+            "pg_role_missing": false
+          }
+        ]
+      }
+    }
+  },
+  "03 a user whose pg_role is null": {
+    "GET /tables": 200,
+    "GET /auth/me": {
+      "status": 200,
+      "body": {
+        "result": true,
+        "pgRoleMissing": null
+      }
+    }
+  },
+  "04 after recreating the role": {
+    "GET /tables": 200,
+    "GET /auth/me": {
+      "status": 200,
+      "body": {
+        "result": true,
+        "pgRoleMissing": null
+      }
+    },
+    "also cleared from the session": null
+  }
+}

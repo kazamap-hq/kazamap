@@ -1,0 +1,770 @@
+{
+  "01 round trip": {
+    "values_as_read": {
+      "name": "a",
+      "code": "A1",
+      "qty": 1,
+      "big": "9007199254740993",
+      "price": "12345678.1234",
+      "ratio": 0.1,
+      "dbl": 0.30000000000000004,
+      "flag": true,
+      "d": "2026-01-02",
+      "ts": "2026-01-02 03:04:05.123456",
+      "tstz": "2026-01-01 18:04:05.654321+00",
+      "tm": "12:34:56.789",
+      "doc": {
+        "k": [
+          1,
+          2
+        ],
+        "s": "x"
+      },
+      "raw": {
+        "a": 1
+      },
+      "uid": "a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11"
+    },
+    "id=1 (UPDATE all columns with the same value -> no conflict)": {
+      "status": 200,
+      "inserted": 0,
+      "updated": 1,
+      "deleted": 0,
+      "inserted_keys": []
+    },
+    "id=2 (UPDATE all columns with the same value -> no conflict)": {
+      "status": 200,
+      "inserted": 0,
+      "updated": 1,
+      "deleted": 0,
+      "inserted_keys": []
+    },
+    "id=4 (UPDATE all columns with the same value -> no conflict)": {
+      "status": 200,
+      "inserted": 0,
+      "updated": 1,
+      "deleted": 0,
+      "inserted_keys": []
+    },
+    "id=3 ratio (NaN) and dbl (-Infinity) are strings": {
+      "ratio": "NaN",
+      "dbl": "-Infinity"
+    },
+    "UPDATE id=3 with the NaN and -Infinity values as read -> no conflict": {
+      "status": 200,
+      "inserted": 0,
+      "updated": 1,
+      "deleted": 0,
+      "inserted_keys": []
+    },
+    "UPDATE id=3 NaN with old=null -> conflict": {
+      "status": 409,
+      "reason": "conflict",
+      "detail": {
+        "conflicts": [
+          {
+            "op": "update",
+            "index": 0,
+            "key": "[\"3\"]",
+            "current": {
+              "columns": [
+                "id",
+                "name",
+                "code",
+                "qty",
+                "big",
+                "price",
+                "ratio",
+                "dbl",
+                "flag",
+                "d",
+                "ts",
+                "tstz",
+                "tm",
+                "doc",
+                "raw",
+                "uid",
+                "arr",
+                "bin",
+                "geom",
+                "cat",
+                "gen",
+                "who",
+                "app",
+                "ro"
+              ],
+              "row": [
+                3,
+                "c",
+                "C3",
+                3,
+                "-1",
+                "-0.5000",
+                "NaN",
+                "-Infinity",
+                false,
+                "1999-12-31",
+                "1999-12-31 23:59:59",
+                "1999-12-31 23:59:59+00",
+                "00:00:00",
+                null,
+                [],
+                null,
+                null,
+                null,
+                null,
+                2,
+                6,
+                "golden_owner",
+                "",
+                "off"
+              ],
+              "key": "[\"3\"]"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "02 writes per type": {
+    "response": {
+      "status": 200,
+      "inserted": 0,
+      "updated": 1,
+      "deleted": 0,
+      "inserted_keys": []
+    },
+    "stored": {
+      "name": "b'; DROP TABLE golden_e.items; --",
+      "qty": 7,
+      "big": "9223372036854775807",
+      "price": "-0.0001",
+      "ratio": "1.5",
+      "dbl": "1e-300",
+      "flag": false,
+      "d": "2026-10-04",
+      "ts": "2026-10-04 01:02:03.000004",
+      "tstz_utc": "2026-10-03 16:02:03.000004",
+      "tm": "23:59:59.999999",
+      "doc": "{\"nested\": {\"a\": [1, \"2\", null]}, \"日本語\": true}",
+      "raw": "[1,{\"b\":2}]",
+      "uid": "00000000-0000-0000-0000-000000000001",
+      "gen": 14
+    },
+    "the table still exists": 5,
+    "set NULL": {
+      "status": 200,
+      "inserted": 0,
+      "updated": 1,
+      "deleted": 0,
+      "inserted_keys": []
+    },
+    "result of setting NULL": {
+      "doc": true,
+      "raw": true,
+      "code": true
+    }
+  },
+  "03 conflicts": {
+    "response": {
+      "status": 409,
+      "reason": "conflict",
+      "detail": {
+        "conflicts": [
+          {
+            "op": "delete",
+            "index": 0,
+            "key": "[\"999\"]",
+            "current": null
+          },
+          {
+            "op": "update",
+            "index": 1,
+            "key": "[\"5\"]",
+            "current": {
+              "columns": [
+                "id",
+                "name",
+                "code",
+                "qty",
+                "big",
+                "price",
+                "ratio",
+                "dbl",
+                "flag",
+                "d",
+                "ts",
+                "tstz",
+                "tm",
+                "doc",
+                "raw",
+                "uid",
+                "arr",
+                "bin",
+                "geom",
+                "cat",
+                "gen",
+                "who",
+                "app",
+                "ro"
+              ],
+              "row": [
+                5,
+                "e",
+                "E5",
+                5,
+                "5",
+                "5.0000",
+                5,
+                5,
+                true,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                10,
+                "golden_owner",
+                "",
+                "off"
+              ],
+              "key": "[\"5\"]"
+            }
+          }
+        ]
+      }
+    },
+    "nothing was applied": [
+      {
+        "id": 1,
+        "name": "a",
+        "qty": 1
+      },
+      {
+        "id": 5,
+        "name": "e",
+        "qty": 5
+      }
+    ],
+    "old differs only in json whitespace (same as jsonb) -> no conflict": {
+      "status": 200,
+      "inserted": 0,
+      "updated": 2,
+      "deleted": 0,
+      "inserted_keys": []
+    },
+    "jsonb value differs -> conflict": {
+      "status": 409,
+      "reason": "conflict",
+      "detail": {
+        "conflicts": [
+          {
+            "op": "update",
+            "index": 0,
+            "key": "[\"1\"]",
+            "current": {
+              "columns": [
+                "id",
+                "name",
+                "code",
+                "qty",
+                "big",
+                "price",
+                "ratio",
+                "dbl",
+                "flag",
+                "d",
+                "ts",
+                "tstz",
+                "tm",
+                "doc",
+                "raw",
+                "uid",
+                "arr",
+                "bin",
+                "geom",
+                "cat",
+                "gen",
+                "who",
+                "app",
+                "ro"
+              ],
+              "row": [
+                1,
+                "a",
+                "A1",
+                1,
+                "9007199254740993",
+                "12345678.1234",
+                0.1,
+                0.30000000000000004,
+                true,
+                "2026-01-02",
+                "2026-01-02 03:04:05.123456",
+                "2026-01-01 18:04:05.654321+00",
+                "12:34:56.789",
+                {
+                  "k": [
+                    1,
+                    2
+                  ],
+                  "s": "x"
+                },
+                {
+                  "a": 1
+                },
+                "a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11",
+                [
+                  "x",
+                  "y"
+                ],
+                {
+                  "bytes": 2
+                },
+                {
+                  "type": "POINT",
+                  "points": 1,
+                  "srid": 4326
+                },
+                1,
+                2,
+                "golden_owner",
+                "",
+                "off"
+              ],
+              "key": "[\"1\"]"
+            }
+          }
+        ]
+      }
+    },
+    "timestamptz given as old in another notation (UTC) -> same instant, so no conflict": {
+      "status": 200,
+      "inserted": 0,
+      "updated": 1,
+      "deleted": 0,
+      "inserted_keys": []
+    }
+  },
+  "04 INSERT and DELETE": {
+    "id omitted (identity) and given": {
+      "status": 200,
+      "inserted": 2,
+      "updated": 0,
+      "deleted": 0,
+      "inserted_keys": [
+        "[\"101\"]",
+        "[\"50\"]"
+      ]
+    },
+    "defaults (current_user, application_name, not read only)": [
+      {
+        "id": 50,
+        "name": "i2",
+        "who": "kazamap_app",
+        "app": true,
+        "ro": "off"
+      },
+      {
+        "id": 101,
+        "name": "i1",
+        "who": "kazamap_app",
+        "app": true,
+        "ro": "off"
+      }
+    ],
+    "DELETE": {
+      "status": 200,
+      "inserted": 0,
+      "updated": 0,
+      "deleted": 1,
+      "inserted_keys": []
+    },
+    "DELETE of a missing row -> conflict (current is null)": {
+      "status": 409,
+      "reason": "conflict",
+      "detail": {
+        "conflicts": [
+          {
+            "op": "delete",
+            "index": 0,
+            "key": "[\"50\"]",
+            "current": null
+          }
+        ]
+      }
+    },
+    "delete and re-insert the same PK (delete goes first)": {
+      "status": 200,
+      "inserted": 1,
+      "updated": 0,
+      "deleted": 1,
+      "inserted_keys": [
+        "[\"1\", \"x\"]"
+      ]
+    },
+    "rewrite a key column": {
+      "status": 200,
+      "inserted": 0,
+      "updated": 1,
+      "deleted": 0,
+      "inserted_keys": []
+    },
+    "comp": [
+      {
+        "a": 1,
+        "b": "x",
+        "v": "again"
+      },
+      {
+        "a": 2,
+        "b": "z",
+        "v": "v2"
+      }
+    ],
+    "UPDATE across partitions": {
+      "status": 200,
+      "inserted": 0,
+      "updated": 1,
+      "deleted": 0,
+      "inserted_keys": []
+    },
+    "part": [
+      {
+        "part": "golden_e.part_b",
+        "id": 1,
+        "d": "2026-05-01",
+        "v": "p1"
+      }
+    ],
+    "identifier escaping": {
+      "status": 200,
+      "inserted": 1,
+      "updated": 1,
+      "deleted": 0,
+      "inserted_keys": [
+        "[\"2\"]"
+      ]
+    },
+    "we\"ird tab": [
+      {
+        "id": 1,
+        "col \"x\"": "q2",
+        "Upper": "U2",
+        "select": "s2"
+      },
+      {
+        "id": 2,
+        "col \"x\"": "\"; --",
+        "Upper": null,
+        "select": null
+      }
+    ],
+    "names containing $T{ etc.": {
+      "status": 200,
+      "inserted": 1,
+      "updated": 1,
+      "deleted": 0,
+      "inserted_keys": [
+        "[\"2\"]"
+      ]
+    },
+    "tpl$T{e}": [
+      {
+        "id": 1,
+        "v${schema}": "a2",
+        "w${prefix}": "b"
+      },
+      {
+        "id": 2,
+        "v${schema}": null,
+        "w${prefix}": "$T{x}"
+      }
+    ]
+  },
+  "05 PG errors": {
+    "UNIQUE violation": {
+      "status": 409,
+      "reason": "constraint_violation",
+      "detail": {
+        "op": "update",
+        "index": 0,
+        "code": "23505",
+        "constraint": "items_code_key",
+        "column": null
+      },
+      "message": "duplicate key value violates unique constraint \"items_code_key\""
+    },
+    "CHECK violation": {
+      "status": 409,
+      "reason": "constraint_violation",
+      "detail": {
+        "op": "update",
+        "index": 0,
+        "code": "23514",
+        "constraint": "items_qty_check",
+        "column": null
+      },
+      "message": "new row for relation \"items\" violates check constraint \"items_qty_check\""
+    },
+    "FK violation": {
+      "status": 409,
+      "reason": "constraint_violation",
+      "detail": {
+        "op": "insert",
+        "index": 0,
+        "code": "23503",
+        "constraint": "items_cat_fkey",
+        "column": null
+      },
+      "message": "insert or update on table \"items\" violates foreign key constraint \"items_cat_fkey\""
+    },
+    "NOT NULL violation (DEFAULT VALUES)": {
+      "status": 409,
+      "reason": "constraint_violation",
+      "detail": {
+        "op": "insert",
+        "index": 0,
+        "code": "23502",
+        "constraint": null,
+        "column": "name"
+      },
+      "message": "null value in column \"name\" of relation \"items\" violates not-null constraint"
+    },
+    "value of the wrong type": {
+      "status": 400,
+      "reason": "invalid_value",
+      "detail": {
+        "op": "insert",
+        "index": 1,
+        "code": "22P02",
+        "constraint": null,
+        "column": null
+      },
+      "message": "invalid input syntax for type bigint: \"1.5\""
+    },
+    "string for a json column -> stored as a JSON string (the value is a JSON value)": {
+      "status": 200,
+      "inserted": 0,
+      "updated": 1,
+      "deleted": 0,
+      "inserted_keys": []
+    },
+    "generated column": {
+      "status": 400,
+      "reason": "invalid_value",
+      "detail": {
+        "op": "update",
+        "index": 0,
+        "code": "428C9",
+        "constraint": null,
+        "column": null
+      },
+      "message": "column \"gen\" can only be updated to DEFAULT"
+    },
+    "if it fails midway, earlier changes are rolled back": 0
+  },
+  "06 rejection": {
+    "empty": {
+      "status": 400,
+      "reason": "invalid_body"
+    },
+    "empty array": {
+      "status": 400,
+      "reason": "invalid_body"
+    },
+    "unknown key": {
+      "status": 400,
+      "reason": "invalid_body"
+    },
+    "updates is not an array": {
+      "status": 400,
+      "reason": "invalid_body"
+    },
+    "unknown key in update": {
+      "status": 400,
+      "reason": "invalid_body"
+    },
+    "old has different columns from set": {
+      "status": 400,
+      "reason": "invalid_body"
+    },
+    "empty set": {
+      "status": 400,
+      "reason": "invalid_body"
+    },
+    "the same row twice": {
+      "status": 400,
+      "reason": "invalid_body"
+    },
+    "too many changes": {
+      "status": 400,
+      "reason": "too_many_changes"
+    },
+    "unknown column": {
+      "status": 400,
+      "reason": "invalid_column"
+    },
+    "WKT string for a geometry column -> invalid_value (the value is GeoJSON; geometry editing is in tables_geom_edit.ts)": {
+      "status": 400,
+      "reason": "invalid_value"
+    },
+    "bytea column": {
+      "status": 400,
+      "reason": "not_editable_column"
+    },
+    "array column": {
+      "status": 400,
+      "reason": "not_editable_column"
+    },
+    "object for a numeric column": {
+      "status": 400,
+      "reason": "invalid_value"
+    },
+    "number for a boolean column": {
+      "status": 400,
+      "reason": "invalid_value"
+    },
+    "key is not JSON": {
+      "status": 400,
+      "reason": "invalid_key"
+    },
+    "key is not a string": {
+      "status": 400,
+      "reason": "invalid_key"
+    },
+    "wrong number of key values": {
+      "status": 400,
+      "reason": "invalid_key"
+    },
+    "no PK (ctid)": {
+      "status": 400,
+      "reason": "not_writable"
+    },
+    "VIEW": {
+      "status": 400,
+      "reason": "not_writable"
+    },
+    "MVIEW": {
+      "status": 400,
+      "reason": "not_writable"
+    },
+    "unknown subpath": {
+      "status": 404,
+      "reason": null
+    }
+  },
+  "07 privileges and locks": {
+    "role with SELECT only -> 403": {
+      "status": 403,
+      "reason": "permission_denied",
+      "detail": {
+        "op": "update",
+        "index": 0,
+        "code": "42501",
+        "constraint": null,
+        "column": null
+      },
+      "message": "permission denied for table items"
+    },
+    "column-level UPDATE: writable column": {
+      "status": 200,
+      "inserted": 0,
+      "updated": 1,
+      "deleted": 0,
+      "inserted_keys": []
+    },
+    "column-level UPDATE: unwritable column -> 403": {
+      "status": 403,
+      "reason": "permission_denied",
+      "detail": {
+        "op": "update",
+        "index": 0,
+        "code": "42501",
+        "constraint": null,
+        "column": null
+      },
+      "message": "permission denied for table colgrant"
+    },
+    "RLS: own row": {
+      "status": 200,
+      "inserted": 0,
+      "updated": 1,
+      "deleted": 0,
+      "inserted_keys": []
+    },
+    "RLS: invisible row -> conflict (current is null)": {
+      "status": 409,
+      "reason": "conflict",
+      "detail": {
+        "conflicts": [
+          {
+            "op": "update",
+            "index": 0,
+            "key": "[\"2\"]",
+            "current": null
+          }
+        ]
+      }
+    },
+    "rls": [
+      {
+        "id": 1,
+        "owner_role": "golden_writer",
+        "v": "mine2"
+      },
+      {
+        "id": 2,
+        "owner_role": "golden_reader",
+        "v": "theirs"
+      }
+    ],
+    "role not in read_roles -> 404": {
+      "status": 404,
+      "reason": null
+    },
+    "row is locked -> 409 locked": {
+      "status": 409,
+      "reason": "locked",
+      "detail": {
+        "op": "update",
+        "index": 0,
+        "code": "55P03",
+        "constraint": null,
+        "column": null
+      },
+      "message": "canceling statement due to lock timeout"
+    }
+  },
+  "08 layer refresh": {
+    "registration": {
+      "tile_url": "/tiles/<layer_id>/{z}/{x}/{y}.pbf?v=1",
+      "extent": true
+    },
+    "refresh: true -> ?v= goes up and extent is null": {
+      "same_layer": true,
+      "tile_url": "/tiles/<layer_id>/{z}/{x}/{y}.pbf?v=2",
+      "extent": null
+    },
+    "requests to the tile-server (registration -> refresh)": [
+      {
+        "url": "/layers",
+        "bump_cache_buster": null
+      },
+      {
+        "url": "/layers/<layer_id>/refresh",
+        "bump_cache_buster": true
+      }
+    ],
+    "tile-server fails -> 502": {
+      "status": 502,
+      "reason": "tile_server_error"
+    }
+  }
+}

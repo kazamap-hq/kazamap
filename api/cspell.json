@@ -1,0 +1,18 @@
+
+{
+    "import": ["../cspell.json"],
+    "version": "0.2",
+    "language": "en,ja",
+    "words": [
+        "pgcrypto",
+        "CSPRNG",
+        "NARGS",
+    ],
+    "ignorePaths": [
+        "node_modules",
+        "dist",
+        "build",
+        "**/*.lock",
+        "**/*.tsbuildinfo"
+    ]
+}

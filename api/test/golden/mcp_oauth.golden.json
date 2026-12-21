@@ -1,0 +1,701 @@
+{
+  "00 metadata": {
+    "AS": {
+      "status": 200,
+      "issuer": "https://kazamap.example.jp",
+      "authorization_endpoint": "https://kazamap.example.jp/api/oauth/authorize",
+      "token_endpoint": "https://kazamap.example.jp/api/oauth/token",
+      "registration_endpoint": "https://kazamap.example.jp/api/oauth/register",
+      "revocation_endpoint": "https://kazamap.example.jp/api/oauth/revoke",
+      "response_types_supported": [
+        "code"
+      ],
+      "response_modes_supported": [
+        "query"
+      ],
+      "grant_types_supported": [
+        "authorization_code",
+        "refresh_token"
+      ],
+      "code_challenge_methods_supported": [
+        "S256"
+      ],
+      "token_endpoint_auth_methods_supported": [
+        "none",
+        "client_secret_basic",
+        "client_secret_post",
+        "private_key_jwt"
+      ],
+      "token_endpoint_auth_signing_alg_values_supported": [
+        "RS256",
+        "PS256",
+        "ES256"
+      ],
+      "revocation_endpoint_auth_methods_supported": [
+        "none",
+        "client_secret_basic",
+        "client_secret_post",
+        "private_key_jwt"
+      ],
+      "revocation_endpoint_auth_signing_alg_values_supported": [
+        "RS256",
+        "PS256",
+        "ES256"
+      ],
+      "scopes_supported": [
+        "mcp"
+      ],
+      "client_id_metadata_document_supported": true,
+      "authorization_response_iss_parameter_supported": true
+    },
+    "PRM (path-inserted form)": {
+      "status": 200,
+      "resource": "https://kazamap.example.jp/api/mcp",
+      "authorization_servers": [
+        "https://kazamap.example.jp"
+      ],
+      "scopes_supported": [
+        "mcp"
+      ],
+      "bearer_methods_supported": [
+        "header"
+      ],
+      "resource_name": "kazamap"
+    },
+    "PRM (at the origin root) is the same": true,
+    "PRM with a different path is 404": 404,
+    "CORS (*)": "*",
+    "OPTIONS preflight": 204
+  },
+  "01 401 from /mcp": {
+    "no key": {
+      "status": 401,
+      "WWW-Authenticate": "Bearer realm=\"kazamap\", resource_metadata=\"https://kazamap.example.jp/.well-known/oauth-protected-resource/api/mcp\""
+    },
+    "wrong API key": {
+      "status": 401,
+      "WWW-Authenticate": "Bearer realm=\"kazamap\", resource_metadata=\"https://kazamap.example.jp/.well-known/oauth-protected-resource/api/mcp\""
+    },
+    "wrong access token": {
+      "status": 401,
+      "WWW-Authenticate": "Bearer realm=\"kazamap\", resource_metadata=\"https://kazamap.example.jp/.well-known/oauth-protected-resource/api/mcp\", error=\"invalid_token\""
+    },
+    "a refresh token cannot be used as Bearer": {
+      "status": 401,
+      "WWW-Authenticate": "Bearer realm=\"kazamap\", resource_metadata=\"https://kazamap.example.jp/.well-known/oauth-protected-resource/api/mcp\", error=\"invalid_token\""
+    }
+  },
+  "02 dynamic registration": {
+    "public client": {
+      "status": 201,
+      "client_id": true,
+      "secret": false,
+      "redirect_uris": [
+        "http://localhost:8787/callback",
+        "https://app.example.com/cb"
+      ],
+      "token_endpoint_auth_method": "none",
+      "grant_types": [
+        "authorization_code",
+        "refresh_token"
+      ],
+      "response_types": [
+        "code"
+      ],
+      "client_name": "golden-public"
+    },
+    "default is client_secret_basic (the secret is shown only once)": {
+      "status": 201,
+      "method": "client_secret_basic",
+      "secret": true,
+      "the table holds only the SHA-256": true
+    },
+    "no redirect_uris": "400 invalid_redirect_uri",
+    "all rejected": "400 invalid_redirect_uri",
+    "unknown auth method": "400 invalid_client_metadata",
+    "implicit": "400 invalid_client_metadata",
+    "response_types is token": "400 invalid_client_metadata"
+  },
+  "03 authorize": {
+    "status": 302,
+    "browser marker cookie": {
+      "shape": true,
+      "same the second time": true
+    },
+    "to the consent screen": "https://kazamap.example.jp/oauth/consent?request=<handle>",
+    "the handle is stored only as SHA-256": true,
+    "no client_id": 400
+  },
+  "04 GET /oauth/request for the consent screen": {
+    "not logged in": 401,
+    "local-admin": "403 MCP_OAUTH local_admin_not_allowed",
+    "the owner": {
+      "status": 200,
+      "client_name": "golden-public",
+      "client_kind": "registered",
+      "redirect_host": "localhost:8787",
+      "redirect_uri": "http://localhost:8787/callback",
+      "roles": [
+        "golden_mcpo_r",
+        "golden_mcpo_r2"
+      ],
+      "default_role": "golden_mcpo_r",
+      "sql_write_allowed": false,
+      "strict": false
+    },
+    "unknown client (does not redirect back)": {
+      "result": "400 MCP_OAUTH invalid_client",
+      "redirect_to": null
+    },
+    "redirect URI not registered": {
+      "result": "400 MCP_OAUTH invalid_redirect_uri",
+      "redirect_to": null
+    },
+    "loopback ignores the port": 200,
+    "loopback still does not match if the path differs": {
+      "result": "400 MCP_OAUTH invalid_redirect_uri",
+      "redirect_to": null
+    },
+    "no PKCE (redirects back)": {
+      "result": "400 MCP_OAUTH invalid_request",
+      "redirect_to": "http://localhost:8787/callback?error=invalid_request&error_description=PKCE+with+S256+is+required&state=golden-7&iss=https%3A%2F%2Fkazamap.example.jp"
+    },
+    "plain PKCE": {
+      "result": "400 MCP_OAUTH invalid_request",
+      "redirect_to": "http://localhost:8787/callback?error=invalid_request&error_description=PKCE+with+S256+is+required&state=golden-8&iss=https%3A%2F%2Fkazamap.example.jp"
+    },
+    "different resource": {
+      "result": "400 MCP_OAUTH invalid_request",
+      "redirect_to": "http://localhost:8787/callback?error=invalid_target&error_description=resource+must+be+this+server%27s+MCP+endpoint&state=golden-9&iss=https%3A%2F%2Fkazamap.example.jp"
+    },
+    "no resource": {
+      "result": "400 MCP_OAUTH invalid_request",
+      "redirect_to": "http://localhost:8787/callback?error=invalid_target&error_description=resource+must+be+this+server%27s+MCP+endpoint&state=golden-10&iss=https%3A%2F%2Fkazamap.example.jp"
+    },
+    "response_type is token": {
+      "result": "400 MCP_OAUTH invalid_request",
+      "redirect_to": "http://localhost:8787/callback?error=unsupported_response_type&error_description=response_type+must+be+code&state=golden-11&iss=https%3A%2F%2Fkazamap.example.jp"
+    },
+    "unusable after an error": "400 MCP_OAUTH invalid_request",
+    "unknown handle": "404 MCP_OAUTH request_not_found",
+    "another browser (no marker cookie)": "404 MCP_OAUTH request_not_found",
+    "a handle that could not be opened in another browser can be opened in the owner's browser": 200
+  },
+  "05 consent": {
+    "[Deny]": "http://localhost:8787/callback?error=access_denied&error_description=the+user+denied+the+request&state=golden-13&iss=https%3A%2F%2Fkazamap.example.jp",
+    "from another origin (CSRF)": "403 CSRF_GATEWAY cross_origin",
+    "handle that did not go through GET /oauth/request": "404 MCP_OAUTH request_not_found",
+    "another browser (cannot consent first even if the handle leaks)": "404 MCP_OAUTH request_not_found",
+    "unusable role": "400 MCP_OAUTH invalid_role",
+    "write access (a user who cannot write)": "400 MCP_OAUTH sql_write_not_allowed",
+    "cannot consent with an API key": "403 API_KEY_GATEWAY api_key_not_allowed",
+    "[Allow]": {
+      "status": 200,
+      "redirect_to": "http://localhost:8787/callback?code=<value>&state=golden-16&iss=https%3A%2F%2Fkazamap.example.jp"
+    },
+    "cannot decide a second time": "404 MCP_OAUTH request_not_found"
+  },
+  "06 token endpoint (code)": {
+    "different code_verifier": "400 invalid_grant",
+    "a failed code is no longer usable": "400 invalid_grant",
+    "different redirect_uri": "400 invalid_grant",
+    "another client": "400 invalid_grant",
+    "different resource": "400 invalid_target",
+    "valid one": {
+      "status": 200,
+      "access": true,
+      "refresh": true,
+      "token_type": "Bearer",
+      "expires_in": 3600,
+      "scope": "mcp",
+      "cache-control": "no-store"
+    },
+    "connection (the role is the chosen one)": {
+      "use_role": "golden_mcpo_r",
+      "client_name": "golden-public",
+      "sql_write": false,
+      "resource": "https://kazamap.example.jp/api/mcp",
+      "scope": "mcp",
+      "tokens": 2
+    },
+    "the table holds only SHA-256 (both can be looked up)": 2,
+    "code reuse": "400 invalid_grant",
+    "access token after reuse (the whole connection is revoked)": 401,
+    "unknown grant_type": "400 unsupported_grant_type",
+    "expired code": "400 invalid_grant"
+  },
+  "07 use with a token": {
+    "GET /auth/me": {
+      "status": 200,
+      "uid": "GOLD-MCPO-USER-0001",
+      "isApi": true,
+      "mcpGrantUid": false
+    },
+    "the current role is the one chosen at consent": "golden_mcpo_r2",
+    "tools/list of /mcp": {
+      "status": 200,
+      "tools": 37
+    },
+    "key endpoints are not usable": "403 API_KEY_GATEWAY api_key_not_allowed",
+    "connection endpoints are not usable either": "403 API_KEY_GATEWAY api_key_not_allowed",
+    "used before the cookie (another user)": "GOLD-MCPO-USER-0001",
+    "POST passes the CSRF check too (no cookie is used)": "403 API_KEY_GATEWAY api_key_not_allowed",
+    "last_used_at": true
+  },
+  "08 refresh": {
+    "rotate": {
+      "status": 200,
+      "access": true,
+      "refresh": true,
+      "token_type": "Bearer",
+      "expires_in": 3600,
+      "scope": "mcp",
+      "cache-control": "no-store"
+    },
+    "the new refresh token is a different value": true,
+    "the previous access token is usable until it expires": 200,
+    "another client": "400 invalid_grant",
+    "different resource": "400 invalid_target",
+    "reuse of the previous refresh token": "400 invalid_grant",
+    "after reuse (the whole connection is revoked)": {
+      "access": 401,
+      "refresh": "400 invalid_grant"
+    },
+    "expired access token": {
+      "me": 401,
+      "mcp": {
+        "status": 401,
+        "WWW-Authenticate": "Bearer realm=\"kazamap\", resource_metadata=\"https://kazamap.example.jp/.well-known/oauth-protected-resource/api/mcp\", error=\"invalid_token\""
+      }
+    }
+  },
+  "09 client with a secret": {
+    "no secret": "401 invalid_client",
+    "different secret (Basic)": {
+      "result": "401 invalid_client",
+      "WWW-Authenticate": "Basic realm=\"kazamap\""
+    },
+    "Basic": {
+      "status": 200,
+      "access": true,
+      "refresh": true,
+      "token_type": "Bearer",
+      "expires_in": 3600,
+      "scope": "mcp",
+      "cache-control": "no-store"
+    },
+    "client_secret in the body": {
+      "status": 200,
+      "access": true,
+      "refresh": true,
+      "token_type": "Bearer",
+      "expires_in": 3600,
+      "scope": "mcp",
+      "cache-control": "no-store"
+    },
+    "a public client sends a secret": "401 invalid_client",
+    "PKCE is required even with a secret": "400 invalid_grant"
+  },
+  "10 CIMD": {
+    "consent screen": {
+      "status": 200,
+      "client_name": "golden-cimd",
+      "client_kind": "metadata_document",
+      "redirect_host": "127.0.0.1:40000"
+    },
+    "URLs fetched": [
+      "https://client.example.com/oauth/metadata.json"
+    ],
+    "token (the document is not fetched)": {
+      "result": {
+        "status": 200,
+        "access": true,
+        "refresh": true,
+        "token_type": "Bearer",
+        "expires_in": 3600,
+        "scope": "mcp",
+        "cache-control": "no-store"
+      },
+      "fetch count": 0
+    },
+    "sends a secret": "401 invalid_client",
+    "the document client_id differs": {
+      "result": "400 MCP_OAUTH invalid_client",
+      "redirect_to": null
+    },
+    "private_key_jwt": {
+      "result": "400 MCP_OAUTH invalid_client",
+      "redirect_to": null
+    },
+    "cannot be fetched": {
+      "result": "400 MCP_OAUTH invalid_client",
+      "redirect_to": null
+    },
+    "a URL without a path is not CIMD": {
+      "result": "400 MCP_OAUTH invalid_client",
+      "redirect_to": null
+    }
+  },
+  "11 revocation endpoint": {
+    "another client's token (200 and nothing happens)": {
+      "status": 200,
+      "me": 200
+    },
+    "access token": {
+      "status": 200,
+      "me": 401
+    },
+    "refresh is still usable": 200,
+    "refresh token (the whole connection)": {
+      "status": 200,
+      "access": 401,
+      "refresh": "400 invalid_grant"
+    },
+    "unknown token": 200,
+    "client authentication fails": "401 invalid_client"
+  },
+  "12 owner state and the setting that stops access": {
+    "401 when the role is removed": {
+      "removed": 401,
+      "restored": 200
+    },
+    "403 when disabled": {
+      "disabled": "403 AUTH_GATEWAY user_disabled",
+      "restored": 200
+    },
+    "access: admin (a user token is 403)": {
+      "me": "403 AUTH_GATEWAY mcp_oauth_not_allowed",
+      "consent screen": "403 MCP_OAUTH mcp_oauth_not_allowed"
+    },
+    "access: none (closes the endpoints)": {
+      "metadata": 404,
+      "prm": 404,
+      "authorize": 404,
+      "token": 404,
+      "register": 404,
+      "access token": "403 AUTH_GATEWAY mcp_oauth_not_allowed",
+      "401 from /mcp (no resource_metadata)": {
+        "status": 401,
+        "WWW-Authenticate": "Bearer realm=\"kazamap\""
+      }
+    },
+    "a local-admin connection is not usable (even if created)": 401
+  },
+  "13 redirect URIs in strict mode": {
+    "default (the main ones and loopback)": [
+      "https://claude.ai/api/mcp/auth_callback",
+      "http://127.0.0.1:3333/callback"
+    ],
+    "allow_loopback: false": [
+      "https://claude.ai/api/mcp/auth_callback"
+    ],
+    "redirect_uris configured": [
+      "https://app.example.com/cb",
+      "http://127.0.0.1:3333/callback"
+    ],
+    "clients registered in simple mode are also checked with the current rules": {
+      "result": "400 MCP_OAUTH invalid_redirect_uri",
+      "redirect_to": null
+    }
+  },
+  "14 connections on the my page": {
+    "list (the owner's live ones)": {
+      "status": 200,
+      "count": 6,
+      "first": {
+        "client_name": "golden-public",
+        "redirect_host": "localhost:8787",
+        "role": "golden_mcpo_r2",
+        "sql_write": false
+      },
+      "no secrets": true
+    },
+    "another user's connection cannot be cut": "404 MCP_OAUTH not_found",
+    "cut one": {
+      "status": 200,
+      "access": 401,
+      "refresh": "400 invalid_grant"
+    },
+    "cut all": {
+      "status": 200,
+      "count": 6,
+      "after": 0
+    },
+    "local-admin cannot proceed to the consent screen": "403 MCP_OAUTH local_admin_not_allowed",
+    "a code consented before cutting all is not usable either": "400 invalid_grant",
+    "Firebase reconfiguration (cuts only connections before that time)": {
+      "number cut": 1,
+      "earlier connection": 401,
+      "code consented earlier": "400 invalid_grant",
+      "later connection": 200
+    }
+  },
+  "15 cleanup": {
+    "before": {
+      "requests": 47,
+      "grants": 13
+    },
+    "after": {
+      "requests": 0,
+      "grants": 2
+    },
+    "returns counts": [
+      "grants",
+      "orphan_tokens",
+      "requests"
+    ]
+  },
+  "16 for the screen": {
+    "mcp_oauth of GET /ai/info (whether to show the my page section)": {
+      "user": {
+        "enabled": true,
+        "resource": "https://kazamap.example.jp/api/mcp",
+        "connections": 1
+      },
+      "local-admin": {
+        "enabled": false,
+        "resource": null,
+        "connections": 0
+      },
+      "user with access: admin": {
+        "enabled": false,
+        "resource": null,
+        "connections": 1
+      },
+      "access: none": {
+        "enabled": false,
+        "resource": null,
+        "connections": 1
+      }
+    },
+    "config shape (ai.mcp_oauth of CheckAiConfig)": {
+      "absent": true,
+      "all valid": true,
+      "empty allow list": true,
+      "unknown access": "invalid_parameter",
+      "lifetime is 0": "invalid_parameter",
+      "lifetime is a string": "invalid_parameter",
+      "allow list is a string": "invalid_parameter",
+      "http redirect URI (not loopback)": "invalid_parameter",
+      "with a fragment": "invalid_parameter",
+      "allow_loopback is a string": "invalid_parameter",
+      "mcp_oauth is an array": "invalid_parameter",
+      "lifetime is a decimal": "invalid_parameter",
+      "exactly the limit": true,
+      "access lifetime exceeds the limit": "invalid_parameter",
+      "refresh lifetime exceeds the limit": "invalid_parameter"
+    }
+  },
+  "17 allow list edge cases": {
+    "the reading side also uses the default outside the range": {
+      "decimal": [
+        3600,
+        30
+      ],
+      "too large": [
+        3600,
+        30
+      ],
+      "exactly the limit": [
+        86400,
+        3650
+      ]
+    },
+    "control characters are removed from the claimed name": "golden-evilname",
+    "the allow list is compared after normalizing as URLs": {
+      "registration": [
+        "https://app.example.com/cb"
+      ],
+      "consent screen": 200,
+      "strict": true
+    },
+    "removed from the allow list after opening the consent screen": {
+      "[Allow]": {
+        "result": "400 MCP_OAUTH invalid_redirect_uri",
+        "redirect_to": null
+      },
+      "no longer usable": "404 MCP_OAUTH request_not_found"
+    }
+  },
+  "18 private_key_jwt": {
+    "consent screen": {
+      "status": 200,
+      "client_name": "golden-pk",
+      "client_kind": "metadata_document",
+      "redirect_host": "pk.example.com"
+    },
+    "key location kept on the handle": {
+      "alg": "RS256",
+      "method": "private_key_jwt",
+      "jwks_uri": "https://pk.example.com/oauth/jwks.json"
+    },
+    "valid client_assertion (aud is the token endpoint)": {
+      "result": {
+        "status": 200,
+        "access": true,
+        "refresh": true,
+        "token_type": "Bearer",
+        "expires_in": 3600,
+        "scope": "mcp",
+        "cache-control": "no-store"
+      },
+      "URLs fetched": [
+        "https://pk.example.com/oauth/client.json",
+        "https://pk.example.com/oauth/jwks.json"
+      ]
+    },
+    "key location copied to the connection": {
+      "alg": "RS256",
+      "method": "private_key_jwt",
+      "jwks_uri": "https://pk.example.com/oauth/jwks.json"
+    },
+    "aud is the issuer": 200,
+    "aud is the revocation endpoint": 200,
+    "aud is an array (includes the issuer)": 200,
+    "client_id only (came as none)": "401 invalid_client",
+    "a failed code is no longer usable": "400 invalid_grant",
+    "aud is another server": "401 invalid_client",
+    "jti reuse": {
+      "first": 200,
+      "second": "401 invalid_client"
+    },
+    "no jti": "401 invalid_client",
+    "exp is 10 minutes ahead": "401 invalid_client",
+    "exp is 5 minutes ahead (accepted)": 200,
+    "expired": "401 invalid_client",
+    "signed with another key (same kid)": "401 invalid_client",
+    "unknown kid (refetched only once)": {
+      "result": "401 invalid_client",
+      "public key refetch count": 1
+    },
+    "HS256 (shared secret)": "401 invalid_client",
+    "iss and sub differ": "401 invalid_client",
+    "client_id in the body differs": "401 invalid_client",
+    "also sends client_secret": "401 invalid_client",
+    "also sends Basic": "401 invalid_client",
+    "different client_assertion_type": "401 invalid_client",
+    "not JWT-shaped": "401 invalid_client",
+    "key rotated (refetched with the new kid)": {
+      "result": 200,
+      "public key refetch count": 1,
+      "old key": "401 invalid_client"
+    }
+  },
+  "19 private_key_jwt refresh and revocation endpoint": {
+    "refresh without client_assertion": "401 invalid_client",
+    "the refresh token is still usable afterwards (not revoked)": {
+      "status": 200,
+      "access": true,
+      "refresh": true,
+      "token_type": "Bearer",
+      "expires_in": 3600,
+      "scope": "mcp",
+      "cache-control": "no-store"
+    },
+    "refresh (aud is the issuer)": {
+      "status": 200,
+      "access": true,
+      "refresh": true,
+      "token_type": "Bearer",
+      "expires_in": 3600,
+      "scope": "mcp",
+      "cache-control": "no-store"
+    },
+    "revocation endpoint without client_assertion": {
+      "result": "401 invalid_client",
+      "still usable": 200
+    },
+    "revocation endpoint (aud is the revocation endpoint)": {
+      "status": 200,
+      "access": 401
+    },
+    "revoking an unknown token (200)": 200,
+    "a none client sends client_assertion": "401 invalid_client",
+    "a dynamically registered client sends client_assertion": "401 invalid_client"
+  },
+  "20 CIMD private_key_jwt document and the reason a handle is closed": {
+    "no jwks_uri": {
+      "first": {
+        "result": "400 MCP_OAUTH invalid_client",
+        "redirect_to": null
+      },
+      "second (same browser)": {
+        "result": "400 MCP_OAUTH invalid_client",
+        "redirect_to": null
+      },
+      "another browser": "404 MCP_OAUTH request_not_found"
+    },
+    "jwks_uri is http": {
+      "first": {
+        "result": "400 MCP_OAUTH invalid_client",
+        "redirect_to": null
+      },
+      "second (same browser)": {
+        "result": "400 MCP_OAUTH invalid_client",
+        "redirect_to": null
+      },
+      "another browser": "404 MCP_OAUTH request_not_found"
+    },
+    "only jwks inside the document": {
+      "first": {
+        "result": "400 MCP_OAUTH invalid_client",
+        "redirect_to": null
+      },
+      "second (same browser)": {
+        "result": "400 MCP_OAUTH invalid_client",
+        "redirect_to": null
+      },
+      "another browser": "404 MCP_OAUTH request_not_found"
+    },
+    "alg is HS256": {
+      "first": {
+        "result": "400 MCP_OAUTH invalid_client",
+        "redirect_to": null
+      },
+      "second (same browser)": {
+        "result": "400 MCP_OAUTH invalid_client",
+        "redirect_to": null
+      },
+      "another browser": "404 MCP_OAUTH request_not_found"
+    },
+    "alg is ES256 (accepted)": 200,
+    "declares client_secret_basic": {
+      "first": {
+        "result": "400 MCP_OAUTH invalid_client",
+        "redirect_to": null
+      },
+      "second (same browser)": {
+        "result": "400 MCP_OAUTH invalid_client",
+        "redirect_to": null
+      },
+      "another browser": "404 MCP_OAUTH request_not_found"
+    },
+    "document cannot be fetched": {
+      "first": {
+        "result": "400 MCP_OAUTH invalid_client",
+        "redirect_to": null
+      },
+      "second (same browser)": {
+        "result": "400 MCP_OAUTH invalid_client",
+        "redirect_to": null
+      },
+      "another browser": "404 MCP_OAUTH request_not_found"
+    },
+    "the error returned to the redirect URI is the same": {
+      "first": {
+        "result": "400 MCP_OAUTH invalid_request",
+        "redirect_to": "https://pk.example.com/cb?error=invalid_request&error_description=PKCE+with+S256+is+required&state=golden-83&iss=https%3A%2F%2Fkazamap.example.jp"
+      },
+      "second": {
+        "result": "400 MCP_OAUTH invalid_request",
+        "redirect_to": "https://pk.example.com/cb?error=invalid_request&error_description=PKCE+with+S256+is+required&state=golden-83&iss=https%3A%2F%2Fkazamap.example.jp"
+      }
+    },
+    "reading after a consented handle finds nothing": "404 MCP_OAUTH request_not_found"
+  },
+  "21 jti cleanup": {
+    "remained": true,
+    "after deletion": 0,
+    "returns counts": true
+  }
+}

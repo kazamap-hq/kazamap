@@ -1,0 +1,1380 @@
+{
+  "groups": [
+    {
+      "master": "zd.area",
+      "level": "state",
+      "scenario": "zd.county",
+      "days": 1
+    },
+    {
+      "master": "zd.area",
+      "level": "county",
+      "scenario": "zd.county",
+      "days": 1
+    },
+    {
+      "master": "zd.area",
+      "level": "county",
+      "scenario": "zd.part",
+      "days": 1
+    },
+    {
+      "master": "zd.area",
+      "level": "state",
+      "scenario": "zd.part",
+      "days": 1
+    }
+  ],
+  "tolerance": [
+    0.00034332275390625,
+    0.000171661376953125,
+    0.0000858306884765625
+  ],
+  "statuses_no_master": "master_not_loaded",
+  "statuses_before": [
+    {
+      "master": "zd.area",
+      "level": "state",
+      "scenario": "zd.county",
+      "days": 1,
+      "state": "missing",
+      "reasons": []
+    },
+    {
+      "master": "zd.area",
+      "level": "county",
+      "scenario": "zd.county",
+      "days": 1,
+      "state": "missing",
+      "reasons": []
+    },
+    {
+      "master": "zd.area",
+      "level": "county",
+      "scenario": "zd.part",
+      "days": 1,
+      "state": "missing",
+      "reasons": []
+    },
+    {
+      "master": "zd.area",
+      "level": "state",
+      "scenario": "zd.part",
+      "days": 1,
+      "state": "missing",
+      "reasons": []
+    }
+  ],
+  "estimates_before": [
+    {
+      "scenario": "zd.county",
+      "seconds": 1,
+      "basis": "size"
+    },
+    {
+      "scenario": "zd.part",
+      "seconds": 1,
+      "basis": "size"
+    }
+  ],
+  "load_first": {
+    "loaded": [
+      {
+        "master": "zd.area",
+        "level": "state",
+        "scenario": "zd.county",
+        "scenario_version": "2026",
+        "row_count": 3,
+        "filled_codes": [
+          "02"
+        ],
+        "partial_codes": [
+          "01"
+        ],
+        "simplify": "coverage"
+      },
+      {
+        "master": "zd.area",
+        "level": "county",
+        "scenario": "zd.county",
+        "scenario_version": "2026",
+        "row_count": 4,
+        "filled_codes": [
+          "01003",
+          "02001"
+        ],
+        "partial_codes": [],
+        "simplify": "coverage"
+      },
+      {
+        "master": "zd.area",
+        "level": "county",
+        "scenario": "zd.part",
+        "scenario_version": "2026",
+        "row_count": 4,
+        "filled_codes": [
+          "01003"
+        ],
+        "partial_codes": [],
+        "simplify": "coverage"
+      },
+      {
+        "master": "zd.area",
+        "level": "state",
+        "scenario": "zd.part",
+        "scenario_version": "2026",
+        "row_count": 3,
+        "filled_codes": [
+          "03"
+        ],
+        "partial_codes": [
+          "01"
+        ],
+        "simplify": "coverage"
+      }
+    ],
+    "unchanged": [],
+    "removed": [],
+    "stages": [
+      "zd.county 1/2 reading chunk 1/1 null",
+      "zd.county 1/2 writing",
+      "zd.county 1/2 merging zd.area/state 0/1",
+      "zd.county 1/2 merging zd.area/state 1/1",
+      "zd.county 1/2 simplifying zd.area/state 0/3",
+      "zd.county 1/2 simplifying zd.area/state 1/3",
+      "zd.county 1/2 simplifying zd.area/state 2/3",
+      "zd.county 1/2 simplifying zd.area/county 0/3",
+      "zd.county 1/2 simplifying zd.area/county 1/3",
+      "zd.county 1/2 simplifying zd.area/county 2/3",
+      "zd.part 2/2 reading chunk 1/2 {\"en_US\":\"A\"}",
+      "zd.part 2/2 reading chunk 2/2 {\"en_US\":\"B\"}",
+      "zd.part 2/2 writing",
+      "zd.part 2/2 simplifying zd.area/county 0/3",
+      "zd.part 2/2 simplifying zd.area/county 1/3",
+      "zd.part 2/2 simplifying zd.area/county 2/3",
+      "zd.part 2/2 merging zd.area/state 0/1",
+      "zd.part 2/2 merging zd.area/state 1/1",
+      "zd.part 2/2 simplifying zd.area/state 0/3",
+      "zd.part 2/2 simplifying zd.area/state 1/3",
+      "zd.part 2/2 simplifying zd.area/state 2/3"
+    ]
+  },
+  "rows_first": [
+    {
+      "master_id": "zd.area",
+      "level": "county",
+      "source": "zd.county",
+      "code": "01001",
+      "zoom": 11,
+      "points": 6,
+      "area": 1,
+      "type": "MULTIPOLYGON"
+    },
+    {
+      "master_id": "zd.area",
+      "level": "county",
+      "source": "zd.county",
+      "code": "01002",
+      "zoom": 11,
+      "points": 5,
+      "area": 0.5,
+      "type": "MULTIPOLYGON"
+    },
+    {
+      "master_id": "zd.area",
+      "level": "county",
+      "source": "zd.county",
+      "code": "01003",
+      "zoom": 11,
+      "points": 5,
+      "area": 0.5,
+      "type": "MULTIPOLYGON"
+    },
+    {
+      "master_id": "zd.area",
+      "level": "county",
+      "source": "zd.county",
+      "code": "02001",
+      "zoom": 11,
+      "points": 5,
+      "area": 1,
+      "type": "MULTIPOLYGON"
+    },
+    {
+      "master_id": "zd.area",
+      "level": "county",
+      "source": "zd.county",
+      "code": "01001",
+      "zoom": 12,
+      "points": 6,
+      "area": 1,
+      "type": "MULTIPOLYGON"
+    },
+    {
+      "master_id": "zd.area",
+      "level": "county",
+      "source": "zd.county",
+      "code": "01002",
+      "zoom": 12,
+      "points": 5,
+      "area": 0.5,
+      "type": "MULTIPOLYGON"
+    },
+    {
+      "master_id": "zd.area",
+      "level": "county",
+      "source": "zd.county",
+      "code": "01003",
+      "zoom": 12,
+      "points": 5,
+      "area": 0.5,
+      "type": "MULTIPOLYGON"
+    },
+    {
+      "master_id": "zd.area",
+      "level": "county",
+      "source": "zd.county",
+      "code": "02001",
+      "zoom": 12,
+      "points": 5,
+      "area": 1,
+      "type": "MULTIPOLYGON"
+    },
+    {
+      "master_id": "zd.area",
+      "level": "county",
+      "source": "zd.county",
+      "code": "01001",
+      "zoom": 13,
+      "points": 6,
+      "area": 1,
+      "type": "MULTIPOLYGON"
+    },
+    {
+      "master_id": "zd.area",
+      "level": "county",
+      "source": "zd.county",
+      "code": "01002",
+      "zoom": 13,
+      "points": 5,
+      "area": 0.5,
+      "type": "MULTIPOLYGON"
+    },
+    {
+      "master_id": "zd.area",
+      "level": "county",
+      "source": "zd.county",
+      "code": "01003",
+      "zoom": 13,
+      "points": 5,
+      "area": 0.5,
+      "type": "MULTIPOLYGON"
+    },
+    {
+      "master_id": "zd.area",
+      "level": "county",
+      "source": "zd.county",
+      "code": "02001",
+      "zoom": 13,
+      "points": 5,
+      "area": 1,
+      "type": "MULTIPOLYGON"
+    },
+    {
+      "master_id": "zd.area",
+      "level": "county",
+      "source": "zd.county",
+      "code": "01001",
+      "zoom": 14,
+      "points": 8,
+      "area": 1,
+      "type": "MULTIPOLYGON"
+    },
+    {
+      "master_id": "zd.area",
+      "level": "county",
+      "source": "zd.county",
+      "code": "01002",
+      "zoom": 14,
+      "points": 6,
+      "area": 0.5,
+      "type": "MULTIPOLYGON"
+    },
+    {
+      "master_id": "zd.area",
+      "level": "county",
+      "source": "zd.county",
+      "code": "01003",
+      "zoom": 14,
+      "points": 6,
+      "area": 0.5,
+      "type": "MULTIPOLYGON"
+    },
+    {
+      "master_id": "zd.area",
+      "level": "county",
+      "source": "zd.county",
+      "code": "02001",
+      "zoom": 14,
+      "points": 5,
+      "area": 1,
+      "type": "MULTIPOLYGON"
+    },
+    {
+      "master_id": "zd.area",
+      "level": "county",
+      "source": "zd.part",
+      "code": "01001",
+      "zoom": 11,
+      "points": 5,
+      "area": 0.5,
+      "type": "MULTIPOLYGON"
+    },
+    {
+      "master_id": "zd.area",
+      "level": "county",
+      "source": "zd.part",
+      "code": "01002",
+      "zoom": 11,
+      "points": 5,
+      "area": 0.5,
+      "type": "MULTIPOLYGON"
+    },
+    {
+      "master_id": "zd.area",
+      "level": "county",
+      "source": "zd.part",
+      "code": "01003",
+      "zoom": 11,
+      "points": 5,
+      "area": 0.5,
+      "type": "MULTIPOLYGON"
+    },
+    {
+      "master_id": "zd.area",
+      "level": "county",
+      "source": "zd.part",
+      "code": "02001",
+      "zoom": 11,
+      "points": 5,
+      "area": 1,
+      "type": "MULTIPOLYGON"
+    },
+    {
+      "master_id": "zd.area",
+      "level": "county",
+      "source": "zd.part",
+      "code": "01001",
+      "zoom": 12,
+      "points": 5,
+      "area": 0.5,
+      "type": "MULTIPOLYGON"
+    },
+    {
+      "master_id": "zd.area",
+      "level": "county",
+      "source": "zd.part",
+      "code": "01002",
+      "zoom": 12,
+      "points": 5,
+      "area": 0.5,
+      "type": "MULTIPOLYGON"
+    },
+    {
+      "master_id": "zd.area",
+      "level": "county",
+      "source": "zd.part",
+      "code": "01003",
+      "zoom": 12,
+      "points": 5,
+      "area": 0.5,
+      "type": "MULTIPOLYGON"
+    },
+    {
+      "master_id": "zd.area",
+      "level": "county",
+      "source": "zd.part",
+      "code": "02001",
+      "zoom": 12,
+      "points": 5,
+      "area": 1,
+      "type": "MULTIPOLYGON"
+    },
+    {
+      "master_id": "zd.area",
+      "level": "county",
+      "source": "zd.part",
+      "code": "01001",
+      "zoom": 13,
+      "points": 5,
+      "area": 0.5,
+      "type": "MULTIPOLYGON"
+    },
+    {
+      "master_id": "zd.area",
+      "level": "county",
+      "source": "zd.part",
+      "code": "01002",
+      "zoom": 13,
+      "points": 5,
+      "area": 0.5,
+      "type": "MULTIPOLYGON"
+    },
+    {
+      "master_id": "zd.area",
+      "level": "county",
+      "source": "zd.part",
+      "code": "01003",
+      "zoom": 13,
+      "points": 5,
+      "area": 0.5,
+      "type": "MULTIPOLYGON"
+    },
+    {
+      "master_id": "zd.area",
+      "level": "county",
+      "source": "zd.part",
+      "code": "02001",
+      "zoom": 13,
+      "points": 5,
+      "area": 1,
+      "type": "MULTIPOLYGON"
+    },
+    {
+      "master_id": "zd.area",
+      "level": "county",
+      "source": "zd.part",
+      "code": "01001",
+      "zoom": 14,
+      "points": 5,
+      "area": 0.5,
+      "type": "MULTIPOLYGON"
+    },
+    {
+      "master_id": "zd.area",
+      "level": "county",
+      "source": "zd.part",
+      "code": "01002",
+      "zoom": 14,
+      "points": 6,
+      "area": 0.5,
+      "type": "MULTIPOLYGON"
+    },
+    {
+      "master_id": "zd.area",
+      "level": "county",
+      "source": "zd.part",
+      "code": "01003",
+      "zoom": 14,
+      "points": 6,
+      "area": 0.5,
+      "type": "MULTIPOLYGON"
+    },
+    {
+      "master_id": "zd.area",
+      "level": "county",
+      "source": "zd.part",
+      "code": "02001",
+      "zoom": 14,
+      "points": 6,
+      "area": 1,
+      "type": "MULTIPOLYGON"
+    },
+    {
+      "master_id": "zd.area",
+      "level": "state",
+      "source": "zd.county",
+      "code": "01",
+      "zoom": 11,
+      "points": 5,
+      "area": 2,
+      "type": "MULTIPOLYGON"
+    },
+    {
+      "master_id": "zd.area",
+      "level": "state",
+      "source": "zd.county",
+      "code": "02",
+      "zoom": 11,
+      "points": 5,
+      "area": 1,
+      "type": "MULTIPOLYGON"
+    },
+    {
+      "master_id": "zd.area",
+      "level": "state",
+      "source": "zd.county",
+      "code": "03",
+      "zoom": 11,
+      "points": 5,
+      "area": 1,
+      "type": "MULTIPOLYGON"
+    },
+    {
+      "master_id": "zd.area",
+      "level": "state",
+      "source": "zd.county",
+      "code": "01",
+      "zoom": 12,
+      "points": 5,
+      "area": 2,
+      "type": "MULTIPOLYGON"
+    },
+    {
+      "master_id": "zd.area",
+      "level": "state",
+      "source": "zd.county",
+      "code": "02",
+      "zoom": 12,
+      "points": 5,
+      "area": 1,
+      "type": "MULTIPOLYGON"
+    },
+    {
+      "master_id": "zd.area",
+      "level": "state",
+      "source": "zd.county",
+      "code": "03",
+      "zoom": 12,
+      "points": 5,
+      "area": 1,
+      "type": "MULTIPOLYGON"
+    },
+    {
+      "master_id": "zd.area",
+      "level": "state",
+      "source": "zd.county",
+      "code": "01",
+      "zoom": 13,
+      "points": 5,
+      "area": 2,
+      "type": "MULTIPOLYGON"
+    },
+    {
+      "master_id": "zd.area",
+      "level": "state",
+      "source": "zd.county",
+      "code": "02",
+      "zoom": 13,
+      "points": 5,
+      "area": 1,
+      "type": "MULTIPOLYGON"
+    },
+    {
+      "master_id": "zd.area",
+      "level": "state",
+      "source": "zd.county",
+      "code": "03",
+      "zoom": 13,
+      "points": 5,
+      "area": 1,
+      "type": "MULTIPOLYGON"
+    },
+    {
+      "master_id": "zd.area",
+      "level": "state",
+      "source": "zd.county",
+      "code": "01",
+      "zoom": 14,
+      "points": 10,
+      "area": 2,
+      "type": "MULTIPOLYGON"
+    },
+    {
+      "master_id": "zd.area",
+      "level": "state",
+      "source": "zd.county",
+      "code": "02",
+      "zoom": 14,
+      "points": 5,
+      "area": 1,
+      "type": "MULTIPOLYGON"
+    },
+    {
+      "master_id": "zd.area",
+      "level": "state",
+      "source": "zd.county",
+      "code": "03",
+      "zoom": 14,
+      "points": 6,
+      "area": 1,
+      "type": "MULTIPOLYGON"
+    },
+    {
+      "master_id": "zd.area",
+      "level": "state",
+      "source": "zd.part",
+      "code": "01",
+      "zoom": 11,
+      "points": 10,
+      "area": 1.5,
+      "type": "MULTIPOLYGON"
+    },
+    {
+      "master_id": "zd.area",
+      "level": "state",
+      "source": "zd.part",
+      "code": "02",
+      "zoom": 11,
+      "points": 5,
+      "area": 1,
+      "type": "MULTIPOLYGON"
+    },
+    {
+      "master_id": "zd.area",
+      "level": "state",
+      "source": "zd.part",
+      "code": "03",
+      "zoom": 11,
+      "points": 5,
+      "area": 1,
+      "type": "MULTIPOLYGON"
+    },
+    {
+      "master_id": "zd.area",
+      "level": "state",
+      "source": "zd.part",
+      "code": "01",
+      "zoom": 12,
+      "points": 10,
+      "area": 1.5,
+      "type": "MULTIPOLYGON"
+    },
+    {
+      "master_id": "zd.area",
+      "level": "state",
+      "source": "zd.part",
+      "code": "02",
+      "zoom": 12,
+      "points": 5,
+      "area": 1,
+      "type": "MULTIPOLYGON"
+    },
+    {
+      "master_id": "zd.area",
+      "level": "state",
+      "source": "zd.part",
+      "code": "03",
+      "zoom": 12,
+      "points": 5,
+      "area": 1,
+      "type": "MULTIPOLYGON"
+    },
+    {
+      "master_id": "zd.area",
+      "level": "state",
+      "source": "zd.part",
+      "code": "01",
+      "zoom": 13,
+      "points": 10,
+      "area": 1.5,
+      "type": "MULTIPOLYGON"
+    },
+    {
+      "master_id": "zd.area",
+      "level": "state",
+      "source": "zd.part",
+      "code": "02",
+      "zoom": 13,
+      "points": 5,
+      "area": 1,
+      "type": "MULTIPOLYGON"
+    },
+    {
+      "master_id": "zd.area",
+      "level": "state",
+      "source": "zd.part",
+      "code": "03",
+      "zoom": 13,
+      "points": 5,
+      "area": 1,
+      "type": "MULTIPOLYGON"
+    },
+    {
+      "master_id": "zd.area",
+      "level": "state",
+      "source": "zd.part",
+      "code": "01",
+      "zoom": 14,
+      "points": 12,
+      "area": 1.5,
+      "type": "MULTIPOLYGON"
+    },
+    {
+      "master_id": "zd.area",
+      "level": "state",
+      "source": "zd.part",
+      "code": "02",
+      "zoom": 14,
+      "points": 6,
+      "area": 1,
+      "type": "MULTIPOLYGON"
+    },
+    {
+      "master_id": "zd.area",
+      "level": "state",
+      "source": "zd.part",
+      "code": "03",
+      "zoom": 14,
+      "points": 5,
+      "area": 1,
+      "type": "MULTIPOLYGON"
+    }
+  ],
+  "versions_first": [
+    {
+      "master_id": "zd.area",
+      "level": "county",
+      "source": "zd.county",
+      "scenario_version": "2026",
+      "sha_len": 64,
+      "days": 1,
+      "row_count": 4,
+      "filled_codes": [
+        "01003",
+        "02001"
+      ],
+      "partial_codes": [],
+      "simplify": "coverage",
+      "timed": true
+    },
+    {
+      "master_id": "zd.area",
+      "level": "county",
+      "source": "zd.part",
+      "scenario_version": "2026",
+      "sha_len": 64,
+      "days": 1,
+      "row_count": 4,
+      "filled_codes": [
+        "01003"
+      ],
+      "partial_codes": [],
+      "simplify": "coverage",
+      "timed": true
+    },
+    {
+      "master_id": "zd.area",
+      "level": "state",
+      "source": "zd.county",
+      "scenario_version": "2026",
+      "sha_len": 64,
+      "days": 1,
+      "row_count": 3,
+      "filled_codes": [
+        "02"
+      ],
+      "partial_codes": [
+        "01"
+      ],
+      "simplify": "coverage",
+      "timed": true
+    },
+    {
+      "master_id": "zd.area",
+      "level": "state",
+      "source": "zd.part",
+      "scenario_version": "2026",
+      "sha_len": 64,
+      "days": 1,
+      "row_count": 3,
+      "filled_codes": [
+        "03"
+      ],
+      "partial_codes": [
+        "01"
+      ],
+      "simplify": "coverage",
+      "timed": true
+    }
+  ],
+  "statuses_after": [
+    {
+      "master": "zd.area",
+      "level": "state",
+      "scenario": "zd.county",
+      "days": 1,
+      "state": "current",
+      "reasons": []
+    },
+    {
+      "master": "zd.area",
+      "level": "county",
+      "scenario": "zd.county",
+      "days": 1,
+      "state": "current",
+      "reasons": []
+    },
+    {
+      "master": "zd.area",
+      "level": "county",
+      "scenario": "zd.part",
+      "days": 1,
+      "state": "current",
+      "reasons": []
+    },
+    {
+      "master": "zd.area",
+      "level": "state",
+      "scenario": "zd.part",
+      "days": 1,
+      "state": "current",
+      "reasons": []
+    }
+  ],
+  "estimates_after": [
+    {
+      "scenario": "zd.county",
+      "seconds": true,
+      "basis": "previous"
+    },
+    {
+      "scenario": "zd.part",
+      "seconds": true,
+      "basis": "previous"
+    }
+  ],
+  "statuses_past_day": [
+    "state/zd.county stale days",
+    "county/zd.county stale days",
+    "county/zd.part current ",
+    "state/zd.part current "
+  ],
+  "load_past_day": {
+    "loaded": [
+      {
+        "master": "zd.area",
+        "level": "state",
+        "scenario": "zd.county",
+        "scenario_version": "2026",
+        "row_count": 3,
+        "filled_codes": [
+          "02"
+        ],
+        "partial_codes": [
+          "01"
+        ],
+        "simplify": "coverage"
+      },
+      {
+        "master": "zd.area",
+        "level": "county",
+        "scenario": "zd.county",
+        "scenario_version": "2026",
+        "row_count": 4,
+        "filled_codes": [
+          "01003",
+          "02001"
+        ],
+        "partial_codes": [],
+        "simplify": "coverage"
+      }
+    ],
+    "unchanged": [
+      {
+        "master": "zd.area",
+        "level": "county",
+        "scenario": "zd.part",
+        "days": 1
+      },
+      {
+        "master": "zd.area",
+        "level": "state",
+        "scenario": "zd.part",
+        "days": 1
+      }
+    ],
+    "removed": [],
+    "stages": [
+      "zd.county 1/1 reading chunk 1/1 null",
+      "zd.county 1/1 writing",
+      "zd.county 1/1 merging zd.area/state 0/1",
+      "zd.county 1/1 merging zd.area/state 1/1",
+      "zd.county 1/1 simplifying zd.area/state 0/3",
+      "zd.county 1/1 simplifying zd.area/state 1/3",
+      "zd.county 1/1 simplifying zd.area/state 2/3",
+      "zd.county 1/1 simplifying zd.area/county 0/3",
+      "zd.county 1/1 simplifying zd.area/county 1/3",
+      "zd.county 1/1 simplifying zd.area/county 2/3"
+    ]
+  },
+  "statuses_same_rows": [
+    "state/zd.county current ",
+    "county/zd.county current ",
+    "county/zd.part current ",
+    "state/zd.part current "
+  ],
+  "load_again": {
+    "loaded": [],
+    "unchanged": [
+      {
+        "master": "zd.area",
+        "level": "state",
+        "scenario": "zd.county",
+        "days": 1
+      },
+      {
+        "master": "zd.area",
+        "level": "county",
+        "scenario": "zd.county",
+        "days": 1
+      },
+      {
+        "master": "zd.area",
+        "level": "county",
+        "scenario": "zd.part",
+        "days": 1
+      },
+      {
+        "master": "zd.area",
+        "level": "state",
+        "scenario": "zd.part",
+        "days": 1
+      }
+    ],
+    "removed": [],
+    "stages": []
+  },
+  "load_force": {
+    "loaded": [
+      {
+        "master": "zd.area",
+        "level": "state",
+        "scenario": "zd.county",
+        "scenario_version": "2026",
+        "row_count": 3,
+        "filled_codes": [
+          "02"
+        ],
+        "partial_codes": [
+          "01"
+        ],
+        "simplify": "coverage"
+      },
+      {
+        "master": "zd.area",
+        "level": "county",
+        "scenario": "zd.county",
+        "scenario_version": "2026",
+        "row_count": 4,
+        "filled_codes": [
+          "01003",
+          "02001"
+        ],
+        "partial_codes": [],
+        "simplify": "coverage"
+      },
+      {
+        "master": "zd.area",
+        "level": "county",
+        "scenario": "zd.part",
+        "scenario_version": "2026",
+        "row_count": 4,
+        "filled_codes": [
+          "01003"
+        ],
+        "partial_codes": [],
+        "simplify": "coverage"
+      },
+      {
+        "master": "zd.area",
+        "level": "state",
+        "scenario": "zd.part",
+        "scenario_version": "2026",
+        "row_count": 3,
+        "filled_codes": [
+          "03"
+        ],
+        "partial_codes": [
+          "01"
+        ],
+        "simplify": "coverage"
+      }
+    ],
+    "unchanged": [],
+    "removed": [],
+    "stages": [
+      "zd.county 1/2 reading chunk 1/1 null",
+      "zd.county 1/2 writing",
+      "zd.county 1/2 merging zd.area/state 0/1",
+      "zd.county 1/2 merging zd.area/state 1/1",
+      "zd.county 1/2 simplifying zd.area/state 0/3",
+      "zd.county 1/2 simplifying zd.area/state 1/3",
+      "zd.county 1/2 simplifying zd.area/state 2/3",
+      "zd.county 1/2 simplifying zd.area/county 0/3",
+      "zd.county 1/2 simplifying zd.area/county 1/3",
+      "zd.county 1/2 simplifying zd.area/county 2/3",
+      "zd.part 2/2 reading chunk 1/2 {\"en_US\":\"A\"}",
+      "zd.part 2/2 reading chunk 2/2 {\"en_US\":\"B\"}",
+      "zd.part 2/2 writing",
+      "zd.part 2/2 simplifying zd.area/county 0/3",
+      "zd.part 2/2 simplifying zd.area/county 1/3",
+      "zd.part 2/2 simplifying zd.area/county 2/3",
+      "zd.part 2/2 merging zd.area/state 0/1",
+      "zd.part 2/2 merging zd.area/state 1/1",
+      "zd.part 2/2 simplifying zd.area/state 0/3",
+      "zd.part 2/2 simplifying zd.area/state 1/3",
+      "zd.part 2/2 simplifying zd.area/state 2/3"
+    ]
+  },
+  "versions_force": [
+    {
+      "master_id": "zd.area",
+      "level": "county",
+      "source": "zd.county",
+      "scenario_version": "2026",
+      "sha_len": 64,
+      "days": 1,
+      "row_count": 4,
+      "filled_codes": [
+        "01003",
+        "02001"
+      ],
+      "partial_codes": [],
+      "simplify": "coverage",
+      "timed": true
+    },
+    {
+      "master_id": "zd.area",
+      "level": "county",
+      "source": "zd.part",
+      "scenario_version": "2026",
+      "sha_len": 64,
+      "days": 1,
+      "row_count": 4,
+      "filled_codes": [
+        "01003"
+      ],
+      "partial_codes": [],
+      "simplify": "coverage",
+      "timed": true
+    },
+    {
+      "master_id": "zd.area",
+      "level": "state",
+      "source": "zd.county",
+      "scenario_version": "2026",
+      "sha_len": 64,
+      "days": 1,
+      "row_count": 3,
+      "filled_codes": [
+        "02"
+      ],
+      "partial_codes": [
+        "01"
+      ],
+      "simplify": "coverage",
+      "timed": true
+    },
+    {
+      "master_id": "zd.area",
+      "level": "state",
+      "source": "zd.part",
+      "scenario_version": "2026",
+      "sha_len": 64,
+      "days": 1,
+      "row_count": 3,
+      "filled_codes": [
+        "03"
+      ],
+      "partial_codes": [
+        "01"
+      ],
+      "simplify": "coverage",
+      "timed": true
+    }
+  ],
+  "load_missing_file": {
+    "error": "missing_file: zd_county.geojson",
+    "stages": []
+  },
+  "whole_files": {
+    "scenario": "zd.opt",
+    "title": {
+      "en_US": "zd.opt"
+    },
+    "approx_bytes": 1,
+    "files": [
+      {
+        "name": "zd_opt_01.geojson",
+        "url": "https://example.com/tiger/zd_opt_01.geojson"
+      },
+      {
+        "name": "zd_opt_02.geojson",
+        "url": "https://example.com/tiger/zd_opt_02.geojson"
+      }
+    ],
+    "whole": [
+      {
+        "name": "zd_opt_all.geojson",
+        "url": "https://example.com/tiger/zd_opt_all.geojson"
+      }
+    ]
+  },
+  "load_opt_split": {
+    "loaded": [
+      {
+        "master": "zd.area",
+        "level": "state",
+        "scenario": "zd.county",
+        "scenario_version": "2026",
+        "row_count": 3,
+        "filled_codes": [
+          "02"
+        ],
+        "partial_codes": [
+          "01"
+        ],
+        "simplify": "coverage"
+      },
+      {
+        "master": "zd.area",
+        "level": "county",
+        "scenario": "zd.county",
+        "scenario_version": "2026",
+        "row_count": 4,
+        "filled_codes": [
+          "01003",
+          "02001"
+        ],
+        "partial_codes": [],
+        "simplify": "coverage"
+      },
+      {
+        "master": "zd.area",
+        "level": "county",
+        "scenario": "zd.part",
+        "scenario_version": "2026",
+        "row_count": 4,
+        "filled_codes": [
+          "01003"
+        ],
+        "partial_codes": [],
+        "simplify": "coverage"
+      },
+      {
+        "master": "zd.area",
+        "level": "state",
+        "scenario": "zd.part",
+        "scenario_version": "2026",
+        "row_count": 3,
+        "filled_codes": [
+          "03"
+        ],
+        "partial_codes": [
+          "01"
+        ],
+        "simplify": "coverage"
+      },
+      {
+        "master": "zd.area",
+        "level": "county",
+        "scenario": "zd.opt",
+        "scenario_version": "2026",
+        "row_count": 4,
+        "filled_codes": [
+          "01003"
+        ],
+        "partial_codes": [],
+        "simplify": "coverage"
+      }
+    ],
+    "unchanged": [],
+    "removed": [],
+    "stages": [
+      "zd.county 1/3 reading chunk 1/1 null",
+      "zd.county 1/3 writing",
+      "zd.county 1/3 merging zd.area/state 0/1",
+      "zd.county 1/3 merging zd.area/state 1/1",
+      "zd.county 1/3 simplifying zd.area/state 0/3",
+      "zd.county 1/3 simplifying zd.area/state 1/3",
+      "zd.county 1/3 simplifying zd.area/state 2/3",
+      "zd.county 1/3 simplifying zd.area/county 0/3",
+      "zd.county 1/3 simplifying zd.area/county 1/3",
+      "zd.county 1/3 simplifying zd.area/county 2/3",
+      "zd.part 2/3 reading chunk 1/2 {\"en_US\":\"A\"}",
+      "zd.part 2/3 reading chunk 2/2 {\"en_US\":\"B\"}",
+      "zd.part 2/3 writing",
+      "zd.part 2/3 simplifying zd.area/county 0/3",
+      "zd.part 2/3 simplifying zd.area/county 1/3",
+      "zd.part 2/3 simplifying zd.area/county 2/3",
+      "zd.part 2/3 merging zd.area/state 0/1",
+      "zd.part 2/3 merging zd.area/state 1/1",
+      "zd.part 2/3 simplifying zd.area/state 0/3",
+      "zd.part 2/3 simplifying zd.area/state 1/3",
+      "zd.part 2/3 simplifying zd.area/state 2/3",
+      "zd.opt 3/3 reading chunk 1/2 {\"en_US\":\"A\"}",
+      "zd.opt 3/3 reading chunk 2/2 {\"en_US\":\"B\"}",
+      "zd.opt 3/3 writing",
+      "zd.opt 3/3 simplifying zd.area/county 0/3",
+      "zd.opt 3/3 simplifying zd.area/county 1/3",
+      "zd.opt 3/3 simplifying zd.area/county 2/3"
+    ]
+  },
+  "load_opt_whole": {
+    "loaded": [
+      {
+        "master": "zd.area",
+        "level": "state",
+        "scenario": "zd.county",
+        "scenario_version": "2026",
+        "row_count": 3,
+        "filled_codes": [
+          "02"
+        ],
+        "partial_codes": [
+          "01"
+        ],
+        "simplify": "coverage"
+      },
+      {
+        "master": "zd.area",
+        "level": "county",
+        "scenario": "zd.county",
+        "scenario_version": "2026",
+        "row_count": 4,
+        "filled_codes": [
+          "01003",
+          "02001"
+        ],
+        "partial_codes": [],
+        "simplify": "coverage"
+      },
+      {
+        "master": "zd.area",
+        "level": "county",
+        "scenario": "zd.part",
+        "scenario_version": "2026",
+        "row_count": 4,
+        "filled_codes": [
+          "01003"
+        ],
+        "partial_codes": [],
+        "simplify": "coverage"
+      },
+      {
+        "master": "zd.area",
+        "level": "state",
+        "scenario": "zd.part",
+        "scenario_version": "2026",
+        "row_count": 3,
+        "filled_codes": [
+          "03"
+        ],
+        "partial_codes": [
+          "01"
+        ],
+        "simplify": "coverage"
+      },
+      {
+        "master": "zd.area",
+        "level": "county",
+        "scenario": "zd.opt",
+        "scenario_version": "2026",
+        "row_count": 4,
+        "filled_codes": [
+          "01003"
+        ],
+        "partial_codes": [],
+        "simplify": "coverage"
+      }
+    ],
+    "unchanged": [],
+    "removed": [],
+    "stages": [
+      "zd.county 1/3 reading chunk 1/1 null",
+      "zd.county 1/3 writing",
+      "zd.county 1/3 merging zd.area/state 0/1",
+      "zd.county 1/3 merging zd.area/state 1/1",
+      "zd.county 1/3 simplifying zd.area/state 0/3",
+      "zd.county 1/3 simplifying zd.area/state 1/3",
+      "zd.county 1/3 simplifying zd.area/state 2/3",
+      "zd.county 1/3 simplifying zd.area/county 0/3",
+      "zd.county 1/3 simplifying zd.area/county 1/3",
+      "zd.county 1/3 simplifying zd.area/county 2/3",
+      "zd.part 2/3 reading chunk 1/2 {\"en_US\":\"A\"}",
+      "zd.part 2/3 reading chunk 2/2 {\"en_US\":\"B\"}",
+      "zd.part 2/3 writing",
+      "zd.part 2/3 simplifying zd.area/county 0/3",
+      "zd.part 2/3 simplifying zd.area/county 1/3",
+      "zd.part 2/3 simplifying zd.area/county 2/3",
+      "zd.part 2/3 merging zd.area/state 0/1",
+      "zd.part 2/3 merging zd.area/state 1/1",
+      "zd.part 2/3 simplifying zd.area/state 0/3",
+      "zd.part 2/3 simplifying zd.area/state 1/3",
+      "zd.part 2/3 simplifying zd.area/state 2/3",
+      "zd.opt 3/3 reading chunk 1/1 null",
+      "zd.opt 3/3 writing",
+      "zd.opt 3/3 simplifying zd.area/county 0/3",
+      "zd.opt 3/3 simplifying zd.area/county 1/3",
+      "zd.opt 3/3 simplifying zd.area/county 2/3"
+    ]
+  },
+  "load_removed": {
+    "loaded": [],
+    "unchanged": [
+      {
+        "master": "zd.area",
+        "level": "state",
+        "scenario": "zd.county",
+        "days": 1
+      },
+      {
+        "master": "zd.area",
+        "level": "county",
+        "scenario": "zd.county",
+        "days": 1
+      }
+    ],
+    "removed": [
+      "zd.area/county/zd.part",
+      "zd.area/state/zd.part",
+      "zd.area/county/zd.opt"
+    ],
+    "stages": []
+  },
+  "versions_removed": [
+    {
+      "master_id": "zd.area",
+      "level": "county",
+      "source": "zd.county",
+      "scenario_version": "2026",
+      "sha_len": 64,
+      "days": 1,
+      "row_count": 4,
+      "filled_codes": [
+        "01003",
+        "02001"
+      ],
+      "partial_codes": [],
+      "simplify": "coverage",
+      "timed": true
+    },
+    {
+      "master_id": "zd.area",
+      "level": "state",
+      "source": "zd.county",
+      "scenario_version": "2026",
+      "sha_len": 64,
+      "days": 1,
+      "row_count": 3,
+      "filled_codes": [
+        "02"
+      ],
+      "partial_codes": [
+        "01"
+      ],
+      "simplify": "coverage",
+      "timed": true
+    }
+  ],
+  "load_empty_master": {
+    "error": "master_not_loaded: zd.area",
+    "stages": []
+  },
+  "load_no_master": {
+    "error": "master_not_loaded: zd.area",
+    "stages": []
+  },
+  "failures": []
+}

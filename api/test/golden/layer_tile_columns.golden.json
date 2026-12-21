@@ -1,0 +1,449 @@
+{
+  "00 create": {
+    "omitted (all columns; columns is null)": {
+      "layer": {
+        "status": 200,
+        "tile_columns": null,
+        "label_columns": [
+          "name"
+        ],
+        "tile_url": "/tiles/<id1>/{z}/{x}/{y}.pbf?v=0",
+        "key_property": "__kazamap_key"
+      },
+      "sent": [
+        {
+          "method": "POST",
+          "path": "/layers",
+          "rebuild": true,
+          "columns": null,
+          "label_columns": [
+            "name"
+          ]
+        }
+      ]
+    },
+    "narrow (order normalized, duplicates removed; the key is added when sent; the label point is name)": {
+      "layer": {
+        "status": 200,
+        "tile_columns": [
+          "name",
+          "owner"
+        ],
+        "label_columns": [
+          "name"
+        ],
+        "tile_url": "/tiles/<id2>/{z}/{x}/{y}.pbf?v=0",
+        "key_property": "__kazamap_key"
+      },
+      "sent": [
+        {
+          "method": "POST",
+          "path": "/layers",
+          "rebuild": true,
+          "columns": [
+            "name",
+            "owner",
+            "__kazamap_key"
+          ],
+          "label_columns": [
+            "name"
+          ]
+        }
+      ]
+    },
+    "drop the label column (name) (the label point column is null)": {
+      "layer": {
+        "status": 200,
+        "tile_columns": [
+          "area"
+        ],
+        "label_columns": null,
+        "tile_url": "/tiles/<id3>/{z}/{x}/{y}.pbf?v=0",
+        "key_property": "__kazamap_key"
+      },
+      "sent": [
+        {
+          "method": "POST",
+          "path": "/layers",
+          "rebuild": true,
+          "columns": [
+            "area",
+            "__kazamap_key"
+          ],
+          "label_columns": null
+        }
+      ]
+    },
+    "empty array (no attributes; only the key is sent)": {
+      "layer": {
+        "status": 200,
+        "tile_columns": [],
+        "label_columns": null,
+        "tile_url": "/tiles/<id4>/{z}/{x}/{y}.pbf?v=0",
+        "key_property": "__kazamap_key"
+      },
+      "sent": [
+        {
+          "method": "POST",
+          "path": "/layers",
+          "rebuild": true,
+          "columns": [
+            "__kazamap_key"
+          ],
+          "label_columns": null
+        }
+      ]
+    },
+    "query layer (the key is not added)": {
+      "layer": {
+        "status": 200,
+        "tile_columns": [
+          "name"
+        ],
+        "label_columns": null,
+        "tile_url": "/tiles/<id5>/{z}/{x}/{y}.pbf?v=0",
+        "key_property": null
+      },
+      "sent": [
+        {
+          "method": "POST",
+          "path": "/layers",
+          "rebuild": true,
+          "columns": [
+            "name"
+          ],
+          "label_columns": null
+        }
+      ]
+    },
+    "name not in the result -> 400": {
+      "status": 400,
+      "reason": "invalid_tile_columns"
+    },
+    "name of a geometry column -> 400 (geometry columns are not written)": {
+      "status": 400,
+      "reason": "invalid_tile_columns"
+    },
+    "name of the key -> 400 (the key is not written)": {
+      "status": 400,
+      "reason": "invalid_tile_columns"
+    },
+    "wrong shape (not a string) -> 400": {
+      "status": 400,
+      "reason": "invalid_tile_columns"
+    },
+    "wrong shape (empty name) -> 400": {
+      "status": 400,
+      "reason": "invalid_tile_columns"
+    },
+    "wrong shape (not an array) -> 400": {
+      "status": 400,
+      "reason": "invalid_tile_columns"
+    },
+    "nothing is sent to tile-server on a 400": [],
+    "map_layers properties.tile_columns": {
+      "All columns": null,
+      "Narrow": [
+        "name",
+        "owner"
+      ],
+      "No attributes": []
+    }
+  },
+  "01 settings-only PATCH": {
+    "all columns -> id, name (no rebuild; columns, the label point column and style are sent; cache_buster goes up)": {
+      "layer": {
+        "status": 200,
+        "tile_columns": [
+          "id",
+          "name"
+        ],
+        "label_columns": [
+          "name"
+        ],
+        "tile_url": "/tiles/<id1>/{z}/{x}/{y}.pbf?v=1",
+        "key_property": "__kazamap_key"
+      },
+      "sent": [
+        {
+          "method": "PATCH",
+          "path": "/layers/<id1>",
+          "rebuild": false,
+          "columns": [
+            "id",
+            "name",
+            "__kazamap_key"
+          ],
+          "label_columns": [
+            "name"
+          ]
+        }
+      ]
+    },
+    "same value (only the order differs) -> no version added, nothing sent": {
+      "layer": {
+        "status": 200,
+        "tile_columns": [
+          "id",
+          "name"
+        ],
+        "label_columns": [
+          "name"
+        ],
+        "tile_url": "/tiles/<id1>/{z}/{x}/{y}.pbf?v=1",
+        "key_property": "__kazamap_key"
+      },
+      "sent": []
+    },
+    "name not in the result -> 400": {
+      "status": 400,
+      "reason": "invalid_tile_columns"
+    },
+    "wrong shape -> 400": {
+      "status": 400,
+      "reason": "invalid_tile_columns"
+    },
+    "nothing is sent on a 400": [],
+    "drop the label column (name) (the label point column is null)": {
+      "layer": {
+        "status": 200,
+        "tile_columns": [
+          "id"
+        ],
+        "label_columns": null,
+        "tile_url": "/tiles/<id1>/{z}/{x}/{y}.pbf?v=2",
+        "key_property": "__kazamap_key"
+      },
+      "sent": [
+        {
+          "method": "PATCH",
+          "path": "/layers/<id1>",
+          "rebuild": false,
+          "columns": [
+            "id",
+            "__kazamap_key"
+          ],
+          "label_columns": null
+        }
+      ]
+    },
+    "back to all columns with null": {
+      "layer": {
+        "status": 200,
+        "tile_columns": null,
+        "label_columns": [
+          "name"
+        ],
+        "tile_url": "/tiles/<id1>/{z}/{x}/{y}.pbf?v=3",
+        "key_property": "__kazamap_key"
+      },
+      "sent": [
+        {
+          "method": "PATCH",
+          "path": "/layers/<id1>",
+          "rebuild": false,
+          "columns": null,
+          "label_columns": [
+            "name"
+          ]
+        }
+      ]
+    },
+    "version count (changed 3 times)": 3
+  },
+  "02 edit sharing": {
+    "tile_columns -> 403 not_editable": {
+      "status": 403,
+      "reason": "not_editable"
+    },
+    "the name can be fixed (tile_columns unchanged)": {
+      "status": 200,
+      "tile_columns": [
+        "name",
+        "owner"
+      ],
+      "label_columns": [
+        "name"
+      ],
+      "tile_url": "/tiles/<id2>/{z}/{x}/{y}.pbf?v=0",
+      "key_property": "__kazamap_key"
+    }
+  },
+  "03 data swap": {
+    "the source table's column is renamed and the layer is rebuilt (owner silently drops out)": {
+      "table.status (before)": "changed",
+      "layer": {
+        "status": 200,
+        "tile_columns": [
+          "name"
+        ],
+        "label_columns": null,
+        "tile_url": "/tiles/<id6>/{z}/{x}/{y}.pbf?v=1",
+        "key_property": "__kazamap_key"
+      },
+      "sent": [
+        {
+          "method": "PATCH",
+          "path": "/layers/<id6>",
+          "rebuild": true,
+          "columns": [
+            "name",
+            "__kazamap_key"
+          ],
+          "label_columns": null
+        },
+        {
+          "method": "PATCH",
+          "path": "/layers/<id6>",
+          "rebuild": false,
+          "label_columns": null
+        }
+      ]
+    },
+    "a name sent with a SQL change is not in the result -> 400, nothing sent": {
+      "res": {
+        "status": 400,
+        "reason": "invalid_tile_columns"
+      },
+      "sent": []
+    },
+    "a SQL change removes a recorded column (name) -> silently dropped (empty array)": {
+      "layer": {
+        "status": 200,
+        "tile_columns": [],
+        "label_columns": null,
+        "tile_url": "/tiles/<id5>/{z}/{x}/{y}.pbf?v=1",
+        "key_property": null
+      },
+      "sent": [
+        {
+          "method": "PATCH",
+          "path": "/layers/<id5>",
+          "rebuild": true,
+          "columns": [],
+          "label_columns": null
+        },
+        {
+          "method": "PATCH",
+          "path": "/layers/<id5>",
+          "rebuild": false,
+          "label_columns": null
+        }
+      ]
+    }
+  },
+  "04 duplicate": {
+    "layer": {
+      "status": 200,
+      "tile_columns": [
+        "name",
+        "owner"
+      ],
+      "label_columns": [
+        "name"
+      ],
+      "tile_url": "/tiles/<id7>/{z}/{x}/{y}.pbf?v=0",
+      "key_property": "__kazamap_key"
+    },
+    "sent": [
+      {
+        "method": "POST",
+        "path": "/layers",
+        "rebuild": true,
+        "columns": [
+          "name",
+          "owner",
+          "__kazamap_key"
+        ],
+        "label_columns": [
+          "name"
+        ]
+      }
+    ]
+  },
+  "05 state of the public link": {
+    "layer, no link (all columns are checked with the owner's privileges)": [
+      {
+        "layer_uid": "<id1>",
+        "name": "All columns",
+        "all": true,
+        "columns": [
+          "id",
+          "name",
+          "owner",
+          "area"
+        ]
+      }
+    ],
+    "layer, create (narrowed columns)": {
+      "token": true,
+      "tile_columns": [
+        {
+          "layer_uid": "<id2>",
+          "name": "narrow (fixed)",
+          "all": false,
+          "columns": [
+            "name",
+            "owner"
+          ]
+        }
+      ]
+    },
+    "map (in the placed order)": [
+      {
+        "layer_uid": "<id2>",
+        "name": "narrow (fixed)",
+        "all": false,
+        "columns": [
+          "name",
+          "owner"
+        ]
+      },
+      {
+        "layer_uid": "<id1>",
+        "name": "All columns",
+        "all": true,
+        "columns": [
+          "id",
+          "name",
+          "owner",
+          "area"
+        ]
+      },
+      {
+        "layer_uid": "<id5>",
+        "name": "Query",
+        "all": false,
+        "columns": []
+      }
+    ],
+    "map, stop": [
+      {
+        "layer_uid": "<id2>",
+        "name": "narrow (fixed)",
+        "all": false,
+        "columns": [
+          "name",
+          "owner"
+        ]
+      },
+      {
+        "layer_uid": "<id1>",
+        "name": "All columns",
+        "all": true,
+        "columns": [
+          "id",
+          "name",
+          "owner",
+          "area"
+        ]
+      },
+      {
+        "layer_uid": "<id5>",
+        "name": "Query",
+        "all": false,
+        "columns": []
+      }
+    ]
+  }
+}

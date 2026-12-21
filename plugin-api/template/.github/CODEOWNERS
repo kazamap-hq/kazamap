@@ -1,0 +1,11 @@
+# Code owners of the pack repository.
+# The real protection is the ruleset's required check kazamap/risk (decided by level; plugin-api/ci/README.md); this file only covers what paths decide.
+# After copying the template, change @your-org/your-pack-maintainers to this pack's maintainer team
+
+# Everyday changes: the pack's maintainers
+*                        @your-org/your-pack-maintainers
+
+# CI, code owners and the manifest (maintainers, apiVersion, kind): the core reviewers (so maintainers cannot add themselves or remove the judging)
+/.github/                @kazamap-hq/core-reviewers
+.gitattributes           @kazamap-hq/core-reviewers
+/kazamap-plugin.json     @kazamap-hq/core-reviewers

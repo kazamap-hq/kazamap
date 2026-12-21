@@ -1,0 +1,93 @@
+{
+  "01 normalization": {
+    "full-width alphanumerics and spaces": "ABC 123",
+    "consecutive spaces": "樹 高 (m)",
+    "half-width katakana": "ジュコウ",
+    "empty": null,
+    "length of a long name": 128
+  },
+  "02 match": {
+    "matches by alias": {
+      "樹高": "tree_height"
+    },
+    "full-width and space variations": {
+      " メモ(備考) ": "memo",
+      "CODE": "code"
+    },
+    "not matched when the column name is the same (kept as is)": {},
+    "not matched for a manually re-set column": {},
+    "not matched to a column without a display name": {},
+    "case is not normalized": {}
+  },
+  "03 ambiguity": {
+    "one name matches two columns": {},
+    "two columns match one column": {},
+    "the target is already used by a column matched by name": {},
+    "other columns still match": {
+      "メモ（備考）": "memo"
+    }
+  },
+  "04 glossary": {
+    "destination is public": [
+      {
+        "label": "住所",
+        "name": "address"
+      },
+      {
+        "label": "メモ",
+        "name": "memo"
+      },
+      {
+        "label": "樹高(m)",
+        "name": "tree_height"
+      },
+      {
+        "label": "公園の名称",
+        "name": "park_name"
+      },
+      {
+        "label": "樹種名",
+        "name": "species"
+      }
+    ],
+    "destination is survey (the same display name uses that schema's translation)": [
+      {
+        "label": "住所",
+        "name": "addr"
+      },
+      {
+        "label": "メモ",
+        "name": "memo_text"
+      },
+      {
+        "label": "樹高(m)",
+        "name": "height"
+      },
+      {
+        "label": "公園の名称",
+        "name": "park_name"
+      },
+      {
+        "label": "樹種名",
+        "name": "species"
+      }
+    ],
+    "no destination (the translation used most)": [
+      {
+        "label": "住所",
+        "name": "addr"
+      }
+    ],
+    "limit": [
+      {
+        "label": "住所",
+        "name": "address"
+      },
+      {
+        "label": "メモ",
+        "name": "memo"
+      }
+    ],
+    "file column name is empty": []
+  }
+}

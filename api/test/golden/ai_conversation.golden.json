@@ -1,0 +1,318 @@
+{
+  "01 calling tools in a row": {
+    "end": {
+      "type": "end",
+      "stop": "end"
+    },
+    "messages": [
+      "user: text(show tables)",
+      "assistant: call list_tables{}",
+      "user: result list_tables ok role=editor",
+      "assistant: text(looking) | call describe_table{\"uid\":\"T1\"}",
+      "user: result describe_table ok https://kazamap.example/table/T1 role=editor",
+      "assistant: call count{\"n\":1} | call no_such_tool{} | call describe_table{\"uid\":\"NOPE\"}",
+      "user: result count ok role=editor | result no_such_tool error:unknown_tool (is_error) | result describe_table error:not_found role=editor (is_error)",
+      "assistant: text(done)"
+    ],
+    "tools_started": [
+      "list_tables",
+      "describe_table",
+      "count",
+      "no_such_tool",
+      "describe_table"
+    ],
+    "changes": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "api_calls": [
+      "GET /tables",
+      "GET /tables/T1",
+      "GET /tables/NOPE"
+    ],
+    "sent_lengths": [
+      1,
+      3,
+      5,
+      7
+    ],
+    "sent_tools": [
+      "list_tables",
+      "describe_table",
+      "count"
+    ],
+    "sent_system_and_model": [
+      "sys",
+      "mock"
+    ]
+  },
+  "02 limit": {
+    "default_limit": 20,
+    "limited": {
+      "end": {
+        "type": "limit"
+      },
+      "pending": [
+        "count"
+      ],
+      "counted": 2
+    },
+    "resumed": {
+      "end": {
+        "type": "end",
+        "stop": "end"
+      },
+      "last": [
+        "user: result count ok role=editor",
+        "assistant: text(resumed)"
+      ],
+      "counted": 3
+    },
+    "closed_by_new_message": [
+      "user: result count error:not_run (is_error) | text(never mind)"
+    ],
+    "first_batch_over_limit": {
+      "end": {
+        "type": "end",
+        "stop": "end"
+      },
+      "started": [
+        "count",
+        "count",
+        "count"
+      ]
+    }
+  },
+  "03 abort and failure": {
+    "aborted": {
+      "end": {
+        "type": "aborted"
+      },
+      "messages": [
+        "user: text(slow)"
+      ]
+    },
+    "aborted_in_tool": {
+      "end": {
+        "type": "aborted"
+      },
+      "messages": [
+        "user: text(x)",
+        "assistant: call abort_me{}",
+        "user: result abort_me ok role=editor"
+      ]
+    },
+    "appended_after_abort": [
+      "user: result abort_me ok role=editor | text(go on)"
+    ],
+    "failed": {
+      "end": {
+        "type": "error",
+        "reason": "ai_rate_limited",
+        "status": 429,
+        "message": "too many"
+      },
+      "messages": [
+        "user: text(hello)"
+      ]
+    },
+    "retried": {
+      "end": {
+        "type": "end",
+        "stop": "end"
+      },
+      "messages": [
+        "user: text(hello)",
+        "assistant: text(hi)"
+      ]
+    }
+  },
+  "04 long conversation": {
+    "end": {
+      "type": "end",
+      "stop": "end"
+    },
+    "summary": {
+      "text": "SUMMARY(1 msg, tools=0, system=You summarize the ea)",
+      "from": 12
+    },
+    "kept_all_messages": 14,
+    "summary_request": {
+      "tools": 0,
+      "max_tokens": 2048,
+      "transcript_head": "Summarize this conversation:\n\nUser: first xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    "sent_after_summary": [
+      "user: text([Summary of the earlier part of this conversation (dropped t…) | text(fourth)"
+    ],
+    "to_send_next": [
+      "user: text([Summary of the earlier part of this conversation (dropped t…) | text(fourth)"
+    ]
+  },
+  "05 no break point": {
+    "end": {
+      "type": "end",
+      "stop": "end"
+    },
+    "summary": null,
+    "requests": 1
+  },
+  "06 running side by side": {
+    "batches": [
+      [
+        "read_a",
+        "read_b"
+      ],
+      [
+        "write_w"
+      ],
+      [
+        "read_c"
+      ],
+      [
+        "unknown_x"
+      ]
+    ],
+    "log": [
+      "start read_a",
+      "start read_b",
+      "end read_a",
+      "end read_b",
+      "start write_w",
+      "end write_w",
+      "start read_c",
+      "end read_c"
+    ],
+    "ended": [
+      "read_a",
+      "read_b",
+      "write_w",
+      "read_c",
+      "unknown_x"
+    ],
+    "results": [
+      "user: result read_a ok role=editor | result read_b ok role=editor | result write_w ok role=editor | result read_c ok role=editor | result unknown_x error:unknown_tool (is_error)"
+    ]
+  },
+  "07 when told it is too long": {
+    "retried": {
+      "end": {
+        "type": "end",
+        "stop": "end"
+      },
+      "summary": {
+        "text": "SUMMARY(1)",
+        "from": 6
+      },
+      "sent_message_counts": [
+        7,
+        1,
+        1
+      ],
+      "last": [
+        "assistant: text(answer four)"
+      ]
+    },
+    "no_cut": {
+      "end": {
+        "type": "error",
+        "reason": "ai_context_too_long",
+        "status": 400,
+        "message": "prompt is too long"
+      },
+      "requests": 1
+    },
+    "twice": {
+      "end": {
+        "type": "error",
+        "reason": "ai_context_too_long",
+        "status": 400,
+        "message": "prompt is too long"
+      },
+      "summary": {
+        "text": "S",
+        "from": 6
+      }
+    }
+  },
+  "08 asking before running or sending": {
+    "end": {
+      "type": "end",
+      "stop": "end"
+    },
+    "messages": [
+      "user: text(ask)",
+      "assistant: call count{\"n\":1} | call count{\"n\":2} | call list_tables{}",
+      "user: result count error:user_declined role=editor (is_error) | result count ok role=editor | result list_tables error:user_withheld role=editor (is_error)",
+      "assistant: text(ok)"
+    ],
+    "asked": [
+      "run count{\"n\":1}",
+      "run count{\"n\":2}",
+      "run list_tables{}",
+      "send count ok",
+      "send list_tables ok"
+    ],
+    "counted": 1,
+    "api_calls": [
+      "GET /tables"
+    ],
+    "sent_results": [
+      {
+        "name": "count",
+        "output": {
+          "ok": false,
+          "role": "editor",
+          "error": {
+            "status": 0,
+            "reason": "user_declined",
+            "message": "Not run: the user chose not to run this call. Do not retry it unless the user asks."
+          }
+        }
+      },
+      {
+        "name": "count",
+        "output": {
+          "ok": true,
+          "role": "editor",
+          "value": {
+            "n": 2,
+            "counted": 1
+          }
+        }
+      },
+      {
+        "name": "list_tables",
+        "output": {
+          "ok": false,
+          "role": "editor",
+          "error": {
+            "status": 0,
+            "reason": "user_withheld",
+            "message": "The tool ran, but the user chose not to send its result to you. Do not call it again for the same data unless the user asks; continue without it or ask the user."
+          }
+        }
+      }
+    ]
+  },
+  "09 after an abort the rest of the batch is not run": {
+    "end": {
+      "type": "aborted"
+    },
+    "log": [
+      "read_slow"
+    ],
+    "messages": [
+      "user: text(abort)",
+      "assistant: call read_slow{} | call write_after{}",
+      "user: result read_slow ok role=editor | result write_after error:not_run (is_error)"
+    ],
+    "requests": 1,
+    "pending": 0
+  }
+}

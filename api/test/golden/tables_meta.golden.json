@@ -1,0 +1,285 @@
+{
+  "01 can_edit_meta": {
+    "pk: writer": true,
+    "pk: role inheriting writer": true,
+    "pk: reader": false,
+    "pk: reader but API admin": true,
+    "pk: invisible role (404 even for admin)": {
+      "status": 404
+    },
+    "v (VIEW): writer": true,
+    "pub (PUBLIC in write_roles): reader": true,
+    "pk: kazamap_app (neither owner nor in write_roles)": false
+  },
+  "02 primary_kind": {
+    "pk": "primary_key",
+    "uq": "unique",
+    "nopk": null,
+    "v": null
+  },
+  "03 edit privileges": {
+    "reader → 403": {
+      "status": 403,
+      "reason": "forbidden"
+    },
+    "invisible role -> 404": {
+      "status": 404,
+      "reason": null
+    },
+    "admin of invisible role -> 404": {
+      "status": 404,
+      "reason": null
+    },
+    "writer → 200": {
+      "status": 200,
+      "properties": null,
+      "tags": [
+        "sightseeing",
+        "POI"
+      ],
+      "is_hidden": false,
+      "can_edit_meta": true
+    },
+    "role inheriting writer -> 200": {
+      "status": 200,
+      "properties": null,
+      "tags": [
+        "sightseeing",
+        "POI"
+      ],
+      "is_hidden": true,
+      "can_edit_meta": true
+    },
+    "reader but admin -> 200": {
+      "status": 200,
+      "properties": null,
+      "tags": [
+        "sightseeing",
+        "POI"
+      ],
+      "is_hidden": false,
+      "can_edit_meta": true
+    },
+    "writable by PUBLIC -> 200 even for reader": {
+      "status": 200,
+      "properties": null,
+      "tags": [
+        "pub"
+      ],
+      "is_hidden": false,
+      "can_edit_meta": true
+    }
+  },
+  "04 body validation": {
+    "body is an array": "invalid_body",
+    "base_updated_at missing": "invalid_body",
+    "base_updated_at is not a datetime": {
+      "status": 400,
+      "reason": "invalid_body"
+    },
+    "nothing to change": {
+      "status": 400,
+      "reason": "invalid_body"
+    },
+    "unknown field": {
+      "status": 400,
+      "reason": "invalid_body"
+    },
+    "is_hidden is a string": {
+      "status": 400,
+      "reason": "invalid_body"
+    },
+    "tags is a string": {
+      "status": 400,
+      "reason": "invalid_tags"
+    },
+    "tags has an empty string": {
+      "status": 400,
+      "reason": "invalid_tags"
+    },
+    "tags has 65 characters": {
+      "status": 400,
+      "reason": "invalid_tags"
+    },
+    "tags has 33 items": {
+      "status": 400,
+      "reason": "invalid_tags"
+    },
+    "tags are trimmed and deduplicated": {
+      "status": 200,
+      "properties": null,
+      "tags": [
+        "a",
+        "b"
+      ],
+      "is_hidden": false,
+      "can_edit_meta": true
+    },
+    "empty tags become null": {
+      "status": 200,
+      "properties": null,
+      "tags": null,
+      "is_hidden": false,
+      "can_edit_meta": true
+    }
+  },
+  "05 key_columns": {
+    "cannot be set on a table": {
+      "status": 400,
+      "reason": "key_columns_not_view"
+    },
+    "null cannot be set on a table either": {
+      "status": 400,
+      "reason": "key_columns_not_view"
+    },
+    "nonexistent column": {
+      "status": 400,
+      "reason": "invalid_key_columns"
+    },
+    "duplicate": {
+      "status": 400,
+      "reason": "invalid_key_columns"
+    },
+    "empty array": {
+      "status": 400,
+      "reason": "invalid_key_columns"
+    },
+    "string": {
+      "status": 400,
+      "reason": "invalid_key_columns"
+    },
+    "17 columns": {
+      "status": 400,
+      "reason": "invalid_key_columns"
+    }
+  },
+  "06 key_columns and the rows API key": {
+    "before setting": "offset",
+    "key_columns = [id]": {
+      "status": 200,
+      "properties": {
+        "memo": "keep",
+        "key_columns": [
+          "id"
+        ]
+      },
+      "tags": null,
+      "is_hidden": false,
+      "can_edit_meta": true
+    },
+    "after setting": "primary",
+    "cleared with null (memo remains)": {
+      "status": 200,
+      "properties": {
+        "memo": "keep"
+      },
+      "tags": null,
+      "is_hidden": false,
+      "can_edit_meta": true
+    },
+    "after clearing": "offset"
+  },
+  "07 log": {
+    "initial (scan)": 1,
+    "change tags -> +1": 1,
+    "same value -> +0": 0,
+    "change 2 fields -> +1": 1,
+    "latest row": {
+      "created_user_uid": "<test user>",
+      "tags": [
+        "a",
+        "b"
+      ],
+      "is_hidden": true,
+      "same_structure": true
+    },
+    "live is 1 row": 1
+  },
+  "08 conflicts": {
+    "stale base_updated_at -> 409": {
+      "status": 409,
+      "reason": "conflict"
+    },
+    "stale base -> 409 even with the same value": {
+      "status": 409,
+      "reason": "conflict"
+    },
+    "a scan (or another edit) holds the lock -> 409 busy": {
+      "status": 409,
+      "reason": "busy"
+    },
+    "passes once the lock is released": {
+      "status": 200,
+      "properties": null,
+      "tags": [
+        "after"
+      ],
+      "is_hidden": false,
+      "can_edit_meta": true
+    },
+    "final tags": [
+      "after"
+    ]
+  },
+  "09 scan and edit": {
+    "scan updated (alter_me)": 1,
+    "tags remain after the scan": [
+      "before-alter"
+    ],
+    "is_hidden": true
+  },
+  "10 update history": {
+    "status": 200,
+    "rows": [
+      {
+        "first": false,
+        "deleted": false,
+        "structure_changed": false,
+        "tags": [
+          "before-alter"
+        ],
+        "is_hidden": true,
+        "user": "<test user>",
+        "has_created_at": true,
+        "name": "golden_m.alter_me"
+      },
+      {
+        "first": false,
+        "deleted": false,
+        "structure_changed": true,
+        "tags": [
+          "before-alter"
+        ],
+        "is_hidden": false,
+        "user": "<test user>",
+        "has_created_at": true,
+        "name": "golden_m.alter_me"
+      },
+      {
+        "first": false,
+        "deleted": false,
+        "structure_changed": false,
+        "tags": [
+          "before-alter"
+        ],
+        "is_hidden": false,
+        "user": "<test user>",
+        "has_created_at": true,
+        "name": "golden_m.alter_me"
+      },
+      {
+        "first": true,
+        "deleted": false,
+        "structure_changed": false,
+        "tags": null,
+        "is_hidden": false,
+        "user": "<test user>",
+        "has_created_at": true,
+        "name": "golden_m.alter_me"
+      }
+    ],
+    "invisible role -> 404": 404,
+    "unknown subpath -> 404": 404,
+    "PUT subpath -> 404": 404
+  }
+}

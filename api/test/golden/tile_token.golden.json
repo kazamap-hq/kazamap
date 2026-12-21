@@ -1,0 +1,139 @@
+{
+  "1 round trip": {
+    "verification passes": "ok",
+    "three segments with kzt1 prefix": true,
+    "default payload fields": [
+      "l",
+      "exp",
+      "kid"
+    ],
+    "tenant payload fields": [
+      "l",
+      "s",
+      "exp",
+      "kid"
+    ],
+    "tenant's s": "acme",
+    "kid is the key's kid": true,
+    "tenant token passes for the tenant": "ok",
+    "exp of the response": {
+      "ok": true,
+      "exp": 1800001200
+    }
+  },
+  "2 time buckets": {
+    "exp (boundary + 2 buckets)": 1800001200,
+    "exp is a multiple of the bucket": true,
+    "same token at the start and end of a bucket": true,
+    "same token at different times in a bucket": true,
+    "changes in the next bucket": true,
+    "a different layer gets a different token": true,
+    "minimum remaining (issued at the end of a bucket)": 601,
+    "maximum remaining (issued at the start of a bucket)": 1200,
+    "token issued at the end of a bucket still passes one bucket later": "ok",
+    "bucket 60": "ok",
+    "bucket 3600": "ok",
+    "bucket 59": "error:tile token bucket must be an integer from 60 to 3600 seconds: 59",
+    "bucket 3601": "error:tile token bucket must be an integer from 60 to 3600 seconds: 3601",
+    "bucket 600.5": "error:tile token bucket must be an integer from 60 to 3600 seconds: 600.5",
+    "bucket NaN": "error:tile token bucket must be an integer from 60 to 3600 seconds: NaN"
+  },
+  "3 verification fails": {
+    "passes exactly at expiry": "ok",
+    "1 second after expiry": "expired",
+    "another layer": "wrong_layer",
+    "default token on a tenant": "wrong_tenant",
+    "tenant token on default": "wrong_tenant",
+    "tenant token on another tenant": "wrong_tenant",
+    "unknown kid (verified with B's key only)": "unknown_kid",
+    "token made with B's key verified with A only": "unknown_kid",
+    "payload l rewritten (signature unchanged)": "bad_signature",
+    "payload exp extended (signature unchanged)": "bad_signature",
+    "kid swapped to B (A's signature unchanged)": "bad_signature",
+    "change one character of the signature": "bad_signature",
+    "change the version prefix (kzt2)": "malformed",
+    "another signature with the version prefix changed too (signed as kzt2 but claiming kzt1)": "bad_signature",
+    "exp too far ahead (valid signature)": "too_long",
+    "exp exactly at the limit (valid signature)": "ok"
+  },
+  "4 malformed shapes": {
+    "empty": "malformed",
+    "2 segments": "malformed",
+    "4 segments": "malformed",
+    "with base64 = padding": "malformed",
+    "non-base64url character": "malformed",
+    "63-byte signature": "malformed",
+    "too long": "malformed",
+    "payload is not JSON": "malformed",
+    "payload is an array": "malformed",
+    "unknown field (valid signature)": "malformed",
+    "no l (valid signature)": "malformed",
+    "empty s (valid signature)": "malformed",
+    "exp is a string (valid signature)": "malformed",
+    "exp is fractional (valid signature)": "malformed",
+    "wrong kid shape (valid signature)": "malformed",
+    "not a string": "malformed"
+  },
+  "5 key rotation": {
+    "with old and new keys, A's token passes": "ok",
+    "with old and new keys, B's token passes": "ok",
+    "number of keys loaded": 2,
+    "A's token after removing old key A": "unknown_kid"
+  },
+  "6 loading the signing key (TILE_SIGN_KEY)": {
+    "keygen base64": "ok:A",
+    "PEM (PKCS#8)": "ok:ed",
+    "whitespace around PEM": "ok:ed",
+    "public key PEM": "error:TILE_SIGN_KEY is not a private key (PKCS#8 PEM, or its DER in base64)",
+    "RSA private key": "error:TILE_SIGN_KEY must be an Ed25519 key (got rsa)",
+    "garbage": "error:TILE_SIGN_KEY is not a private key (PKCS#8 PEM, or its DER in base64)"
+  },
+  "7 loading the verification keys (TILE_VERIFY_KEYS)": {
+    "one keygen base64": [
+      "A"
+    ],
+    "two separated by a comma": [
+      "A",
+      "B"
+    ],
+    "two separated by newline and whitespace": [
+      "A",
+      "B"
+    ],
+    "same key twice (merged into one)": [
+      "A"
+    ],
+    "PEM": [
+      "ed"
+    ],
+    "two PEMs": [
+      "ed",
+      "A"
+    ],
+    "raw 32 bytes": [
+      "ed"
+    ],
+    "characters outside the PEM": "error:TILE_VERIFY_KEYS has text outside the PEM blocks",
+    "private key PEM": "error:TILE_VERIFY_KEYS has a private key; put only public keys on the tile-server",
+    "RSA public key": "error:TILE_VERIFY_KEYS must have Ed25519 keys only (got rsa)",
+    "one is unreadable (the whole input is an error)": "error:TILE_VERIFY_KEYS has an entry that is not a public key",
+    "not base64": "error:TILE_VERIFY_KEYS has an entry that is not base64",
+    "comma only": "error:TILE_VERIFY_KEYS has no keys"
+  },
+  "8 env state": {
+    "unset": "off",
+    "empty": "off",
+    "whitespace only": "off",
+    "key": "on",
+    "unreadable (does not fall back to off)": "invalid:TILE_VERIFY_KEYS has an entry that is not base64"
+  },
+  "9 map token (l is map:<public_id>)": {
+    "l": "map:pub_1",
+    "round trip with a 40-char public_id": "ok",
+    "a map token does not pass for a layer": "wrong_layer",
+    "a layer token does not pass for a map": "wrong_layer",
+    "a 41-char public_id cannot be made": "error:invalid layer id for a tile token",
+    "44 chars without the prefix cannot be made": "error:invalid layer id for a tile token",
+    "an empty public_id cannot be made": "error:invalid layer id for a tile token"
+  }
+}

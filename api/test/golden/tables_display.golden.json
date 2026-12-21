@@ -1,0 +1,488 @@
+{
+  "01 comment notation (GET /tables)": {
+    "golden_d.t_empty": {
+      "display_name": null,
+      "display_name_source": null,
+      "display_group": "Admin",
+      "display_group_source": "schema",
+      "description": null
+    },
+    "golden_d.t_full": {
+      "display_name": "Population, 2020",
+      "display_name_source": "comment",
+      "display_group": "Statistics",
+      "display_group_source": "comment",
+      "description": "Census population"
+    },
+    "golden_d.t_group_only": {
+      "display_name": null,
+      "display_name_source": null,
+      "display_group": "Statistics",
+      "display_group_source": "comment",
+      "description": null
+    },
+    "golden_d.t_name": {
+      "display_name": "Population",
+      "display_name_source": "comment",
+      "display_group": "Admin",
+      "display_group_source": "schema",
+      "description": null
+    },
+    "golden_d.t_nested": {
+      "display_name": "National route[General]",
+      "display_name_source": "comment",
+      "display_group": "Road",
+      "display_group_source": "comment",
+      "description": "Description"
+    },
+    "golden_d.t_none": {
+      "display_name": null,
+      "display_name_source": null,
+      "display_group": "Admin",
+      "display_group_source": "schema",
+      "description": null
+    },
+    "golden_d.t_plain": {
+      "display_name": null,
+      "display_name_source": null,
+      "display_group": "Admin",
+      "display_group_source": "schema",
+      "description": "This table stores addresses"
+    },
+    "golden_d.t_tail": {
+      "display_name": "Municipality",
+      "display_name_source": "comment",
+      "display_group": "Boundary",
+      "display_group_source": "comment",
+      "description": "Description first"
+    },
+    "golden_d.t_twice": {
+      "display_name": "First",
+      "display_name_source": "comment",
+      "display_group": "Admin",
+      "display_group_source": "schema",
+      "description": "and kz[Second]"
+    },
+    "golden_d.t_unbalanced": {
+      "display_name": "Road[General",
+      "display_name_source": "comment",
+      "display_group": "Admin",
+      "display_group_source": "schema",
+      "description": "Description"
+    },
+    "golden_d.t_upper": {
+      "display_name": null,
+      "display_name_source": null,
+      "display_group": "Admin",
+      "display_group_source": "schema",
+      "description": "KZ[Upper,Name]"
+    },
+    "golden_d2.t_nogroup": {
+      "display_name": null,
+      "display_name_source": null,
+      "display_group": null,
+      "display_group_source": null,
+      "description": null
+    },
+    "golden_d2.v": {
+      "display_name": "View name",
+      "display_name_source": "comment",
+      "display_group": "Views",
+      "display_group_source": "comment",
+      "description": null
+    }
+  },
+  "02 detail": {
+    "display_name": "Population, 2020",
+    "display_name_source": "comment",
+    "display_group": "Statistics",
+    "display_group_source": "comment",
+    "description": "Census population",
+    "comment": "kz[Statistics,Population, 2020] Census population",
+    "schema_comment": "Schema description kz[Admin, ignored]",
+    "the list does not include the raw comment": true
+  },
+  "03 column display names (comment)": {
+    "id": {
+      "display_name": "Identifier",
+      "display_name_source": "comment",
+      "description": "Primary key"
+    },
+    "name": {
+      "display_name": "Name, Full name",
+      "display_name_source": "comment",
+      "description": null
+    },
+    "note": {
+      "display_name": null,
+      "display_name_source": null,
+      "description": "Description only"
+    },
+    "extra": {
+      "display_name": null,
+      "display_name_source": null,
+      "description": null
+    }
+  },
+  "04 alias": {
+    "label and group": {
+      "status": 200,
+      "properties": {
+        "label": "Alias",
+        "group": "Other group"
+      },
+      "display_name": "Alias",
+      "display_name_source": "label",
+      "display_group": "Other group",
+      "display_group_source": "label",
+      "description": "Census population"
+    },
+    "table without a comment": {
+      "status": 200,
+      "properties": {
+        "label": "Name only"
+      },
+      "display_name": "Name only",
+      "display_name_source": "label",
+      "display_group": "Admin",
+      "display_group_source": "schema",
+      "description": null
+    },
+    "alias over the schema group": {
+      "status": 200,
+      "properties": {
+        "group": "Overridden"
+      },
+      "display_name": "Population",
+      "display_name_source": "comment",
+      "display_group": "Overridden",
+      "display_group_source": "label",
+      "description": null
+    },
+    "remove (null and empty)": {
+      "status": 200,
+      "properties": {},
+      "display_name": "Population, 2020",
+      "display_name_source": "comment",
+      "display_group": "Statistics",
+      "display_group_source": "comment",
+      "description": "Census population"
+    },
+    "the same value does not add a version": 0
+  },
+  "05 alias errors": {
+    "label 129 chars": {
+      "status": 400,
+      "reason": "invalid_label"
+    },
+    "label 128 chars": 200,
+    "label is a number": {
+      "status": 400,
+      "reason": "invalid_label"
+    },
+    "group 65 chars": {
+      "status": 400,
+      "reason": "invalid_group"
+    },
+    "group 64 chars": 200,
+    "group is an array": {
+      "status": 400,
+      "reason": "invalid_group"
+    }
+  },
+  "06 column aliases": {
+    "set": {
+      "column_labels": {
+        "name": "Full name"
+      }
+    },
+    "merge per key": {
+      "column_labels": {
+        "name": "Full name",
+        "note": "Remarks",
+        "extra": "Extra"
+      }
+    },
+    "column display names": {
+      "id": {
+        "display_name": "Identifier",
+        "display_name_source": "comment",
+        "description": "Primary key"
+      },
+      "name": {
+        "display_name": "Full name",
+        "display_name_source": "label",
+        "description": null
+      },
+      "note": {
+        "display_name": "Remarks",
+        "display_name_source": "label",
+        "description": "Description only"
+      },
+      "extra": {
+        "display_name": "Extra",
+        "display_name_source": "label",
+        "description": null
+      }
+    },
+    "remove (null and empty)": {
+      "column_labels": {
+        "note": "Remarks"
+      }
+    },
+    "column display names after removing": {
+      "id": {
+        "display_name": "Identifier",
+        "display_name_source": "comment",
+        "description": "Primary key"
+      },
+      "name": {
+        "display_name": "Name, Full name",
+        "display_name_source": "comment",
+        "description": null
+      },
+      "note": {
+        "display_name": "Remarks",
+        "display_name_source": "label",
+        "description": "Description only"
+      },
+      "extra": {
+        "display_name": null,
+        "display_name_source": null,
+        "description": null
+      }
+    },
+    "removing all removes the key": {}
+  },
+  "07 column alias errors": {
+    "no such column": {
+      "status": 400,
+      "reason": "invalid_column_labels"
+    },
+    "129 chars": {
+      "status": 400,
+      "reason": "invalid_column_labels"
+    },
+    "value is a number": {
+      "status": 400,
+      "reason": "invalid_column_labels"
+    },
+    "array": {
+      "status": 400,
+      "reason": "invalid_column_labels"
+    },
+    "null": {
+      "status": 400,
+      "reason": "invalid_column_labels"
+    }
+  },
+  "07b column filter kinds": {
+    "set to select": {
+      "column_filters": {
+        "name": "select"
+      }
+    },
+    "merge per key": {
+      "column_filters": {
+        "name": "select",
+        "note": "search"
+      }
+    },
+    "remove with null (back to default)": {
+      "column_filters": {
+        "name": "select"
+      }
+    },
+    "removing all removes the key": {},
+    "no such column": {
+      "status": 400,
+      "reason": "invalid_column_filters"
+    },
+    "unknown kind": {
+      "status": 400,
+      "reason": "invalid_column_filters"
+    },
+    "array": {
+      "status": 400,
+      "reason": "invalid_column_filters"
+    }
+  },
+  "08 scan and comments": {
+    "no new version if nothing changes": {
+      "golden_d.t_full": 0,
+      "golden_d.t_name": 0,
+      "golden_d.t_none": 0,
+      "golden_d2.t_nogroup": 0
+    },
+    "table comment": {
+      "versions": {
+        "golden_d.t_full": 0,
+        "golden_d.t_name": 1,
+        "golden_d.t_none": 0,
+        "golden_d2.t_nogroup": 0
+      },
+      "display": {
+        "display_name": "Alias stays",
+        "display_name_source": "label",
+        "display_group": "Overridden",
+        "display_group_source": "label",
+        "description": "New description",
+        "comment": "kz[New name] New description"
+      }
+    },
+    "column comment only": {
+      "versions": {
+        "golden_d.t_full": 1,
+        "golden_d.t_name": 0,
+        "golden_d.t_none": 0,
+        "golden_d2.t_nogroup": 0
+      },
+      "column": {
+        "display_name": "Extra column",
+        "display_name_source": "comment",
+        "description": null
+      }
+    },
+    "schema comment (all tables of that schema)": {
+      "versions": {
+        "golden_d.t_full": 1,
+        "golden_d.t_name": 1,
+        "golden_d.t_none": 1,
+        "golden_d2.t_nogroup": 0
+      },
+      "groups": {
+        "golden_d.t_empty": "Boundary",
+        "golden_d.t_full": "Statistics",
+        "golden_d.t_group_only": "Statistics",
+        "golden_d.t_name": "Overridden",
+        "golden_d.t_nested": "Road",
+        "golden_d.t_none": "Boundary",
+        "golden_d.t_plain": "Boundary",
+        "golden_d.t_tail": "Boundary",
+        "golden_d.t_twice": "Boundary",
+        "golden_d.t_unbalanced": "Boundary",
+        "golden_d.t_upper": "Boundary",
+        "golden_d2.t_nogroup": null,
+        "golden_d2.v": "Views"
+      }
+    },
+    "remove the comment (the alias stays)": {
+      "versions": {
+        "golden_d.t_full": 0,
+        "golden_d.t_name": 1,
+        "golden_d.t_none": 0,
+        "golden_d2.t_nogroup": 0
+      },
+      "display": {
+        "display_name": "Alias stays",
+        "display_name_source": "label",
+        "display_group": "Overridden",
+        "display_group_source": "label",
+        "description": null,
+        "comment": null
+      }
+    }
+  },
+  "09 column rename": {
+    "column": {
+      "memo": {
+        "display_name": null,
+        "display_name_source": null,
+        "description": "Description only"
+      }
+    },
+    "can be set again with the new column name": 200,
+    "the old column name can no longer be set": {
+      "status": 400,
+      "reason": "invalid_column_labels"
+    }
+  },
+  "09b old keys are dropped on save": {
+    "column_labels": {
+      "memo": "Memo 2"
+    }
+  },
+  "10 update history (newest first)": {
+    "golden_d.t_name": [
+      {
+        "first": false,
+        "structure_changed": false,
+        "comment_changed": true
+      },
+      {
+        "first": false,
+        "structure_changed": false,
+        "comment_changed": true
+      },
+      {
+        "first": false,
+        "structure_changed": false,
+        "comment_changed": true
+      },
+      {
+        "first": false,
+        "structure_changed": false,
+        "comment_changed": false
+      },
+      {
+        "first": false,
+        "structure_changed": false,
+        "comment_changed": false
+      },
+      {
+        "first": true,
+        "structure_changed": false,
+        "comment_changed": false
+      }
+    ],
+    "golden_d2.t_nogroup": [
+      {
+        "first": true,
+        "structure_changed": false,
+        "comment_changed": false
+      }
+    ]
+  },
+  "11 column names constructor and __proto__": {
+    "column display names before setting": {
+      "id": {
+        "display_name": null,
+        "display_name_source": null,
+        "description": null
+      },
+      "constructor": {
+        "display_name": null,
+        "display_name_source": null,
+        "description": null
+      },
+      "__proto__": {
+        "display_name": null,
+        "display_name_source": null,
+        "description": null
+      }
+    },
+    "set": {
+      "column_labels": {
+        "__proto__": "Proto",
+        "constructor": "Constructor"
+      }
+    },
+    "column display names after setting": {
+      "id": {
+        "display_name": null,
+        "display_name_source": null,
+        "description": null
+      },
+      "constructor": {
+        "display_name": "Constructor",
+        "display_name_source": "label",
+        "description": null
+      },
+      "__proto__": {
+        "display_name": "Proto",
+        "display_name_source": "label",
+        "description": null
+      }
+    }
+  }
+}

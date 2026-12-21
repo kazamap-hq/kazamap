@@ -1,0 +1,283 @@
+{
+  "01 create the same layer_id in 3 places (direct)": {
+    "default": {
+      "status": 200
+    },
+    "city-a": {
+      "status": 200
+    },
+    "city-b": {
+      "status": 200
+    }
+  },
+  "02 tiles come from each place's SQL and DB (first time)": {
+    "default": {
+      "status": 200,
+      "who": [
+        "ti[D:kazamap_golden/golden_ti_app]"
+      ]
+    },
+    "city-a": {
+      "status": 200,
+      "who": [
+        "ti[A:golden_ti_a/golden_ti_a_app]"
+      ]
+    },
+    "city-b": {
+      "status": 200,
+      "who": [
+        "ti[B:golden_ti_b/golden_ti_b_app]"
+      ]
+    }
+  },
+  "03 tiles come from each place's SQL and DB (second time = cached)": {
+    "default": {
+      "status": 200,
+      "who": [
+        "ti[D:kazamap_golden/golden_ti_app]"
+      ]
+    },
+    "city-a": {
+      "status": 200,
+      "who": [
+        "ti[A:golden_ti_a/golden_ti_a_app]"
+      ]
+    },
+    "city-b": {
+      "status": 200,
+      "who": [
+        "ti[B:golden_ti_b/golden_ti_b_app]"
+      ]
+    }
+  },
+  "04 Redis meta keys": [
+    "@city-a~<destination tag>:layer:same-id",
+    "@city-b~<destination tag>:layer:same-id",
+    "layer:same-id"
+  ],
+  "05 LocalFS locations (first and second level)": [
+    "@city-a~<destination tag>/",
+    "@city-a~<destination tag>/same-id/",
+    "@city-b~<destination tag>/",
+    "@city-b~<destination tag>/same-id/",
+    "same-id/"
+  ],
+  "06 create cache layers asynchronously": {
+    "default": {
+      "status": 200
+    },
+    "city-a": {
+      "status": 200
+    },
+    "city-b": {
+      "status": 200
+    }
+  },
+  "07 all rebuild jobs complete": {
+    "default": {
+      "status": "active",
+      "building": false,
+      "generation": 1
+    },
+    "city-a": {
+      "status": "active",
+      "building": false,
+      "generation": 1
+    },
+    "city-b": {
+      "status": "active",
+      "building": false,
+      "generation": 1
+    }
+  },
+  "08 cache tiles": {
+    "default": {
+      "status": 200,
+      "who": [
+        "ti[D:kazamap_golden/golden_ti_app]"
+      ]
+    },
+    "city-a": {
+      "status": 200,
+      "who": [
+        "ti[A:golden_ti_a/golden_ti_a_app]"
+      ]
+    },
+    "city-b": {
+      "status": 200,
+      "who": [
+        "ti[B:golden_ti_b/golden_ti_b_app]"
+      ]
+    }
+  },
+  "09 PMTiles export (same generation)": {
+    "export": {
+      "default": {
+        "status": 200,
+        "tile_url": "/pmtiles/same-cache/1.pmtiles"
+      },
+      "city-b": {
+        "status": 200,
+        "tile_url": "/v1/city-b/pmtiles/same-cache/1.pmtiles"
+      }
+    },
+    "location": [
+      "@city-b/",
+      "@city-b/same-cache/",
+      "@city-b/same-cache/1.pmtiles",
+      "same-cache/",
+      "same-cache/1.pmtiles"
+    ],
+    "default and city-b contents differ": true,
+    "city-a (not exported)": 404
+  },
+  "09b a row's file_path pointing outside the location is not served": {
+    "servers.yaml": {
+      "status": 404,
+      "password exposed": false
+    },
+    "default's export": {
+      "status": 404,
+      "password exposed": false
+    },
+    "default's export via ..": {
+      "status": 404,
+      "password exposed": false
+    },
+    "served again after restoring": 200,
+    "log has file_path_outside_pmtiles_dir": true
+  },
+  "09c without a key, only keyless: true destinations": {
+    "export (no key)": {
+      "status": 403,
+      "reason": "destination_forbidden"
+    },
+    "seed (no key)": {
+      "status": 403,
+      "reason": "destination_forbidden"
+    },
+    "auto_pmtiles (no key)": {
+      "status": 403,
+      "reason": "destination_forbidden"
+    },
+    "export (no key, keyless: true destination)": {
+      "status": 200,
+      "reason": null
+    },
+    "export (with key)": {
+      "status": 400,
+      "reason": "destination_not_found"
+    }
+  },
+  "10 refresh city-b only (only city-b's generation increases)": {
+    "refresh": {
+      "status": 200
+    },
+    "state afterwards": {
+      "default": {
+        "status": "active",
+        "building": false,
+        "generation": 1
+      },
+      "city-a": {
+        "status": "active",
+        "building": false,
+        "generation": 1
+      },
+      "city-b": {
+        "status": "active",
+        "building": false,
+        "generation": 2
+      }
+    },
+    "tile": {
+      "default": {
+        "status": 200,
+        "who": [
+          "ti[D:kazamap_golden/golden_ti_app]"
+        ]
+      },
+      "city-a": {
+        "status": 200,
+        "who": [
+          "ti[A:golden_ti_a/golden_ti_a_app]"
+        ]
+      },
+      "city-b": {
+        "status": 200,
+        "who": [
+          "ti[B:golden_ti_b/golden_ti_b_app]"
+        ]
+      }
+    }
+  },
+  "11 delete city-a's same-id": {
+    "delete": {
+      "status": 200
+    },
+    "tile": {
+      "default": {
+        "status": 200,
+        "who": [
+          "ti[D:kazamap_golden/golden_ti_app]"
+        ]
+      },
+      "city-a": {
+        "status": 404,
+        "reason": "not_found"
+      },
+      "city-b": {
+        "status": 200,
+        "who": [
+          "ti[B:golden_ti_b/golden_ti_b_app]"
+        ]
+      }
+    },
+    "Redis meta keys": [
+      "@city-a~<destination tag>:layer-meta-rev:same-id",
+      "@city-a~<destination tag>:layer:same-cache",
+      "@city-b~<destination tag>:layer:same-cache",
+      "@city-b~<destination tag>:layer:same-id",
+      "layer:same-cache",
+      "layer:same-id"
+    ],
+    "LocalFS location of same-id": [
+      "@city-b~<destination tag>/same-id/",
+      "same-id/"
+    ]
+  },
+  "12 stop city-a's DB": {
+    "city-a new tile (fails)": {
+      "ok": false
+    },
+    "default new tile": {
+      "status": 200,
+      "who": [
+        "ti[D:kazamap_golden/golden_ti_app]"
+      ]
+    },
+    "city-b new tile": {
+      "status": 200,
+      "who": [
+        "ti[B:golden_ti_b/golden_ti_b_app]"
+      ]
+    },
+    "create default layer": {
+      "status": 200
+    },
+    "create city-b layer": {
+      "status": 200
+    }
+  },
+  "13 served after restoring city-a's DB": {
+    "status": 200,
+    "who": [
+      "ti[A:golden_ti_a/golden_ti_a_app]"
+    ]
+  },
+  "14 log": {
+    "no interim [SECURITY] warning": true,
+    "job and periodic task failures": 0
+  },
+  "15 no password printed": []
+}

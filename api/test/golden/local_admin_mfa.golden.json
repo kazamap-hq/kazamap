@@ -1,0 +1,384 @@
+{
+  "00 not set up": {
+    "sign-in (password only)": {
+      "result": true,
+      "cookie": true,
+      "uid": "GOLD-MFA-LOCALADMIN"
+    },
+    "a code is ignored even if attached": {
+      "result": true,
+      "cookie": true,
+      "uid": "GOLD-MFA-LOCALADMIN"
+    },
+    "GET /auth/me": {
+      "localAdmin": true,
+      "mfaEnabled": false,
+      "recoveryCodesLeft": 0
+    },
+    "not in GET /auth/me of a password user": [],
+    "GET /system/local_admin": [
+      {
+        "uid": "GOLD-MFA-LOCALADMIN",
+        "username": "gold-mfa-admin",
+        "mfa_enabled": false,
+        "recovery_codes_left": 0,
+        "last_password_change_at": null
+      }
+    ],
+    "limit of GET /system/local_admin": {
+      "role": "admin",
+      "denyApiKey": true
+    },
+    "enable (nothing parked)": {
+      "result": false,
+      "reason": "setup_expired",
+      "cookie": false
+    },
+    "disable": {
+      "result": false,
+      "reason": "not_enabled",
+      "cookie": false
+    },
+    "recovery_codes": {
+      "result": false,
+      "reason": "not_enabled",
+      "cookie": false
+    }
+  },
+  "01 setup": {
+    "password user": {
+      "result": false,
+      "reason": "not_supported",
+      "cookie": false
+    },
+    "API key": {
+      "result": false,
+      "reason": "not_supported",
+      "cookie": false
+    },
+    "current password is empty": {
+      "result": false,
+      "reason": "current_password_invalid",
+      "cookie": false
+    },
+    "current password is wrong": {
+      "result": false,
+      "reason": "current_password_invalid",
+      "cookie": false
+    },
+    "unknown endpoint": {
+      "status": 404
+    },
+    "extra path": 404,
+    "passes": {
+      "result": true,
+      "cookie": false,
+      "secret": "<BASE32:32>",
+      "uri": "otpauth://totp/kazamap:gold-mfa-admin%40map.example.jp?secret=<SECRET>&issuer=kazamap&algorithm=SHA1&digits=6&period=30"
+    },
+    "redoing changes the secret": true,
+    "no version added to the DB": 1,
+    "not enabled yet": {
+      "localAdmin": true,
+      "mfaEnabled": false,
+      "recoveryCodesLeft": 0
+    },
+    "sign-in is password only too": true
+  },
+  "02 enable": {
+    "wrong code": {
+      "result": false,
+      "reason": "invalid_totp",
+      "cookie": false
+    },
+    "code of the earlier parked secret": {
+      "result": false,
+      "reason": "invalid_totp",
+      "cookie": false
+    },
+    "password user": {
+      "result": false,
+      "reason": "not_supported",
+      "cookie": false
+    },
+    "not enabled yet": {
+      "localAdmin": true,
+      "mfaEnabled": false,
+      "recoveryCodesLeft": 0
+    },
+    "passes": {
+      "result": true,
+      "new_session": true,
+      "recovery_codes": 10
+    },
+    "the previous session is discarded": false,
+    "the new session is usable": true,
+    "other people's sessions remain": true,
+    "the parked secret is discarded": 0,
+    "versions of local_admins": [
+      {
+        "by_self": null,
+        "totp": false,
+        "same_secret": null,
+        "codes": null,
+        "hashed": null
+      },
+      {
+        "by_self": true,
+        "totp": true,
+        "same_secret": true,
+        "codes": 10,
+        "hashed": true
+      }
+    ],
+    "GET /auth/me": {
+      "localAdmin": true,
+      "mfaEnabled": true,
+      "recoveryCodesLeft": 10
+    },
+    "GET /system/local_admin": [
+      {
+        "uid": "GOLD-MFA-LOCALADMIN",
+        "username": "gold-mfa-admin",
+        "mfa_enabled": true,
+        "recovery_codes_left": 10,
+        "last_password_change_at": null
+      }
+    ],
+    "enable again": {
+      "result": false,
+      "reason": "already_enabled",
+      "cookie": false
+    },
+    "setup again": {
+      "result": false,
+      "reason": "already_enabled",
+      "cookie": false
+    }
+  },
+  "03 sign-in": {
+    "no code": {
+      "result": false,
+      "reason": "totp_required",
+      "cookie": false
+    },
+    "code is empty": {
+      "result": false,
+      "reason": "totp_required",
+      "cookie": false
+    },
+    "code is not a string": {
+      "result": false,
+      "reason": "totp_required",
+      "cookie": false
+    },
+    "wrong code": {
+      "result": false,
+      "reason": "invalid_totp",
+      "cookie": false
+    },
+    "wrong password (the code is right)": {
+      "result": false,
+      "reason": "invalid_credentials",
+      "cookie": false
+    },
+    "passes": {
+      "result": true,
+      "cookie": true,
+      "uid": "GOLD-MFA-LOCALADMIN"
+    },
+    "second use of the same code": {
+      "result": false,
+      "reason": "invalid_totp",
+      "cookie": false
+    },
+    "code of the previous time step": {
+      "result": false,
+      "reason": "invalid_totp",
+      "cookie": false
+    },
+    "code of the next time step passes": {
+      "result": true,
+      "cookie": true,
+      "uid": "GOLD-MFA-LOCALADMIN"
+    },
+    "a code with separators and spaces passes as TOTP": {
+      "result": true,
+      "cookie": true,
+      "uid": "GOLD-MFA-LOCALADMIN"
+    }
+  },
+  "04 recovery codes": {
+    "unknown code": {
+      "result": false,
+      "reason": "invalid_totp",
+      "cookie": false
+    },
+    "symbols only": {
+      "result": false,
+      "reason": "invalid_totp",
+      "cookie": false
+    },
+    "passes (lowercase, no separators)": {
+      "result": true,
+      "cookie": true,
+      "uid": "GOLD-MFA-LOCALADMIN"
+    },
+    "second use of the same code": {
+      "result": false,
+      "reason": "invalid_totp",
+      "cookie": false
+    },
+    "the same code twice at once (only one passes)": [
+      false,
+      true
+    ],
+    "remaining": {
+      "localAdmin": true,
+      "mfaEnabled": true,
+      "recoveryCodesLeft": 8
+    },
+    "latest version of local_admins": {
+      "by_self": true,
+      "totp": true,
+      "same_secret": true,
+      "codes": 8,
+      "hashed": true
+    }
+  },
+  "05 rate limit": {
+    "wrong-code counting (last 2)": [
+      "invalid_totp",
+      "too_many_attempts"
+    ],
+    "even a right code is blocked": {
+      "result": false,
+      "reason": "too_many_attempts",
+      "cookie": false
+    },
+    "blocked even without a code": {
+      "result": false,
+      "reason": "too_many_attempts",
+      "cookie": false
+    },
+    "disable is blocked too": {
+      "result": false,
+      "reason": "too_many_attempts",
+      "cookie": false
+    },
+    "piles up even with totp_required in between (after 10 times)": [
+      [
+        "totp_required",
+        "invalid_totp"
+      ],
+      "too_many_attempts"
+    ]
+  },
+  "06 kept after a password change": {
+    "change": true,
+    "latest version of local_admins": {
+      "by_self": true,
+      "totp": true,
+      "same_secret": true,
+      "codes": 8,
+      "hashed": true
+    },
+    "new password only": {
+      "result": false,
+      "reason": "totp_required",
+      "cookie": false
+    },
+    "new password and code": {
+      "result": true,
+      "cookie": true,
+      "uid": "GOLD-MFA-LOCALADMIN"
+    },
+    "GET /system/local_admin (the change time is set)": [
+      {
+        "uid": "GOLD-MFA-LOCALADMIN",
+        "username": "gold-mfa-admin",
+        "mfa_enabled": true,
+        "recovery_codes_left": 8,
+        "last_password_change_at": "<ISO>"
+      }
+    ]
+  },
+  "07 recreating recovery codes": {
+    "current password is wrong": {
+      "result": false,
+      "reason": "current_password_invalid",
+      "cookie": false
+    },
+    "wrong code": {
+      "result": false,
+      "reason": "invalid_totp",
+      "cookie": false
+    },
+    "password user": {
+      "result": false,
+      "reason": "not_supported",
+      "cookie": false
+    },
+    "passes": {
+      "result": true,
+      "recovery_codes": 10,
+      "not_overlapping_previous": true
+    },
+    "latest version of local_admins": {
+      "by_self": true,
+      "totp": true,
+      "same_secret": true,
+      "codes": 10,
+      "hashed": true
+    },
+    "previous recovery codes do not pass": {
+      "result": false,
+      "reason": "invalid_totp",
+      "cookie": false
+    },
+    "new recovery codes pass": {
+      "result": true,
+      "cookie": true,
+      "uid": "GOLD-MFA-LOCALADMIN"
+    }
+  },
+  "08 disable": {
+    "current password is wrong": {
+      "result": false,
+      "reason": "current_password_invalid",
+      "cookie": false
+    },
+    "no code": {
+      "result": false,
+      "reason": "invalid_totp",
+      "cookie": false
+    },
+    "disable with a recovery code": {
+      "result": true,
+      "cookie": false
+    },
+    "latest version of local_admins": {
+      "by_self": true,
+      "totp": false,
+      "same_secret": null,
+      "codes": null,
+      "hashed": null
+    },
+    "GET /auth/me": {
+      "localAdmin": true,
+      "mfaEnabled": false,
+      "recoveryCodesLeft": 0
+    },
+    "sign-in is password only": {
+      "result": true,
+      "cookie": true,
+      "uid": "GOLD-MFA-LOCALADMIN"
+    },
+    "disable again": {
+      "result": false,
+      "reason": "not_enabled",
+      "cookie": false
+    },
+    "number of versions": 9
+  }
+}

@@ -1,0 +1,289 @@
+{
+  "01 strict mode x keys set": {
+    "create": {
+      "golden-tac-private": 200,
+      "golden-tac-public": 200,
+      "golden-tac-other": 200
+    },
+    "visibility (private by default; only PUBLIC was made public)": [
+      {
+        "layer_id": "golden-tac-other",
+        "visibility": "private"
+      },
+      {
+        "layer_id": "golden-tac-private",
+        "visibility": "private"
+      },
+      {
+        "layer_id": "golden-tac-public",
+        "visibility": "public"
+      }
+    ],
+    "change visibility (PATCH)": {
+      "make public": {
+        "status": 200,
+        "visibility": "public",
+        "reason": null
+      },
+      "after public (no token)": {
+        "status": 200,
+        "cache": "public, max-age=60, must-revalidate"
+      },
+      "not rebuilt (same generation)": true,
+      "back to private": {
+        "status": 200,
+        "visibility": "private",
+        "reason": null
+      },
+      "after private (no token)": {
+        "status": 403,
+        "reason": "tile_token_required",
+        "cache": "no-store"
+      },
+      "unknown value": {
+        "status": 422,
+        "visibility": null,
+        "reason": "invalid_parameter"
+      },
+      "missing layer": {
+        "status": 404,
+        "visibility": null,
+        "reason": "not_found"
+      },
+      "public at creation": {
+        "create": 200,
+        "no token": {
+          "status": 200,
+          "cache": "public, max-age=60, must-revalidate"
+        }
+      }
+    },
+    "visibility and pg_role_matches of GET /layers (the name is not returned)": {
+      "no role asked": {
+        "status": 200,
+        "visibility": "private",
+        "pg_role_matches": "(none)",
+        "pg_role": "(none)"
+      },
+      "ask with the layer's role": {
+        "status": 200,
+        "visibility": "private",
+        "pg_role_matches": true,
+        "pg_role": "(none)"
+      },
+      "ask with another role": {
+        "status": 200,
+        "visibility": "private",
+        "pg_role_matches": false,
+        "pg_role": "(none)"
+      }
+    },
+    "tile of a private layer": {
+      "no token": {
+        "status": 403,
+        "reason": "tile_token_required",
+        "cache": "no-store"
+      },
+      "?t= token (?v= is the current cache_buster, which would normally be immutable)": {
+        "status": 200,
+        "public": true,
+        "no immutable": true,
+        "max-age at most the remaining life of the token": true
+      },
+      "Bearer token": {
+        "status": 200,
+        "cache": "private, max-age=60, must-revalidate"
+      },
+      "admin key": {
+        "status": 200,
+        "cache": "private, max-age=60, must-revalidate"
+      },
+      "token for another layer": {
+        "status": 403,
+        "reason": "tile_token_invalid",
+        "cache": "no-store"
+      },
+      "map token (map:<id>)": {
+        "status": 403,
+        "reason": "tile_token_invalid",
+        "cache": "no-store"
+      },
+      "expired": {
+        "status": 403,
+        "reason": "tile_token_expired",
+        "cache": "no-store"
+      },
+      "exp too far ahead": {
+        "status": 403,
+        "reason": "tile_token_invalid",
+        "cache": "no-store"
+      },
+      "token for another tenant": {
+        "status": 403,
+        "reason": "tile_token_invalid",
+        "cache": "no-store"
+      },
+      "signed with an unknown key": {
+        "status": 403,
+        "reason": "tile_token_invalid",
+        "cache": "no-store"
+      },
+      "tampered signature": {
+        "status": 403,
+        "reason": "tile_token_invalid",
+        "cache": "no-store"
+      },
+      "forged internal marker (?ti=)": {
+        "status": 403,
+        "reason": "tile_token_required",
+        "cache": "no-store"
+      },
+      "?t= is wrong and Bearer is right (?t= wins)": {
+        "status": 403,
+        "reason": "tile_token_invalid",
+        "cache": "no-store"
+      }
+    },
+    "missing layer (no token: 404; existence is not hidden)": {
+      "status": 404,
+      "reason": "not_found",
+      "cache": "no-store"
+    },
+    "public layer (no token)": {
+      "status": 200,
+      "cache": "public, max-age=60, must-revalidate"
+    },
+    "PMTiles of a private layer": {
+      "export": 200,
+      "no token": {
+        "status": 403,
+        "reason": "tile_token_required",
+        "cache": "no-store"
+      },
+      "?t= token": {
+        "status": 200,
+        "cache": "public, max-age=0"
+      },
+      "Bearer token": {
+        "status": 200,
+        "cache": "private, max-age=0"
+      },
+      "token for another layer": {
+        "status": 403,
+        "reason": "tile_token_invalid",
+        "cache": "no-store"
+      },
+      "latest.pmtiles (does not exist: 404 before the token check)": {
+        "status": 404,
+        "reason": null,
+        "cache": "no-store"
+      }
+    },
+    "feature attribute API": {
+      "layer: no token": {
+        "status": 403,
+        "reason": "tile_token_required",
+        "cache": "no-store"
+      },
+      "layer: ?t= token": {
+        "status": 200,
+        "public": true,
+        "no immutable": true,
+        "max-age at most the remaining life of the token": true
+      },
+      "layer: features with ?t= token": {
+        "golden-tac-private": 5
+      },
+      "layer: Bearer token": {
+        "status": 200,
+        "cache": "private, max-age=60, must-revalidate",
+        "features": {
+          "golden-tac-private": 5
+        }
+      },
+      "layer: token for another layer": {
+        "status": 403,
+        "reason": "tile_token_invalid",
+        "cache": "no-store"
+      },
+      "layer: point endpoint, no token": {
+        "status": 403,
+        "reason": "tile_token_required",
+        "cache": "no-store"
+      },
+      "layer: public (no token)": {
+        "status": 200,
+        "cache": "public, max-age=60, must-revalidate",
+        "features": {
+          "golden-tac-public": 5
+        }
+      },
+      "map (private layer placed): no token": {
+        "status": 403,
+        "reason": "tile_token_required",
+        "cache": "no-store"
+      },
+      "map (private layer placed): token for a layer inside": {
+        "status": 403,
+        "reason": "tile_token_invalid",
+        "cache": "no-store"
+      },
+      "map (private layer placed): map token (OTHER, not placed, is not queried)": {
+        "status": 200,
+        "cache": "public, max-age=60, must-revalidate",
+        "features": {
+          "golden-tac-public": 5,
+          "golden-tac-private": 5
+        }
+      },
+      "map (private layer placed): Cache-Control of the map token": {
+        "status": 200,
+        "public": true,
+        "no immutable": true,
+        "max-age at most the remaining life of the token": true
+      },
+      "map (private layer placed): admin key": {
+        "status": 200,
+        "cache": "private, max-age=60, must-revalidate",
+        "features": {
+          "golden-tac-public": 5,
+          "golden-tac-private": 5
+        }
+      },
+      "map (public layers only): no token": {
+        "status": 200,
+        "cache": "public, max-age=60, must-revalidate",
+        "features": {
+          "golden-tac-public": 5
+        }
+      }
+    }
+  },
+  "02 strict mode x unreadable keys (fail closed)": {
+    "private layer": {
+      "status": 503,
+      "reason": "invalid_config",
+      "cache": "no-store"
+    },
+    "private layer (admin key)": {
+      "status": 200,
+      "cache": "private, max-age=60, must-revalidate"
+    },
+    "public layer": {
+      "status": 200,
+      "cache": "public, max-age=60, must-revalidate"
+    }
+  },
+  "03 strict mode x no keys (unchanged behavior)": {
+    "private layer (no token)": {
+      "status": 200,
+      "cache": "public, max-age=60, must-revalidate"
+    }
+  },
+  "04 simple mode x keys set (the gate is strict mode only)": {
+    "private layer (no token)": {
+      "status": 200,
+      "cache": "public, max-age=60, must-revalidate"
+    }
+  }
+}

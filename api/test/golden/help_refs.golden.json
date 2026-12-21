@@ -1,0 +1,393 @@
+{
+  "failures": [],
+  "refs": [
+    {
+      "id": "display.start_view",
+      "ref": "personal-settings#2.2",
+      "found": true,
+      "text": "help.texts",
+      "used_in": [
+        "webui/src/views/main/settings.tsx"
+      ]
+    },
+    {
+      "id": "display.map_click",
+      "ref": "personal-settings#2.3",
+      "found": true,
+      "text": "help.texts",
+      "used_in": [
+        "webui/src/views/main/settings.tsx"
+      ]
+    },
+    {
+      "id": "display.main_region",
+      "ref": "personal-settings#2.4",
+      "found": true,
+      "text": "help.texts",
+      "used_in": [
+        "webui/src/views/main/settings.tsx"
+      ]
+    },
+    {
+      "id": "display.hints",
+      "ref": "personal-settings#2.5",
+      "found": true,
+      "text": "help.texts",
+      "used_in": [
+        "webui/src/views/main/settings.tsx"
+      ]
+    },
+    {
+      "id": "my.display",
+      "ref": "personal-settings#2",
+      "found": true,
+      "text": "help.texts",
+      "used_in": [
+        "webui/src/views/main/my_page.tsx"
+      ]
+    },
+    {
+      "id": "my.imports",
+      "ref": "personal-settings#3",
+      "found": true,
+      "text": "caller",
+      "used_in": [
+        "webui/src/views/main/my_page.tsx"
+      ]
+    },
+    {
+      "id": "my.schedules",
+      "ref": "personal-settings#4",
+      "found": true,
+      "text": "caller",
+      "used_in": [
+        "webui/src/views/main/my_page.tsx"
+      ]
+    },
+    {
+      "id": "my.exports",
+      "ref": "personal-settings#5",
+      "found": true,
+      "text": "caller",
+      "used_in": [
+        "webui/src/views/main/my_page.tsx"
+      ]
+    },
+    {
+      "id": "my.api_keys",
+      "ref": "personal-settings#6",
+      "found": true,
+      "text": "caller",
+      "used_in": [
+        "webui/src/views/main/my_page.tsx"
+      ]
+    },
+    {
+      "id": "my.mcp",
+      "ref": "mcp#2.4",
+      "found": true,
+      "text": "caller",
+      "used_in": [
+        "webui/src/views/main/my_page.tsx"
+      ]
+    },
+    {
+      "id": "my.ai_keys",
+      "ref": "personal-settings#7",
+      "found": true,
+      "text": "caller",
+      "used_in": [
+        "webui/src/views/main/ai/user_key.tsx",
+        "webui/src/views/main/my_page.tsx"
+      ]
+    },
+    {
+      "id": "my.security",
+      "ref": "personal-settings#8",
+      "found": true,
+      "text": "help.texts",
+      "used_in": [
+        "webui/src/views/main/my_page.tsx"
+      ]
+    },
+    {
+      "id": "settings.db",
+      "ref": "system-settings#2",
+      "found": true,
+      "text": "caller",
+      "used_in": [
+        "webui/src/views/main/system_settings/db_view.tsx",
+        "webui/src/views/setup_wizard/sections/db.tsx",
+        "webui/src/views/setup_wizard/sections/db_builtin.tsx",
+        "webui/src/views/setup_wizard/sections/db_connection.tsx",
+        "webui/src/views/setup_wizard/sections/index.ts"
+      ]
+    },
+    {
+      "id": "settings.db_external",
+      "ref": "existing-db#1",
+      "found": true,
+      "text": "caller",
+      "used_in": [
+        "webui/src/views/setup_wizard/sections/db.tsx",
+        "webui/src/views/setup_wizard/sections/db_connection.tsx"
+      ]
+    },
+    {
+      "id": "settings.db_strict",
+      "ref": "existing-db#3.3",
+      "found": true,
+      "text": "caller",
+      "used_in": [
+        "webui/src/views/setup_wizard/sections/auth/first_admin_roles.tsx",
+        "webui/src/views/setup_wizard/sections/db_strict.tsx"
+      ]
+    },
+    {
+      "id": "settings.redis",
+      "ref": "system-settings#3",
+      "found": true,
+      "text": "caller",
+      "used_in": [
+        "webui/src/views/setup_wizard/sections/index.ts",
+        "webui/src/views/setup_wizard/sections/redis.tsx"
+      ]
+    },
+    {
+      "id": "settings.auth",
+      "ref": "system-settings#4",
+      "found": true,
+      "text": "caller",
+      "used_in": [
+        "webui/src/views/setup_wizard/sections/auth/firebase.tsx",
+        "webui/src/views/setup_wizard/sections/auth/index.tsx",
+        "webui/src/views/setup_wizard/sections/auth/new_user.tsx",
+        "webui/src/views/setup_wizard/sections/auth/oidc.tsx",
+        "webui/src/views/setup_wizard/sections/index.ts"
+      ]
+    },
+    {
+      "id": "settings.mail",
+      "ref": "system-settings#5",
+      "found": true,
+      "text": "caller",
+      "used_in": [
+        "webui/src/views/main/system_settings/mail_test.tsx",
+        "webui/src/views/setup_wizard/sections/index.ts",
+        "webui/src/views/setup_wizard/sections/mail.tsx"
+      ]
+    },
+    {
+      "id": "settings.ai",
+      "ref": "system-settings#6",
+      "found": true,
+      "text": "caller",
+      "used_in": [
+        "webui/src/views/setup_wizard/sections/index.ts"
+      ]
+    },
+    {
+      "id": "settings.ai_org_key",
+      "ref": "system-settings#6.1",
+      "found": true,
+      "text": "caller",
+      "used_in": [
+        "webui/src/views/setup_wizard/sections/ai.tsx"
+      ]
+    },
+    {
+      "id": "settings.ai_user_key",
+      "ref": "system-settings#6.2",
+      "found": true,
+      "text": "caller",
+      "used_in": [
+        "webui/src/views/setup_wizard/sections/ai.tsx"
+      ]
+    },
+    {
+      "id": "settings.ai_draft",
+      "ref": "system-settings#6.3",
+      "found": true,
+      "text": "caller",
+      "used_in": [
+        "webui/src/views/setup_wizard/sections/ai.tsx"
+      ]
+    },
+    {
+      "id": "settings.ai_mcp_oauth",
+      "ref": "mcp#6",
+      "found": true,
+      "text": "caller",
+      "used_in": [
+        "webui/src/views/setup_wizard/sections/ai.tsx"
+      ]
+    },
+    {
+      "id": "settings.error_report",
+      "ref": "system-settings#7",
+      "found": true,
+      "text": "caller",
+      "used_in": [
+        "webui/src/views/setup_wizard/sections/index.ts"
+      ]
+    },
+    {
+      "id": "settings.region_map",
+      "ref": "system-settings#8",
+      "found": true,
+      "text": "caller",
+      "used_in": [
+        "webui/src/views/setup_wizard/sections/index.ts"
+      ]
+    },
+    {
+      "id": "settings.regions",
+      "ref": "system-settings#8.1",
+      "found": true,
+      "text": "caller",
+      "used_in": [
+        "webui/src/views/setup_wizard/regions.tsx"
+      ]
+    },
+    {
+      "id": "settings.map",
+      "ref": "system-settings#8.2",
+      "found": true,
+      "text": "caller",
+      "used_in": [
+        "webui/src/views/main/system_settings/generated_basemaps.tsx",
+        "webui/src/views/setup_wizard/map.tsx"
+      ]
+    },
+    {
+      "id": "settings.geocode_places",
+      "ref": "system-settings#8.3",
+      "found": true,
+      "text": "caller",
+      "used_in": [
+        "webui/src/views/main/system_settings/geocode_places.tsx"
+      ]
+    },
+    {
+      "id": "settings.map_raster_url",
+      "ref": "system-settings#8.4",
+      "found": true,
+      "text": "caller",
+      "used_in": [
+        "webui/src/views/setup_wizard/sections/region_map.tsx"
+      ]
+    },
+    {
+      "id": "settings.app",
+      "ref": "system-settings#9",
+      "found": true,
+      "text": "caller",
+      "used_in": [
+        "webui/src/views/setup_wizard/sections/index.ts"
+      ]
+    },
+    {
+      "id": "settings.public_url",
+      "ref": "system-settings#9.1",
+      "found": true,
+      "text": "caller",
+      "used_in": [
+        "webui/src/views/setup_wizard/sections/app.tsx"
+      ]
+    },
+    {
+      "id": "settings.cors",
+      "ref": "system-settings#9.2",
+      "found": true,
+      "text": "caller",
+      "used_in": [
+        "webui/src/views/setup_wizard/sections/app.tsx"
+      ]
+    },
+    {
+      "id": "settings.sql",
+      "ref": "system-settings#9.3",
+      "found": true,
+      "text": "caller",
+      "used_in": [
+        "webui/src/views/setup_wizard/sections/app.tsx"
+      ]
+    },
+    {
+      "id": "settings.export",
+      "ref": "system-settings#9.4",
+      "found": true,
+      "text": "caller",
+      "used_in": [
+        "webui/src/views/setup_wizard/sections/app.tsx"
+      ]
+    },
+    {
+      "id": "settings.public_link",
+      "ref": "system-settings#9.5",
+      "found": true,
+      "text": "caller",
+      "used_in": [
+        "webui/src/views/setup_wizard/sections/app.tsx"
+      ]
+    },
+    {
+      "id": "settings.api_key",
+      "ref": "system-settings#9.6",
+      "found": true,
+      "text": "caller",
+      "used_in": [
+        "webui/src/views/setup_wizard/sections/app.tsx"
+      ]
+    },
+    {
+      "id": "settings.info",
+      "ref": "system-settings#10",
+      "found": true,
+      "text": "caller",
+      "used_in": [
+        "webui/src/views/main/system_settings/index.tsx",
+        "webui/src/views/main/system_settings/local_admin.tsx",
+        "webui/src/views/main/system_settings/plugins.tsx"
+      ]
+    },
+    {
+      "id": "settings.error_records",
+      "ref": "system-settings#11",
+      "found": true,
+      "text": "caller",
+      "used_in": [
+        "webui/src/views/main/system_settings/index.tsx"
+      ]
+    },
+    {
+      "id": "settings.tile_server",
+      "ref": null,
+      "found": null,
+      "text": "caller",
+      "used_in": [
+        "webui/src/views/setup_wizard/sections/index.ts",
+        "webui/src/views/setup_wizard/sections/tile_server.tsx"
+      ]
+    },
+    {
+      "id": "settings.tile_server_external",
+      "ref": "existing-db#3.2",
+      "found": true,
+      "text": "caller",
+      "used_in": [
+        "webui/src/views/setup_wizard/sections/tile_server.tsx"
+      ]
+    }
+  ],
+  "texts": {
+    "en_US": [
+      "display.hints",
+      "display.main_region",
+      "display.map_click",
+      "display.start_view",
+      "my.display",
+      "my.security"
+    ]
+  }
+}

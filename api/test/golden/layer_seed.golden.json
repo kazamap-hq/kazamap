@@ -1,0 +1,962 @@
+{
+  "01 default is admin only": {
+    "user": {
+      "http": 403,
+      "reason": "export_forbidden"
+    },
+    "nothing sent to tile-server": [],
+    "admin (even if not the owner; a JSON sync is called over SSE and awaited)": {
+      "http": 200,
+      "layer_id": "<layer>",
+      "job_uid": "JOB0-0000-0000-0001",
+      "status": "active",
+      "tile_count": 3,
+      "cached_count": 1,
+      "skipped_count": 2,
+      "total_estimate": 6
+    },
+    "sent to tile-server (layer_id is the uid; the body has only the fixed keys)": [
+      {
+        "method": "POST",
+        "path": "/layers/<layer>/seed",
+        "accept": "text/event-stream",
+        "body": {
+          "min_zoom": 0,
+          "max_zoom": 3,
+          "bbox": [
+            139,
+            35,
+            140,
+            36
+          ],
+          "params": {
+            "k": 1
+          },
+          "mode": "sync"
+        }
+      }
+    ],
+    "/auth/me canExport": {
+      "user": false,
+      "admin": true
+    }
+  },
+  "02 user: async and jobs": {
+    "async": {
+      "http": 200,
+      "layer_id": "<layer>",
+      "job_uid": "JOB0-0000-0000-0002",
+      "status": "building",
+      "job_status_url": "/layers/<layer>/jobs/JOB0-0000-0000-0002"
+    },
+    "job": {
+      "http": 200,
+      "layer_id": "<layer>",
+      "job_uid": "JOB0-0000-0000-0002",
+      "status": "building",
+      "phase": "render",
+      "tile_count": 0
+    },
+    "no such job": {
+      "http": 404,
+      "reason": null
+    },
+    "seed by a non-owner": {
+      "http": 404,
+      "reason": null
+    },
+    "job of a non-owner": {
+      "http": 404,
+      "reason": null
+    },
+    "sent to tile-server": [
+      {
+        "method": "POST",
+        "path": "/layers/<layer>/seed",
+        "accept": "application/json",
+        "body": {
+          "max_zoom": 3,
+          "mode": "async"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/layers/<layer>/jobs/JOB0-0000-0000-0002",
+        "accept": "*/*",
+        "body": null
+      },
+      {
+        "method": "GET",
+        "path": "/layers/<layer>/jobs/JOB-NONE",
+        "accept": "*/*",
+        "body": null
+      }
+    ]
+  },
+  "03 body and failures": {
+    "destination is not a string": {
+      "http": 400,
+      "reason": "invalid_body"
+    },
+    "body is an array": {
+      "http": 400,
+      "reason": "invalid_body"
+    },
+    "422 passes through (reason, message, detail)": {
+      "http": 422,
+      "reason": "seed_too_large",
+      "message": "seed would cover 999 tiles (limit 10)",
+      "detail": {
+        "total_estimate": 999,
+        "limit": 10
+      }
+    },
+    "a failure after streaming started is 502 (reason only)": {
+      "http": 502,
+      "reason": "layer_rebuilt"
+    },
+    "no such layer": {
+      "http": 404,
+      "reason": null
+    },
+    "sent to tile-server (destination; array body; a missing layer is not sent)": [
+      {
+        "method": "POST",
+        "path": "/layers/<layer>/seed",
+        "accept": "text/event-stream",
+        "body": {
+          "max_zoom": 99
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/layers/<layer>/seed",
+        "accept": "text/event-stream",
+        "body": {
+          "max_zoom": 98
+        }
+      }
+    ]
+  },
+  "04 streaming (Accept of sync)": {
+    "text/plain": {
+      "http": 200,
+      "contentType": "text/plain; charset=utf-8",
+      "text": "seed JOB0-0000-0000-0004: layer <layer>, z0-3\n\rrendering 6/6 tiles (100%)\ndone: rendered 3, cached 1, skipped 2 of 6 tiles\n"
+    },
+    "text/event-stream": {
+      "http": 200,
+      "contentType": "text/event-stream",
+      "text": "event: start\ndata: {\"layer_id\":\"<layer>\",\"job_uid\":\"JOB0-0000-0000-0005\"}\n\ndata: {\"phase\":\"render\",\"total_estimate\":6,\"done\":3}\n\nevent: done\ndata: {\"layer_id\":\"<layer>\",\"job_uid\":\"JOB0-0000-0000-0005\",\"status\":\"active\",\"tile_count\":3,\"cached_count\":1,\"skipped_count\":2,\"total_estimate\":6}\n\n"
+    },
+    "async is JSON regardless of Accept": {
+      "http": 200,
+      "layer_id": "<layer>",
+      "job_uid": "JOB0-0000-0000-0006",
+      "status": "building",
+      "job_status_url": "/layers/<layer>/jobs/JOB0-0000-0000-0006"
+    },
+    "Accept sent to tile-server": [
+      "text/plain",
+      "text/event-stream",
+      "application/json"
+    ]
+  },
+  "05 the table is invisible to the requester's effective role": {
+    "pg_role is golden_reader (cannot read points)": {
+      "http": 403,
+      "reason": "table_not_visible"
+    },
+    "nothing sent to tile-server": []
+  },
+  "06 granted: grant (users properties.export_granted)": {
+    "before granting": {
+      "me": {
+        "http": 403,
+        "reason": "export_forbidden"
+      },
+      "admin": {
+        "http": 200,
+        "layer_id": "<layer>",
+        "job_uid": "JOB0-0000-0000-0007",
+        "status": "building",
+        "job_status_url": "/layers/<layer>/jobs/JOB0-0000-0000-0007"
+      },
+      "canExport": false
+    },
+    "grant": {
+      "http": 200,
+      "rows": []
+    },
+    "the same again (no version added)": {
+      "http": 200,
+      "rows": []
+    },
+    "list": [
+      {
+        "uid": "<me>",
+        "export_granted": true
+      },
+      {
+        "uid": "<other>",
+        "export_granted": false
+      },
+      {
+        "uid": "<admin>",
+        "export_granted": false
+      }
+    ],
+    "after granting": {
+      "me": {
+        "http": 200,
+        "layer_id": "<layer>",
+        "job_uid": "JOB0-0000-0000-0008",
+        "status": "building",
+        "job_status_url": "/layers/<layer>/jobs/JOB0-0000-0000-0008"
+      },
+      "canExport": true
+    },
+    "an API key behaves like its owner": {
+      "http": 200,
+      "layer_id": "<layer>",
+      "job_uid": "JOB0-0000-0000-0009",
+      "status": "building",
+      "job_status_url": "/layers/<layer>/jobs/JOB0-0000-0000-0009"
+    },
+    "revoke": {
+      "http": 200,
+      "rows": []
+    },
+    "after revoking": {
+      "http": 403,
+      "reason": "export_forbidden"
+    },
+    "wrong body": {
+      "http": 200,
+      "reason": "invalid_body"
+    },
+    "nonexistent user": {
+      "http": 404,
+      "reason": null
+    },
+    "users versions (the password hash is copied)": {
+      "before": [
+        {
+          "properties": null,
+          "password_hash": "hash-of-me"
+        }
+      ],
+      "after": [
+        {
+          "properties": null,
+          "password_hash": "hash-of-me"
+        },
+        {
+          "properties": "{\"export_granted\": true}",
+          "password_hash": "hash-of-me"
+        },
+        {
+          "properties": "{}",
+          "password_hash": "hash-of-me"
+        }
+      ]
+    }
+  },
+  "07 none: even admin cannot use it": {
+    "admin": {
+      "http": 403,
+      "reason": "export_forbidden"
+    }
+  },
+  "08 an unknown value is treated as admin": {
+    "user": {
+      "http": 403,
+      "reason": "export_forbidden"
+    },
+    "admin": {
+      "http": 200,
+      "layer_id": "<layer>",
+      "job_uid": "JOB0-0000-0000-0010",
+      "status": "building",
+      "job_status_url": "/layers/<layer>/jobs/JOB0-0000-0000-0010"
+    }
+  },
+  "09 ledger (GET /layers/:uid/seeds; newest first; state comes from tile-server jobs)": {
+    "owner": {
+      "http": 200,
+      "rows": [
+        {
+          "job_uid": "JOB0-0000-0000-0010",
+          "layer_uid": "<layer>",
+          "created_at": "<time>",
+          "requested_by": {
+            "uid": "<admin>",
+            "display_name": "admin"
+          },
+          "request": {
+            "max_zoom": 3,
+            "mode": "async"
+          },
+          "via_api_key": false,
+          "job": {
+            "layer_id": "<layer>",
+            "job_uid": "JOB0-0000-0000-0010",
+            "status": "building",
+            "phase": "render",
+            "tile_count": 0
+          }
+        },
+        {
+          "job_uid": "JOB0-0000-0000-0009",
+          "layer_uid": "<layer>",
+          "created_at": "<time>",
+          "requested_by": {
+            "uid": "<me>",
+            "display_name": "me"
+          },
+          "request": {
+            "max_zoom": 3,
+            "mode": "async"
+          },
+          "via_api_key": true,
+          "job": {
+            "layer_id": "<layer>",
+            "job_uid": "JOB0-0000-0000-0009",
+            "status": "building",
+            "phase": "render",
+            "tile_count": 0
+          }
+        },
+        {
+          "job_uid": "JOB0-0000-0000-0008",
+          "layer_uid": "<layer>",
+          "created_at": "<time>",
+          "requested_by": {
+            "uid": "<me>",
+            "display_name": "me"
+          },
+          "request": {
+            "max_zoom": 3,
+            "mode": "async"
+          },
+          "via_api_key": false,
+          "job": {
+            "layer_id": "<layer>",
+            "job_uid": "JOB0-0000-0000-0008",
+            "status": "building",
+            "phase": "render",
+            "tile_count": 0
+          }
+        },
+        {
+          "job_uid": "JOB0-0000-0000-0007",
+          "layer_uid": "<layer>",
+          "created_at": "<time>",
+          "requested_by": {
+            "uid": "<admin>",
+            "display_name": "admin"
+          },
+          "request": {
+            "max_zoom": 3,
+            "mode": "async"
+          },
+          "via_api_key": false,
+          "job": {
+            "layer_id": "<layer>",
+            "job_uid": "JOB0-0000-0000-0007",
+            "status": "building",
+            "phase": "render",
+            "tile_count": 0
+          }
+        },
+        {
+          "job_uid": "JOB0-0000-0000-0006",
+          "layer_uid": "<layer>",
+          "created_at": "<time>",
+          "requested_by": {
+            "uid": "<me>",
+            "display_name": "me"
+          },
+          "request": {
+            "max_zoom": 3,
+            "mode": "async"
+          },
+          "via_api_key": false,
+          "job": {
+            "layer_id": "<layer>",
+            "job_uid": "JOB0-0000-0000-0006",
+            "status": "building",
+            "phase": "render",
+            "tile_count": 0
+          }
+        },
+        {
+          "job_uid": "JOB0-0000-0000-0005",
+          "layer_uid": "<layer>",
+          "created_at": "<time>",
+          "requested_by": {
+            "uid": "<me>",
+            "display_name": "me"
+          },
+          "request": {
+            "max_zoom": 3
+          },
+          "via_api_key": false,
+          "job": {
+            "layer_id": "<layer>",
+            "job_uid": "JOB0-0000-0000-0005",
+            "status": "active",
+            "tile_count": 3,
+            "cached_count": 1,
+            "skipped_count": 2,
+            "total_estimate": 6
+          }
+        },
+        {
+          "job_uid": "JOB0-0000-0000-0004",
+          "layer_uid": "<layer>",
+          "created_at": "<time>",
+          "requested_by": {
+            "uid": "<me>",
+            "display_name": "me"
+          },
+          "request": {
+            "max_zoom": 3
+          },
+          "via_api_key": false,
+          "job": {
+            "layer_id": "<layer>",
+            "job_uid": "JOB0-0000-0000-0004",
+            "status": "active",
+            "tile_count": 3,
+            "cached_count": 1,
+            "skipped_count": 2,
+            "total_estimate": 6
+          }
+        },
+        {
+          "job_uid": "JOB0-0000-0000-0003",
+          "layer_uid": "<layer>",
+          "created_at": "<time>",
+          "requested_by": {
+            "uid": "<me>",
+            "display_name": "me"
+          },
+          "request": {
+            "max_zoom": 98
+          },
+          "via_api_key": false,
+          "job": {
+            "layer_id": "<layer>",
+            "job_uid": "JOB0-0000-0000-0003",
+            "status": "error",
+            "error_message": "layer_rebuilt"
+          }
+        },
+        {
+          "job_uid": "JOB0-0000-0000-0002",
+          "layer_uid": "<layer>",
+          "created_at": "<time>",
+          "requested_by": {
+            "uid": "<me>",
+            "display_name": "me"
+          },
+          "request": {
+            "max_zoom": 3,
+            "mode": "async"
+          },
+          "via_api_key": false,
+          "job": {
+            "layer_id": "<layer>",
+            "job_uid": "JOB0-0000-0000-0002",
+            "status": "building",
+            "phase": "render",
+            "tile_count": 0
+          }
+        },
+        {
+          "job_uid": "JOB0-0000-0000-0001",
+          "layer_uid": "<layer>",
+          "created_at": "<time>",
+          "requested_by": {
+            "uid": "<admin>",
+            "display_name": "admin"
+          },
+          "request": {
+            "min_zoom": 0,
+            "max_zoom": 3,
+            "bbox": [
+              139,
+              35,
+              140,
+              36
+            ],
+            "params": {
+              "k": 1
+            },
+            "mode": "sync"
+          },
+          "via_api_key": false,
+          "job": {
+            "layer_id": "<layer>",
+            "job_uid": "JOB0-0000-0000-0001",
+            "status": "active",
+            "tile_count": 3,
+            "cached_count": 1,
+            "skipped_count": 2,
+            "total_estimate": 6
+          }
+        }
+      ]
+    },
+    "admin": 10,
+    "non-owner": {
+      "http": 404,
+      "reason": null
+    },
+    "ledger rows (only those that created a job; 422, destination and rejected ones are not listed)": [
+      {
+        "job_uid": "JOB0-0000-0000-0001",
+        "created_user_uid": "<admin>",
+        "request": "{\"min_zoom\":0,\"max_zoom\":3,\"bbox\":[139,35,140,36],\"params\":{\"k\":1},\"mode\":\"sync\"}",
+        "via_api_key": false
+      },
+      {
+        "job_uid": "JOB0-0000-0000-0002",
+        "created_user_uid": "<me>",
+        "request": "{\"max_zoom\":3,\"mode\":\"async\"}",
+        "via_api_key": false
+      },
+      {
+        "job_uid": "JOB0-0000-0000-0003",
+        "created_user_uid": "<me>",
+        "request": "{\"max_zoom\":98}",
+        "via_api_key": false
+      },
+      {
+        "job_uid": "JOB0-0000-0000-0004",
+        "created_user_uid": "<me>",
+        "request": "{\"max_zoom\":3}",
+        "via_api_key": false
+      },
+      {
+        "job_uid": "JOB0-0000-0000-0005",
+        "created_user_uid": "<me>",
+        "request": "{\"max_zoom\":3}",
+        "via_api_key": false
+      },
+      {
+        "job_uid": "JOB0-0000-0000-0006",
+        "created_user_uid": "<me>",
+        "request": "{\"max_zoom\":3,\"mode\":\"async\"}",
+        "via_api_key": false
+      },
+      {
+        "job_uid": "JOB0-0000-0000-0007",
+        "created_user_uid": "<admin>",
+        "request": "{\"max_zoom\":3,\"mode\":\"async\"}",
+        "via_api_key": false
+      },
+      {
+        "job_uid": "JOB0-0000-0000-0008",
+        "created_user_uid": "<me>",
+        "request": "{\"max_zoom\":3,\"mode\":\"async\"}",
+        "via_api_key": false
+      },
+      {
+        "job_uid": "JOB0-0000-0000-0009",
+        "created_user_uid": "<me>",
+        "request": "{\"max_zoom\":3,\"mode\":\"async\"}",
+        "via_api_key": true
+      },
+      {
+        "job_uid": "JOB0-0000-0000-0010",
+        "created_user_uid": "<admin>",
+        "request": "{\"max_zoom\":3,\"mode\":\"async\"}",
+        "via_api_key": false
+      }
+    ]
+  },
+  "10 destination": {
+    "usable destinations: user (download cannot be used for seed so it is hidden; an unknown access is admin)": {
+      "http": 200,
+      "name": "nas",
+      "type": "dir"
+    },
+    "usable destinations: admin": {
+      "http": 200,
+      "rows": [
+        {
+          "name": "archive",
+          "type": "s3"
+        },
+        {
+          "name": "nas",
+          "type": "dir"
+        },
+        {
+          "name": "granted_only",
+          "type": "dir"
+        },
+        {
+          "name": "odd_access",
+          "type": "dir"
+        }
+      ]
+    },
+    "usable destinations: non-owner": {
+      "http": 404,
+      "reason": null
+    },
+    "access: user destination": {
+      "http": 200,
+      "layer_id": "<layer>",
+      "job_uid": "JOB0-0000-0000-0011",
+      "status": "building",
+      "job_status_url": "/layers/<layer>/jobs/JOB0-0000-0000-0011"
+    },
+    "access: admin destination by a user": {
+      "http": 403,
+      "reason": "destination_forbidden"
+    },
+    "access: admin destination by an admin": {
+      "http": 200,
+      "layer_id": "<layer>",
+      "job_uid": "JOB0-0000-0000-0012",
+      "status": "building",
+      "job_status_url": "/layers/<layer>/jobs/JOB0-0000-0000-0012"
+    },
+    "access: granted destination (not granted)": {
+      "http": 403,
+      "reason": "destination_forbidden"
+    },
+    "an unknown access is admin": {
+      "http": 403,
+      "reason": "destination_forbidden"
+    },
+    "download (PMTiles only)": {
+      "http": 400,
+      "reason": "destination_not_found"
+    },
+    "unregistered name": {
+      "http": 400,
+      "reason": "destination_not_found"
+    },
+    "sent to tile-server (rejected ones are not sent)": [
+      {
+        "method": "POST",
+        "path": "/layers/<layer>/seed",
+        "accept": "application/json",
+        "body": {
+          "max_zoom": 3,
+          "destination": "nas",
+          "mode": "async"
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/layers/<layer>/seed",
+        "accept": "application/json",
+        "body": {
+          "max_zoom": 3,
+          "destination": "archive",
+          "mode": "async"
+        }
+      }
+    ],
+    "with export.access admin the user's list is empty": {
+      "http": 200,
+      "rows": []
+    },
+    "with export.access admin a user's seed (even if the destination access is user)": {
+      "http": 403,
+      "reason": "export_forbidden"
+    }
+  },
+  "11 PMTiles export": {
+    "usable destinations: usage=pmtiles (user)": [
+      {
+        "name": "nas",
+        "type": "dir"
+      },
+      {
+        "name": "mine",
+        "type": "download"
+      }
+    ],
+    "usable destinations: unknown usage": {
+      "reason": "invalid_body"
+    },
+    "no destination": {
+      "http": 200,
+      "layer_id": "<layer>",
+      "job_uid": "JOB0-0000-0000-0013",
+      "status": "building",
+      "job_status_url": "/layers/<layer>/jobs/JOB0-0000-0000-0013"
+    },
+    "download (access: user)": {
+      "http": 200,
+      "layer_id": "<layer>",
+      "job_uid": "JOB0-0000-0000-0014",
+      "status": "building",
+      "job_status_url": "/layers/<layer>/jobs/JOB0-0000-0000-0014"
+    },
+    "dir (access: user)": {
+      "http": 200,
+      "layer_id": "<layer>",
+      "job_uid": "JOB0-0000-0000-0015",
+      "status": "building",
+      "job_status_url": "/layers/<layer>/jobs/JOB0-0000-0000-0015"
+    },
+    "access: admin destination by a user": {
+      "http": 403,
+      "reason": "destination_forbidden"
+    },
+    "unregistered name": {
+      "http": 400,
+      "reason": "destination_not_found"
+    },
+    "destination is not a string": {
+      "http": 400,
+      "reason": "invalid_body"
+    },
+    "direct layer (tile-server's 409 passes through)": {
+      "http": 409,
+      "reason": "export_not_applicable",
+      "message": "pmtiles export requires cache_mode=\"cache\""
+    },
+    "non-owner": {
+      "http": 404,
+      "reason": null
+    },
+    "admin requests a download": {
+      "http": 200,
+      "layer_id": "<layer>",
+      "job_uid": "JOB0-0000-0000-0016",
+      "status": "building",
+      "job_status_url": "/layers/<layer>/jobs/JOB0-0000-0000-0016"
+    },
+    "sent to tile-server (always async; the body has only the fixed keys; rejected ones are not sent)": [
+      {
+        "method": "POST",
+        "path": "/layers/<layer>/export/pmtiles",
+        "accept": "*/*",
+        "body": {
+          "min_zoom": 0,
+          "max_zoom": 5,
+          "mode": "async"
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/layers/<layer>/export/pmtiles",
+        "accept": "*/*",
+        "body": {
+          "max_zoom": 5,
+          "destination": "mine",
+          "mode": "async"
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/layers/<layer>/export/pmtiles",
+        "accept": "*/*",
+        "body": {
+          "max_zoom": 5,
+          "destination": "nas",
+          "mode": "async"
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/layers/<layer>/export/pmtiles",
+        "accept": "*/*",
+        "body": {
+          "max_zoom": 99,
+          "mode": "async"
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/layers/<layer>/export/pmtiles",
+        "accept": "*/*",
+        "body": {
+          "max_zoom": 5,
+          "destination": "mine",
+          "mode": "async"
+        }
+      }
+    ],
+    "ledger (GET /layers/:uid/exports)": {
+      "http": 200,
+      "rows": [
+        {
+          "job_uid": "JOB0-0000-0000-0016",
+          "layer_uid": "<layer>",
+          "created_at": "<time>",
+          "requested_by": {
+            "uid": "<admin>",
+            "display_name": "admin"
+          },
+          "request": {
+            "max_zoom": 5,
+            "destination": "mine"
+          },
+          "via_api_key": false,
+          "job": {
+            "layer_id": "<layer>",
+            "job_uid": "JOB0-0000-0000-0016",
+            "status": "active",
+            "tile_count": 7,
+            "destination": "mine"
+          }
+        },
+        {
+          "job_uid": "JOB0-0000-0000-0015",
+          "layer_uid": "<layer>",
+          "created_at": "<time>",
+          "requested_by": {
+            "uid": "<me>",
+            "display_name": "me"
+          },
+          "request": {
+            "max_zoom": 5,
+            "destination": "nas"
+          },
+          "via_api_key": false,
+          "job": {
+            "layer_id": "<layer>",
+            "job_uid": "JOB0-0000-0000-0015",
+            "status": "active",
+            "tile_count": 7,
+            "destination": "nas"
+          }
+        },
+        {
+          "job_uid": "JOB0-0000-0000-0014",
+          "layer_uid": "<layer>",
+          "created_at": "<time>",
+          "requested_by": {
+            "uid": "<me>",
+            "display_name": "me"
+          },
+          "request": {
+            "max_zoom": 5,
+            "destination": "mine"
+          },
+          "via_api_key": false,
+          "job": {
+            "layer_id": "<layer>",
+            "job_uid": "JOB0-0000-0000-0014",
+            "status": "active",
+            "tile_count": 7,
+            "destination": "mine"
+          }
+        },
+        {
+          "job_uid": "JOB0-0000-0000-0013",
+          "layer_uid": "<layer>",
+          "created_at": "<time>",
+          "requested_by": {
+            "uid": "<me>",
+            "display_name": "me"
+          },
+          "request": {
+            "min_zoom": 0,
+            "max_zoom": 5
+          },
+          "via_api_key": false,
+          "job": {
+            "layer_id": "<layer>",
+            "job_uid": "JOB0-0000-0000-0013",
+            "status": "active",
+            "tile_count": 7,
+            "destination": null
+          }
+        }
+      ]
+    },
+    "PMTiles are not mixed into the seed list (count)": 12,
+    "download: the requester": {
+      "http": 200,
+      "headers": {
+        "content-type": "application/vnd.pmtiles",
+        "content-length": "31",
+        "accept-ranges": "bytes",
+        "content-disposition": "attachment; filename=\"<layer>-JOB0-0000-0000-0014.pmtiles\""
+      },
+      "text": "PMTiles-golden-bytes-0123456789"
+    },
+    "download: Range (206; Content-Range is relayed; internal headers are not)": {
+      "http": 206,
+      "headers": {
+        "content-type": "application/vnd.pmtiles",
+        "content-length": "7",
+        "content-range": "bytes 0-6/31",
+        "accept-ranges": "bytes",
+        "content-disposition": "attachment; filename=\"<layer>-JOB0-0000-0000-0014.pmtiles\""
+      },
+      "text": "PMTiles"
+    },
+    "download: admin (even if not the requester)": {
+      "http": 200,
+      "headers": {
+        "content-type": "application/vnd.pmtiles",
+        "content-length": "31",
+        "accept-ranges": "bytes",
+        "content-disposition": "attachment; filename=\"<layer>-JOB0-0000-0000-0014.pmtiles\""
+      },
+      "text": "PMTiles-golden-bytes-0123456789"
+    },
+    "download: the owner (user) downloads what admin requested": {
+      "http": 404,
+      "reason": null
+    },
+    "download: a job without a destination": {
+      "http": 404,
+      "reason": null
+    },
+    "download: a seed job": {
+      "http": 404,
+      "reason": null
+    },
+    "download: non-owner": {
+      "http": 404,
+      "reason": null
+    },
+    "download: no such job": {
+      "http": 404,
+      "reason": null
+    },
+    "a user's export after export.access became admin": {
+      "http": 403,
+      "reason": "export_forbidden"
+    },
+    "a user's download after export.access became admin (permission removed after requesting)": {
+      "http": 403,
+      "reason": "export_forbidden"
+    },
+    "kind of ledger rows": [
+      {
+        "job_uid": "JOB0-0000-0000-0013",
+        "kind": "pmtiles",
+        "request": "{\"min_zoom\":0,\"max_zoom\":5}"
+      },
+      {
+        "job_uid": "JOB0-0000-0000-0014",
+        "kind": "pmtiles",
+        "request": "{\"max_zoom\":5,\"destination\":\"mine\"}"
+      },
+      {
+        "job_uid": "JOB0-0000-0000-0015",
+        "kind": "pmtiles",
+        "request": "{\"max_zoom\":5,\"destination\":\"nas\"}"
+      },
+      {
+        "job_uid": "JOB0-0000-0000-0016",
+        "kind": "pmtiles",
+        "request": "{\"max_zoom\":5,\"destination\":\"mine\"}"
+      }
+    ]
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "builtin": [
+    {
+      "name": "same as bundled",
+      "builtin": true
+    },
+    {
+      "name": "no port (5432)",
+      "builtin": true
+    },
+    {
+      "name": "whitespace around host",
+      "builtin": true
+    },
+    {
+      "name": "different host",
+      "builtin": false
+    },
+    {
+      "name": "different port",
+      "builtin": false
+    },
+    {
+      "name": "different database",
+      "builtin": false
+    },
+    {
+      "name": "different admin user",
+      "builtin": false
+    }
+  ],
+  "builtin_without_env": false,
+  "normalize": [
+    {
+      "name": "not split, new password -> password is the same",
+      "password": "NewAdminPassword123"
+    },
+    {
+      "name": "not split, no password",
+      "password": "NewAdminPassword123"
+    },
+    {
+      "name": "split -> password unchanged",
+      "password": "apppw"
+    },
+    {
+      "name": "no new password -> unchanged",
+      "password": "kazamap_init"
+    },
+    {
+      "name": "empty new password -> unchanged",
+      "password": "kazamap_init"
+    },
+    {
+      "name": "not split, neither new password nor password -> su_password",
+      "password": "kazamap_init"
+    },
+    {
+      "name": "split, no password -> unchanged (none)",
+      "password": null
+    },
+    {
+      "name": "no su_user -> unchanged",
+      "password": null
+    }
+  ],
+  "build": {
+    "db_password": "NewAdminPassword123",
+    "tile_password": "NewAdminPassword123",
+    "tile_has_su_new_password": false
+  },
+  "check": [
+    {
+      "name": "su_new_password on an existing DB",
+      "result": "DB_ADMIN_PASSWORD_NOT_BUILTIN"
+    },
+    {
+      "name": "too short",
+      "result": "DB_ADMIN_PASSWORD_INVALID"
+    },
+    {
+      "name": "contains whitespace",
+      "result": "DB_ADMIN_PASSWORD_INVALID"
+    },
+    {
+      "name": "non-ASCII",
+      "result": "DB_ADMIN_PASSWORD_INVALID"
+    },
+    {
+      "name": "split but the owner role is the admin user itself (schema kazamap, no system_role)",
+      "result": "db_owner_role_not_allowed"
+    }
+  ],
+  "sentinel": {
+    "value": "<generate>",
+    "never_generated": true
+  },
+  "change": {
+    "ok": {
+      "count": 1,
+      "prefix": "ALTER ROLE CURRENT_USER PASSWORD '…'",
+      "plaintext": false,
+      "verifier_matches": true
+    },
+    "generated": {
+      "count": 1,
+      "prefix": "ALTER ROLE CURRENT_USER PASSWORD '…'",
+      "plaintext": false,
+      "verifier_matches": true
+    },
+    "short": {
+      "thrown": "invalid admin password",
+      "queries": []
+    },
+    "non_ascii": {
+      "thrown": "invalid admin password",
+      "queries": []
+    }
+  },
+  "finalize": {
+    "no_new_password": true,
+    "sentinel": "system_error",
+    "not_builtin": "system_error"
+  },
+  "real_db": {
+    "scram": true,
+    "new_password": true,
+    "old_password": false
+  }
+}

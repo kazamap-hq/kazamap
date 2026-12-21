@@ -1,0 +1,1237 @@
+{
+  "00 create": {
+    "3857 (direct)": {
+      "status": 200
+    },
+    "4326 (direct. lon/lat: the extent is transformed for comparison)": {
+      "status": 200
+    },
+    "32631 (direct. projected CRS: the geometry is converted to 3857 for comparison)": {
+      "status": 200
+    },
+    "4326 (cache. cache table is 3857)": {
+      "status": 200
+    }
+  },
+  "01 3857 (direct)": {
+    "z0": [
+      "big_polygon(polygon)",
+      "far_point(point)",
+      "margin_point(point)"
+    ],
+    "z1": [
+      "big_polygon(polygon)",
+      "far_point(point)",
+      "margin_point(point)"
+    ],
+    "z4": [
+      "big_polygon(polygon)",
+      "far_point(point)",
+      "margin_point(point)"
+    ],
+    "z8": [
+      "big_polygon(polygon)",
+      "far_point(point)",
+      "margin_point(point)",
+      "sliver_polygon(polygon)"
+    ],
+    "z9": [
+      "big_polygon(polygon)",
+      "far_point(point)",
+      "margin_point(point)",
+      "margin_polygon(polygon)",
+      "short_line(line)",
+      "small_polygon(polygon)"
+    ],
+    "z10": [
+      "big_polygon(polygon)",
+      "far_point(point)",
+      "margin_point(point)",
+      "margin_polygon(polygon)",
+      "short_line(line)",
+      "sliver_polygon(polygon)",
+      "small_polygon(polygon)"
+    ],
+    "z11": [
+      "big_polygon(polygon)",
+      "far_point(point)",
+      "margin_point(point)",
+      "margin_polygon(polygon)",
+      "short_line(line)",
+      "sliver_polygon(polygon)",
+      "small_polygon(polygon)"
+    ],
+    "z12": [
+      "big_polygon(polygon)",
+      "margin_point(point)",
+      "margin_polygon(polygon)",
+      "short_line(line)",
+      "sliver_polygon(polygon)",
+      "small_polygon(polygon)"
+    ],
+    "z13": [
+      "big_polygon(polygon)",
+      "margin_point(point)",
+      "margin_polygon(polygon)",
+      "short_line(line)",
+      "sliver_polygon(polygon)",
+      "small_polygon(polygon)"
+    ],
+    "z14": [
+      "big_polygon(polygon)",
+      "margin_point(point)",
+      "margin_polygon(polygon)",
+      "short_line(line)",
+      "sliver_polygon(polygon)",
+      "small_polygon(polygon)"
+    ],
+    "z16": [
+      "big_polygon(polygon)",
+      "margin_point(point)",
+      "margin_polygon(polygon)",
+      "short_line(line)",
+      "small_polygon(polygon)"
+    ]
+  },
+  "02 4326 (direct)": {
+    "z0": [
+      "big_polygon(polygon)",
+      "far_point(point)",
+      "margin_point(point)"
+    ],
+    "z1": [
+      "big_polygon(polygon)",
+      "far_point(point)",
+      "margin_point(point)"
+    ],
+    "z4": [
+      "big_polygon(polygon)",
+      "far_point(point)",
+      "margin_point(point)"
+    ],
+    "z8": [
+      "big_polygon(polygon)",
+      "far_point(point)",
+      "margin_point(point)",
+      "sliver_polygon(polygon)"
+    ],
+    "z9": [
+      "big_polygon(polygon)",
+      "far_point(point)",
+      "margin_point(point)",
+      "margin_polygon(polygon)",
+      "short_line(line)",
+      "small_polygon(polygon)"
+    ],
+    "z10": [
+      "big_polygon(polygon)",
+      "far_point(point)",
+      "margin_point(point)",
+      "margin_polygon(polygon)",
+      "short_line(line)",
+      "sliver_polygon(polygon)",
+      "small_polygon(polygon)"
+    ],
+    "z11": [
+      "big_polygon(polygon)",
+      "far_point(point)",
+      "margin_point(point)",
+      "margin_polygon(polygon)",
+      "short_line(line)",
+      "sliver_polygon(polygon)",
+      "small_polygon(polygon)"
+    ],
+    "z12": [
+      "big_polygon(polygon)",
+      "margin_point(point)",
+      "margin_polygon(polygon)",
+      "short_line(line)",
+      "sliver_polygon(polygon)",
+      "small_polygon(polygon)"
+    ],
+    "z13": [
+      "big_polygon(polygon)",
+      "margin_point(point)",
+      "margin_polygon(polygon)",
+      "short_line(line)",
+      "sliver_polygon(polygon)",
+      "small_polygon(polygon)"
+    ],
+    "z14": [
+      "big_polygon(polygon)",
+      "margin_point(point)",
+      "margin_polygon(polygon)",
+      "short_line(line)",
+      "sliver_polygon(polygon)",
+      "small_polygon(polygon)"
+    ],
+    "z16": [
+      "big_polygon(polygon)",
+      "margin_point(point)",
+      "margin_polygon(polygon)",
+      "short_line(line)",
+      "small_polygon(polygon)"
+    ]
+  },
+  "03 32631 (direct)": {
+    "z0": [
+      "big_polygon(polygon)",
+      "far_point(point)",
+      "margin_point(point)"
+    ],
+    "z1": [
+      "big_polygon(polygon)",
+      "far_point(point)",
+      "margin_point(point)"
+    ],
+    "z4": [
+      "big_polygon(polygon)",
+      "far_point(point)",
+      "margin_point(point)"
+    ],
+    "z8": [
+      "big_polygon(polygon)",
+      "far_point(point)",
+      "margin_point(point)",
+      "sliver_polygon(polygon)"
+    ],
+    "z9": [
+      "big_polygon(polygon)",
+      "far_point(point)",
+      "margin_point(point)",
+      "margin_polygon(polygon)",
+      "short_line(line)",
+      "small_polygon(polygon)"
+    ],
+    "z10": [
+      "big_polygon(polygon)",
+      "far_point(point)",
+      "margin_point(point)",
+      "margin_polygon(polygon)",
+      "short_line(line)",
+      "sliver_polygon(polygon)",
+      "small_polygon(polygon)"
+    ],
+    "z11": [
+      "big_polygon(polygon)",
+      "far_point(point)",
+      "margin_point(point)",
+      "margin_polygon(polygon)",
+      "short_line(line)",
+      "sliver_polygon(polygon)",
+      "small_polygon(polygon)"
+    ],
+    "z12": [
+      "big_polygon(polygon)",
+      "margin_point(point)",
+      "margin_polygon(polygon)",
+      "short_line(line)",
+      "sliver_polygon(polygon)",
+      "small_polygon(polygon)"
+    ],
+    "z13": [
+      "big_polygon(polygon)",
+      "margin_point(point)",
+      "margin_polygon(polygon)",
+      "short_line(line)",
+      "sliver_polygon(polygon)",
+      "small_polygon(polygon)"
+    ],
+    "z14": [
+      "big_polygon(polygon)",
+      "margin_point(point)",
+      "margin_polygon(polygon)",
+      "short_line(line)",
+      "sliver_polygon(polygon)",
+      "small_polygon(polygon)"
+    ],
+    "z16": [
+      "big_polygon(polygon)",
+      "margin_point(point)",
+      "margin_polygon(polygon)",
+      "short_line(line)",
+      "small_polygon(polygon)"
+    ]
+  },
+  "04 4326 (cache)": {
+    "z0": [
+      "big_polygon(polygon)",
+      "far_point(point)",
+      "margin_point(point)"
+    ],
+    "z1": [
+      "big_polygon(polygon)",
+      "far_point(point)",
+      "margin_point(point)"
+    ],
+    "z4": [
+      "big_polygon(polygon)",
+      "far_point(point)",
+      "margin_point(point)"
+    ],
+    "z8": [
+      "big_polygon(polygon)",
+      "far_point(point)",
+      "margin_point(point)",
+      "sliver_polygon(polygon)"
+    ],
+    "z9": [
+      "big_polygon(polygon)",
+      "far_point(point)",
+      "margin_point(point)",
+      "margin_polygon(polygon)",
+      "short_line(line)",
+      "small_polygon(polygon)"
+    ],
+    "z10": [
+      "big_polygon(polygon)",
+      "far_point(point)",
+      "margin_point(point)",
+      "margin_polygon(polygon)",
+      "short_line(line)",
+      "sliver_polygon(polygon)",
+      "small_polygon(polygon)"
+    ],
+    "z11": [
+      "big_polygon(polygon)",
+      "far_point(point)",
+      "margin_point(point)",
+      "margin_polygon(polygon)",
+      "short_line(line)",
+      "sliver_polygon(polygon)",
+      "small_polygon(polygon)"
+    ],
+    "z12": [
+      "big_polygon(polygon)",
+      "margin_point(point)",
+      "margin_polygon(polygon)",
+      "short_line(line)",
+      "sliver_polygon(polygon)",
+      "small_polygon(polygon)"
+    ],
+    "z13": [
+      "big_polygon(polygon)",
+      "margin_point(point)",
+      "margin_polygon(polygon)",
+      "short_line(line)",
+      "sliver_polygon(polygon)",
+      "small_polygon(polygon)"
+    ],
+    "z14": [
+      "big_polygon(polygon)",
+      "margin_point(point)",
+      "margin_polygon(polygon)",
+      "short_line(line)",
+      "sliver_polygon(polygon)",
+      "small_polygon(polygon)"
+    ],
+    "z16": [
+      "big_polygon(polygon)",
+      "margin_point(point)",
+      "margin_polygon(polygon)",
+      "short_line(line)",
+      "small_polygon(polygon)"
+    ]
+  },
+  "10 create tiling polygons": {
+    "default (3857, direct)": {
+      "status": 200
+    },
+    "coverage (3857, direct)": {
+      "status": 200
+    },
+    "coverage (4326, cache)": {
+      "status": 200
+    },
+    "invalid value gives 422": {
+      "status": 422,
+      "reason": "invalid_parameter"
+    },
+    "null means default": {
+      "status": 200
+    }
+  },
+  "11 simplify on the layer row": {
+    "tsi-cov-default": {
+      "status": 200,
+      "simplify": null,
+      "simplify_effective": "default"
+    },
+    "tsi-cov": {
+      "status": 200,
+      "simplify": "coverage",
+      "simplify_effective": "coverage"
+    },
+    "tsi-cov-4326-cache": {
+      "status": 200,
+      "simplify": "coverage",
+      "simplify_effective": "coverage"
+    },
+    "tsi-cov-null": {
+      "status": 200,
+      "simplify": null,
+      "simplify_effective": "default"
+    }
+  },
+  "12 default (st_simplify per polygon; shared edge points may differ between the two)": {
+    "z0": {
+      "kinds": [
+        "cov_point(point)"
+      ],
+      "cov_west_points": null,
+      "cov_east_points": null,
+      "edge_points": [
+        null,
+        null
+      ],
+      "edge_equal": null
+    },
+    "z1": {
+      "kinds": [
+        "cov_point(point)"
+      ],
+      "cov_west_points": null,
+      "cov_east_points": null,
+      "edge_points": [
+        null,
+        null
+      ],
+      "edge_equal": null
+    },
+    "z4": {
+      "kinds": [
+        "cov_east(polygon)",
+        "cov_point(point)",
+        "cov_west(polygon)"
+      ],
+      "cov_west_points": 4,
+      "cov_east_points": 4,
+      "edge_points": [
+        2,
+        2
+      ],
+      "edge_equal": true
+    },
+    "z8": {
+      "kinds": [
+        "cov_east(polygon)",
+        "cov_line(line)",
+        "cov_point(point)",
+        "cov_west(polygon)"
+      ],
+      "cov_west_points": 4,
+      "cov_east_points": 4,
+      "edge_points": [
+        2,
+        2
+      ],
+      "edge_equal": true
+    },
+    "z9": {
+      "kinds": [
+        "cov_east(polygon)",
+        "cov_line(line)",
+        "cov_point(point)",
+        "cov_west(polygon)"
+      ],
+      "cov_west_points": 4,
+      "cov_east_points": 4,
+      "edge_points": [
+        2,
+        2
+      ],
+      "edge_equal": true
+    },
+    "z10": {
+      "kinds": [
+        "cov_east(polygon)",
+        "cov_line(line)",
+        "cov_point(point)",
+        "cov_small(polygon)",
+        "cov_west(polygon)"
+      ],
+      "cov_west_points": 5,
+      "cov_east_points": 4,
+      "edge_points": [
+        3,
+        2
+      ],
+      "edge_equal": false
+    },
+    "z11": {
+      "kinds": [
+        "cov_east(polygon)",
+        "cov_line(line)",
+        "cov_point(point)",
+        "cov_small(polygon)",
+        "cov_west(polygon)"
+      ],
+      "cov_west_points": 4,
+      "cov_east_points": 4,
+      "edge_points": [
+        2,
+        2
+      ],
+      "edge_equal": true
+    },
+    "z12": {
+      "kinds": [
+        "cov_east(polygon)",
+        "cov_line(line)",
+        "cov_point(point)",
+        "cov_small(polygon)",
+        "cov_west(polygon)"
+      ],
+      "cov_west_points": 44,
+      "cov_east_points": 41,
+      "edge_points": [
+        42,
+        39
+      ],
+      "edge_equal": false
+    },
+    "z13": {
+      "kinds": [
+        "cov_east(polygon)",
+        "cov_line(line)",
+        "cov_point(point)",
+        "cov_small(polygon)",
+        "cov_west(polygon)"
+      ],
+      "cov_west_points": 52,
+      "cov_east_points": 52,
+      "edge_points": [
+        50,
+        50
+      ],
+      "edge_equal": false
+    },
+    "z14": {
+      "kinds": [
+        "cov_east(polygon)",
+        "cov_line(line)",
+        "cov_point(point)",
+        "cov_small(polygon)",
+        "cov_west(polygon)"
+      ],
+      "cov_west_points": 82,
+      "cov_east_points": 82,
+      "edge_points": [
+        80,
+        80
+      ],
+      "edge_equal": true
+    },
+    "z16": {
+      "kinds": [
+        "cov_line(line)",
+        "cov_point(point)",
+        "cov_west(polygon)"
+      ],
+      "cov_west_points": 4,
+      "cov_east_points": null,
+      "edge_points": [
+        0,
+        null
+      ],
+      "edge_equal": null
+    }
+  },
+  "13 coverage (3857, direct; shared edge points are the same in both; lines and points are served as by default)": {
+    "z0": {
+      "kinds": [
+        "cov_point(point)"
+      ],
+      "cov_west_points": null,
+      "cov_east_points": null,
+      "edge_points": [
+        null,
+        null
+      ],
+      "edge_equal": null
+    },
+    "z1": {
+      "kinds": [
+        "cov_point(point)"
+      ],
+      "cov_west_points": null,
+      "cov_east_points": null,
+      "edge_points": [
+        null,
+        null
+      ],
+      "edge_equal": null
+    },
+    "z4": {
+      "kinds": [
+        "cov_east(polygon)",
+        "cov_point(point)",
+        "cov_west(polygon)"
+      ],
+      "cov_west_points": 3,
+      "cov_east_points": 3,
+      "edge_points": [
+        2,
+        2
+      ],
+      "edge_equal": true
+    },
+    "z8": {
+      "kinds": [
+        "cov_east(polygon)",
+        "cov_line(line)",
+        "cov_point(point)",
+        "cov_west(polygon)"
+      ],
+      "cov_west_points": 4,
+      "cov_east_points": 4,
+      "edge_points": [
+        2,
+        2
+      ],
+      "edge_equal": true
+    },
+    "z9": {
+      "kinds": [
+        "cov_east(polygon)",
+        "cov_line(line)",
+        "cov_point(point)",
+        "cov_west(polygon)"
+      ],
+      "cov_west_points": 4,
+      "cov_east_points": 4,
+      "edge_points": [
+        2,
+        2
+      ],
+      "edge_equal": true
+    },
+    "z10": {
+      "kinds": [
+        "cov_east(polygon)",
+        "cov_line(line)",
+        "cov_point(point)",
+        "cov_small(polygon)",
+        "cov_west(polygon)"
+      ],
+      "cov_west_points": 5,
+      "cov_east_points": 5,
+      "edge_points": [
+        3,
+        3
+      ],
+      "edge_equal": true
+    },
+    "z11": {
+      "kinds": [
+        "cov_east(polygon)",
+        "cov_line(line)",
+        "cov_point(point)",
+        "cov_small(polygon)",
+        "cov_west(polygon)"
+      ],
+      "cov_west_points": 13,
+      "cov_east_points": 13,
+      "edge_points": [
+        11,
+        11
+      ],
+      "edge_equal": true
+    },
+    "z12": {
+      "kinds": [
+        "cov_east(polygon)",
+        "cov_line(line)",
+        "cov_point(point)",
+        "cov_small(polygon)",
+        "cov_west(polygon)"
+      ],
+      "cov_west_points": 46,
+      "cov_east_points": 46,
+      "edge_points": [
+        44,
+        44
+      ],
+      "edge_equal": true
+    },
+    "z13": {
+      "kinds": [
+        "cov_east(polygon)",
+        "cov_line(line)",
+        "cov_point(point)",
+        "cov_small(polygon)",
+        "cov_west(polygon)"
+      ],
+      "cov_west_points": 82,
+      "cov_east_points": 82,
+      "edge_points": [
+        80,
+        80
+      ],
+      "edge_equal": true
+    },
+    "z14": {
+      "kinds": [
+        "cov_east(polygon)",
+        "cov_line(line)",
+        "cov_point(point)",
+        "cov_small(polygon)",
+        "cov_west(polygon)"
+      ],
+      "cov_west_points": 82,
+      "cov_east_points": 82,
+      "edge_points": [
+        80,
+        80
+      ],
+      "edge_equal": true
+    },
+    "z16": {
+      "kinds": [
+        "cov_line(line)",
+        "cov_point(point)",
+        "cov_west(polygon)"
+      ],
+      "cov_west_points": 4,
+      "cov_east_points": null,
+      "edge_points": [
+        0,
+        null
+      ],
+      "edge_equal": null
+    }
+  },
+  "14 coverage (4326, cache)": {
+    "z0": {
+      "kinds": [
+        "cov_point(point)"
+      ],
+      "cov_west_points": null,
+      "cov_east_points": null,
+      "edge_points": [
+        null,
+        null
+      ],
+      "edge_equal": null
+    },
+    "z1": {
+      "kinds": [
+        "cov_point(point)"
+      ],
+      "cov_west_points": null,
+      "cov_east_points": null,
+      "edge_points": [
+        null,
+        null
+      ],
+      "edge_equal": null
+    },
+    "z4": {
+      "kinds": [
+        "cov_east(polygon)",
+        "cov_point(point)",
+        "cov_west(polygon)"
+      ],
+      "cov_west_points": 3,
+      "cov_east_points": 3,
+      "edge_points": [
+        2,
+        2
+      ],
+      "edge_equal": true
+    },
+    "z8": {
+      "kinds": [
+        "cov_east(polygon)",
+        "cov_line(line)",
+        "cov_point(point)",
+        "cov_west(polygon)"
+      ],
+      "cov_west_points": 4,
+      "cov_east_points": 4,
+      "edge_points": [
+        2,
+        2
+      ],
+      "edge_equal": true
+    },
+    "z9": {
+      "kinds": [
+        "cov_east(polygon)",
+        "cov_line(line)",
+        "cov_point(point)",
+        "cov_west(polygon)"
+      ],
+      "cov_west_points": 4,
+      "cov_east_points": 4,
+      "edge_points": [
+        2,
+        2
+      ],
+      "edge_equal": true
+    },
+    "z10": {
+      "kinds": [
+        "cov_east(polygon)",
+        "cov_line(line)",
+        "cov_point(point)",
+        "cov_small(polygon)",
+        "cov_west(polygon)"
+      ],
+      "cov_west_points": 7,
+      "cov_east_points": 7,
+      "edge_points": [
+        5,
+        5
+      ],
+      "edge_equal": true
+    },
+    "z11": {
+      "kinds": [
+        "cov_east(polygon)",
+        "cov_line(line)",
+        "cov_point(point)",
+        "cov_small(polygon)",
+        "cov_west(polygon)"
+      ],
+      "cov_west_points": 13,
+      "cov_east_points": 13,
+      "edge_points": [
+        11,
+        11
+      ],
+      "edge_equal": true
+    },
+    "z12": {
+      "kinds": [
+        "cov_east(polygon)",
+        "cov_line(line)",
+        "cov_point(point)",
+        "cov_small(polygon)",
+        "cov_west(polygon)"
+      ],
+      "cov_west_points": 46,
+      "cov_east_points": 46,
+      "edge_points": [
+        44,
+        44
+      ],
+      "edge_equal": true
+    },
+    "z13": {
+      "kinds": [
+        "cov_east(polygon)",
+        "cov_line(line)",
+        "cov_point(point)",
+        "cov_small(polygon)",
+        "cov_west(polygon)"
+      ],
+      "cov_west_points": 82,
+      "cov_east_points": 82,
+      "edge_points": [
+        80,
+        80
+      ],
+      "edge_equal": true
+    },
+    "z14": {
+      "kinds": [
+        "cov_east(polygon)",
+        "cov_line(line)",
+        "cov_point(point)",
+        "cov_small(polygon)",
+        "cov_west(polygon)"
+      ],
+      "cov_west_points": 82,
+      "cov_east_points": 82,
+      "edge_points": [
+        80,
+        80
+      ],
+      "edge_equal": true
+    },
+    "z16": {
+      "kinds": [
+        "cov_line(line)",
+        "cov_point(point)",
+        "cov_west(polygon)"
+      ],
+      "cov_west_points": 4,
+      "cov_east_points": null,
+      "edge_points": [
+        0,
+        null
+      ],
+      "edge_equal": null
+    }
+  },
+  "15 PATCH of simplify only": {
+    "default -> coverage (cache_buster increases)": {
+      "status": 200,
+      "simplify": "coverage",
+      "simplify_effective": "coverage",
+      "cache_buster_raised_by": 1,
+      "building": false
+    },
+    "same value (does not increase)": {
+      "status": 200,
+      "simplify": "coverage",
+      "simplify_effective": "coverage",
+      "cache_buster_raised_by": 0,
+      "building": false
+    },
+    "unknown value -> 422": {
+      "status": 422,
+      "reason": "invalid_parameter",
+      "simplify": null,
+      "simplify_effective": null,
+      "cache_buster_raised_by": 0,
+      "building": null
+    },
+    "cache: coverage -> default (not rebuilt)": {
+      "status": 200,
+      "simplify": null,
+      "simplify_effective": "default",
+      "cache_buster_raised_by": 1,
+      "building": false
+    },
+    "generation (before -> after)": {
+      "before": {
+        "tsi-cov-4326-cache": 1,
+        "tsi-cov-default": 1
+      },
+      "after": {
+        "tsi-cov-4326-cache": 1,
+        "tsi-cov-default": 1
+      }
+    }
+  },
+  "16 tsi-cov-default after PATCH (drawn with coverage)": {
+    "z0": {
+      "kinds": [
+        "cov_point(point)"
+      ],
+      "cov_west_points": null,
+      "cov_east_points": null,
+      "edge_points": [
+        null,
+        null
+      ],
+      "edge_equal": null
+    },
+    "z1": {
+      "kinds": [
+        "cov_point(point)"
+      ],
+      "cov_west_points": null,
+      "cov_east_points": null,
+      "edge_points": [
+        null,
+        null
+      ],
+      "edge_equal": null
+    },
+    "z4": {
+      "kinds": [
+        "cov_east(polygon)",
+        "cov_point(point)",
+        "cov_west(polygon)"
+      ],
+      "cov_west_points": 3,
+      "cov_east_points": 3,
+      "edge_points": [
+        2,
+        2
+      ],
+      "edge_equal": true
+    },
+    "z8": {
+      "kinds": [
+        "cov_east(polygon)",
+        "cov_line(line)",
+        "cov_point(point)",
+        "cov_west(polygon)"
+      ],
+      "cov_west_points": 4,
+      "cov_east_points": 4,
+      "edge_points": [
+        2,
+        2
+      ],
+      "edge_equal": true
+    },
+    "z9": {
+      "kinds": [
+        "cov_east(polygon)",
+        "cov_line(line)",
+        "cov_point(point)",
+        "cov_west(polygon)"
+      ],
+      "cov_west_points": 4,
+      "cov_east_points": 4,
+      "edge_points": [
+        2,
+        2
+      ],
+      "edge_equal": true
+    },
+    "z10": {
+      "kinds": [
+        "cov_east(polygon)",
+        "cov_line(line)",
+        "cov_point(point)",
+        "cov_small(polygon)",
+        "cov_west(polygon)"
+      ],
+      "cov_west_points": 5,
+      "cov_east_points": 5,
+      "edge_points": [
+        3,
+        3
+      ],
+      "edge_equal": true
+    },
+    "z11": {
+      "kinds": [
+        "cov_east(polygon)",
+        "cov_line(line)",
+        "cov_point(point)",
+        "cov_small(polygon)",
+        "cov_west(polygon)"
+      ],
+      "cov_west_points": 13,
+      "cov_east_points": 13,
+      "edge_points": [
+        11,
+        11
+      ],
+      "edge_equal": true
+    },
+    "z12": {
+      "kinds": [
+        "cov_east(polygon)",
+        "cov_line(line)",
+        "cov_point(point)",
+        "cov_small(polygon)",
+        "cov_west(polygon)"
+      ],
+      "cov_west_points": 46,
+      "cov_east_points": 46,
+      "edge_points": [
+        44,
+        44
+      ],
+      "edge_equal": true
+    },
+    "z13": {
+      "kinds": [
+        "cov_east(polygon)",
+        "cov_line(line)",
+        "cov_point(point)",
+        "cov_small(polygon)",
+        "cov_west(polygon)"
+      ],
+      "cov_west_points": 82,
+      "cov_east_points": 82,
+      "edge_points": [
+        80,
+        80
+      ],
+      "edge_equal": true
+    },
+    "z14": {
+      "kinds": [
+        "cov_east(polygon)",
+        "cov_line(line)",
+        "cov_point(point)",
+        "cov_small(polygon)",
+        "cov_west(polygon)"
+      ],
+      "cov_west_points": 82,
+      "cov_east_points": 82,
+      "edge_points": [
+        80,
+        80
+      ],
+      "edge_equal": true
+    },
+    "z16": {
+      "kinds": [
+        "cov_line(line)",
+        "cov_point(point)",
+        "cov_west(polygon)"
+      ],
+      "cov_west_points": 4,
+      "cov_east_points": null,
+      "edge_points": [
+        0,
+        null
+      ],
+      "edge_equal": null
+    }
+  },
+  "17 tsi-cov-4326-cache after PATCH (drawn with default)": {
+    "z0": {
+      "kinds": [
+        "cov_point(point)"
+      ],
+      "cov_west_points": null,
+      "cov_east_points": null,
+      "edge_points": [
+        null,
+        null
+      ],
+      "edge_equal": null
+    },
+    "z1": {
+      "kinds": [
+        "cov_point(point)"
+      ],
+      "cov_west_points": null,
+      "cov_east_points": null,
+      "edge_points": [
+        null,
+        null
+      ],
+      "edge_equal": null
+    },
+    "z4": {
+      "kinds": [
+        "cov_east(polygon)",
+        "cov_point(point)",
+        "cov_west(polygon)"
+      ],
+      "cov_west_points": 4,
+      "cov_east_points": 4,
+      "edge_points": [
+        2,
+        2
+      ],
+      "edge_equal": true
+    },
+    "z8": {
+      "kinds": [
+        "cov_east(polygon)",
+        "cov_line(line)",
+        "cov_point(point)",
+        "cov_west(polygon)"
+      ],
+      "cov_west_points": 4,
+      "cov_east_points": 4,
+      "edge_points": [
+        2,
+        2
+      ],
+      "edge_equal": true
+    },
+    "z9": {
+      "kinds": [
+        "cov_east(polygon)",
+        "cov_line(line)",
+        "cov_point(point)",
+        "cov_west(polygon)"
+      ],
+      "cov_west_points": 4,
+      "cov_east_points": 4,
+      "edge_points": [
+        2,
+        2
+      ],
+      "edge_equal": true
+    },
+    "z10": {
+      "kinds": [
+        "cov_east(polygon)",
+        "cov_line(line)",
+        "cov_point(point)",
+        "cov_small(polygon)",
+        "cov_west(polygon)"
+      ],
+      "cov_west_points": 5,
+      "cov_east_points": 4,
+      "edge_points": [
+        3,
+        2
+      ],
+      "edge_equal": false
+    },
+    "z11": {
+      "kinds": [
+        "cov_east(polygon)",
+        "cov_line(line)",
+        "cov_point(point)",
+        "cov_small(polygon)",
+        "cov_west(polygon)"
+      ],
+      "cov_west_points": 4,
+      "cov_east_points": 4,
+      "edge_points": [
+        2,
+        2
+      ],
+      "edge_equal": true
+    },
+    "z12": {
+      "kinds": [
+        "cov_east(polygon)",
+        "cov_line(line)",
+        "cov_point(point)",
+        "cov_small(polygon)",
+        "cov_west(polygon)"
+      ],
+      "cov_west_points": 44,
+      "cov_east_points": 41,
+      "edge_points": [
+        42,
+        39
+      ],
+      "edge_equal": false
+    },
+    "z13": {
+      "kinds": [
+        "cov_east(polygon)",
+        "cov_line(line)",
+        "cov_point(point)",
+        "cov_small(polygon)",
+        "cov_west(polygon)"
+      ],
+      "cov_west_points": 52,
+      "cov_east_points": 52,
+      "edge_points": [
+        50,
+        50
+      ],
+      "edge_equal": false
+    },
+    "z14": {
+      "kinds": [
+        "cov_east(polygon)",
+        "cov_line(line)",
+        "cov_point(point)",
+        "cov_small(polygon)",
+        "cov_west(polygon)"
+      ],
+      "cov_west_points": 82,
+      "cov_east_points": 82,
+      "edge_points": [
+        80,
+        80
+      ],
+      "edge_equal": true
+    },
+    "z16": {
+      "kinds": [
+        "cov_line(line)",
+        "cov_point(point)",
+        "cov_west(polygon)"
+      ],
+      "cov_west_points": 4,
+      "cov_east_points": null,
+      "edge_points": [
+        0,
+        null
+      ],
+      "edge_equal": null
+    }
+  }
+}

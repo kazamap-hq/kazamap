@@ -1,0 +1,1177 @@
+{
+  "01 /rows/:pk": {
+    "PK": {
+      "status": 200,
+      "columns": [
+        "id",
+        "name",
+        "score",
+        "geom"
+      ],
+      "row": [
+        5,
+        "p5",
+        2,
+        {
+          "type": "POINT",
+          "points": 1,
+          "srid": 4326
+        }
+      ],
+      "key": "[\"5\"]"
+    },
+    "composite PK": {
+      "status": 200,
+      "columns": [
+        "a",
+        "b",
+        "v",
+        "geom",
+        "geom_m"
+      ],
+      "row": [
+        1,
+        "k001",
+        1,
+        {
+          "type": "LINESTRING",
+          "points": 2,
+          "srid": 4326
+        },
+        {
+          "type": "POINT",
+          "points": 1,
+          "srid": 3857
+        }
+      ],
+      "key": "[\"1\", \"k001\"]"
+    },
+    "ctid": {
+      "status": 200,
+      "columns": [
+        "v",
+        "geom"
+      ],
+      "row": [
+        2,
+        {
+          "type": "POLYGON",
+          "points": 5,
+          "srid": 4326
+        }
+      ],
+      "key": "[\"(0,2)\"]"
+    },
+    "tableoid, ctid (partition)": [
+      "2025-06-22",
+      7,
+      {
+        "type": "POINT",
+        "points": 1,
+        "srid": 4326
+      }
+    ],
+    "VIEW key_columns": {
+      "status": 200,
+      "columns": [
+        "id",
+        "name",
+        "geom"
+      ],
+      "row": [
+        7,
+        "p7",
+        {
+          "type": "POINT",
+          "points": 1,
+          "srid": 4326
+        }
+      ],
+      "key": "[\"7\"]"
+    },
+    "no such row -> 404": {
+      "status": 404,
+      "reason": null
+    },
+    "SQL in a value -> treated as a value (cannot be read as int, 400)": {
+      "status": 400,
+      "reason": "invalid_key"
+    },
+    "wrong number of key values -> 400": {
+      "status": 400,
+      "reason": "invalid_key"
+    },
+    "not JSON -> 400": {
+      "status": 400,
+      "reason": "invalid_key"
+    },
+    "non-string element -> 400": {
+      "status": 400,
+      "reason": "invalid_key"
+    },
+    "value too long -> 400": {
+      "status": 400,
+      "reason": "invalid_key"
+    },
+    "VIEW without a key -> 400": {
+      "status": 400,
+      "reason": "invalid_key"
+    },
+    "malformed URL encoding -> 400": {
+      "status": 400,
+      "reason": "invalid_key"
+    },
+    "RLS: golden_reader sees only its own rows": {
+      "own": 200,
+      "others": 404
+    },
+    "column-level GRANT: readable columns only": {
+      "status": 200,
+      "columns": [
+        "id",
+        "pub"
+      ],
+      "row": [
+        1,
+        "p"
+      ],
+      "key": "[\"1\"]"
+    },
+    "role not in read_roles -> 404": {
+      "status": 404,
+      "reason": null
+    },
+    "rename -> 409": {
+      "status": 409,
+      "reason": "rescan_required"
+    },
+    "places still exists": true
+  },
+  "02 rank": {
+    "places unsorted": {
+      "[\"1\"]": {
+        "rank": 0,
+        "matches_direct_sql": true
+      },
+      "[\"120\"]": {
+        "rank": 119,
+        "matches_direct_sql": true
+      },
+      "[\"240\"]": {
+        "rank": 239,
+        "matches_direct_sql": true
+      }
+    },
+    "places score asc (NULL last)": {
+      "[\"6\"]": {
+        "rank": 200,
+        "matches_direct_sql": true
+      },
+      "[\"7\"]": {
+        "rank": 13,
+        "matches_direct_sql": true
+      },
+      "[\"239\"]": {
+        "rank": 65,
+        "matches_direct_sql": true
+      }
+    },
+    "places score desc (NULL first)": {
+      "[\"6\"]": {
+        "rank": 39,
+        "matches_direct_sql": true
+      },
+      "[\"7\"]": {
+        "rank": 226,
+        "matches_direct_sql": true
+      },
+      "[\"239\"]": {
+        "rank": 174,
+        "matches_direct_sql": true
+      }
+    },
+    "places name desc, filter score >= 3": {
+      "[\"2\"]": {
+        "rank": 70,
+        "matches_direct_sql": true
+      },
+      "[\"100\"]": {
+        "rank": 131,
+        "matches_direct_sql": true
+      }
+    },
+    "comp (composite PK) v desc": {
+      "[\"1\",\"k001\"]": {
+        "rank": 59,
+        "matches_direct_sql": true
+      },
+      "[\"0\",\"k030\"]": {
+        "rank": 30,
+        "matches_direct_sql": true
+      }
+    },
+    "nopk (ctid)": {
+      "[\"(0,2)\"]": {
+        "rank": 1,
+        "matches_direct_sql": true
+      }
+    },
+    "does not match the filter -> filtered_out": {
+      "status": 200,
+      "rank": null,
+      "reason": "filtered_out"
+    },
+    "count not in time -> timeout": {
+      "status": 200,
+      "rank": null,
+      "reason": "timeout"
+    },
+    "no such row -> 404": {
+      "status": 404,
+      "reason": null
+    },
+    "VIEW without a key -> 400": {
+      "status": 400,
+      "reason": "invalid_key"
+    },
+    "invalid sort -> 400": {
+      "status": 400,
+      "reason": "invalid_column"
+    }
+  },
+  "03 layer": {
+    "places (PK, Point)": {
+      "response": {
+        "status": 200,
+        "layer_id": "layer1",
+        "tile_url": "/tiles/layer1/{z}/{x}/{y}.pbf?v=3",
+        "source_layer": "layer1",
+        "key_property": "__kazamap_key",
+        "key_kind": "primary",
+        "geom_column": "geom",
+        "geom_type": "Point",
+        "srid": 4326,
+        "extent": [
+          [
+            129.990234375,
+            29.99414825439453,
+            142.05975341796875,
+            37.2358512878418
+          ]
+        ],
+        "overview": null,
+        "row_count_estimate": null
+      },
+      "sent": {
+        "sql": "/* kazamap:<hmac> */\nSELECT pg_catalog.json_build_array((t.\"id\")::text)::text AS __kazamap_key, t.\"geom\"\nFROM \"golden_l\".\"places\" AS t",
+        "values": [],
+        "geom_column": "geom",
+        "cache_mode": "direct",
+        "tags": [
+          "kazamap:auto",
+          "kazamap:table:<uid>"
+        ],
+        "search_path": [],
+        "pg_role": "kazamap_app"
+      },
+      "ran": {
+        "rows": 240,
+        "columns": [
+          "__kazamap_key",
+          "geom"
+        ],
+        "first_key": "[\"1\"]"
+      },
+      "/rows/:pk can look up the first key": 200,
+      "the keys of GET /rows contain the same string": true
+    },
+    "the same content again -> uses the existing layer from 409": {
+      "layer_id": "layer1",
+      "same_sql": true
+    },
+    "a different pg_role changes the HMAC mark (a different layer)": {
+      "differs": true,
+      "pg_role_sent": "golden_reader",
+      "layer_id": "layer2"
+    },
+    "filter (score >= 3; the value is passed in values)": {
+      "response": {
+        "status": 200,
+        "layer_id": "layer3",
+        "tile_url": "/tiles/layer3/{z}/{x}/{y}.pbf?v=3",
+        "source_layer": "layer3",
+        "key_property": "__kazamap_key",
+        "key_kind": "primary",
+        "geom_column": "geom",
+        "geom_type": "Point",
+        "srid": 4326,
+        "extent": [
+          [
+            129.990234375,
+            29.99414825439453,
+            142.05975341796875,
+            37.2358512878418
+          ]
+        ],
+        "overview": null,
+        "row_count_estimate": null
+      },
+      "sent": {
+        "sql": "/* kazamap:<hmac> */\nSELECT pg_catalog.json_build_array((t.\"id\")::text)::text AS __kazamap_key, t.\"geom\"\nFROM \"golden_l\".\"places\" AS t\nWHERE t.\"score\" >= $1",
+        "values": [
+          "3"
+        ],
+        "geom_column": "geom",
+        "cache_mode": "direct",
+        "tags": [
+          "kazamap:auto",
+          "kazamap:table:<uid>"
+        ],
+        "search_path": [],
+        "pg_role": "kazamap_app"
+      },
+      "ran": {
+        "rows": 134,
+        "columns": [
+          "__kazamap_key",
+          "geom"
+        ],
+        "first_key": "[\"1\"]"
+      },
+      "/rows/:pk can look up the first key": 200,
+      "the keys of GET /rows contain the same string": true
+    },
+    "composite PK, LineString": {
+      "response": {
+        "status": 200,
+        "layer_id": "layer4",
+        "tile_url": "/tiles/layer4/{z}/{x}/{y}.pbf?v=3",
+        "source_layer": "layer4",
+        "key_property": "__kazamap_key",
+        "key_kind": "primary",
+        "geom_column": "geom",
+        "geom_type": "LineString",
+        "srid": 4326,
+        "extent": [
+          [
+            138.9969940185547,
+            34.997501373291016,
+            139.60301208496094,
+            35.502498626708984
+          ]
+        ],
+        "overview": null,
+        "row_count_estimate": null
+      },
+      "sent": {
+        "sql": "/* kazamap:<hmac> */\nSELECT pg_catalog.json_build_array((t.\"a\")::text, (t.\"b\")::text)::text AS __kazamap_key, t.\"geom\"\nFROM \"golden_l\".\"comp\" AS t",
+        "values": [],
+        "geom_column": "geom",
+        "cache_mode": "direct",
+        "tags": [
+          "kazamap:auto",
+          "kazamap:table:<uid>"
+        ],
+        "search_path": [],
+        "pg_role": "kazamap_app"
+      },
+      "ran": {
+        "rows": 60,
+        "columns": [
+          "__kazamap_key",
+          "geom"
+        ],
+        "first_key": "[\"1\", \"k001\"]"
+      },
+      "/rows/:pk can look up the first key": 200,
+      "the keys of GET /rows contain the same string": true
+    },
+    "second geometry column (3857 -> extent converted to 4326)": {
+      "response": {
+        "status": 200,
+        "layer_id": "layer5",
+        "tile_url": "/tiles/layer5/{z}/{x}/{y}.pbf?v=3",
+        "source_layer": "layer5",
+        "key_property": "__kazamap_key",
+        "key_kind": "primary",
+        "geom_column": "geom_m",
+        "geom_type": "Point",
+        "srid": 3857,
+        "extent": [
+          [
+            135.00704946548422,
+            33.99999980536736,
+            135.6029469092049,
+            34.00000166721015
+          ]
+        ],
+        "overview": null,
+        "row_count_estimate": null
+      },
+      "sent": {
+        "sql": "/* kazamap:<hmac> */\nSELECT pg_catalog.json_build_array((t.\"a\")::text, (t.\"b\")::text)::text AS __kazamap_key, t.\"geom_m\"\nFROM \"golden_l\".\"comp\" AS t",
+        "values": [],
+        "geom_column": "geom_m",
+        "cache_mode": "direct",
+        "tags": [
+          "kazamap:auto",
+          "kazamap:table:<uid>"
+        ],
+        "search_path": [],
+        "pg_role": "kazamap_app"
+      },
+      "ran": {
+        "rows": 60,
+        "columns": [
+          "__kazamap_key",
+          "geom_m"
+        ],
+        "first_key": "[\"1\", \"k001\"]"
+      },
+      "/rows/:pk can look up the first key": 200,
+      "the keys of GET /rows contain the same string": true
+    },
+    "ctid, Polygon": {
+      "response": {
+        "status": 200,
+        "layer_id": "layer6",
+        "tile_url": "/tiles/layer6/{z}/{x}/{y}.pbf?v=3",
+        "source_layer": "layer6",
+        "key_property": "__kazamap_key",
+        "key_kind": "ctid",
+        "geom_column": "geom",
+        "geom_type": "Polygon",
+        "srid": 4326,
+        "extent": [
+          [
+            140.8524932861328,
+            35.997501373291016,
+            170.6475067138672,
+            36.502498626708984
+          ]
+        ],
+        "overview": null,
+        "row_count_estimate": null
+      },
+      "sent": {
+        "sql": "/* kazamap:<hmac> */\nSELECT pg_catalog.json_build_array((t.ctid)::text)::text AS __kazamap_key, t.\"geom\"\nFROM \"golden_l\".\"nopk\" AS t",
+        "values": [],
+        "geom_column": "geom",
+        "cache_mode": "direct",
+        "tags": [
+          "kazamap:auto",
+          "kazamap:table:<uid>"
+        ],
+        "search_path": [],
+        "pg_role": "kazamap_app"
+      },
+      "ran": {
+        "rows": 30,
+        "columns": [
+          "__kazamap_key",
+          "geom"
+        ],
+        "first_key": "[\"(0,1)\"]"
+      },
+      "/rows/:pk can look up the first key": 200,
+      "the keys of GET /rows contain the same string": true
+    },
+    "tableoid, ctid (partition)": {
+      "response": {
+        "status": 200,
+        "layer_id": "layer7",
+        "tile_url": "/tiles/layer7/{z}/{x}/{y}.pbf?v=3",
+        "source_layer": "layer7",
+        "key_property": "__kazamap_key",
+        "key_kind": "ctid",
+        "geom_column": "geom",
+        "geom_type": "Point",
+        "srid": 4326,
+        "extent": [
+          [
+            1,
+            0.5,
+            120,
+            60
+          ]
+        ],
+        "overview": null,
+        "row_count_estimate": null
+      },
+      "sent": {
+        "sql": "/* kazamap:<hmac> */\nSELECT pg_catalog.json_build_array((t.tableoid)::text, (t.ctid)::text)::text AS __kazamap_key, t.\"geom\"\nFROM \"golden_l\".\"part\" AS t",
+        "values": [],
+        "geom_column": "geom",
+        "cache_mode": "direct",
+        "tags": [
+          "kazamap:auto",
+          "kazamap:table:<uid>"
+        ],
+        "search_path": [],
+        "pg_role": "kazamap_app"
+      },
+      "ran": {
+        "rows": 120,
+        "columns": [
+          "__kazamap_key",
+          "geom"
+        ],
+        "first_key": "[\"<tableoid>\",\"(0,1)\"]"
+      },
+      "/rows/:pk can look up the first key": 200,
+      "the keys of GET /rows contain the same string": true
+    },
+    "VIEW key_columns (extent is ST_Extent)": {
+      "response": {
+        "status": 200,
+        "layer_id": "layer8",
+        "tile_url": "/tiles/layer8/{z}/{x}/{y}.pbf?v=3",
+        "source_layer": "layer8",
+        "key_property": "__kazamap_key",
+        "key_kind": "primary",
+        "geom_column": "geom",
+        "geom_type": "Point",
+        "srid": 4326,
+        "extent": [
+          [
+            130.05,
+            30.03,
+            142,
+            37.2
+          ]
+        ],
+        "overview": null,
+        "row_count_estimate": null
+      },
+      "sent": {
+        "sql": "/* kazamap:<hmac> */\nSELECT pg_catalog.json_build_array((t.\"id\")::text)::text AS __kazamap_key, t.\"geom\"\nFROM \"golden_l\".\"v_places\" AS t",
+        "values": [],
+        "geom_column": "geom",
+        "cache_mode": "direct",
+        "tags": [
+          "kazamap:auto",
+          "kazamap:table:<uid>"
+        ],
+        "search_path": [],
+        "pg_role": "kazamap_app"
+      },
+      "ran": {
+        "rows": 240,
+        "columns": [
+          "__kazamap_key",
+          "geom"
+        ],
+        "first_key": "[\"1\"]"
+      },
+      "/rows/:pk can look up the first key": 200,
+      "the keys of GET /rows contain the same string": true
+    },
+    "VIEW without a key (key_property = null)": {
+      "response": {
+        "status": 200,
+        "layer_id": "layer9",
+        "tile_url": "/tiles/layer9/{z}/{x}/{y}.pbf?v=3",
+        "source_layer": "layer9",
+        "key_property": null,
+        "key_kind": "offset",
+        "geom_column": "geom",
+        "geom_type": "Point",
+        "srid": 4326,
+        "extent": [
+          [
+            130.05,
+            30.03,
+            142,
+            37.2
+          ]
+        ],
+        "overview": null,
+        "row_count_estimate": null
+      },
+      "sent": {
+        "sql": "/* kazamap:<hmac> */\nSELECT t.\"geom\"\nFROM \"golden_l\".\"v_nokey\" AS t",
+        "values": [],
+        "geom_column": "geom",
+        "cache_mode": "direct",
+        "tags": [
+          "kazamap:auto",
+          "kazamap:table:<uid>"
+        ],
+        "search_path": [],
+        "pg_role": "kazamap_app"
+      },
+      "ran": {
+        "rows": 240,
+        "columns": [
+          "geom"
+        ],
+        "first_key": null
+      },
+      "/rows/:pk can look up the first key": null,
+      "the keys of GET /rows contain the same string": null
+    },
+    "$1 in the table name (with a filter)": {
+      "response": {
+        "status": 200,
+        "layer_id": "layer10",
+        "tile_url": "/tiles/layer10/{z}/{x}/{y}.pbf?v=3",
+        "source_layer": "layer10",
+        "key_property": "__kazamap_key",
+        "key_kind": "primary",
+        "geom_column": "geom",
+        "geom_type": "Point",
+        "srid": 4326,
+        "extent": [
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "overview": null,
+        "row_count_estimate": null
+      },
+      "sent": {
+        "sql": "/* kazamap:<hmac> */\nSELECT pg_catalog.json_build_array((t.\"id\")::text)::text AS __kazamap_key, t.\"geom\"\nFROM \"golden_l\".\"cost$1\" AS t\nWHERE t.\"id\" = $1",
+        "values": [
+          "1"
+        ],
+        "geom_column": "geom",
+        "cache_mode": "direct",
+        "tags": [
+          "kazamap:auto",
+          "kazamap:table:<uid>"
+        ],
+        "search_path": [],
+        "pg_role": "kazamap_app"
+      },
+      "ran": {
+        "rows": 1,
+        "columns": [
+          "__kazamap_key",
+          "geom"
+        ],
+        "first_key": "[\"1\"]"
+      },
+      "/rows/:pk can look up the first key": 200,
+      "the keys of GET /rows contain the same string": true
+    },
+    "$2 in the geometry column name": {
+      "response": {
+        "status": 200,
+        "layer_id": "layer11",
+        "tile_url": "/tiles/layer11/{z}/{x}/{y}.pbf?v=3",
+        "source_layer": "layer11",
+        "key_property": "__kazamap_key",
+        "key_kind": "primary",
+        "geom_column": "g$2",
+        "geom_type": "Point",
+        "srid": 4326,
+        "extent": [
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ],
+        "overview": null,
+        "row_count_estimate": null
+      },
+      "sent": {
+        "sql": "/* kazamap:<hmac> */\nSELECT pg_catalog.json_build_array((t.\"id\")::text)::text AS __kazamap_key, t.\"g$2\"\nFROM \"golden_l\".\"dollar_col\" AS t",
+        "values": [],
+        "geom_column": "g$2",
+        "cache_mode": "direct",
+        "tags": [
+          "kazamap:auto",
+          "kazamap:table:<uid>"
+        ],
+        "search_path": [],
+        "pg_role": "kazamap_app"
+      },
+      "ran": {
+        "rows": 1,
+        "columns": [
+          "__kazamap_key",
+          "g$2"
+        ],
+        "first_key": "[\"1\"]"
+      },
+      "/rows/:pk can look up the first key": 200,
+      "the keys of GET /rows contain the same string": true
+    },
+    "names containing $T{ etc. (SRID is sampled, with a filter)": {
+      "response": {
+        "status": 200,
+        "layer_id": "layer12",
+        "tile_url": "/tiles/layer12/{z}/{x}/{y}.pbf?v=3",
+        "source_layer": "layer12",
+        "key_property": "__kazamap_key",
+        "key_kind": "primary",
+        "geom_column": "g${schema}",
+        "geom_type": "Point",
+        "srid": 4326,
+        "extent": [
+          [
+            3,
+            3,
+            4,
+            4
+          ]
+        ],
+        "overview": null,
+        "row_count_estimate": null
+      },
+      "sent": {
+        "sql": "/* kazamap:<hmac> */\nSELECT pg_catalog.json_build_array((t.\"id\")::text)::text AS __kazamap_key, t.\"g${schema}\"\nFROM \"golden_l\".\"tpl$T{x}\" AS t\nWHERE t.\"k${prefix}\" = $1",
+        "values": [
+          "a"
+        ],
+        "geom_column": "g${schema}",
+        "cache_mode": "direct",
+        "tags": [
+          "kazamap:auto",
+          "kazamap:table:<uid>"
+        ],
+        "search_path": [],
+        "pg_role": "kazamap_app"
+      },
+      "ran": {
+        "rows": 1,
+        "columns": [
+          "__kazamap_key",
+          "g${schema}"
+        ],
+        "first_key": "[\"1\"]"
+      },
+      "/rows/:pk can look up the first key": 200,
+      "the keys of GET /rows contain the same string": true
+    }
+  },
+  "04 layer rejection": {
+    "not a geometry column": {
+      "response": {
+        "status": 400,
+        "reason": "invalid_geom_column"
+      },
+      "sent": "not sent"
+    },
+    "no geom_column": {
+      "response": {
+        "status": 400,
+        "reason": "invalid_geom_column"
+      },
+      "sent": "not sent"
+    },
+    "unknown SRID": {
+      "response": {
+        "status": 422,
+        "reason": "unknown_srid"
+      },
+      "sent": "not sent"
+    },
+    "filter column does not exist": {
+      "response": {
+        "status": 400,
+        "reason": "invalid_column"
+      },
+      "sent": "not sent"
+    },
+    "filter value does not fit the type (400 at the LIMIT 0 check)": {
+      "response": {
+        "status": 400,
+        "reason": "invalid_filter"
+      },
+      "sent": "not sent"
+    },
+    "geom cannot be read with a column-level GRANT": {
+      "response": {
+        "status": 400,
+        "reason": "invalid_geom_column"
+      },
+      "sent": "not sent"
+    },
+    "role not in read_roles -> 404": {
+      "response": {
+        "status": 404,
+        "reason": null
+      },
+      "sent": "not sent"
+    },
+    "tile-server permission error -> 403": {
+      "response": {
+        "status": 403,
+        "reason": "permission_denied"
+      },
+      "sent": "sent"
+    },
+    "rename -> 409 (cannot be tracked)": {
+      "response": {
+        "status": 409,
+        "reason": "rescan_required"
+      },
+      "sent": "not sent"
+    },
+    "unknown subpath -> 404": {
+      "status": 404,
+      "reason": null
+    }
+  },
+  "05 vanished table": {
+    "rescan": 200,
+    "kazamap_app (could read) -> 410": {
+      "status": 410,
+      "reason": "table_deleted"
+    },
+    "golden_blind (could not read) -> 404": {
+      "status": 404,
+      "reason": null
+    }
+  },
+  "07 low-zoom layer": {
+    "large estimated row count (two point clusters, a polygon, NULL, empty)": {
+      "overview": [
+        {
+          "layer_id": "layer14",
+          "tile_url": "/tiles/layer14/{z}/{x}/{y}.pbf?v=0",
+          "source_layer": "layer14",
+          "minzoom": 0,
+          "maxzoom": 7,
+          "ready": true,
+          "building": false
+        },
+        {
+          "layer_id": "layer15",
+          "tile_url": "/tiles/layer15/{z}/{x}/{y}.pbf?v=0",
+          "source_layer": "layer15",
+          "minzoom": 7,
+          "maxzoom": 10,
+          "ready": true,
+          "building": false
+        }
+      ],
+      "sent": [
+        {
+          "sql": "/* kazamap:<hmac> */\nSELECT pg_catalog.count(*)::int4 AS __kazamap_count, \"public\".st_centroid(\"public\".st_collect(p.g))::\"public\".geometry(Point, 3857) AS geom\nFROM (SELECT \"public\".st_transform(\"public\".st_centroid(t.\"geom\"), 3857) AS g FROM \"golden_l\".\"overview_me\" AS t WHERE t.\"geom\" IS NOT NULL AND \"public\".st_srid(t.\"geom\") <> 0) p\nWHERE NOT \"public\".st_isempty(p.g)\nGROUP BY \"public\".st_snaptogrid(p.g, 4891.96981025128::float8)",
+          "values": [],
+          "geom_column": "geom",
+          "cache_mode": "cache",
+          "mode": "async",
+          "search_path": [],
+          "pg_role": "kazamap_app",
+          "tags": [
+            "kazamap:auto",
+            "kazamap:table:<uid>"
+          ],
+          "ran": {
+            "points": 3,
+            "total": 17,
+            "types": [
+              "POINT"
+            ],
+            "srids": [
+              3857
+            ],
+            "columns": [
+              "__kazamap_count",
+              "geom"
+            ],
+            "column_type": "geometry(Point,3857)"
+          }
+        },
+        {
+          "sql": "/* kazamap:<hmac> */\nSELECT pg_catalog.count(*)::int4 AS __kazamap_count, \"public\".st_centroid(\"public\".st_collect(p.g))::\"public\".geometry(Point, 3857) AS geom\nFROM (SELECT \"public\".st_transform(\"public\".st_centroid(t.\"geom\"), 3857) AS g FROM \"golden_l\".\"overview_me\" AS t WHERE t.\"geom\" IS NOT NULL AND \"public\".st_srid(t.\"geom\") <> 0) p\nWHERE NOT \"public\".st_isempty(p.g)\nGROUP BY \"public\".st_snaptogrid(p.g, 611.49622628141::float8)",
+          "values": [],
+          "geom_column": "geom",
+          "cache_mode": "cache",
+          "mode": "async",
+          "search_path": [],
+          "pg_role": "kazamap_app",
+          "tags": [
+            "kazamap:auto",
+            "kazamap:table:<uid>"
+          ],
+          "ran": {
+            "points": 3,
+            "total": 17,
+            "types": [
+              "POINT"
+            ],
+            "srids": [
+              3857
+            ],
+            "columns": [
+              "__kazamap_count",
+              "geom"
+            ],
+            "column_type": "geometry(Point,3857)"
+          }
+        }
+      ]
+    },
+    "again -> uses the existing layer from 409 (not rebuilt)": {
+      "same_layer_ids": true,
+      "refreshed": 0
+    },
+    "after saving an edit (refresh: true) -> the table's layer bumps cache_buster and the low-zoom layer queues a rebuild (async; bumped on completion)": {
+      "tile_url": "/tiles/layer13/{z}/{x}/{y}.pbf?v=4",
+      "overview": [
+        {
+          "layer_id": "layer14",
+          "tile_url": "/tiles/layer14/{z}/{x}/{y}.pbf?v=0",
+          "source_layer": "layer14",
+          "minzoom": 0,
+          "maxzoom": 7,
+          "ready": true,
+          "building": false
+        },
+        {
+          "layer_id": "layer15",
+          "tile_url": "/tiles/layer15/{z}/{x}/{y}.pbf?v=0",
+          "source_layer": "layer15",
+          "minzoom": 7,
+          "maxzoom": 10,
+          "ready": true,
+          "building": false
+        }
+      ],
+      "refreshed": [
+        {
+          "layer_id": "layer13",
+          "body": {
+            "bump_cache_buster": true
+          }
+        },
+        {
+          "layer_id": "layer14",
+          "body": {
+            "bump_cache_buster": true,
+            "mode": "async"
+          }
+        },
+        {
+          "layer_id": "layer15",
+          "body": {
+            "bump_cache_buster": true,
+            "mode": "async"
+          }
+        }
+      ],
+      "rebuild of the stages of the saved layer (bump by tag)": [
+        "kazamap:map_layer_overview:<uid>"
+      ]
+    },
+    "refresh: true by a read-only user (golden_reader) -> not rebuilt": {
+      "tile_url": "/tiles/layer2/{z}/{x}/{y}.pbf?v=3",
+      "refreshed": [],
+      "bumped": []
+    },
+    "with a filter -> no low-zoom layer is made": {
+      "overview": null,
+      "sent": []
+    },
+    "small estimated row count -> null": null
+  },
+  "08 switch for zoom-simplified display (table)": {
+    "turn off (not made even with 100,000 estimated rows)": {
+      "put": {
+        "status": 200,
+        "overview": "off"
+      },
+      "levels": null,
+      "sent": [],
+      "row_count_estimate": 100000
+    },
+    "turn on (made even with a small estimated row count)": {
+      "put": {
+        "status": 200,
+        "overview": "on"
+      },
+      "levels": 2,
+      "ready": [
+        true,
+        true
+      ],
+      "sent": 2
+    },
+    "back to auto (made because of 100,000 estimated rows; uses the existing layer from 409)": {
+      "put": {
+        "status": 200,
+        "overview": null
+      },
+      "levels": 2,
+      "sent": [
+        {
+          "cache_mode": "cache",
+          "mode": "async"
+        },
+        {
+          "cache_mode": "cache",
+          "mode": "async"
+        }
+      ]
+    },
+    "not made while filtering, even if on": null,
+    "unknown value -> 400": {
+      "status": 400,
+      "reason": "invalid_overview"
+    }
+  },
+  "09 reference label columns": {
+    "no columns (key and shape only)": {
+      "layer_id": "layer20",
+      "ran": {
+        "columns": [],
+        "rows": [
+          {},
+          {}
+        ]
+      }
+    },
+    "sent out of order with duplicates -> columns in attnum order without duplicates, with the original types": {
+      "layer_id": "layer21",
+      "sql": "/* kazamap:<hmac> */\nSELECT pg_catalog.json_build_array((t.\"id\")::text)::text AS __kazamap_key, t.\"geom\", t.\"pref\", t.\"city\", t.\"pop\"\nFROM \"golden_l\".\"labels\" AS t",
+      "ran": {
+        "columns": [
+          "pref",
+          "city",
+          "pop"
+        ],
+        "rows": [
+          {
+            "pref": "神奈川県",
+            "city": "横浜市",
+            "pop": 3770000
+          },
+          {
+            "pref": "東京都",
+            "city": null,
+            "pop": null
+          }
+        ]
+      }
+    },
+    "same combination in a different order -> the same layer (uses the existing layer from 409)": {
+      "same_layer_id": true,
+      "same_sql": true
+    },
+    "a different layer from the one without columns": true,
+    "empty array -> the same layer as without columns": true,
+    "together with a filter": {
+      "layer_id": "layer23",
+      "sql": "/* kazamap:<hmac> */\nSELECT pg_catalog.json_build_array((t.\"id\")::text)::text AS __kazamap_key, t.\"geom\", t.\"city\"\nFROM \"golden_l\".\"labels\" AS t\nWHERE t.\"pref\" = $1",
+      "ran": {
+        "columns": [
+          "city"
+        ],
+        "rows": [
+          {
+            "city": null
+          }
+        ]
+      }
+    },
+    "column-level GRANT: readable columns can be chosen (golden_reader)": {
+      "layer_id": "layer24",
+      "sql": "/* kazamap:<hmac> */\nSELECT pg_catalog.json_build_array((t.\"id\")::text)::text AS __kazamap_key, t.\"geom\", t.\"pref\", t.\"city\"\nFROM \"golden_l\".\"labels\" AS t",
+      "ran": {
+        "columns": [
+          "pref",
+          "city"
+        ],
+        "rows": [
+          {
+            "pref": "神奈川県",
+            "city": "横浜市"
+          },
+          {
+            "pref": "東京都",
+            "city": null
+          }
+        ]
+      }
+    },
+    "the low-zoom layer is unaffected by columns (the same stages are reused)": {
+      "same_overview": true,
+      "levels": 2
+    },
+    "rejection (400 invalid_columns; not sent to the tile-server)": {
+      "unknown column": {
+        "response": {
+          "status": 400,
+          "reason": "invalid_columns"
+        },
+        "sent": "not sent"
+      },
+      "geometry column (the second)": {
+        "response": {
+          "status": 400,
+          "reason": "invalid_columns"
+        },
+        "sent": "not sent"
+      },
+      "the geometry column being shown": {
+        "response": {
+          "status": 400,
+          "reason": "invalid_columns"
+        },
+        "sent": "not sent"
+      },
+      "column named like the key property": {
+        "response": {
+          "status": 400,
+          "reason": "invalid_columns"
+        },
+        "sent": "not sent"
+      },
+      "column named like one the tile-server adds in the tile SQL (mvtgeom)": {
+        "response": {
+          "status": 400,
+          "reason": "invalid_columns"
+        },
+        "sent": "not sent"
+      },
+      "column named like one the tile-server adds in the tile SQL (__kazamap_geom)": {
+        "response": {
+          "status": 400,
+          "reason": "invalid_columns"
+        },
+        "sent": "not sent"
+      },
+      "column that cannot be read with a column-level GRANT (secret for golden_reader)": {
+        "response": {
+          "status": 400,
+          "reason": "invalid_columns"
+        },
+        "sent": "not sent"
+      },
+      "non-string value": {
+        "response": {
+          "status": 400,
+          "reason": "invalid_columns"
+        },
+        "sent": "not sent"
+      },
+      "not an array": {
+        "response": {
+          "status": 400,
+          "reason": "invalid_columns"
+        },
+        "sent": "not sent"
+      },
+      "different letter case": {
+        "response": {
+          "status": 400,
+          "reason": "invalid_columns"
+        },
+        "sent": "not sent"
+      }
+    }
+  },
+  "06 no tile-server configuration -> 503": {
+    "status": 503,
+    "reason": "tile_server_unavailable"
+  }
+}

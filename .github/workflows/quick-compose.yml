@@ -1,0 +1,19 @@
+# Checks the compose builder page (installation/customize/quick-compose.html) for drift:
+# variable names in the item table exist in compose and the code, output combinations pass docker compose config,
+# and the website copy matches the source
+# Runs only when started by hand until release
+on:
+  workflow_dispatch:
+
+jobs:
+  quick-compose:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Compose version (v2.24 or later required)
+        run: docker compose version
+      - run: node installation/customize/check.mjs

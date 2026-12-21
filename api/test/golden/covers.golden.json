@@ -1,0 +1,250 @@
+{
+  "01 map cover": {
+    "none at first (doc.cover is null, GET is 404)": {
+      "cover": null,
+      "get": {
+        "status": 404,
+        "mime": null,
+        "cache": null,
+        "sha256": null
+      }
+    },
+    "the owner takes one": {
+      "status": 200,
+      "cover_is_sha": true,
+      "versions_added": 1,
+      "name": "Cover map"
+    },
+    "GET returns the same bytes (WebP, cacheable for a long time)": {
+      "status": 200,
+      "mime": "image/webp",
+      "cache": "private, max-age=31536000, immutable",
+      "sha256": "0090674a9be0da47ad6298973d582028a9e761b323c3897824cc16d098337f79"
+    },
+    "cover appears in the list": true,
+    "the same image adds no version": {
+      "status": 200,
+      "versions_added": 0
+    },
+    "images has one row per SHA-256": 1,
+    "fixing the name does not remove the cover": {
+      "name": "Cover map (fixed)",
+      "cover_kept": true
+    },
+    "replace with another image (the old image remains = removed by cleanup)": {
+      "cover_is_b": true,
+      "images": 2
+    },
+    "a copy does not carry the cover over": {
+      "status": 200,
+      "cover": null
+    }
+  },
+  "02 input validation": {
+    "no body -> 400 invalid_image": {
+      "status": 400,
+      "reason": "invalid_image"
+    },
+    "not base64": {
+      "status": 400,
+      "reason": "invalid_image"
+    },
+    "not WebP (PNG)": {
+      "status": 400,
+      "reason": "invalid_image"
+    },
+    "RIFF length mismatch": {
+      "status": 400,
+      "reason": "invalid_image"
+    },
+    "a side exceeds 256px (width)": {
+      "status": 400,
+      "reason": "invalid_image"
+    },
+    "a side exceeds 256px (height)": {
+      "status": 400,
+      "reason": "invalid_image"
+    },
+    "byte size exceeds the limit -> 400 image_too_large": {
+      "status": 400,
+      "reason": "image_too_large"
+    },
+    "exactly 256px is accepted": 200,
+    "the cover is unchanged (only the 256px one replaced it)": true
+  },
+  "03 permissions (map)": {
+    "a view-shared user can read": {
+      "status": 200,
+      "mime": "image/webp",
+      "cache": "private, max-age=31536000, immutable",
+      "sha256": "0aeb7333ad58748eca26e0d0b181805af915490c4392add4884a7e9c659e381e"
+    },
+    "a view-shared user cannot set or remove -> 403 not_editable": [
+      {
+        "status": 403,
+        "reason": "not_editable"
+      },
+      {
+        "status": 403,
+        "reason": "not_editable"
+      }
+    ],
+    "a user without sharing can neither read nor set -> 404": [
+      {
+        "status": 404,
+        "mime": null,
+        "cache": null,
+        "sha256": null
+      },
+      {
+        "status": 404,
+        "reason": null
+      },
+      {
+        "status": 404,
+        "reason": null
+      }
+    ],
+    "the cover is unchanged": true,
+    "an edit-shared user can set": {
+      "status": 200,
+      "cover_is_a": true,
+      "access": "edit"
+    },
+    "an edit-shared user can remove": {
+      "status": 200,
+      "cover": null,
+      "get": 404
+    },
+    "remove again (does nothing)": {
+      "status": 200,
+      "versions_added": 0
+    },
+    "only the owner can delete the map itself (not confused with the cover path)": 403
+  },
+  "04 layer cover": {
+    "none at first": {
+      "cover": null,
+      "get": {
+        "status": 404,
+        "mime": null,
+        "cache": null,
+        "sha256": null
+      }
+    },
+    "the owner takes one": {
+      "status": 200,
+      "cover_is_a": true,
+      "versions_added": 1
+    },
+    "GET returns the same bytes": {
+      "status": 200,
+      "mime": "image/webp",
+      "cache": "private, max-age=31536000, immutable",
+      "sha256": "0090674a9be0da47ad6298973d582028a9e761b323c3897824cc16d098337f79"
+    },
+    "the same image adds no version": 0,
+    "fixing the name does not remove the cover": {
+      "status": 200,
+      "name": "Cover layer (fixed)",
+      "cover_kept": true
+    },
+    "a view-shared user can read but cannot set or remove": [
+      200,
+      "not_editable",
+      "not_editable"
+    ],
+    "a user without sharing can neither read nor set -> 404": [
+      404,
+      404
+    ],
+    "an edit-shared user can set": true,
+    "broken image -> 400": {
+      "status": 400,
+      "reason": "invalid_image"
+    },
+    "an edit-shared user can remove": null,
+    "only the owner can delete the layer itself (403 for an edit-shared user)": "not_owner"
+  },
+  "05 public link": {
+    "map: cover in the response is true": true,
+    "map: the cover can be read without login (no-store)": {
+      "status": 200,
+      "mime": "image/webp",
+      "cache": "no-store",
+      "sha256": "0aeb7333ad58748eca26e0d0b181805af915490c4392add4884a7e9c659e381e",
+      "same_as_cover": true
+    },
+    "layer: the cover can be read without login": {
+      "status": 200,
+      "mime": "image/webp",
+      "cache": "no-store",
+      "sha256": "0090674a9be0da47ad6298973d582028a9e761b323c3897824cc16d098337f79",
+      "same_as_cover": true
+    },
+    "wrong token path shape -> 404": [
+      404,
+      404,
+      404
+    ],
+    "og: map (name, link, cover image, large card)": {
+      "status": 200,
+      "mime": "text/html; charset=utf-8",
+      "cache": "no-store",
+      "title": "Cover map (fixed)",
+      "url_is_link": true,
+      "image_is_cover": true,
+      "card": true
+    },
+    "og: layer (with a cover)": {
+      "status": 200,
+      "mime": "text/html; charset=utf-8",
+      "cache": "no-store",
+      "title": "Cover layer (fixed)",
+      "url_is_link": true,
+      "image_is_cover": true,
+      "card": true
+    },
+    "removing the cover makes cover false and the image 404": {
+      "cover": false,
+      "image": 404,
+      "og_image": false,
+      "og_card": false
+    },
+    "stopping the link makes both the image and og 404": [
+      404,
+      404
+    ]
+  },
+  "06 cleanup": {
+    "first run: only marks unreferenced images (nothing deleted)": {
+      "removed": 0,
+      "state": {
+        "A": "marked",
+        "B": "kept",
+        "C": "marked"
+      }
+    },
+    "deletes only images 15 days past the mark": {
+      "removed": 1,
+      "state": {
+        "B": "kept",
+        "C": "marked"
+      }
+    },
+    "a referenced image is not deleted even with an old mark (the mark is cleared)": {
+      "removed": 0,
+      "state": {
+        "B": "marked",
+        "C": "kept"
+      }
+    },
+    "right after deleting a map, only marks": {
+      "removed": 0,
+      "state": {
+        "B": "marked",
+        "C": "marked"
+      }
+    }
+  }
+}

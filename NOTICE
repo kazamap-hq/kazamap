@@ -1,0 +1,10 @@
+kazamap
+Copyright 2026 The kazamap Authors
+
+This product is licensed under the Apache License, Version 2.0.
+See the LICENSE file for details.
+
+This product includes icon paths from Material Symbols
+(https://github.com/google/material-design-icons), Copyright Google LLC,
+licensed under the Apache License, Version 2.0.
+See webui/src/resources/icons/ms_paths.ts.

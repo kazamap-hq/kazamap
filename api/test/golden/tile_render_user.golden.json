@@ -1,0 +1,249 @@
+{
+  "01 split setup (the render user owns nothing)": {
+    "GET /connection": {
+      "sql_mode": "simple",
+      "user": "golden_tru_app",
+      "render_user": "golden_tru_render"
+    },
+    "create": {
+      "victim layer": {
+        "status": 200
+      },
+      "probe (direct, pg_role)": {
+        "status": 200
+      },
+      "cache, pg_role": {
+        "status": 200
+      },
+      "probe cache (the escaped session cannot reach the dedicated schema either)": {
+        "status": 422,
+        "reason": "sql_permission_error"
+      },
+      "no pg_role (runs on the connection user's connection and passes)": {
+        "status": 200
+      },
+      "pg_role not GRANTed to the render user (runs on the connection user's connection and passes)": {
+        "status": 200
+      }
+    },
+    "tile": {
+      "probe: the escaped session is the render user and cannot reach map_configs": {
+        "status": 200,
+        "empty": false,
+        "probe": [
+          "tru[user=golden_tru_render read=denied write=denied]"
+        ]
+      },
+      "cache": {
+        "status": 200,
+        "empty": false
+      }
+    },
+    "victim row's style (stays null)": null,
+    "cache tables (owned by pg_role; none from failed creations)": [
+      {
+        "owner": "golden_tru_reader",
+        "tables": 1
+      }
+    ],
+    "warnings ([SECURITY]: when a layer with a pg_role that is not GRANTed was created)": [
+      "[SECURITY] the render user (db.yaml render) cannot be used for layers of the DB role \"golden_tru_other\": the render user cannot SET ROLE to it. User SQL runs on tile-server's own connection as before (the render user does not protect it). Fix it and restart tile-server."
+    ]
+  },
+  "02 setup without a render user (as before)": {
+    "GET /connection": {
+      "sql_mode": "simple",
+      "user": "golden_tru_app",
+      "render_user": null
+    },
+    "create": {
+      "no pg_role": {
+        "status": 200
+      },
+      "cache without pg_role": {
+        "status": 200
+      },
+      "pg_role the connection user is a member of": {
+        "status": 200
+      },
+      "probe cache (cache table creation COMMITs)": {
+        "status": 200
+      }
+    },
+    "tile": {
+      "probe: the escaped session is the connection user and can write map_configs": {
+        "status": 200,
+        "empty": false,
+        "probe": [
+          "tru[user=golden_tru_app read=ok write=ok 1]"
+        ]
+      },
+      "cache": {
+        "status": 200,
+        "empty": false
+      },
+      "no pg_role": {
+        "status": 200,
+        "empty": false
+      }
+    },
+    "victim row's style (written by creating the probe cache)": {
+      "golden_tru": "written"
+    },
+    "cache tables (cache without pg_role is owned by the connection side)": [
+      {
+        "owner": "golden_tru_app",
+        "tables": 1
+      },
+      {
+        "owner": "golden_tru_reader",
+        "tables": 2
+      }
+    ],
+    "startup warnings (none)": []
+  },
+  "03 restore the render user (layers created while it was omitted)": {
+    "startup warnings ([SECURITY]: layers with a non-GRANTed pg_role or no pg_role)": [
+      "[SECURITY] the render user \"golden_tru_render\" (db.yaml render) cannot SET ROLE to DB role(s) used by layers: golden_tru_other. Layers of these roles run on tile-server's own connection as before (the render user does not protect them). GRANT <role> TO \"golden_tru_render\" WITH INHERIT FALSE, SET TRUE (PostgreSQL 15 and earlier: make \"golden_tru_render\" NOINHERIT and GRANT <role> TO \"golden_tru_render\"), then restart tile-server.",
+      "[SECURITY] 3 layer(s) have no pg_role. They run on tile-server's own connection as before (the render user \"golden_tru_render\" does not protect them). Give those layers a pg_role to run them through the render user."
+    ],
+    "tile": {
+      "probe": {
+        "status": 200,
+        "empty": false,
+        "probe": [
+          "tru[user=golden_tru_render read=denied write=denied]"
+        ]
+      },
+      "pg_role not GRANTed to the render user (served on the connection user's connection)": {
+        "status": 200,
+        "empty": false
+      },
+      "no pg_role (served on the connection user's connection)": {
+        "status": 200,
+        "empty": false
+      },
+      "cache without pg_role (can read cache tables owned by the connection side)": {
+        "status": 200,
+        "empty": false
+      }
+    }
+  },
+  "03b the connection user cannot SET ROLE to the layer's pg_role": {
+    "startup warnings ([CONFIG])": [
+      "[CONFIG] tile-server's DB user \"golden_tru_app\" cannot SET ROLE to DB role(s) used by layers: golden_tru_other. With these roles, dropping the cache tables of their layers fails with 42501 (permission denied) in every mode, and so do probing and tiles in simple mode unless a usable render user (db.yaml render) can SET ROLE to them. GRANT <role> TO \"golden_tru_app\" (PostgreSQL 16 and later: WITH INHERIT FALSE, SET TRUE)."
+    ],
+    "tile (layers of that role fail)": {
+      "status": 422,
+      "reason": "sql_permission_error"
+    },
+    "tile (layers of other roles are served)": {
+      "status": 200,
+      "empty": false
+    }
+  },
+  "04 the render user is the connection user itself (no protection)": {
+    "GET /connection": {
+      "sql_mode": "simple",
+      "user": "golden_tru_app",
+      "render_user": "golden_tru_app"
+    },
+    "startup warnings ([SECURITY])": [
+      "[SECURITY] tile-server: the render user \"golden_tru_app\" (db.yaml render) should own nothing and reach only the pg_roles of layers, but it is kazamap's own connection user; it can act as \"golden_tru_owner\" (the owner of kazamap's schema); it has USAGE and CREATE on kazamap's schema \"golden_tru_tile\". User code can switch back to the render user, so the render user does not protect what it reaches. If that membership is for layers of users without a role (the app user is tile-server's connection user), revoke it: those layers then run on tile-server's own connection as before, and layers of users with a role are protected. To protect those layers too, connect tile-server as its own user (docs/guide/existing-db.md §3.2) or give every user a role.",
+      "[SECURITY] 3 layer(s) have no pg_role. They run on tile-server's own connection as before (the render user \"golden_tru_app\" does not protect them). Give those layers a pg_role to run them through the render user."
+    ],
+    "tile (probe: can write map_configs)": {
+      "status": 200,
+      "empty": false,
+      "probe": [
+        "tru[user=golden_tru_app read=ok write=ok 1]"
+      ]
+    },
+    "create probe cache": {
+      "status": 200
+    },
+    "victim row's style (written by creating the probe cache)": {
+      "golden_tru": "written"
+    }
+  },
+  "05 connection user GRANTed to the render user (no protection)": {
+    "startup warnings ([SECURITY])": [
+      "[SECURITY] tile-server: the render user \"golden_tru_render\" (db.yaml render) should own nothing and reach only the pg_roles of layers, but it can act as \"golden_tru_app\" (kazamap's connection user), \"golden_tru_owner\" (the owner of kazamap's schema). User code can switch back to the render user, so the render user does not protect what it reaches. If that membership is for layers of users without a role (the app user is tile-server's connection user), revoke it: those layers then run on tile-server's own connection as before, and layers of users with a role are protected. To protect those layers too, connect tile-server as its own user (docs/guide/existing-db.md §3.2) or give every user a role.",
+      "[SECURITY] 3 layer(s) have no pg_role. They run on tile-server's own connection as before (the render user \"golden_tru_render\" does not protect them). Give those layers a pg_role to run them through the render user."
+    ]
+  },
+  "06 strict mode (the render user is not checked)": {
+    "GET /connection": {
+      "sql_mode": "strict",
+      "user": "golden_tru_app",
+      "render_user": null
+    },
+    "startup warnings (none)": []
+  },
+  "07 render has no user": {
+    "GET /connection": {
+      "sql_mode": "simple",
+      "user": "golden_tru_app",
+      "render_user": null
+    },
+    "startup warnings ([SECURITY])": [
+      "[SECURITY] tile-server: db.yaml render has no user. User SQL runs on tile-server's own connection as before (the render user does not protect anything) until you set render.user."
+    ],
+    "tile (served on the connection user's connection = no protection)": {
+      "status": 200,
+      "empty": false,
+      "probe": [
+        "tru[user=golden_tru_app read=ok write=ok 1]"
+      ]
+    }
+  },
+  "08 render is empty (null)": {
+    "GET /connection": {
+      "sql_mode": "simple",
+      "user": "golden_tru_app",
+      "render_user": null
+    },
+    "startup warnings ([SECURITY])": [
+      "[SECURITY] tile-server: db.yaml render has no user. User SQL runs on tile-server's own connection as before (the render user does not protect anything) until you set render.user."
+    ],
+    "tile (served on the connection user's connection = no protection)": {
+      "status": 200,
+      "empty": false,
+      "probe": [
+        "tru[user=golden_tru_app read=ok write=ok 1]"
+      ]
+    }
+  },
+  "09 wrong render user password": {
+    "startup warnings ([SECURITY])": [
+      "[SECURITY] cannot connect as the render user \"golden_tru_render\" (db.yaml render): password authentication failed for user \"golden_tru_render\". User SQL runs on tile-server's own connection as before (the render user does not protect anything). Fix it and restart tile-server.",
+      "[SECURITY] the render user \"golden_tru_render\" (db.yaml render) cannot SET ROLE to DB role(s) used by layers: golden_tru_other. Layers of these roles run on tile-server's own connection as before (the render user does not protect them). GRANT <role> TO \"golden_tru_render\" WITH INHERIT FALSE, SET TRUE (PostgreSQL 15 and earlier: make \"golden_tru_render\" NOINHERIT and GRANT <role> TO \"golden_tru_render\"), then restart tile-server.",
+      "[SECURITY] 3 layer(s) have no pg_role. They run on tile-server's own connection as before (the render user \"golden_tru_render\" does not protect them). Give those layers a pg_role to run them through the render user."
+    ],
+    "tile (served on the connection user's connection = no protection)": {
+      "status": 200,
+      "empty": false,
+      "probe": [
+        "tru[user=golden_tru_app read=ok write=ok 1]"
+      ]
+    }
+  },
+  "09b cannot connect at startup because of the connection limit, connects later": {
+    "startup warnings ([SECURITY], reconnecting)": [
+      "[SECURITY] cannot connect as the render user \"golden_tru_render\" (db.yaml render): too many connections for role \"golden_tru_render\". User SQL runs on tile-server's own connection as before (the render user does not protect anything). Retrying every 30 seconds; the render user is used again once it connects. If this continues, check db.yaml render (host, port, password).",
+      "[SECURITY] the render user \"golden_tru_render\" (db.yaml render) cannot SET ROLE to DB role(s) used by layers: golden_tru_other. Layers of these roles run on tile-server's own connection as before (the render user does not protect them). GRANT <role> TO \"golden_tru_render\" WITH INHERIT FALSE, SET TRUE (PostgreSQL 15 and earlier: make \"golden_tru_render\" NOINHERIT and GRANT <role> TO \"golden_tru_render\"), then restart tile-server.",
+      "[SECURITY] 3 layer(s) have no pg_role. They run on tile-server's own connection as before (the render user \"golden_tru_render\" does not protect them). Give those layers a pg_role to run them through the render user."
+    ],
+    "log after connecting": [
+      "[SECURITY] connected as the render user \"golden_tru_render\" (db.yaml render). User SQL of layers with a pg_role runs through the render user again."
+    ],
+    "tile (back on the render user's connection)": {
+      "status": 200,
+      "empty": false,
+      "probe": [
+        "tru[user=golden_tru_render read=denied write=denied]"
+      ]
+    }
+  },
+  "10 no password printed": []
+}

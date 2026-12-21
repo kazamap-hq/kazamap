@@ -1,0 +1,179 @@
+name: kazamap
+
+# ============================================================================
+# kazamap standard stack (the built-in DB is recommended; bringing your own DB is optional)
+#
+#   Start: docker compose up --build, then do the initial setup in the setup wizard at http://localhost:8080.
+#   Connection info (db/redis/auth/app) is fixed in the wizard, not through env, and saved in each service's CONFIG_DIR.
+#   When the wizard finishes, the api also initializes the tile-server with POST /setup.
+#
+#   Development (HMR): cp docker-compose.override.yml.example docker-compose.override.yml
+#              docker compose up --build
+# ============================================================================
+
+include:
+  # The tile-server is kept as a separate compose file and included here.
+  # The tile-server can also be started alone with `cd tile-server && docker compose up`.
+  - path: ../tile-server/docker-compose.yaml
+    env_file:
+      - .env
+
+services:
+  api:
+    build:
+      # The repository root is the build context so that kazamap-shared (../shared) is bundled
+      context: ..
+      dockerfile: api/Dockerfile
+      # Where the region packs live and which ids to include. Needs Compose v2.17 or later (additional_contexts).
+      # Defaults to plugins/ (clone language and region packs there). KAZAMAP_PLUGINS=none builds the core only, without packs, even if packs exist.
+      additional_contexts:
+        plugins: ${KAZAMAP_PLUGINS_DIR:-../plugins}
+      args:
+        KAZAMAP_PLUGINS: ${KAZAMAP_PLUGINS:-}
+        # Ids of packs to include even if they fail the code check (only packs a person has reviewed, named explicitly; plugin-api/gen.mjs)
+        KAZAMAP_PLUGINS_CHECK_EXEMPT: ${KAZAMAP_PLUGINS_CHECK_EXEMPT:-}
+        # Ids of packs to include even without an official signature (named explicitly by the administrator; the UI shows "unreviewed"; plugin-api/gen.mjs)
+        KAZAMAP_PLUGINS_UNSIGNED: ${KAZAMAP_PLUGINS_UNSIGNED:-}
+    environment:
+      NODE_ENV: production
+      # Initial selection of "country or region" in setup, and the regions used when app.yaml has no regions (comma separated).
+      # Empty by default: the setup screen guesses from the browser language (ja -> jp, en-US -> us; if no pack matches, only the whole world).
+      KAZAMAP_DEFAULT_REGIONS: ${KAZAMAP_DEFAULT_REGIONS:-}
+      # Initial connection to the built-in DB (used for the setup default and for recognizing the built-in DB; the password changes in setup, so it is not used afterwards)
+      BUILTIN_DB_INTERNAL_URL: postgres://kazamap:${BUILTIN_DB_INITIAL_PASSWORD:-kazamap_init}@db:5432/kazamap
+      BUILTIN_DB_SYSTEM_SCHEMA: "kazamap" # the hash is defined automatically
+      BUILTIN_REDIS_INTERNAL_URL: redis://redis-app:6379/0
+      CONFIG_DIR: ${KAZAMAP_CONFIG_DIR:-/var/lib/kazamap}
+      ENABLE_CORS: false
+      API_PORT: ${API_PORT:-3000}
+      WEBUI_PORT: ${WEBUI_PORT:-8080}
+      # When the setup wizard finishes, the api calls POST /setup of the tile-server to have it write db.yaml.
+      # These are orchestration variables for that.
+      # TILE_SERVER_API_KEY shares the same value as the tile side.
+      TILE_SERVER_INTERNAL_URL: http://tile:${TILE_PORT:-3030}
+      TILE_SERVER_API_KEY: ${TILE_SERVER_API_KEY:-}
+      # Private key that signs permissions for private layer tiles in strict mode (passed to the api only; the tile-server gets the public keys in TILE_VERIFY_KEYS)
+      TILE_SIGN_KEY: ${TILE_SIGN_KEY:-}
+      TILE_TOKEN_BUCKET_SECONDS: ${TILE_TOKEN_BUCKET_SECONDS:-}
+      TILE_SERVER_SYSTEM_SCHEMA: ${TILE_SERVER_SYSTEM_SCHEMA:-kazamap_tile}
+      TILE_SERVER_REDIS_URL: redis://redis-tile:6379
+      # Temporary location for import uploads (the ingest_temp volume below). Limits are in import of app.yaml.
+      INGEST_TEMP_DIR: /var/lib/kazamap-ingest
+      # Location of imported rasters (COG). The same volume as the tile-server (raster_store; see tile-server/docker-compose.yaml).
+      RASTER_DIR: /var/lib/kazamap-raster
+      # Location of fonts added at run time (font_store below). The api writes; the web UI nginx only reads and serves them.
+      FONT_STORE_DIR: /var/lib/kazamap-fonts
+      # Import reports (e.g. the list of addresses geocode could not resolve). The import_reports volume below. Expiry is import.report_ttl_days in app.yaml.
+      IMPORT_REPORT_DIR: /var/lib/kazamap-import-reports
+      # Source of secrets written as ${NAME} in settings (auth.yaml, app.yaml). The api reads only names starting with KZ_ENV_.
+      # Example: client_secret: ${KZ_ENV_OIDC_CLIENT_SECRET} in auth.yaml, mail.pass: ${KZ_ENV_SMTP_PASSWORD} in app.yaml
+      # KZ_ENV_OIDC_CLIENT_SECRET: ${OIDC_CLIENT_SECRET:-}
+      # KZ_ENV_SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      # KZ_ENV_ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      # Key that encrypts settings secrets. By default it is created automatically in the key_store below (/var/lib/kazamap-keys/config.key) when encryption is needed.
+      # To pass the key from outside, use KZ_CONFIG_KEY (32 bytes in base64; openssl rand -base64 32). To stop automatic creation, set KZ_CONFIG_KEY_AUTOGEN=off.
+      # KZ_CONFIG_KEY: ${KZ_CONFIG_KEY:-}
+      # Everything below is defined in setup
+      # TIMEZONE: ${TIMEZONE:-Asia/Tokyo}
+      # # Starts even when unset (entered on the setup screen and saved to /var/lib/kazamap/db.yaml)
+      # DATABASE_URL: ${DATABASE_URL:-}
+      # DATABASE_DEFAULT_SCHEMA: ${DATABASE_DEFAULT_SCHEMA:-public}
+      # DATABASE_KAZAMAP_SCHEMA: ${DATABASE_KAZAMAP_SCHEMA:-kazamap_db}
+      # REDIS_URL: ${REDIS_URL_APP:-redis://redis-app:6379}
+      # Default URL of the web UI (used only when public_url is missing in app.yaml, and as the initial value in setup; normally decided in setup and changed in system settings)
+      # API_BASE_URL: ${APP_BASE_URL:-http://localhost:8080}/api
+      # CORS: false # an origin can also be given
+      # # Built-in DB settings (used only when the built-in DB is chosen in setup)
+      # # When BUILTIN_DB_PASSWORD is unset, the api generates a random one
+      # BUILTIN_DB_HOST: db
+      # BUILTIN_DB_USER: kazamap
+      # BUILTIN_DB_NAME: kazamap
+      # BUILTIN_DB_PORT: ${BUILTIN_DB_PORT:-5433}
+      # BUILTIN_DB_PASSWORD: ${BUILTIN_DB_PASSWORD:-}
+    volumes:
+      - config_store:${KAZAMAP_CONFIG_DIR:-/var/lib/kazamap}  # persists app.yaml / redis.yaml / db.yaml / auth.yaml generated in setup
+      - key_store:/var/lib/kazamap-keys  # key that encrypts settings secrets (kept apart from config_store: in the same place a settings backup would leak the key too)
+      - ingest_temp:/var/lib/kazamap-ingest  # temporary import files (deleted when done; leftovers are cleaned by the worker every 30 minutes)
+      - raster_store:/var/lib/kazamap-raster  # imported raster COGs (the api writes them; the tile-server serves them with GET /cogs/...)
+      - import_reports:/var/lib/kazamap-import-reports  # import reports (e.g. the list of addresses that could not be resolved; contains users' addresses)
+      - font_store:/var/lib/kazamap-fonts  # fonts added at run time (pbf files and the .installed catalog)
+    depends_on:
+      - redis-app
+    # Bound only to 127.0.0.1 on the host by default (same as TILE_BIND_ADDRESS of the tile-server; see docs/guide/front-waf.md). The entry point from outside is the web UI (nginx).
+    # The web UI relays /api over the internal network, so the api port need not be published (publishing it would bypass the WAF and nginx in front).
+    # A reverse proxy on the same host reaches it at 127.0.0.1. Only to let another host reach the api directly, set API_BIND_ADDRESS to
+    # a private IP (reachable only from inside the company or VPC) or 0.0.0.0.
+    ports:
+      - "${API_BIND_ADDRESS:-127.0.0.1}:${API_PORT:-3000}:${API_PORT:-3000}"
+    restart: unless-stopped
+
+  webui:
+    build:
+      context: ..              # the repository root, so that kazamap-shared is bundled (see webui/Dockerfile)
+      dockerfile: webui/Dockerfile
+      additional_contexts:
+        plugins: ${KAZAMAP_PLUGINS_DIR:-../plugins}
+      args:
+        KAZAMAP_PLUGINS: ${KAZAMAP_PLUGINS:-}
+        # Ids of packs to include even if they fail the code check (only packs a person has reviewed, named explicitly; plugin-api/gen.mjs)
+        KAZAMAP_PLUGINS_CHECK_EXEMPT: ${KAZAMAP_PLUGINS_CHECK_EXEMPT:-}
+        # Ids of packs to include even without an official signature (named explicitly by the administrator; the UI shows "unreviewed"; plugin-api/gen.mjs)
+        KAZAMAP_PLUGINS_UNSIGNED: ${KAZAMAP_PLUGINS_UNSIGNED:-}
+        # Firebase sign-in (only when type: firebase; baked in at build time; see webui/Dockerfile)
+        VITE_FIREBASE_API_KEY: ${VITE_FIREBASE_API_KEY:-}
+        VITE_FIREBASE_AUTH_DOMAIN: ${VITE_FIREBASE_AUTH_DOMAIN:-}
+        VITE_FIREBASE_PROJECT_ID: ${VITE_FIREBASE_PROJECT_ID:-}
+    environment:
+      API_PORT: ${API_PORT:-3000}
+      TILE_PORT: ${TILE_PORT:-3030}
+      # CSP of the web UI (report = only log violations to the console, enforce = enforce, off = send no header; see the top of webui/nginx.conf.template).
+      # Strict mode makes the web UI enforce even if this stays report. Even with report, eval and new Function alone are blocked (not with off).
+      WEBUI_CSP_MODE: ${WEBUI_CSP_MODE:-report}
+    volumes:
+      - font_store:/srv/kazamap-fonts/fonts:ro  # fonts added at run time (nginx looks at /fonts/ before the ones inside the image; see webui/nginx.conf.template)
+    depends_on:
+      - api
+      - tile
+    ports:
+      - "${WEBUI_PORT:-8080}:80"
+    restart: unless-stopped
+
+  # Built-in PostGIS. Data persists in a named volume.
+  db:
+    # imresamu/postgis, Debian 13 (trixie): PG 17, PostGIS 3.6, GEOS 3.13, PROJ 9.6. The layer simplify: "coverage" (ST_CoverageSimplify,
+    # which preserves collapsed shapes and keeps margins out of the narrowing) needs GEOS 3.12 or later, so this replaces postgis/postgis:17-3.5 (Debian 11, GEOS 3.9).
+    # For the steps when reusing the previous volume (REINDEX, collation version, PostGIS extension update), see README.md.
+    image: imresamu/postgis:17-3.6-trixie
+    platform: linux/amd64
+    environment:
+      POSTGRES_USER: kazamap
+      # Initial password, read only when the data dir is initialized. At the end of first setup the api changes it with ALTER ROLE (generated automatically by default; the user may also leave it unchanged on the screen).
+      # After the change, this value and BUILTIN_DB_INTERNAL_URL keep the initial password (it no longer works).
+      # POSTGRES_USER (the admin user name) must be changed to match the user in BUILTIN_DB_INTERNAL_URL before the first start.
+      POSTGRES_PASSWORD: ${BUILTIN_DB_INITIAL_PASSWORD:-kazamap_init}
+      POSTGRES_DB: kazamap
+    volumes:
+      - db_store:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kazamap -d kazamap"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    # Bound only to 127.0.0.1 on the host by default (same as the api and tile; before setup the password is still the initial one, kazamap_init).
+    # Only to connect to the built-in DB from other hosts, set BUILTIN_DB_BIND_ADDRESS to a private IP or 0.0.0.0.
+    ports:
+      - "${BUILTIN_DB_BIND_ADDRESS:-127.0.0.1}:${BUILTIN_DB_PORT:-5433}:5432"
+    restart: unless-stopped
+
+  # Redis dedicated to the kazamap API (separate namespace from redis-tile on the tile-server side)
+  redis-app:
+    image: valkey/valkey:9-alpine
+    restart: unless-stopped
+
+volumes:
+  config_store:  # persistent store of db.yaml / auth.yaml generated in setup
+  key_store:     # key that encrypts settings secrets (if lost, every secret entered on the screen must be entered again; back it up in a different place from config_store)
+  ingest_temp:   # temporary import files
+  import_reports:  # import reports (e.g. the list of addresses geocode could not resolve)
+  font_store:    # fonts added at run time (installed under "Fonts" in system settings; install again if lost)
+  db_store:

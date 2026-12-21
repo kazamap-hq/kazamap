@@ -1,0 +1,134 @@
+# ============================================================================
+# Development override template - copy this file to use it
+#
+#   cp docker-compose.override.yml.example docker-compose.override.yml
+#   docker compose up --build
+#
+#   docker-compose.override.yml is git-ignored (local only).
+#   `docker compose up` reads override.yml automatically (no -f needed).
+#
+#   - Runs api / tile / webui with the source bind-mounted and in watch mode.
+#   - `image: !reset null` clears the image set in the base file so that build: takes effect
+#     (needs Compose v2.24+).
+#   - The DB is an external connection (set DATABASE_URL in .env to an external endpoint).
+#   - redis-app / redis-tile use the containers of the base file as they are.
+#   - The project name is kazamap-dev, which keeps containers, images and volumes apart from the production form (kazamap).
+#     Even if you remove the override to try the production form, it does not touch the development DB, settings or images.
+# ============================================================================
+
+name: kazamap-dev
+
+services:
+
+  api:
+    build:
+      context: ..              # the repository root, so that kazamap-shared is bundled (see api/Dockerfile)
+      dockerfile: api/Dockerfile
+      target: builder          # stop at the builder stage, which has devDeps and the source
+    image: !reset null         # clear the image set in the base file
+    # After mounting shared, run npm ci again to relink kazamap-shared, then start
+    command: sh -c "npm ci --silent && npm run start:dev"
+    environment:
+      NODE_ENV: development
+      API_BASE_URL: http://localhost:5174/api
+      API_PORT: 3000
+      # In development the DB container is included, so DATABASE_URL can be passed directly.
+      # Set it here to skip the setup screen and become ready immediately.
+      # DATABASE_URL: postgres://kazamap:kazamap@db:5432/kazamap
+      TIMEZONE: Asia/Tokyo
+      CHOKIDAR_USEPOLLING: "1"
+    volumes:
+      - ../api/src:/app/src    # mount only the source (node_modules from the image is used)
+      - ../api/migrate:/app/migrate  # bind-mount SQL migrations (changes apply without a rebuild; migrate.ts reads /app/migrate)
+      - ../api/test:/app/test  # run golden tests inside the container (rasters need GDAL; see test/golden/rasters.ts)
+      - ../shared:/shared      # target of the kazamap-shared file: reference (the symlink in node_modules points here)
+      - ../plugin-api:/plugin-api  # region pack contract (plugin-api/gen.mjs generates plugins.gen.ts)
+      - ../plugins:/plugins    # region packs
+      - ../docs/guide:/docs/guide:ro  # guide text (get_guide of /mcp; api/src/manager/guides.ts reads ../docs/guide next to /app)
+      - config_store:/var/lib/kazamap
+    # Ports are published by the base file (API_BIND_ADDRESS, default 127.0.0.1). Adding "3000:3000" here would take the same port twice and fail to start.
+    depends_on:
+      db:
+        condition: service_healthy
+
+  tile:
+    build:
+      context: ..              # the repository root, so that kazamap-shared is bundled (see tile-server/Dockerfile)
+      dockerfile: tile-server/Dockerfile
+      target: builder          # stop at the builder stage, which has devDeps and the source
+    image: !reset null         # clear the image set in the base file
+    # After mounting shared, run npm ci again to relink kazamap-shared, then start
+    # (same as the api; avoids a rebuild when package-lock changes)
+    command: sh -c "npm ci --silent && npx tsx watch src/app.ts"
+    environment:
+      NODE_ENV: development
+      TIMEZONE: Asia/Tokyo
+      # In development the DB container is included, so DATABASE_URL may be passed directly.
+      # If passed, db.yaml is created at startup without the setup screen (POST /setup on the api side answers 409, which is treated as success).
+      # DATABASE_URL: postgres://kazamap:kazamap_init@db:5432/kazamap
+      CHOKIDAR_USEPOLLING: "1"
+      # Rewrites where raster fonts and sprites are fetched from (the style glyphs use the screen URL, localhost:5174, so they are pointed at the web UI vite reachable from tile.
+      # vite has webui in allowedHosts; see webui/vite.config.ts).
+      RENDER_ASSET_ORIGINS: http://localhost:5174=http://webui:5173
+    volumes:
+      - ../tile-server/src:/app/src      # mount only the source (node_modules from the image is used)
+      - ../tile-server/migrate:/app/migrate  # bind-mount SQL migrations (migrate.ts reads /app/migrate)
+      - ../shared:/shared                # target of the kazamap-shared file: reference (the symlink in node_modules points here)
+      # The CONFIG_DIR (/var/lib/kazamap-tile) volume is the one from the base file (tile-server/docker-compose.yaml) as it is
+    # Ports are published by the base file (TILE_BIND_ADDRESS, default 127.0.0.1). Adding "3030:3030" here would take the same port twice and fail to start.
+    depends_on:
+      db:
+        condition: service_healthy
+
+  webui:
+    build:
+      context: ..              # the repository root, so that kazamap-shared is bundled (see webui/Dockerfile)
+      dockerfile: webui/Dockerfile
+      target: builder
+    image: !reset null
+    environment:
+      CHOKIDAR_USEPOLLING: "1"
+      # Firebase sign-in (only when type: firebase; the vite dev server reads env at run time)
+      VITE_FIREBASE_API_KEY: ${VITE_FIREBASE_API_KEY:-}
+      VITE_FIREBASE_AUTH_DOMAIN: ${VITE_FIREBASE_AUTH_DOMAIN:-}
+      VITE_FIREBASE_PROJECT_ID: ${VITE_FIREBASE_PROJECT_ID:-}
+    # Saves a hash of package-lock.json in the volume and runs npm ci again when it changes.
+    # With an anonymous volume, up --build would reuse an old volume and leave packages inconsistent,
+    # so it is switched to a named volume (webui_nm) and this guard is added.
+    command: |
+      sh -c '
+        LOCK_HASH=$$(md5sum package-lock.json | cut -d" " -f1)
+        SAVED_HASH=$$(cat /app/node_modules/.lock_hash 2>/dev/null)
+        if [ "$$LOCK_HASH" != "$$SAVED_HASH" ]; then
+          echo "[webui] package-lock.json changed, running npm ci..."
+          npm ci
+          echo "$$LOCK_HASH" > /app/node_modules/.lock_hash
+        fi
+        npm run dev
+      '
+    volumes:
+      - ../webui/src:/app/src
+      - ../webui/public:/app/public
+      - ../webui/vite.config.ts:/app/vite.config.ts:ro  # vite config (e.g. the middleware for fonts added at run time; do not use the stale one inside the image)
+      - ../webui/nginx.conf.template:/app/nginx.conf.template:ro  # vite.config.ts reads the CSP string from it
+      - ../shared:/shared      # target of the kazamap-shared file: reference
+      - ../plugin-api:/plugin-api  # region pack contract
+      - ../plugins:/plugins    # region packs
+      - ../docs/guide:/docs/guide:ro  # guide text (English core version; webui/src/guides)
+      - webui_nm:/app/node_modules
+    ports:
+      - "5174:5173"
+
+  # --- Publish ports so that external tools such as RedisInsight can connect in development ---
+  # The base file limits them to the internal network, so they are published in dev only.
+  redis-app:
+    ports:
+      - "6380:6379"   # shift the host side to 6380 so it does not clash with a local redis-server
+
+  redis-tile:
+    ports:
+      - "6381:6379"   # shift the host side to 6381 so it does not clash with redis-app
+
+volumes:
+  webui_nm:       # named volume only for the web UI node_modules (an anonymous volume would reuse an old one on up --build)
+  config_store: # persistent store of db.yaml / auth.yaml generated in setup (kept apart from the tmpfs DB)

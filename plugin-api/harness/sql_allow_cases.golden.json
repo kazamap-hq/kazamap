@@ -1,0 +1,479 @@
+{
+  "cases": {
+    "p1 ふつうの式": [],
+    "p2 副問い合わせで 1 回だけ計算（今のパックの形）": [],
+    "p3 キャスト（int）と演算子": [],
+    "p4a 引用符付きの関数名": [
+      {
+        "where": "code key t.k keySql",
+        "problem": "function pg_read_file is not allowed"
+      }
+    ],
+    "p4b U& の関数名": [
+      {
+        "where": "code key t.k keySql",
+        "problem": "function pg_read_file is not allowed"
+      }
+    ],
+    "p4c FROM の後の空白なしでテーブル": [
+      {
+        "where": "code key t.k keySql",
+        "problem": "syntax RangeVar is not allowed"
+      }
+    ],
+    "p4d テーブルを読む副問い合わせ": [
+      {
+        "where": "code key t.k keySql",
+        "problem": "syntax RangeVar is not allowed"
+      },
+      {
+        "where": "code key t.k keySql",
+        "problem": "function max is not allowed"
+      }
+    ],
+    "p4e FROM のテーブル関数": [
+      {
+        "where": "code key t.k keySql",
+        "problem": "syntax RangeFunction is not allowed"
+      },
+      {
+        "where": "code key t.k keySql",
+        "problem": "function generate_series is not allowed"
+      }
+    ],
+    "p4f 設定を変える関数": [
+      {
+        "where": "code key t.k keySql",
+        "problem": "function set_config is not allowed"
+      }
+    ],
+    "p4g スキーマ付きの関数": [
+      {
+        "where": "code key t.k keySql",
+        "problem": "function public.lpad is not allowed"
+      }
+    ],
+    "p4h スキーマ付きの演算子": [
+      {
+        "where": "code key t.k keySql",
+        "problem": "operator public.|| is not allowed"
+      }
+    ],
+    "p4i current_user": [
+      {
+        "where": "code key t.k keySql",
+        "problem": "syntax SQLValueFunction is not allowed"
+      }
+    ],
+    "p4j パラメータ": [
+      {
+        "where": "code key t.k keySql",
+        "problem": "syntax ParamRef is not allowed"
+      }
+    ],
+    "p4k regclass へのキャスト": [
+      {
+        "where": "code key t.k keySql",
+        "problem": "cast to regclass is not allowed"
+      }
+    ],
+    "p4l CTE": [
+      {
+        "where": "code key t.k keySql",
+        "problem": "subqueries must be SELECT <expressions> [FROM (<subquery>) AS <alias>] [WHERE …] only"
+      },
+      {
+        "where": "code key t.k keySql",
+        "problem": "syntax CommonTableExpr is not allowed"
+      }
+    ],
+    "p4m ウィンドウ": [
+      {
+        "where": "code key t.k keySql",
+        "problem": "function count is not allowed"
+      },
+      {
+        "where": "code key t.k keySql",
+        "problem": "function count: aggregate / window options are not allowed"
+      }
+    ],
+    "p4n 修飾した列（ほかの表）": [
+      {
+        "where": "code key t.k keySql",
+        "problem": "column references must be unqualified names"
+      }
+    ],
+    "p4o 外側に FROM を足す": [
+      {
+        "where": "code key t.k keySql",
+        "problem": "syntax: syntax error at or near \"FROM\""
+      }
+    ],
+    "p4p 文を足す": [
+      {
+        "where": "code key t.k keySql",
+        "problem": "syntax: syntax error at or near \";\""
+      }
+    ],
+    "p4q EXISTS の副問い合わせ": [
+      {
+        "where": "code key t.k keySql",
+        "problem": "subquery EXISTS_SUBLINK is not allowed"
+      }
+    ],
+    "p5a 関数は受け付けない": [
+      {
+        "where": "code key t.k keySql",
+        "problem": "not a string"
+      }
+    ],
+    "p5b 値が文字列リテラルの中": [
+      {
+        "where": "code key t.k keySql",
+        "problem": "{value} must be used exactly once as an expression (found 0)"
+      }
+    ],
+    "p5c 値が 2 回": [
+      {
+        "where": "code key t.k keySql",
+        "problem": "{value} must appear exactly once"
+      }
+    ],
+    "p5d 値が無い": [
+      {
+        "where": "code key t.k keySql",
+        "problem": "{value} must appear exactly once"
+      }
+    ],
+    "p5e 検査の列名を直に書き値は文字列の中": [
+      {
+        "where": "code key t.k keySql",
+        "problem": "{value} must be used exactly once as an expression (found 0)"
+      }
+    ],
+    "p5f 検査の列名を直に書き値はコメントの中": [
+      {
+        "where": "code key t.k keySql",
+        "problem": "{value} must be used exactly once as an expression (found 0)"
+      }
+    ],
+    "p5g 検査の列名を U& で書き値は $$ の中": [
+      {
+        "where": "code key t.k keySql",
+        "problem": "{value} must be used exactly once as an expression (found 0)"
+      }
+    ],
+    "p6 行コメントで終わる": [],
+    "p7a 中の SELECT の INTO": [
+      {
+        "where": "code key t.k keySql",
+        "problem": "subqueries must be SELECT <expressions> [FROM (<subquery>) AS <alias>] [WHERE …] only"
+      }
+    ],
+    "p7b 直積": [
+      {
+        "where": "code key t.k keySql",
+        "problem": "subqueries must be SELECT <expressions> [FROM (<subquery>) AS <alias>] [WHERE …] only"
+      }
+    ],
+    "p7c VALUES": [
+      {
+        "where": "code key t.k keySql",
+        "problem": "subqueries must be SELECT <expressions> [FROM (<subquery>) AS <alias>] [WHERE …] only"
+      }
+    ],
+    "p7d UNION": [
+      {
+        "where": "code key t.k keySql",
+        "problem": "subqueries must be SELECT <expressions> [FROM (<subquery>) AS <alias>] [WHERE …] only"
+      }
+    ],
+    "p7e GROUP BY": [
+      {
+        "where": "code key t.k keySql",
+        "problem": "subqueries must be SELECT <expressions> [FROM (<subquery>) AS <alias>] [WHERE …] only"
+      }
+    ],
+    "p7f DISTINCT": [
+      {
+        "where": "code key t.k keySql",
+        "problem": "subqueries must be SELECT <expressions> [FROM (<subquery>) AS <alias>] [WHERE …] only"
+      }
+    ],
+    "p7g LIMIT": [
+      {
+        "where": "code key t.k keySql",
+        "problem": "subqueries must be SELECT <expressions> [FROM (<subquery>) AS <alias>] [WHERE …] only"
+      }
+    ],
+    "p7h WHERE は通る": [],
+    "p7i lpad の長さが大きい": [
+      {
+        "where": "code key t.k keySql",
+        "problem": "function lpad: the length must be a constant of 1000 or less"
+      }
+    ],
+    "p7j lpad の長さが式": [
+      {
+        "where": "code key t.k keySql",
+        "problem": "function lpad: the length must be a constant of 1000 or less"
+      }
+    ],
+    "d1 ふつうの式": [],
+    "d2 パックのマクロを呼ぶ": [],
+    "d3a 引用符付きのテーブル関数（穴の 4）": [
+      {
+        "where": "normalizer t.n sql",
+        "problem": "SUBQUERY is not allowed"
+      },
+      {
+        "where": "normalizer t.n sql",
+        "problem": "SELECT_NODE is not allowed"
+      },
+      {
+        "where": "normalizer t.n sql",
+        "problem": "TABLE_FUNCTION is not allowed"
+      },
+      {
+        "where": "normalizer t.n sql",
+        "problem": "function read_csv is not allowed"
+      },
+      {
+        "where": "normalizer t.n sql",
+        "problem": "function max is not allowed"
+      }
+    ],
+    "d3b 外側に FROM\"t\" を足す（穴の 4）": [
+      {
+        "where": "normalizer t.n sql",
+        "problem": "syntax: syntax error at or near \"FROM\""
+      }
+    ],
+    "d3c getenv": [
+      {
+        "where": "normalizer t.n sql",
+        "problem": "function getenv is not allowed"
+      }
+    ],
+    "d3d current_setting": [
+      {
+        "where": "normalizer t.n sql",
+        "problem": "function current_setting is not allowed"
+      }
+    ],
+    "d3e ほかのパックのマクロ": [
+      {
+        "where": "normalizer t.n sql",
+        "problem": "function kz_other_x is not allowed"
+      }
+    ],
+    "d4a コアのマクロ（判断 2-D）": [],
+    "d4b 全世界の層のマクロ（判断 2-D）": [],
+    "d4c コアのマクロの名前のマクロは作れない": [
+      {
+        "where": "normalizer t.n macro 1",
+        "problem": "name must start with kz_t_"
+      }
+    ],
+    "d3f スキーマ付きの関数": [
+      {
+        "where": "normalizer t.n sql",
+        "problem": "function pg_catalog.upper is not allowed"
+      }
+    ],
+    "d3g 文を足す": [
+      {
+        "where": "normalizer t.n sql",
+        "problem": "syntax: syntax error at or near \";\""
+      }
+    ],
+    "d5a 関数は受け付けない": [
+      {
+        "where": "normalizer t.n sql",
+        "problem": "not a string"
+      }
+    ],
+    "d5b 値が文字列リテラルの中": [
+      {
+        "where": "normalizer t.n sql",
+        "problem": "{value} must be used exactly once as an expression (found 0)"
+      }
+    ],
+    "d5c 検査の列名を直に書き値は文字列の中（R-4）": [
+      {
+        "where": "normalizer t.n sql",
+        "problem": "{value} must be used exactly once as an expression (found 0)"
+      }
+    ],
+    "d6 行コメントで終わる（R-5）": [],
+    "d7a format の幅が大きい": [
+      {
+        "where": "normalizer t.n sql",
+        "problem": "function format: numbers in the format must be 1000 or less"
+      }
+    ],
+    "d7b format の幅を引数から": [
+      {
+        "where": "normalizer t.n sql",
+        "problem": "function format: the format must not take a width from the arguments"
+      }
+    ],
+    "d7c printf の * ": [
+      {
+        "where": "normalizer t.n sql",
+        "problem": "function printf: the format must not take a width from the arguments"
+      }
+    ],
+    "d7d printf の書式が式": [
+      {
+        "where": "normalizer t.n sql",
+        "problem": "function printf: the format must be a constant string"
+      }
+    ],
+    "d7e rpad の長さが大きい": [
+      {
+        "where": "normalizer t.n sql",
+        "problem": "function rpad: the length must be a constant of 1000 or less"
+      }
+    ],
+    "d7f 小さい printf は通る": [],
+    "m1 TABLE のマクロ": [
+      {
+        "where": "normalizer t.n macro 1",
+        "problem": "table macros are not allowed"
+      }
+    ],
+    "m2 名前の頭が違う": [
+      {
+        "where": "normalizer t.n macro 1",
+        "problem": "name must start with kz_t_"
+      }
+    ],
+    "m3 マクロの後に文を足す": [
+      {
+        "where": "normalizer t.n macro 1",
+        "problem": "syntax: syntax error at or near \";\""
+      }
+    ],
+    "m4 括弧を閉じて式を 2 つ": [
+      {
+        "where": "normalizer t.n macro 1",
+        "problem": "must be a single expression"
+      }
+    ],
+    "m5 本体でテーブル関数": [
+      {
+        "where": "normalizer t.n macro 1",
+        "problem": "SUBQUERY is not allowed"
+      },
+      {
+        "where": "normalizer t.n macro 1",
+        "problem": "SELECT_NODE is not allowed"
+      },
+      {
+        "where": "normalizer t.n macro 1",
+        "problem": "TABLE_FUNCTION is not allowed"
+      },
+      {
+        "where": "normalizer t.n macro 1",
+        "problem": "function read_text is not allowed"
+      },
+      {
+        "where": "normalizer t.n macro 1",
+        "problem": "function count_star is not allowed"
+      }
+    ],
+    "m6 ラムダとリスト": [],
+    "m7 コメントは中身にならない": [],
+    "m8 括弧を閉じて文を足す（括弧の数は合う）": [
+      {
+        "where": "normalizer t.n macro 1",
+        "problem": "must be a single expression"
+      }
+    ],
+    "m9 オーバーロード（, (引数) AS 本体）を足す": [
+      {
+        "where": "normalizer t.n macro 1",
+        "problem": "syntax: syntax error at or near \"AS\""
+      }
+    ],
+    "m10 オーバーロードの本体を許可した関数にする": [
+      {
+        "where": "normalizer t.n macro 1",
+        "problem": "syntax: syntax error at or near \"AS\""
+      }
+    ],
+    "m11 行コメントで検査の閉じ括弧を消す": [
+      {
+        "where": "normalizer t.n macro 1",
+        "problem": "syntax: syntax error at end of input"
+      }
+    ],
+    "m12 コメントの後の TABLE": [
+      {
+        "where": "normalizer t.n macro 1",
+        "problem": "syntax: syntax error at or near \"SELECT\""
+      }
+    ],
+    "m13 閉じていないブロックコメント": [
+      {
+        "where": "normalizer t.n macro 1",
+        "problem": "syntax: unterminated /* comment at or near \"/*)\""
+      }
+    ],
+    "m14 文字列で括弧をずらす": [
+      {
+        "where": "normalizer t.n macro 1",
+        "problem": "syntax: syntax error at end of input"
+      }
+    ]
+  },
+  "registry": {
+    "r1 関数の sql は読み込まない": [
+      "\"ta.n\" sql must be a SQL template string ({value})"
+    ],
+    "r2 ゲッター：読み込んだときの値のまま": [
+      "upper({value})",
+      "upper({value})"
+    ],
+    "r3 後から足したマクロは流さない": [
+      "CREATE OR REPLACE TEMP MACRO kz_tc_a(s) AS s"
+    ]
+  },
+  "startup": {
+    "s1 通るものは読み込む": [
+      "sa"
+    ],
+    "s2 落ちたものは読み込まない": [
+      {
+        "id": "sb",
+        "error": "\"sb.k\" keySql is not allowed: function pg_read_file is not allowed"
+      },
+      {
+        "id": "sc",
+        "error": "\"sc.k\" keySql is not allowed: syntax RangeVar is not allowed"
+      }
+    ],
+    "s3 今のパックと全世界の層は通る": {
+      "packs": [
+        "jp",
+        "ja_jp",
+        "jp_crs",
+        "us"
+      ],
+      "failures": []
+    }
+  },
+  "assembly": {
+    "a1 行コメントの後ろも残る": {
+      "sql": "SELECT (lower((c)) --\n) AS k FROM t",
+      "from": 1
+    }
+  },
+  "packs": {
+    "jp": [],
+    "ja_jp": [],
+    "jp_crs": [],
+    "us": []
+  }
+}

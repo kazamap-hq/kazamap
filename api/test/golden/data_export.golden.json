@@ -1,0 +1,4415 @@
+{
+  "01 body validation": {
+    "passes (duplicate columns removed)": {
+      "ok": true,
+      "request": {
+        "source": {
+          "kind": "table",
+          "table_uid": "ABCD-EFGH-IJKL-MNOP",
+          "sort": "a",
+          "dir": "desc",
+          "columns": [
+            "a",
+            "b"
+          ]
+        },
+        "format": "csv",
+        "options": {
+          "locale": "en"
+        }
+      }
+    },
+    "unknown format": {
+      "ok": false,
+      "message": "format"
+    },
+    "query": {
+      "ok": true,
+      "request": {
+        "source": {
+          "kind": "query",
+          "sql": "SELECT 1"
+        },
+        "format": "csv"
+      }
+    },
+    "uid shape": {
+      "ok": false,
+      "message": "source.table_uid"
+    },
+    "empty columns": {
+      "ok": false,
+      "message": "source.columns"
+    },
+    "unknown language": {
+      "ok": true,
+      "request": {
+        "source": {
+          "kind": "table",
+          "table_uid": "ABCD-EFGH-IJKL-MNOP"
+        },
+        "format": "xlsx",
+        "options": {
+          "locale": "fr"
+        }
+      }
+    }
+  },
+  "02 helpers": {
+    "name inside the file": [
+      "pts",
+      "etc_passwd",
+      "名前__1__v2",
+      "export",
+      "export",
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "expression per type (xlsx, shp, csv)": [
+      {
+        "t": "integer",
+        "xlsx": "TRY_CAST(\"c1\" AS INTEGER)",
+        "shp": "TRY_CAST(\"c1\" AS INTEGER)",
+        "csv": "\"c1\""
+      },
+      {
+        "t": "bigint",
+        "xlsx": "TRY_CAST(\"c1\" AS BIGINT)",
+        "shp": "TRY_CAST(\"c1\" AS BIGINT)",
+        "csv": "\"c1\""
+      },
+      {
+        "t": "numeric(10,2)",
+        "xlsx": "TRY_CAST(\"c1\" AS DECIMAL(10, 2))",
+        "shp": "TRY_CAST(\"c1\" AS DECIMAL(10, 2))",
+        "csv": "\"c1\""
+      },
+      {
+        "t": "numeric(40,2)",
+        "xlsx": "TRY_CAST(CASE WHEN isfinite(TRY_CAST(\"c1\" AS DOUBLE)) THEN TRY_CAST(\"c1\" AS DOUBLE) END AS DOUBLE)",
+        "shp": "TRY_CAST(\"c1\" AS DOUBLE)",
+        "csv": "\"c1\""
+      },
+      {
+        "t": "numeric",
+        "xlsx": "TRY_CAST(CASE WHEN isfinite(TRY_CAST(\"c1\" AS DOUBLE)) THEN TRY_CAST(\"c1\" AS DOUBLE) END AS DOUBLE)",
+        "shp": "TRY_CAST(\"c1\" AS DOUBLE)",
+        "csv": "\"c1\""
+      },
+      {
+        "t": "boolean",
+        "xlsx": "CASE \"c1\" WHEN 't' THEN true WHEN 'f' THEN false END",
+        "shp": "CASE \"c1\" WHEN 't' THEN true WHEN 'f' THEN false END",
+        "csv": "CASE \"c1\" WHEN 't' THEN true WHEN 'f' THEN false END"
+      },
+      {
+        "t": "date",
+        "xlsx": "TRY_CAST(CASE WHEN year(TRY_CAST(\"c1\" AS DATE)) BETWEEN 1900 AND 9999 THEN TRY_CAST(\"c1\" AS DATE) END AS DATE)",
+        "shp": "TRY_CAST(\"c1\" AS DATE)",
+        "csv": "\"c1\""
+      },
+      {
+        "t": "timestamp without time zone",
+        "xlsx": "TRY_CAST(CASE WHEN year(TRY_CAST(\"c1\" AS TIMESTAMP)) BETWEEN 1900 AND 9999 THEN TRY_CAST(\"c1\" AS TIMESTAMP) END AS TIMESTAMP)",
+        "shp": "\"c1\"",
+        "csv": "\"c1\""
+      },
+      {
+        "t": "timestamp(3) with time zone",
+        "xlsx": "TRY_CAST(CASE WHEN year(TRY_CAST(regexp_replace(\"c1\", '[+-]\\d{2}(:\\d{2}){0,2}$', '') AS TIMESTAMP)) BETWEEN 1900 AND 9999 THEN TRY_CAST(regexp_replace(\"c1\", '[+-]\\d{2}(:\\d{2}){0,2}$', '') AS TIMESTAMP) END AS TIMESTAMP)",
+        "shp": "\"c1\"",
+        "csv": "\"c1\""
+      },
+      {
+        "t": "time without time zone",
+        "xlsx": "TRY_CAST(\"c1\" AS TIME)",
+        "shp": "\"c1\"",
+        "csv": "\"c1\""
+      },
+      {
+        "t": "jsonb",
+        "xlsx": "\"c1\"",
+        "shp": "\"c1\"",
+        "csv": "\"c1\""
+      },
+      {
+        "t": "text[]",
+        "xlsx": "\"c1\"",
+        "shp": "\"c1\"",
+        "csv": "\"c1\""
+      }
+    ],
+    "rewriting formats in styles.xml": {
+      "ja": {
+        "xml": "<numFmt formatCode=\"General\" numFmtId=\"164\"/><numFmt formatCode=\"yyyy-mm-dd\" numFmtId=\"165\"/><numFmt formatCode=\"yyyy-mm-dd\\ hh:mm:ss\" numFmtId=\"166\"/>",
+        "replaced": 2
+      },
+      "en": {
+        "xml": "<numFmt formatCode=\"yyyy-mm-dd\" numFmtId=\"165\"/>",
+        "replaced": 1
+      },
+      "unknown format (0 changes)": {
+        "xml": "<numFmt formatCode=\"yyyy\" numFmtId=\"165\"/>",
+        "replaced": 0
+      }
+    }
+  },
+  "03 permissions (data_export.access)": {
+    "none": {
+      "user": 403,
+      "admin": 403
+    },
+    "admin": {
+      "user": 403,
+      "admin": 202
+    },
+    "user": {
+      "user": 202,
+      "admin": 202
+    },
+    "granted (no grant)": {
+      "user": 403,
+      "admin": 202
+    },
+    "granted (with grant)": {
+      "put": 200,
+      "user": 202,
+      "admin": 202,
+      "GET /users flags": {
+        "data_export_granted": true,
+        "export_granted": false
+      }
+    },
+    "grant removed": {
+      "put": 200,
+      "user": 403,
+      "admin": 202
+    },
+    "user when the setting is absent": {
+      "user": 202
+    }
+  },
+  "04 intake checks": {
+    "invisible table -> 404": {
+      "status": 404,
+      "reason": "table_not_found"
+    },
+    "uid of a nonexistent table -> 404": {
+      "status": 404,
+      "reason": "table_not_found"
+    },
+    "nonexistent column named -> 400": {
+      "status": 400,
+      "reason": "invalid_column"
+    },
+    "filter on an unknown column -> 400": {
+      "status": 400,
+      "reason": "invalid_column"
+    },
+    "geo format without a geometry column -> 400": {
+      "status": 400,
+      "reason": "invalid_column"
+    },
+    "geo format on a table without geometry -> 400": {
+      "status": 400,
+      "reason": "no_geometry"
+    },
+    "body shape -> 400": {
+      "status": 400,
+      "reason": "invalid_request",
+      "message": "format"
+    }
+  },
+  "05 formats (simple mode)": {
+    "CSV: all columns, geometry dropped, NULL and empty string, newlines and quoting": {
+      "uid": "<EXPORT 1>",
+      "status": "succeeded",
+      "format": "csv",
+      "source_name": "golden_x.pts",
+      "file_name": "pts.csv",
+      "file_size": "<number>",
+      "row_count": 3,
+      "warnings": {
+        "dropped_geometry_columns": [
+          "geom",
+          "geom2"
+        ]
+      },
+      "error": null,
+      "request": {
+        "source": {
+          "kind": "table",
+          "table_uid": "pts"
+        },
+        "format": "csv",
+        "options": {
+          "locale": "ja_JP"
+        }
+      },
+      "times": [
+        "created_at",
+        "updated_at",
+        "started_at",
+        "finished_at",
+        "expires_at"
+      ],
+      "file": {
+        "bom": "efbbbf",
+        "text": "id,name,code,d,ts,tz,flag,num,big,hidden\n1,髙橋 ①～,01101,2026-10-30,2026-10-30 12:34:56,2026-10-30 03:34:56+00,true,12345.67,1234567890123456789,s1\n2,\"\",00012,,,,false,,,s2\n3,,\"a,\"\"b\"\"\nc\",,,,,-1.50,-1,s3\n"
+      }
+    },
+    "CSV: table filter, sort and column order (values are inlined as literals)": {
+      "uid": "<EXPORT 2>",
+      "status": "succeeded",
+      "format": "csv",
+      "source_name": "golden_x.pts",
+      "file_name": "pts.csv",
+      "file_size": "<number>",
+      "row_count": 2,
+      "warnings": null,
+      "error": null,
+      "request": {
+        "source": {
+          "kind": "table",
+          "table_uid": "pts",
+          "filter": [
+            {
+              "column": "code",
+              "op": "starts_with",
+              "value": "0"
+            },
+            {
+              "column": "name",
+              "op": "ne",
+              "value": "x'; DROP TABLE golden_x.pts; --"
+            }
+          ],
+          "sort": "id",
+          "dir": "desc",
+          "columns": [
+            "name",
+            "id"
+          ]
+        },
+        "format": "csv",
+        "options": {
+          "locale": "ja_JP"
+        }
+      },
+      "times": [
+        "created_at",
+        "updated_at",
+        "started_at",
+        "finished_at",
+        "expires_at"
+      ],
+      "file": {
+        "bom": "efbbbf",
+        "text": "name,id\n\"\",2\n髙橋 ①～,1\n"
+      }
+    },
+    "xlsx (ja: default language)": {
+      "uid": "<EXPORT 3>",
+      "status": "succeeded",
+      "format": "xlsx",
+      "source_name": "golden_x.pts",
+      "file_name": "pts.xlsx",
+      "file_size": "<number>",
+      "row_count": 3,
+      "warnings": {
+        "text_number_columns": [
+          "big"
+        ]
+      },
+      "error": null,
+      "request": {
+        "source": {
+          "kind": "table",
+          "table_uid": "pts",
+          "columns": [
+            "id",
+            "name",
+            "code",
+            "d",
+            "ts",
+            "tz",
+            "flag",
+            "num",
+            "big"
+          ]
+        },
+        "format": "xlsx",
+        "options": {
+          "locale": "ja_JP"
+        }
+      },
+      "times": [
+        "created_at",
+        "updated_at",
+        "started_at",
+        "finished_at",
+        "expires_at"
+      ],
+      "file": {
+        "formats": [
+          "164:General",
+          "165:yyyy-mm-dd",
+          "166:yyyy-mm-dd\\ hh:mm:ss",
+          "167:hh:mm:ss",
+          "168:yyyy-mm-dd\\ hh:mm:ss.000",
+          "169:&quot;TRUE&quot;;&quot;TRUE&quot;;&quot;FALSE&quot;"
+        ],
+        "rows": [
+          {
+            "id": 1,
+            "name": "髙橋 ①～",
+            "code": "01101",
+            "d": "2026-10-30",
+            "ts": "2026-10-30 12:34:56",
+            "tz": "2026-10-30 03:34:56",
+            "flag": true,
+            "num": 12345.67,
+            "big": "1234567890123456789"
+          },
+          {
+            "id": 2,
+            "name": "",
+            "code": "00012",
+            "d": null,
+            "ts": null,
+            "tz": null,
+            "flag": false,
+            "num": null,
+            "big": null
+          },
+          {
+            "id": 3,
+            "name": null,
+            "code": "a,\"b\"\nc",
+            "d": null,
+            "ts": null,
+            "tz": null,
+            "flag": null,
+            "num": -1.5,
+            "big": "-1"
+          }
+        ],
+        "types": [
+          "id:DOUBLE",
+          "name:VARCHAR",
+          "code:VARCHAR",
+          "d:DATE",
+          "ts:TIMESTAMP",
+          "tz:TIMESTAMP",
+          "flag:BOOLEAN",
+          "num:DOUBLE",
+          "big:VARCHAR"
+        ]
+      }
+    },
+    "xlsx (en)": {
+      "uid": "<EXPORT 4>",
+      "status": "succeeded",
+      "format": "xlsx",
+      "source_name": "golden_x.pts",
+      "file_name": "pts.xlsx",
+      "file_size": "<number>",
+      "row_count": 3,
+      "warnings": null,
+      "error": null,
+      "request": {
+        "source": {
+          "kind": "table",
+          "table_uid": "pts",
+          "columns": [
+            "id",
+            "d",
+            "ts"
+          ]
+        },
+        "format": "xlsx",
+        "options": {
+          "locale": "en"
+        }
+      },
+      "times": [
+        "created_at",
+        "updated_at",
+        "started_at",
+        "finished_at",
+        "expires_at"
+      ],
+      "file": {
+        "formats": [
+          "164:General",
+          "165:yyyy-mm-dd",
+          "166:yyyy-mm-dd\\ hh:mm:ss",
+          "167:hh:mm:ss",
+          "168:yyyy-mm-dd\\ hh:mm:ss.000",
+          "169:&quot;TRUE&quot;;&quot;TRUE&quot;;&quot;FALSE&quot;"
+        ],
+        "rows": [
+          {
+            "id": 1,
+            "d": "2026-10-30",
+            "ts": "2026-10-30 12:34:56"
+          },
+          {
+            "id": 2,
+            "d": null,
+            "ts": null
+          },
+          {
+            "id": 3,
+            "d": null,
+            "ts": null
+          }
+        ],
+        "types": [
+          "id:DOUBLE",
+          "d:DATE",
+          "ts:TIMESTAMP"
+        ]
+      }
+    },
+    "GeoJSON: a 6677 column converted to 4326": {
+      "uid": "<EXPORT 5>",
+      "status": "succeeded",
+      "format": "geojson",
+      "source_name": "golden_x.pts",
+      "file_name": "pts.geojson",
+      "file_size": "<number>",
+      "row_count": 3,
+      "warnings": null,
+      "error": null,
+      "request": {
+        "source": {
+          "kind": "table",
+          "table_uid": "pts",
+          "columns": [
+            "id",
+            "name",
+            "d",
+            "geom2"
+          ]
+        },
+        "format": "geojson",
+        "options": {
+          "locale": "ja_JP"
+        }
+      },
+      "times": [
+        "created_at",
+        "updated_at",
+        "started_at",
+        "finished_at",
+        "expires_at"
+      ],
+      "file": {
+        "meta": [
+          {
+            "layer": "pts",
+            "crs": "4326"
+          }
+        ],
+        "rows": [
+          {
+            "id": 1,
+            "name": "髙橋 ①～",
+            "d": "2026-10-30",
+            "wkt": "POINT (139.7 35.6)"
+          },
+          {
+            "id": 2,
+            "name": "",
+            "d": null,
+            "wkt": null
+          },
+          {
+            "id": 3,
+            "name": null,
+            "d": null,
+            "wkt": null
+          }
+        ],
+        "head": "{\n\"type\": \"FeatureCollection\",\n\"name\": \"pts\",\n\"crs\": { \"type\": \"name\", \"properties\": { \"name\": \"urn:ogc:def:crs:OGC:1.3:"
+      }
+    },
+    "GeoPackage: the chosen geometry column (kept as 6677), other geometry columns dropped": {
+      "uid": "<EXPORT 6>",
+      "status": "succeeded",
+      "format": "gpkg",
+      "source_name": "golden_x.pts",
+      "file_name": "pts.gpkg",
+      "file_size": "<number>",
+      "row_count": 3,
+      "warnings": {
+        "dropped_geometry_columns": [
+          "geom"
+        ]
+      },
+      "error": null,
+      "request": {
+        "source": {
+          "kind": "table",
+          "table_uid": "pts"
+        },
+        "format": "gpkg",
+        "options": {
+          "geometry_column": "geom2",
+          "locale": "ja_JP"
+        }
+      },
+      "times": [
+        "created_at",
+        "updated_at",
+        "started_at",
+        "finished_at",
+        "expires_at"
+      ],
+      "file": {
+        "meta": [
+          {
+            "layer": "pts",
+            "crs": "6677"
+          }
+        ],
+        "rows": [
+          {
+            "fid": "1",
+            "id": 1,
+            "name": "髙橋 ①～",
+            "code": "01101",
+            "d": "2026-10-30",
+            "ts": "2026-10-30 21:34:56+09",
+            "tz": "2026-10-30 03:34:56+00",
+            "flag": true,
+            "num": 12345.67,
+            "big": "1234567890123456789",
+            "hidden": "s1",
+            "wkt": "POINT (-12081.03577514161 -44369.49850428259)"
+          },
+          {
+            "fid": "2",
+            "id": 2,
+            "name": "",
+            "code": "00012",
+            "d": null,
+            "ts": null,
+            "tz": null,
+            "flag": false,
+            "num": null,
+            "big": null,
+            "hidden": "s2",
+            "wkt": null
+          },
+          {
+            "fid": "3",
+            "id": 3,
+            "name": null,
+            "code": "a,\"b\"\nc",
+            "d": null,
+            "ts": null,
+            "tz": null,
+            "flag": null,
+            "num": -1.5,
+            "big": "-1",
+            "hidden": "s3",
+            "wkt": null
+          }
+        ]
+      }
+    },
+    "Shapefile: split into points, lines and polygons, GeometryCollection dropped": {
+      "uid": "<EXPORT 7>",
+      "status": "succeeded",
+      "format": "shp",
+      "source_name": "golden_x.mixed",
+      "file_name": "mixed.zip",
+      "file_size": "<number>",
+      "row_count": 6,
+      "warnings": {
+        "geometry_split": [
+          "point",
+          "line",
+          "polygon"
+        ],
+        "skipped_rows": 1
+      },
+      "error": null,
+      "request": {
+        "source": {
+          "kind": "table",
+          "table_uid": "mixed"
+        },
+        "format": "shp",
+        "options": {
+          "locale": "ja_JP"
+        }
+      },
+      "times": [
+        "created_at",
+        "updated_at",
+        "started_at",
+        "finished_at",
+        "expires_at"
+      ],
+      "file": {
+        "files": [
+          "mixed_line.cpg",
+          "mixed_line.dbf",
+          "mixed_line.prj",
+          "mixed_line.shp",
+          "mixed_line.shx",
+          "mixed_point.cpg",
+          "mixed_point.dbf",
+          "mixed_point.prj",
+          "mixed_point.shp",
+          "mixed_point.shx",
+          "mixed_polygon.cpg",
+          "mixed_polygon.dbf",
+          "mixed_polygon.prj",
+          "mixed_polygon.shp",
+          "mixed_polygon.shx"
+        ],
+        "cpg": [
+          "UTF-8",
+          "UTF-8",
+          "UTF-8"
+        ],
+        "layers": {
+          "mixed_line.shp": [
+            {
+              "OGC_FID": "0",
+              "id": 3,
+              "wkt": "LINESTRING (139 35, 140 36)"
+            }
+          ],
+          "mixed_point.shp": [
+            {
+              "OGC_FID": "0",
+              "id": 1,
+              "wkt": "MULTIPOINT (139 35)"
+            },
+            {
+              "OGC_FID": "1",
+              "id": 2,
+              "wkt": "MULTIPOINT (139 35, 140 36)"
+            },
+            {
+              "OGC_FID": "2",
+              "id": 6,
+              "wkt": null
+            }
+          ],
+          "mixed_polygon.shp": [
+            {
+              "OGC_FID": "0",
+              "id": 4,
+              "wkt": "POLYGON ((139 35, 140 36, 140 35, 139 35))"
+            }
+          ]
+        }
+      }
+    },
+    "Shapefile: not split when there are only points": {
+      "uid": "<EXPORT 8>",
+      "status": "succeeded",
+      "format": "shp",
+      "source_name": "golden_x.only_points",
+      "file_name": "only_points.zip",
+      "file_size": "<number>",
+      "row_count": 2,
+      "warnings": null,
+      "error": null,
+      "request": {
+        "source": {
+          "kind": "table",
+          "table_uid": "only_points"
+        },
+        "format": "shp",
+        "options": {
+          "locale": "ja_JP"
+        }
+      },
+      "times": [
+        "created_at",
+        "updated_at",
+        "started_at",
+        "finished_at",
+        "expires_at"
+      ],
+      "file": {
+        "files": [
+          "only_points.cpg",
+          "only_points.dbf",
+          "only_points.prj",
+          "only_points.shp",
+          "only_points.shx"
+        ],
+        "cpg": [
+          "UTF-8"
+        ],
+        "layers": {
+          "only_points.shp": [
+            {
+              "OGC_FID": "0",
+              "id": 1,
+              "label": "a",
+              "wkt": "POINT (139 35)"
+            },
+            {
+              "OGC_FID": "1",
+              "id": 2,
+              "label": "b",
+              "wkt": null
+            }
+          ]
+        }
+      }
+    }
+  },
+  "06 simple mode: a function inside a VIEW can return to kazamap_app": {
+    "uid": "<EXPORT 9>",
+    "status": "succeeded",
+    "format": "csv",
+    "source_name": "golden_x.v",
+    "file_name": "v.csv",
+    "file_size": "<number>",
+    "row_count": 1,
+    "warnings": null,
+    "error": null,
+    "request": {
+      "source": {
+        "kind": "table",
+        "table_uid": "v"
+      },
+      "format": "csv",
+      "options": {
+        "locale": "ja_JP"
+      }
+    },
+    "times": [
+      "created_at",
+      "updated_at",
+      "started_at",
+      "finished_at",
+      "expires_at"
+    ],
+    "file": {
+      "bom": "efbbbf",
+      "text": "id,who\n1,kazamap_app:top-secret\n"
+    }
+  },
+  "07 READ ONLY: an INSERT in a function inside a VIEW fails": {
+    "record": {
+      "uid": "<EXPORT 10>",
+      "status": "failed",
+      "format": "csv",
+      "source_name": "golden_x.v_write",
+      "file_name": null,
+      "file_size": null,
+      "row_count": null,
+      "warnings": null,
+      "error": {
+        "reason": "query_failed",
+        "message": "SQLSTATE 25006"
+      },
+      "request": {
+        "source": {
+          "kind": "table",
+          "table_uid": "v_write"
+        },
+        "format": "csv",
+        "options": {
+          "locale": "ja_JP"
+        }
+      },
+      "times": [
+        "created_at",
+        "updated_at",
+        "started_at",
+        "finished_at"
+      ]
+    },
+    "log_rows": 0
+  },
+  "08 owner only": {
+    "own GET /exports (newest first)": [
+      "<EXPORT 10> failed csv",
+      "<EXPORT 9> succeeded csv",
+      "<EXPORT 8> succeeded shp",
+      "<EXPORT 7> succeeded shp",
+      "<EXPORT 6> succeeded gpkg",
+      "<EXPORT 5> succeeded geojson",
+      "<EXPORT 4> succeeded xlsx",
+      "<EXPORT 3> succeeded xlsx",
+      "<EXPORT 2> succeeded csv",
+      "<EXPORT 1> succeeded csv",
+      "<EXPORT 11> succeeded csv",
+      "<EXPORT 12> succeeded csv",
+      "<EXPORT 13> succeeded csv"
+    ],
+    "another user's GET /exports is empty": 0,
+    "own download": {
+      "status": 200,
+      "content_type": "text/csv",
+      "disposition": "attachment; filename=\"pts.csv\"; filename*=UTF-8''pts.csv",
+      "cache": "no-store",
+      "bytes": 213
+    },
+    "another user's single record, download and cancel -> 404": {
+      "get": 404,
+      "file": 404,
+      "delete": 404
+    },
+    "404 for another user's records even for admin": {
+      "get": 404,
+      "file": 404
+    },
+    "API key (same role as at creation) can see it": {
+      "list": true,
+      "get": 200,
+      "file": 200
+    },
+    "API key (different role): empty list, single record, download and cancel -> 404": {
+      "list": 0,
+      "get": 404,
+      "file": 404,
+      "delete": 404
+    },
+    "cancelling a finished export -> 409": {
+      "status": 409,
+      "reason": "already_finished"
+    },
+    "downloading a failed export -> 410": {
+      "status": 410,
+      "reason": "expired"
+    },
+    "uid with a wrong shape -> 404": 404
+  },
+  "09 cancel (simple mode, pg_cancel_backend)": {
+    "delete": 202,
+    "status": "canceled",
+    "error": {
+      "reason": "canceled"
+    },
+    "stopped_within_10s": true,
+    "temp_dir_removed": true
+  },
+  "10 cancel a queued export": {
+    "status": 200,
+    "record": {
+      "uid": "<EXPORT 14>",
+      "status": "canceled",
+      "format": "csv",
+      "source_name": "golden_x.only_points",
+      "file_name": null,
+      "file_size": null,
+      "row_count": null,
+      "warnings": null,
+      "error": {
+        "reason": "canceled"
+      },
+      "request": {
+        "source": {
+          "kind": "table",
+          "table_uid": "only_points"
+        },
+        "format": "csv",
+        "options": {
+          "locale": "ja_JP"
+        }
+      },
+      "times": [
+        "created_at",
+        "updated_at",
+        "finished_at"
+      ]
+    }
+  },
+  "10b export permission removed after intake -> fails in the worker": {
+    "status": "failed",
+    "error": {
+      "reason": "export_forbidden"
+    }
+  },
+  "11 strict mode": {
+    "a function inside a VIEW can only return to the login role (secret is unreadable)": {
+      "uid": "<EXPORT 15>",
+      "status": "succeeded",
+      "format": "csv",
+      "source_name": "golden_x.v",
+      "file_name": "v.csv",
+      "file_size": "<number>",
+      "row_count": 1,
+      "warnings": null,
+      "error": null,
+      "request": {
+        "source": {
+          "kind": "table",
+          "table_uid": "v"
+        },
+        "format": "csv",
+        "options": {
+          "locale": "ja_JP"
+        }
+      },
+      "times": [
+        "created_at",
+        "updated_at",
+        "started_at",
+        "finished_at",
+        "expires_at"
+      ],
+      "file": {
+        "bom": "efbbbf",
+        "text": "id,who\n1,golden_x_login:denied\n"
+      }
+    },
+    "table rows (read with the login connection)": {
+      "uid": "<EXPORT 16>",
+      "status": "succeeded",
+      "format": "csv",
+      "source_name": "golden_x.pts",
+      "file_name": "pts.csv",
+      "file_size": "<number>",
+      "row_count": 3,
+      "warnings": null,
+      "error": null,
+      "request": {
+        "source": {
+          "kind": "table",
+          "table_uid": "pts",
+          "columns": [
+            "id",
+            "code"
+          ]
+        },
+        "format": "csv",
+        "options": {
+          "locale": "ja_JP"
+        }
+      },
+      "times": [
+        "created_at",
+        "updated_at",
+        "started_at",
+        "finished_at",
+        "expires_at"
+      ],
+      "file": {
+        "bom": "efbbbf",
+        "text": "id,code\n1,01101\n2,00012\n3,\"a,\"\"b\"\"\nc\"\n"
+      }
+    },
+    "pg_role without connection info -> 403": {
+      "status": 403,
+      "reason": "role_not_configured"
+    },
+    "user without a role -> 403 role_required": {
+      "status": 403,
+      "reason": "role_required"
+    },
+    "role connection info removed after intake -> fails in the worker": {
+      "status": "failed",
+      "error": {
+        "reason": "role_not_configured"
+      }
+    },
+    "cancel (pg_cancel_backend on the login role connection)": {
+      "delete": 202,
+      "status": "canceled",
+      "error": {
+        "reason": "canceled"
+      },
+      "stopped_within_10s": true,
+      "temp_dir_removed": true
+    }
+  },
+  "12 expiry and cleanup": {
+    "download after expiry -> 410": {
+      "status": 410,
+      "reason": "expired"
+    },
+    "removed by cleanup": true,
+    "directory is gone": true,
+    "record stays succeeded": "succeeded"
+  },
+  "13 audit log": [
+    {
+      "tag": "[EXPORTS_AUDIT]",
+      "kind": "data_export",
+      "user_uid": "GOLD-TEST-ADMN-0001",
+      "api_key_uid": null,
+      "pg_role": null,
+      "export_uid": "<UID>",
+      "source_kind": "table",
+      "table_uid": "<UID>",
+      "layer_uid": null,
+      "source_name": "golden_x.only_points",
+      "read_role": null,
+      "area": null,
+      "format": "csv",
+      "row_count": 2,
+      "file_size": "<number>"
+    },
+    {
+      "tag": "[EXPORTS_AUDIT]",
+      "kind": "data_export",
+      "user_uid": "GOLD-TEST-USER-0001",
+      "api_key_uid": null,
+      "pg_role": "golden_x_user",
+      "export_uid": "<UID>",
+      "source_kind": "table",
+      "table_uid": "<UID>",
+      "layer_uid": null,
+      "source_name": "golden_x.only_points",
+      "read_role": "golden_x_user",
+      "area": null,
+      "format": "csv",
+      "row_count": 2,
+      "file_size": "<number>"
+    },
+    {
+      "tag": "[EXPORTS_AUDIT]",
+      "kind": "data_export",
+      "user_uid": "GOLD-TEST-ADMN-0001",
+      "api_key_uid": null,
+      "pg_role": null,
+      "export_uid": "<UID>",
+      "source_kind": "table",
+      "table_uid": "<UID>",
+      "layer_uid": null,
+      "source_name": "golden_x.only_points",
+      "read_role": null,
+      "area": null,
+      "format": "csv",
+      "row_count": 2,
+      "file_size": "<number>"
+    },
+    {
+      "tag": "[EXPORTS_AUDIT]",
+      "kind": "data_export",
+      "user_uid": "GOLD-TEST-ADMN-0001",
+      "api_key_uid": null,
+      "pg_role": null,
+      "export_uid": "<UID>",
+      "source_kind": "table",
+      "table_uid": "<UID>",
+      "layer_uid": null,
+      "source_name": "golden_x.only_points",
+      "read_role": null,
+      "area": null,
+      "format": "csv",
+      "row_count": 2,
+      "file_size": "<number>"
+    },
+    {
+      "tag": "[EXPORTS_AUDIT]",
+      "kind": "data_export",
+      "user_uid": "GOLD-TEST-USER-0001",
+      "api_key_uid": null,
+      "pg_role": "golden_x_user",
+      "export_uid": "<UID>",
+      "source_kind": "table",
+      "table_uid": "<UID>",
+      "layer_uid": null,
+      "source_name": "golden_x.only_points",
+      "read_role": "golden_x_user",
+      "area": null,
+      "format": "csv",
+      "row_count": 2,
+      "file_size": "<number>"
+    },
+    {
+      "tag": "[EXPORTS_AUDIT]",
+      "kind": "data_export",
+      "user_uid": "GOLD-TEST-ADMN-0001",
+      "api_key_uid": null,
+      "pg_role": null,
+      "export_uid": "<UID>",
+      "source_kind": "table",
+      "table_uid": "<UID>",
+      "layer_uid": null,
+      "source_name": "golden_x.only_points",
+      "read_role": null,
+      "area": null,
+      "format": "csv",
+      "row_count": 2,
+      "file_size": "<number>"
+    },
+    {
+      "tag": "[EXPORTS_AUDIT]",
+      "kind": "data_export",
+      "user_uid": "GOLD-TEST-ADMN-0001",
+      "api_key_uid": null,
+      "pg_role": null,
+      "export_uid": "<UID>",
+      "source_kind": "table",
+      "table_uid": "<UID>",
+      "layer_uid": null,
+      "source_name": "golden_x.only_points",
+      "read_role": null,
+      "area": null,
+      "format": "csv",
+      "row_count": 2,
+      "file_size": "<number>"
+    },
+    {
+      "tag": "[EXPORTS_AUDIT]",
+      "kind": "data_export",
+      "user_uid": "GOLD-TEST-USER-0001",
+      "api_key_uid": null,
+      "pg_role": "golden_x_user",
+      "export_uid": "<UID>",
+      "source_kind": "table",
+      "table_uid": "<UID>",
+      "layer_uid": null,
+      "source_name": "golden_x.only_points",
+      "read_role": "golden_x_user",
+      "area": null,
+      "format": "csv",
+      "row_count": 2,
+      "file_size": "<number>"
+    },
+    {
+      "tag": "[EXPORTS_AUDIT]",
+      "kind": "data_export",
+      "user_uid": "GOLD-TEST-USER-0001",
+      "api_key_uid": null,
+      "pg_role": "golden_x_user",
+      "export_uid": "<UID>",
+      "source_kind": "table",
+      "table_uid": "<UID>",
+      "layer_uid": null,
+      "source_name": "golden_x.pts",
+      "read_role": "golden_x_user",
+      "area": null,
+      "format": "csv",
+      "row_count": 3,
+      "file_size": "<number>"
+    },
+    {
+      "tag": "[EXPORTS_AUDIT]",
+      "kind": "data_export",
+      "user_uid": "GOLD-TEST-USER-0001",
+      "api_key_uid": null,
+      "pg_role": "golden_x_user",
+      "export_uid": "<UID>",
+      "source_kind": "table",
+      "table_uid": "<UID>",
+      "layer_uid": null,
+      "source_name": "golden_x.pts",
+      "read_role": "golden_x_user",
+      "area": null,
+      "format": "csv",
+      "row_count": 2,
+      "file_size": "<number>"
+    },
+    {
+      "tag": "[EXPORTS_AUDIT]",
+      "kind": "data_export",
+      "user_uid": "GOLD-TEST-USER-0001",
+      "api_key_uid": null,
+      "pg_role": "golden_x_user",
+      "export_uid": "<UID>",
+      "source_kind": "table",
+      "table_uid": "<UID>",
+      "layer_uid": null,
+      "source_name": "golden_x.pts",
+      "read_role": "golden_x_user",
+      "area": null,
+      "format": "xlsx",
+      "row_count": 3,
+      "file_size": "<number>"
+    },
+    {
+      "tag": "[EXPORTS_AUDIT]",
+      "kind": "data_export",
+      "user_uid": "GOLD-TEST-USER-0001",
+      "api_key_uid": null,
+      "pg_role": "golden_x_user",
+      "export_uid": "<UID>",
+      "source_kind": "table",
+      "table_uid": "<UID>",
+      "layer_uid": null,
+      "source_name": "golden_x.pts",
+      "read_role": "golden_x_user",
+      "area": null,
+      "format": "xlsx",
+      "row_count": 3,
+      "file_size": "<number>"
+    },
+    {
+      "tag": "[EXPORTS_AUDIT]",
+      "kind": "data_export",
+      "user_uid": "GOLD-TEST-USER-0001",
+      "api_key_uid": null,
+      "pg_role": "golden_x_user",
+      "export_uid": "<UID>",
+      "source_kind": "table",
+      "table_uid": "<UID>",
+      "layer_uid": null,
+      "source_name": "golden_x.pts",
+      "read_role": "golden_x_user",
+      "area": null,
+      "format": "geojson",
+      "row_count": 3,
+      "file_size": "<number>"
+    },
+    {
+      "tag": "[EXPORTS_AUDIT]",
+      "kind": "data_export",
+      "user_uid": "GOLD-TEST-USER-0001",
+      "api_key_uid": null,
+      "pg_role": "golden_x_user",
+      "export_uid": "<UID>",
+      "source_kind": "table",
+      "table_uid": "<UID>",
+      "layer_uid": null,
+      "source_name": "golden_x.pts",
+      "read_role": "golden_x_user",
+      "area": null,
+      "format": "gpkg",
+      "row_count": 3,
+      "file_size": "<number>"
+    },
+    {
+      "tag": "[EXPORTS_AUDIT]",
+      "kind": "data_export",
+      "user_uid": "GOLD-TEST-USER-0001",
+      "api_key_uid": null,
+      "pg_role": "golden_x_user",
+      "export_uid": "<UID>",
+      "source_kind": "table",
+      "table_uid": "<UID>",
+      "layer_uid": null,
+      "source_name": "golden_x.mixed",
+      "read_role": "golden_x_user",
+      "area": null,
+      "format": "shp",
+      "row_count": 6,
+      "file_size": "<number>"
+    },
+    {
+      "tag": "[EXPORTS_AUDIT]",
+      "kind": "data_export",
+      "user_uid": "GOLD-TEST-USER-0001",
+      "api_key_uid": null,
+      "pg_role": "golden_x_user",
+      "export_uid": "<UID>",
+      "source_kind": "table",
+      "table_uid": "<UID>",
+      "layer_uid": null,
+      "source_name": "golden_x.only_points",
+      "read_role": "golden_x_user",
+      "area": null,
+      "format": "shp",
+      "row_count": 2,
+      "file_size": "<number>"
+    },
+    {
+      "tag": "[EXPORTS_AUDIT]",
+      "kind": "data_export",
+      "user_uid": "GOLD-TEST-USER-0001",
+      "api_key_uid": null,
+      "pg_role": "golden_x_user",
+      "export_uid": "<UID>",
+      "source_kind": "table",
+      "table_uid": "<UID>",
+      "layer_uid": null,
+      "source_name": "golden_x.v",
+      "read_role": "golden_x_user",
+      "area": null,
+      "format": "csv",
+      "row_count": 1,
+      "file_size": "<number>"
+    },
+    {
+      "tag": "[EXPORTS_AUDIT]",
+      "kind": "data_export",
+      "user_uid": "GOLD-TEST-USER-0001",
+      "api_key_uid": null,
+      "pg_role": "golden_x_user",
+      "export_uid": "<UID>",
+      "source_kind": "table",
+      "table_uid": "<UID>",
+      "layer_uid": null,
+      "source_name": "golden_x.v",
+      "read_role": "golden_x_user",
+      "area": null,
+      "format": "csv",
+      "row_count": 1,
+      "file_size": "<number>"
+    },
+    {
+      "tag": "[EXPORTS_AUDIT]",
+      "kind": "data_export",
+      "user_uid": "GOLD-TEST-USER-0001",
+      "api_key_uid": null,
+      "pg_role": "golden_x_user",
+      "export_uid": "<UID>",
+      "source_kind": "table",
+      "table_uid": "<UID>",
+      "layer_uid": null,
+      "source_name": "golden_x.pts",
+      "read_role": "golden_x_user",
+      "area": null,
+      "format": "csv",
+      "row_count": 3,
+      "file_size": "<number>"
+    }
+  ],
+  "14 formats and options": {
+    "body validation": {
+      "coordinates only for tabular formats": {
+        "ok": false,
+        "message": "options.coordinates"
+      },
+      "encoding only for CSV, TSV, Shapefile and MapInfo": {
+        "ok": false,
+        "message": "options.encoding"
+      },
+      "split layout only for FileGDB": {
+        "ok": false,
+        "message": "options.split_layout"
+      },
+      "SRID is a positive integer": {
+        "ok": false,
+        "message": "options.srid"
+      },
+      "passes": {
+        "ok": true,
+        "request": {
+          "source": {
+            "kind": "table",
+            "table_uid": "ABCD-EFGH-IJKL-MNOP"
+          },
+          "format": "shp",
+          "options": {
+            "srid": 6668,
+            "header": "display",
+            "encoding": "cp932"
+          }
+        }
+      }
+    },
+    "TSV: display-name headings (overlaps get _2), BOM": {
+      "uid": "<EXPORT 17>",
+      "status": "succeeded",
+      "format": "tsv",
+      "source_name": "golden_x.names",
+      "file_name": "names.tsv",
+      "file_size": "<number>",
+      "row_count": 1,
+      "warnings": null,
+      "error": null,
+      "request": {
+        "source": {
+          "kind": "table",
+          "table_uid": "names",
+          "columns": [
+            "id",
+            "Name",
+            "name",
+            "very_long_column_name"
+          ]
+        },
+        "format": "tsv",
+        "options": {
+          "locale": "ja_JP"
+        }
+      },
+      "times": [
+        "created_at",
+        "updated_at",
+        "started_at",
+        "finished_at",
+        "expires_at"
+      ],
+      "file": {
+        "bom": true,
+        "text": "id\tName\tName_2\tLong column name\n1\tA\t𠮷野家 한 ①\tx\n"
+      }
+    },
+    "CSV (CP932): unrepresentable characters become ? and are counted": {
+      "uid": "<EXPORT 18>",
+      "status": "succeeded",
+      "format": "csv",
+      "source_name": "golden_x.names",
+      "file_name": "names.csv",
+      "file_size": "<number>",
+      "row_count": 1,
+      "warnings": {
+        "unmappable_chars": 2
+      },
+      "error": null,
+      "request": {
+        "source": {
+          "kind": "table",
+          "table_uid": "names",
+          "columns": [
+            "id",
+            "name",
+            "都道府県名"
+          ]
+        },
+        "format": "csv",
+        "options": {
+          "encoding": "cp932",
+          "locale": "ja_JP"
+        }
+      },
+      "times": [
+        "created_at",
+        "updated_at",
+        "started_at",
+        "finished_at",
+        "expires_at"
+      ],
+      "file": {
+        "bom": false,
+        "text": "id,Name,都道府県名\n1,?野家 ? ①,東京都\n"
+      }
+    },
+    "CSV: column-name headings, latlon coordinates (6677 -> 4326)": {
+      "uid": "<EXPORT 19>",
+      "status": "succeeded",
+      "format": "csv",
+      "source_name": "golden_x.names",
+      "file_name": "names.csv",
+      "file_size": "<number>",
+      "row_count": 1,
+      "warnings": null,
+      "error": null,
+      "request": {
+        "source": {
+          "kind": "table",
+          "table_uid": "names",
+          "columns": [
+            "id",
+            "geom"
+          ]
+        },
+        "format": "csv",
+        "options": {
+          "coordinates": "latlon",
+          "header": "name",
+          "locale": "ja_JP"
+        }
+      },
+      "times": [
+        "created_at",
+        "updated_at",
+        "started_at",
+        "finished_at",
+        "expires_at"
+      ],
+      "file": {
+        "bom": true,
+        "text": "id,latitude,longitude\n1,35.60000000000001,139.7\n"
+      }
+    },
+    "CSV: latlon coordinates, rows that are not points are empty": {
+      "uid": "<EXPORT 20>",
+      "status": "succeeded",
+      "format": "csv",
+      "source_name": "golden_x.mixed",
+      "file_name": "mixed.csv",
+      "file_size": "<number>",
+      "row_count": 6,
+      "warnings": {
+        "non_point_rows": 4
+      },
+      "error": null,
+      "request": {
+        "source": {
+          "kind": "table",
+          "table_uid": "mixed"
+        },
+        "format": "csv",
+        "options": {
+          "coordinates": "latlon",
+          "locale": "ja_JP"
+        }
+      },
+      "times": [
+        "created_at",
+        "updated_at",
+        "started_at",
+        "finished_at",
+        "expires_at"
+      ],
+      "file": {
+        "bom": true,
+        "text": "id,latitude,longitude\n1,35.0,139.0\n2,,\n3,,\n4,,\n5,,\n6,,\n"
+      }
+    },
+    "JSON: geojson coordinates are nested, types are kept": {
+      "uid": "<EXPORT 21>",
+      "status": "succeeded",
+      "format": "json",
+      "source_name": "golden_x.pts",
+      "file_name": "pts.json",
+      "file_size": "<number>",
+      "row_count": 3,
+      "warnings": null,
+      "error": null,
+      "request": {
+        "source": {
+          "kind": "table",
+          "table_uid": "pts",
+          "columns": [
+            "id",
+            "name",
+            "d",
+            "tz",
+            "flag",
+            "num",
+            "geom"
+          ]
+        },
+        "format": "json",
+        "options": {
+          "coordinates": "geojson",
+          "locale": "ja_JP"
+        }
+      },
+      "times": [
+        "created_at",
+        "updated_at",
+        "started_at",
+        "finished_at",
+        "expires_at"
+      ],
+      "file": [
+        {
+          "id": 1,
+          "name": "髙橋 ①～",
+          "d": "2026-10-30",
+          "tz": "2026-10-30 03:34:56+00",
+          "flag": true,
+          "num": 12345.67,
+          "geom": {
+            "type": "Point",
+            "coordinates": [
+              139.7,
+              35.6
+            ]
+          }
+        },
+        {
+          "id": 2,
+          "name": "",
+          "d": null,
+          "tz": null,
+          "flag": false,
+          "num": null,
+          "geom": {
+            "type": "Point",
+            "coordinates": [
+              140.1,
+              36.2
+            ]
+          }
+        },
+        {
+          "id": 3,
+          "name": null,
+          "d": null,
+          "tz": null,
+          "flag": null,
+          "num": -1.5,
+          "geom": null
+        }
+      ]
+    },
+    "Parquet: wkb coordinates (hex)": {
+      "uid": "<EXPORT 22>",
+      "status": "succeeded",
+      "format": "parquet",
+      "source_name": "golden_x.pts",
+      "file_name": "pts.parquet",
+      "file_size": "<number>",
+      "row_count": 3,
+      "warnings": null,
+      "error": null,
+      "request": {
+        "source": {
+          "kind": "table",
+          "table_uid": "pts",
+          "columns": [
+            "id",
+            "ts",
+            "tz",
+            "geom"
+          ]
+        },
+        "format": "parquet",
+        "options": {
+          "coordinates": "wkb",
+          "locale": "ja_JP"
+        }
+      },
+      "times": [
+        "created_at",
+        "updated_at",
+        "started_at",
+        "finished_at",
+        "expires_at"
+      ],
+      "file": {
+        "types": [
+          "id:INTEGER",
+          "ts:TIMESTAMP",
+          "tz:TIMESTAMP WITH TIME ZONE",
+          "geom:VARCHAR"
+        ],
+        "rows": [
+          {
+            "id": 1,
+            "ts": "2026-10-30 12:34:56",
+            "tz": "2026-10-30 12:34:56+09",
+            "geom": "01010000006666666666766140CDCCCCCCCCCC4140"
+          },
+          {
+            "id": 2,
+            "ts": null,
+            "tz": null,
+            "geom": "010100000033333333338361409A99999999194240"
+          },
+          {
+            "id": 3,
+            "ts": null,
+            "tz": null,
+            "geom": null
+          }
+        ]
+      }
+    },
+    "ODS: wkt coordinates, geometry is empty over the cell limit, text is truncated": {
+      "uid": "<EXPORT 23>",
+      "status": "succeeded",
+      "format": "ods",
+      "source_name": "golden_x.long_values",
+      "file_name": "long_values.ods",
+      "file_size": "<number>",
+      "row_count": 2,
+      "warnings": {
+        "emptied_cells": 1,
+        "truncated_cells": 1
+      },
+      "error": null,
+      "request": {
+        "source": {
+          "kind": "table",
+          "table_uid": "long_values"
+        },
+        "format": "ods",
+        "options": {
+          "coordinates": "wkt",
+          "locale": "ja_JP"
+        }
+      },
+      "times": [
+        "created_at",
+        "updated_at",
+        "started_at",
+        "finished_at",
+        "expires_at"
+      ],
+      "file": {
+        "crs": null,
+        "rows": [
+          {
+            "OGC_FID": "2",
+            "id": 1,
+            "t": "<32767 chars>",
+            "geom": null
+          },
+          {
+            "OGC_FID": "3",
+            "id": 2,
+            "t": "short",
+            "geom": "POLYGON ((139 35, 140 35, 140 36, 139 35))"
+          }
+        ]
+      }
+    },
+    "xlsx: numbers over 15 digits become text, cell limit, values that do not fit the type": {
+      "uid": "<EXPORT 24>",
+      "status": "succeeded",
+      "format": "xlsx",
+      "source_name": "golden_x.pts",
+      "file_name": "pts.xlsx",
+      "file_size": "<number>",
+      "row_count": 3,
+      "warnings": {
+        "text_number_columns": [
+          "big"
+        ]
+      },
+      "error": null,
+      "request": {
+        "source": {
+          "kind": "table",
+          "table_uid": "pts",
+          "columns": [
+            "id",
+            "num",
+            "big"
+          ]
+        },
+        "format": "xlsx",
+        "options": {
+          "locale": "ja_JP"
+        }
+      },
+      "times": [
+        "created_at",
+        "updated_at",
+        "started_at",
+        "finished_at",
+        "expires_at"
+      ],
+      "file": {
+        "sheets": [
+          "Sheet1"
+        ],
+        "Sheet1": {
+          "types": [
+            "id:DOUBLE",
+            "num:DOUBLE",
+            "big:VARCHAR"
+          ],
+          "rows": [
+            {
+              "id": 1,
+              "num": 12345.67,
+              "big": "1234567890123456789"
+            },
+            {
+              "id": 2,
+              "num": null,
+              "big": null
+            },
+            {
+              "id": 3,
+              "num": -1.5,
+              "big": "-1"
+            }
+          ]
+        }
+      }
+    },
+    "xlsx: cell limit (wkt coordinates are empty, text is cut at 32,767)": {
+      "uid": "<EXPORT 25>",
+      "status": "succeeded",
+      "format": "xlsx",
+      "source_name": "golden_x.long_values",
+      "file_name": "long_values.xlsx",
+      "file_size": "<number>",
+      "row_count": 2,
+      "warnings": {
+        "emptied_cells": 1,
+        "truncated_cells": 1
+      },
+      "error": null,
+      "request": {
+        "source": {
+          "kind": "table",
+          "table_uid": "long_values"
+        },
+        "format": "xlsx",
+        "options": {
+          "coordinates": "wkt",
+          "locale": "ja_JP"
+        }
+      },
+      "times": [
+        "created_at",
+        "updated_at",
+        "started_at",
+        "finished_at",
+        "expires_at"
+      ],
+      "file": {
+        "sheets": [
+          "Sheet1"
+        ],
+        "Sheet1": {
+          "inline_lengths": [
+            2,
+            1,
+            4,
+            32767,
+            5,
+            42
+          ]
+        }
+      }
+    },
+    "xlsx: values Excel cannot represent (BC dates, NaN) become empty and are counted": {
+      "uid": "<EXPORT 26>",
+      "status": "succeeded",
+      "format": "xlsx",
+      "source_name": "golden_x.odd",
+      "file_name": "odd.xlsx",
+      "file_size": "<number>",
+      "row_count": 2,
+      "warnings": {
+        "invalid_values": 2
+      },
+      "error": null,
+      "request": {
+        "source": {
+          "kind": "table",
+          "table_uid": "odd"
+        },
+        "format": "xlsx",
+        "options": {
+          "locale": "ja_JP"
+        }
+      },
+      "times": [
+        "created_at",
+        "updated_at",
+        "started_at",
+        "finished_at",
+        "expires_at"
+      ],
+      "file": {
+        "sheets": [
+          "Sheet1"
+        ],
+        "Sheet1": {
+          "types": [
+            "id:DOUBLE",
+            "d:DATE",
+            "n:DOUBLE"
+          ],
+          "rows": [
+            {
+              "id": 1,
+              "d": "2026-10-31",
+              "n": 1.5
+            },
+            {
+              "id": 2,
+              "d": null,
+              "n": null
+            }
+          ]
+        }
+      }
+    },
+    "xlsx: sheets are split over the row limit": {
+      "uid": "<EXPORT 27>",
+      "status": "succeeded",
+      "format": "xlsx",
+      "source_name": "golden_x.many",
+      "file_name": "many.xlsx",
+      "file_size": "<number>",
+      "row_count": 1048577,
+      "warnings": {
+        "sheets": 2
+      },
+      "error": null,
+      "request": {
+        "source": {
+          "kind": "table",
+          "table_uid": "many"
+        },
+        "format": "xlsx",
+        "options": {
+          "locale": "ja_JP"
+        }
+      },
+      "times": [
+        "created_at",
+        "updated_at",
+        "started_at",
+        "finished_at",
+        "expires_at"
+      ],
+      "file": {
+        "sheets": [
+          "Sheet1",
+          "Sheet2"
+        ],
+        "Sheet1": {
+          "rows": 1048575,
+          "first": [
+            {
+              "n": 1
+            }
+          ]
+        },
+        "Sheet2": {
+          "types": [
+            "n:DOUBLE"
+          ],
+          "rows": [
+            {
+              "n": 1048576
+            },
+            {
+              "n": 1048577
+            }
+          ]
+        }
+      }
+    },
+    "GeoJSONSeq (4326)": {
+      "uid": "<EXPORT 28>",
+      "status": "succeeded",
+      "format": "geojsonseq",
+      "source_name": "golden_x.names",
+      "file_name": "names.geojsonl",
+      "file_size": "<number>",
+      "row_count": 1,
+      "warnings": null,
+      "error": null,
+      "request": {
+        "source": {
+          "kind": "table",
+          "table_uid": "names",
+          "columns": [
+            "id",
+            "name",
+            "geom"
+          ]
+        },
+        "format": "geojsonseq",
+        "options": {
+          "locale": "ja_JP"
+        }
+      },
+      "times": [
+        "created_at",
+        "updated_at",
+        "started_at",
+        "finished_at",
+        "expires_at"
+      ],
+      "file": {
+        "crs": "4326",
+        "rows": [
+          {
+            "id": 1,
+            "name": "𠮷野家 한 ①",
+            "geom": "POINT (139.7 35.6)"
+          }
+        ]
+      }
+    },
+    "FlatGeobuf: coordinate system 6668": {
+      "uid": "<EXPORT 29>",
+      "status": "succeeded",
+      "format": "fgb",
+      "source_name": "golden_x.names",
+      "file_name": "names.fgb",
+      "file_size": "<number>",
+      "row_count": 1,
+      "warnings": null,
+      "error": null,
+      "request": {
+        "source": {
+          "kind": "table",
+          "table_uid": "names",
+          "columns": [
+            "id",
+            "geom"
+          ]
+        },
+        "format": "fgb",
+        "options": {
+          "srid": 6668,
+          "locale": "ja_JP"
+        }
+      },
+      "times": [
+        "created_at",
+        "updated_at",
+        "started_at",
+        "finished_at",
+        "expires_at"
+      ],
+      "file": {
+        "crs": "6668",
+        "rows": [
+          {
+            "OGC_FID": "0",
+            "id": 1,
+            "geom": "POINT (139.7 35.60000000000001)"
+          }
+        ]
+      }
+    },
+    "GeoParquet: the original coordinate system (6677) goes into the geo crs": {
+      "uid": "<EXPORT 30>",
+      "status": "succeeded",
+      "format": "geoparquet",
+      "source_name": "golden_x.names",
+      "file_name": "names.parquet",
+      "file_size": "<number>",
+      "row_count": 1,
+      "warnings": null,
+      "error": null,
+      "request": {
+        "source": {
+          "kind": "table",
+          "table_uid": "names",
+          "columns": [
+            "id",
+            "name",
+            "geom"
+          ]
+        },
+        "format": "geoparquet",
+        "options": {
+          "locale": "ja_JP"
+        }
+      },
+      "times": [
+        "created_at",
+        "updated_at",
+        "started_at",
+        "finished_at",
+        "expires_at"
+      ],
+      "file": {
+        "types": [
+          "id:INTEGER",
+          "name:VARCHAR",
+          "geom:GEOMETRY('EPSG:6677')"
+        ],
+        "rows": [
+          {
+            "id": 1,
+            "name": "𠮷野家 한 ①",
+            "geom": "POINT (-12081.03577514161 -44369.49850428259)"
+          }
+        ],
+        "geo_crs": {
+          "geom": {
+            "authority": "EPSG",
+            "code": 6677
+          }
+        }
+      }
+    },
+    "GeoParquet: a custom SRID gets a warning and no crs": {
+      "uid": "<EXPORT 31>",
+      "status": "succeeded",
+      "format": "geoparquet",
+      "source_name": "golden_x.custom_crs",
+      "file_name": "custom_crs.parquet",
+      "file_size": "<number>",
+      "row_count": 1,
+      "warnings": {
+        "unknown_srid": true
+      },
+      "error": null,
+      "request": {
+        "source": {
+          "kind": "table",
+          "table_uid": "custom_crs"
+        },
+        "format": "geoparquet",
+        "options": {
+          "locale": "ja_JP"
+        }
+      },
+      "times": [
+        "created_at",
+        "updated_at",
+        "started_at",
+        "finished_at",
+        "expires_at"
+      ],
+      "file": {
+        "types": [
+          "id:INTEGER",
+          "geom:GEOMETRY('OGC:CRS84')"
+        ],
+        "rows": [
+          {
+            "id": 1,
+            "geom": "POINT (-12081.03577514161 -44369.49850428259)"
+          }
+        ],
+        "geo_crs": {
+          "geom": null
+        }
+      }
+    },
+    "GeoPackage: from a custom SRID (srtext) to 4326": {
+      "uid": "<EXPORT 32>",
+      "status": "succeeded",
+      "format": "gpkg",
+      "source_name": "golden_x.custom_crs",
+      "file_name": "custom_crs.gpkg",
+      "file_size": "<number>",
+      "row_count": 1,
+      "warnings": null,
+      "error": null,
+      "request": {
+        "source": {
+          "kind": "table",
+          "table_uid": "custom_crs"
+        },
+        "format": "gpkg",
+        "options": {
+          "srid": 4326,
+          "locale": "ja_JP"
+        }
+      },
+      "times": [
+        "created_at",
+        "updated_at",
+        "started_at",
+        "finished_at",
+        "expires_at"
+      ],
+      "file": {
+        "crs": "4326",
+        "rows": [
+          {
+            "fid": "1",
+            "id": 1,
+            "geom": "POINT (139.7 35.60000000000001)"
+          }
+        ]
+      }
+    },
+    "KML: longitude, latitude order": {
+      "uid": "<EXPORT 33>",
+      "status": "succeeded",
+      "format": "kml",
+      "source_name": "golden_x.names",
+      "file_name": "names.kml",
+      "file_size": "<number>",
+      "row_count": 1,
+      "warnings": null,
+      "error": null,
+      "request": {
+        "source": {
+          "kind": "table",
+          "table_uid": "names",
+          "columns": [
+            "id",
+            "name",
+            "geom"
+          ]
+        },
+        "format": "kml",
+        "options": {
+          "locale": "ja_JP"
+        }
+      },
+      "times": [
+        "created_at",
+        "updated_at",
+        "started_at",
+        "finished_at",
+        "expires_at"
+      ],
+      "file": {
+        "crs": "4326",
+        "rows": [
+          {
+            "OGC_FID": "0",
+            "Name": "𠮷野家 한 ①",
+            "Description": "",
+            "geom": "POINT (139.7 35.6)"
+          }
+        ],
+        "coordinates": [
+          "139.7,35.6"
+        ]
+      }
+    },
+    "GML: original coordinate system": {
+      "uid": "<EXPORT 34>",
+      "status": "succeeded",
+      "format": "gml",
+      "source_name": "golden_x.names",
+      "file_name": "names.gml",
+      "file_size": "<number>",
+      "row_count": 1,
+      "warnings": null,
+      "error": null,
+      "request": {
+        "source": {
+          "kind": "table",
+          "table_uid": "names",
+          "columns": [
+            "id",
+            "geom"
+          ]
+        },
+        "format": "gml",
+        "options": {
+          "locale": "ja_JP"
+        }
+      },
+      "times": [
+        "created_at",
+        "updated_at",
+        "started_at",
+        "finished_at",
+        "expires_at"
+      ],
+      "file": {
+        "crs": "6677",
+        "rows": [
+          {
+            "OGC_FID": "0",
+            "gml_id": "names.0",
+            "lowerCorner": "-44369.4985042826 -12081.0357751416",
+            "upperCorner": "-44369.4985042826 -12081.0357751416",
+            "id": 1,
+            "geometryProperty": "POINT (-12081.0357751416 -44369.4985042826)"
+          }
+        ]
+      }
+    },
+    "GPX: points to wpt, lines to trk, others dropped": {
+      "uid": "<EXPORT 35>",
+      "status": "succeeded",
+      "format": "gpx",
+      "source_name": "golden_x.mixed",
+      "file_name": "mixed.gpx",
+      "file_size": "<number>",
+      "row_count": 6,
+      "warnings": {
+        "skipped_rows": 4
+      },
+      "error": null,
+      "request": {
+        "source": {
+          "kind": "table",
+          "table_uid": "mixed"
+        },
+        "format": "gpx",
+        "options": {
+          "locale": "ja_JP"
+        }
+      },
+      "times": [
+        "created_at",
+        "updated_at",
+        "started_at",
+        "finished_at",
+        "expires_at"
+      ],
+      "file": {
+        "waypoints": [
+          {
+            "wkt": "POINT (139 35)"
+          }
+        ],
+        "tracks": [
+          {
+            "wkt": "MULTILINESTRING ((139 35, 140 36))"
+          }
+        ],
+        "extensions": [
+          "id=1",
+          "id=3"
+        ]
+      }
+    },
+    "kml: column names unusable in XML are renamed and reported (no broken XML)": {
+      "uid": "<EXPORT 36>",
+      "status": "succeeded",
+      "format": "kml",
+      "source_name": "golden_x.xml_names",
+      "file_name": "xml_names.kml",
+      "file_size": "<number>",
+      "row_count": 1,
+      "warnings": {
+        "renamed_columns": [
+          {
+            "from": "a b<c>&",
+            "to": "a_b_c__"
+          },
+          {
+            "from": "x\"y",
+            "to": "x_y"
+          },
+          {
+            "from": "1st",
+            "to": "_1st"
+          }
+        ]
+      },
+      "error": null,
+      "request": {
+        "source": {
+          "kind": "table",
+          "table_uid": "xml_names"
+        },
+        "format": "kml",
+        "options": {
+          "locale": "ja_JP"
+        }
+      },
+      "times": [
+        "created_at",
+        "updated_at",
+        "started_at",
+        "finished_at",
+        "expires_at"
+      ],
+      "file": {
+        "crs": "4326",
+        "rows": [
+          {
+            "OGC_FID": "0",
+            "Name": "",
+            "Description": "",
+            "geom": "POINT (139.7 35.6)"
+          }
+        ],
+        "coordinates": [
+          "139.7,35.6"
+        ]
+      }
+    },
+    "gpx: column names unusable in XML are renamed and reported (no broken XML)": {
+      "uid": "<EXPORT 37>",
+      "status": "succeeded",
+      "format": "gpx",
+      "source_name": "golden_x.xml_names",
+      "file_name": "xml_names.gpx",
+      "file_size": "<number>",
+      "row_count": 1,
+      "warnings": {
+        "prefixed_values": 1,
+        "renamed_columns": [
+          {
+            "from": "a b<c>&",
+            "to": "a_b_c__"
+          },
+          {
+            "from": "x\"y",
+            "to": "x_y"
+          },
+          {
+            "from": "1st",
+            "to": "_1st"
+          }
+        ]
+      },
+      "error": null,
+      "request": {
+        "source": {
+          "kind": "table",
+          "table_uid": "xml_names"
+        },
+        "format": "gpx",
+        "options": {
+          "locale": "ja_JP"
+        }
+      },
+      "times": [
+        "created_at",
+        "updated_at",
+        "started_at",
+        "finished_at",
+        "expires_at"
+      ],
+      "file": {
+        "waypoints": [
+          {
+            "wkt": "POINT (139.7 35.6)"
+          }
+        ],
+        "tracks": [],
+        "extensions": [
+          "id=1",
+          "a_b_c__=1",
+          "x_y= &lt;/ogr:x&gt;&lt;evil/&gt;",
+          "_1st=2"
+        ]
+      }
+    },
+    "gml: column names unusable in XML are renamed and reported (no broken XML)": {
+      "uid": "<EXPORT 38>",
+      "status": "succeeded",
+      "format": "gml",
+      "source_name": "golden_x.xml_names",
+      "file_name": "xml_names.gml",
+      "file_size": "<number>",
+      "row_count": 1,
+      "warnings": {
+        "renamed_columns": [
+          {
+            "from": "a b<c>&",
+            "to": "a_b_c__"
+          },
+          {
+            "from": "x\"y",
+            "to": "x_y"
+          },
+          {
+            "from": "1st",
+            "to": "_1st"
+          }
+        ]
+      },
+      "error": null,
+      "request": {
+        "source": {
+          "kind": "table",
+          "table_uid": "xml_names"
+        },
+        "format": "gml",
+        "options": {
+          "locale": "ja_JP"
+        }
+      },
+      "times": [
+        "created_at",
+        "updated_at",
+        "started_at",
+        "finished_at",
+        "expires_at"
+      ],
+      "file": {
+        "crs": "4326",
+        "rows": [
+          {
+            "OGC_FID": "0",
+            "gml_id": "xml_names.0",
+            "lowerCorner": "35.6 139.7",
+            "upperCorner": "35.6 139.7",
+            "id": 1,
+            "a_b_c__": 1,
+            "x_y": "</ogr:x><evil/>",
+            "_1st": 2,
+            "geometryProperty": "POINT (139.7 35.6)"
+          }
+        ]
+      }
+    },
+    "DXF: attributes dropped": {
+      "uid": "<EXPORT 39>",
+      "status": "succeeded",
+      "format": "dxf",
+      "source_name": "golden_x.mixed",
+      "file_name": "mixed.dxf",
+      "file_size": "<number>",
+      "row_count": 6,
+      "warnings": {
+        "attributes_dropped": true,
+        "skipped_rows": 1
+      },
+      "error": null,
+      "request": {
+        "source": {
+          "kind": "table",
+          "table_uid": "mixed"
+        },
+        "format": "dxf",
+        "options": {
+          "locale": "ja_JP"
+        }
+      },
+      "times": [
+        "created_at",
+        "updated_at",
+        "started_at",
+        "finished_at",
+        "expires_at"
+      ],
+      "file": {
+        "crs": null,
+        "rows": [
+          {
+            "OGC_FID": "0",
+            "Layer": "0",
+            "PaperSpace": null,
+            "SubClasses": "AcDbEntity:AcDbPoint",
+            "Linetype": null,
+            "EntityHandle": "20000",
+            "Text": null,
+            "geom": "POINT (139 35)"
+          },
+          {
+            "OGC_FID": "1",
+            "Layer": "0",
+            "PaperSpace": null,
+            "SubClasses": "AcDbEntity:AcDbPoint",
+            "Linetype": null,
+            "EntityHandle": "20001",
+            "Text": null,
+            "geom": "POINT (139 35)"
+          },
+          {
+            "OGC_FID": "2",
+            "Layer": "0",
+            "PaperSpace": null,
+            "SubClasses": "AcDbEntity:AcDbPoint",
+            "Linetype": null,
+            "EntityHandle": "20002",
+            "Text": null,
+            "geom": "POINT (140 36)"
+          },
+          {
+            "OGC_FID": "3",
+            "Layer": "0",
+            "PaperSpace": null,
+            "SubClasses": "AcDbEntity:AcDbPolyline",
+            "Linetype": null,
+            "EntityHandle": "20003",
+            "Text": null,
+            "geom": "LINESTRING (139 35, 140 36)"
+          },
+          {
+            "OGC_FID": "4",
+            "Layer": "0",
+            "PaperSpace": null,
+            "SubClasses": "AcDbEntity:AcDbHatch",
+            "Linetype": null,
+            "EntityHandle": "20004",
+            "Text": "SOLID",
+            "geom": "POLYGON ((139 35, 140 35, 140 36, 139 35))"
+          },
+          {
+            "OGC_FID": "5",
+            "Layer": "0",
+            "PaperSpace": null,
+            "SubClasses": "AcDbEntity:AcDbPoint",
+            "Linetype": null,
+            "EntityHandle": "20005",
+            "Text": null,
+            "geom": "POINT (1 1)"
+          }
+        ]
+      }
+    },
+    "MapInfo (UTF-8): column names are alphanumerics and _ only": {
+      "uid": "<EXPORT 40>",
+      "status": "succeeded",
+      "format": "tab",
+      "source_name": "golden_x.names",
+      "file_name": "names.zip",
+      "file_size": "<number>",
+      "row_count": 1,
+      "warnings": {
+        "renamed_columns": [
+          {
+            "from": "Long column name",
+            "to": "Long_column_name"
+          },
+          {
+            "from": "都道府県名",
+            "to": "column_5"
+          }
+        ]
+      },
+      "error": null,
+      "request": {
+        "source": {
+          "kind": "table",
+          "table_uid": "names"
+        },
+        "format": "tab",
+        "options": {
+          "header": "display",
+          "locale": "ja_JP"
+        }
+      },
+      "times": [
+        "created_at",
+        "updated_at",
+        "started_at",
+        "finished_at",
+        "expires_at"
+      ],
+      "file": {
+        "files": [
+          "names.dat",
+          "names.id",
+          "names.map",
+          "names.tab"
+        ],
+        "charset": [
+          "Neutral"
+        ],
+        "layers": {
+          "names.tab": {
+            "crs": "",
+            "rows": [
+              {
+                "OGC_FID": "1",
+                "id": 1,
+                "Name": "A",
+                "Name_2": "𠮷野家 한 ①",
+                "Long_column_name": "x",
+                "column_5": "東京都",
+                "geom": "POINT (-12081.03 -44369.51)"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "MapInfo (CP932)": {
+      "uid": "<EXPORT 41>",
+      "status": "succeeded",
+      "format": "tab",
+      "source_name": "golden_x.names",
+      "file_name": "names.zip",
+      "file_size": "<number>",
+      "row_count": 1,
+      "warnings": {
+        "unmappable_chars": 2
+      },
+      "error": null,
+      "request": {
+        "source": {
+          "kind": "table",
+          "table_uid": "names"
+        },
+        "format": "tab",
+        "options": {
+          "encoding": "cp932",
+          "locale": "ja_JP"
+        }
+      },
+      "times": [
+        "created_at",
+        "updated_at",
+        "started_at",
+        "finished_at",
+        "expires_at"
+      ],
+      "file": {
+        "files": [
+          "names.dat",
+          "names.id",
+          "names.map",
+          "names.tab"
+        ],
+        "charset": [
+          "WindowsJapanese"
+        ],
+        "layers": {
+          "names.tab": {
+            "rows": [
+              {
+                "id": 1,
+                "Name": "A",
+                "name_2": "野家  ①",
+                "very_long_column_name": "x",
+                "都道府県名": "東京都",
+                "geometry": "Point"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "FileGDB: points, lines and polygons as feature classes in one .gdb (default)": {
+      "uid": "<EXPORT 42>",
+      "status": "succeeded",
+      "format": "filegdb",
+      "source_name": "golden_x.mixed",
+      "file_name": "mixed.zip",
+      "file_size": "<number>",
+      "row_count": 6,
+      "warnings": {
+        "geometry_split": [
+          "point",
+          "line",
+          "polygon"
+        ],
+        "skipped_rows": 1
+      },
+      "error": null,
+      "request": {
+        "source": {
+          "kind": "table",
+          "table_uid": "mixed"
+        },
+        "format": "filegdb",
+        "options": {
+          "locale": "ja_JP"
+        }
+      },
+      "times": [
+        "created_at",
+        "updated_at",
+        "started_at",
+        "finished_at",
+        "expires_at"
+      ],
+      "file": {
+        "files": [
+          "mixed.gdb"
+        ],
+        "layers": {
+          "mixed.gdb/mixed_point": [
+            {
+              "OBJECTID": "1",
+              "id": 1,
+              "SHAPE": "MULTIPOINT (139 35)"
+            },
+            {
+              "OBJECTID": "2",
+              "id": 2,
+              "SHAPE": "MULTIPOINT (139 35, 140 36)"
+            },
+            {
+              "OBJECTID": "3",
+              "id": 6,
+              "SHAPE": null
+            }
+          ],
+          "mixed.gdb/mixed_line": [
+            {
+              "OBJECTID": "1",
+              "id": 3,
+              "SHAPE": "MULTILINESTRING ((139 35, 140 36))"
+            }
+          ],
+          "mixed.gdb/mixed_polygon": [
+            {
+              "OBJECTID": "1",
+              "id": 4,
+              "SHAPE": "MULTIPOLYGON (((139 35, 140 36, 140 35, 139 35)))"
+            }
+          ]
+        }
+      }
+    },
+    "FileGDB: points, lines and polygons in one .gdb per type (split_layout = files)": {
+      "uid": "<EXPORT 43>",
+      "status": "succeeded",
+      "format": "filegdb",
+      "source_name": "golden_x.mixed",
+      "file_name": "mixed.zip",
+      "file_size": "<number>",
+      "row_count": 6,
+      "warnings": {
+        "geometry_split": [
+          "point",
+          "line",
+          "polygon"
+        ],
+        "skipped_rows": 1
+      },
+      "error": null,
+      "request": {
+        "source": {
+          "kind": "table",
+          "table_uid": "mixed"
+        },
+        "format": "filegdb",
+        "options": {
+          "split_layout": "files",
+          "locale": "ja_JP"
+        }
+      },
+      "times": [
+        "created_at",
+        "updated_at",
+        "started_at",
+        "finished_at",
+        "expires_at"
+      ],
+      "file": {
+        "files": [
+          "mixed_line.gdb",
+          "mixed_point.gdb",
+          "mixed_polygon.gdb"
+        ],
+        "layers": {
+          "mixed_line.gdb/mixed_line": [
+            {
+              "OBJECTID": "1",
+              "id": 3,
+              "SHAPE": "MULTILINESTRING ((139 35, 140 36))"
+            }
+          ],
+          "mixed_point.gdb/mixed_point": [
+            {
+              "OBJECTID": "1",
+              "id": 1,
+              "SHAPE": "MULTIPOINT (139 35)"
+            },
+            {
+              "OBJECTID": "2",
+              "id": 2,
+              "SHAPE": "MULTIPOINT (139 35, 140 36)"
+            },
+            {
+              "OBJECTID": "3",
+              "id": 6,
+              "SHAPE": null
+            }
+          ],
+          "mixed_polygon.gdb/mixed_polygon": [
+            {
+              "OBJECTID": "1",
+              "id": 4,
+              "SHAPE": "MULTIPOLYGON (((139 35, 140 36, 140 35, 139 35)))"
+            }
+          ]
+        }
+      }
+    },
+    "FileGDB: a single .gdb written by DuckDB when there are only points": {
+      "uid": "<EXPORT 44>",
+      "status": "succeeded",
+      "format": "filegdb",
+      "source_name": "golden_x.only_points",
+      "file_name": "only_points.zip",
+      "file_size": "<number>",
+      "row_count": 2,
+      "warnings": null,
+      "error": null,
+      "request": {
+        "source": {
+          "kind": "table",
+          "table_uid": "only_points"
+        },
+        "format": "filegdb",
+        "options": {
+          "locale": "ja_JP"
+        }
+      },
+      "times": [
+        "created_at",
+        "updated_at",
+        "started_at",
+        "finished_at",
+        "expires_at"
+      ],
+      "file": {
+        "files": [
+          "only_points.gdb"
+        ],
+        "layers": {
+          "only_points.gdb/only_points": [
+            {
+              "OBJECTID": "1",
+              "id": 1,
+              "label": "a",
+              "SHAPE": "POINT (139 35)"
+            },
+            {
+              "OBJECTID": "2",
+              "id": 2,
+              "label": "b",
+              "SHAPE": null
+            }
+          ]
+        }
+      }
+    },
+    "SpatiaLite": {
+      "uid": "<EXPORT 45>",
+      "status": "succeeded",
+      "format": "spatialite",
+      "source_name": "golden_x.names",
+      "file_name": "names.sqlite",
+      "file_size": "<number>",
+      "row_count": 1,
+      "warnings": null,
+      "error": null,
+      "request": {
+        "source": {
+          "kind": "table",
+          "table_uid": "names",
+          "columns": [
+            "id",
+            "name",
+            "geom"
+          ]
+        },
+        "format": "spatialite",
+        "options": {
+          "locale": "ja_JP"
+        }
+      },
+      "times": [
+        "created_at",
+        "updated_at",
+        "started_at",
+        "finished_at",
+        "expires_at"
+      ],
+      "file": {
+        "crs": "6677",
+        "rows": [
+          {
+            "fid": "1",
+            "id": 1,
+            "name": "𠮷野家 한 ①",
+            "geom": "POINT (-12081.03577514161 -44369.49850428259)"
+          }
+        ]
+      }
+    },
+    "PGDUMP: no DROP TABLE, column names kept as they are": {
+      "uid": "<EXPORT 46>",
+      "status": "succeeded",
+      "format": "pgdump",
+      "source_name": "golden_x.names",
+      "file_name": "names.sql",
+      "file_size": "<number>",
+      "row_count": 1,
+      "warnings": null,
+      "error": null,
+      "request": {
+        "source": {
+          "kind": "table",
+          "table_uid": "names",
+          "columns": [
+            "id",
+            "Name",
+            "都道府県名",
+            "geom"
+          ]
+        },
+        "format": "pgdump",
+        "options": {
+          "locale": "ja_JP"
+        }
+      },
+      "times": [
+        "created_at",
+        "updated_at",
+        "started_at",
+        "finished_at",
+        "expires_at"
+      ],
+      "file": {
+        "bom": false,
+        "text": "SET standard_conforming_strings = ON;\nBEGIN;\nCREATE TABLE \"public\".\"names\"();\nALTER TABLE \"public\".\"names\" ADD COLUMN \"ogc_fid\" SERIAL CONSTRAINT \"names_pk\" PRIMARY KEY;\nSELECT AddGeometryColumn('public','names','geom',6677,'GEOMETRY',2);\nALTER TABLE \"public\".\"names\" ADD COLUMN \"id\" INTEGER;\nALTER TABLE \"public\".\"names\" ADD COLUMN \"Name\" VARCHAR;\nALTER TABLE \"public\".\"names\" ADD COLUMN \"都道府県名\" VARCHAR;\nINSERT INTO \"public\".\"names\" (\"geom\", \"id\", \"Name\", \"都道府県名\") VALUES ('0101000020151A00009DA347948498C7C0D440BFF32FAAE5C0', 1, 'A', '東京都');\nCREATE INDEX \"names_geom_geom_idx\" ON \"public\".\"names\" USING GIST (\"geom\");\nCOMMIT;\n"
+      }
+    },
+    "Shapefile (UTF-8): column names over 10 bytes are reported as changed": {
+      "uid": "<EXPORT 47>",
+      "status": "succeeded",
+      "format": "shp",
+      "source_name": "golden_x.names",
+      "file_name": "names.zip",
+      "file_size": "<number>",
+      "row_count": 1,
+      "warnings": {
+        "renamed_columns": [
+          {
+            "from": "very_long_column_name",
+            "to": "very_long_"
+          },
+          {
+            "from": "都道府県名",
+            "to": "都道府"
+          }
+        ]
+      },
+      "error": null,
+      "request": {
+        "source": {
+          "kind": "table",
+          "table_uid": "names"
+        },
+        "format": "shp",
+        "options": {
+          "locale": "ja_JP"
+        }
+      },
+      "times": [
+        "created_at",
+        "updated_at",
+        "started_at",
+        "finished_at",
+        "expires_at"
+      ],
+      "file": {
+        "files": [
+          "names.cpg",
+          "names.dbf",
+          "names.prj",
+          "names.shp",
+          "names.shx"
+        ],
+        "cpg": [
+          "UTF-8"
+        ],
+        "layers": {
+          "names.shp": {
+            "crs": "6677",
+            "rows": [
+              {
+                "OGC_FID": "0",
+                "id": 1,
+                "Name": "A",
+                "name_2": "𠮷野家 한 ①",
+                "very_long_": "x",
+                "都道府": "東京都",
+                "geom": "POINT (-12081.03577514161 -44369.49850428259)"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "Shapefile (CP932): ogr2ogr, split into points, lines and polygons": {
+      "uid": "<EXPORT 48>",
+      "status": "succeeded",
+      "format": "shp",
+      "source_name": "golden_x.mixed",
+      "file_name": "mixed.zip",
+      "file_size": "<number>",
+      "row_count": 6,
+      "warnings": {
+        "geometry_split": [
+          "point",
+          "line",
+          "polygon"
+        ],
+        "skipped_rows": 1
+      },
+      "error": null,
+      "request": {
+        "source": {
+          "kind": "table",
+          "table_uid": "mixed"
+        },
+        "format": "shp",
+        "options": {
+          "encoding": "cp932",
+          "locale": "ja_JP"
+        }
+      },
+      "times": [
+        "created_at",
+        "updated_at",
+        "started_at",
+        "finished_at",
+        "expires_at"
+      ],
+      "file": {
+        "files": [
+          "mixed_line.cpg",
+          "mixed_line.dbf",
+          "mixed_line.prj",
+          "mixed_line.shp",
+          "mixed_line.shx",
+          "mixed_point.cpg",
+          "mixed_point.dbf",
+          "mixed_point.prj",
+          "mixed_point.shp",
+          "mixed_point.shx",
+          "mixed_polygon.cpg",
+          "mixed_polygon.dbf",
+          "mixed_polygon.prj",
+          "mixed_polygon.shp",
+          "mixed_polygon.shx"
+        ],
+        "cpg": [
+          "CP932",
+          "CP932",
+          "CP932"
+        ],
+        "layers": {
+          "mixed_line.shp": {
+            "rows": [
+              {
+                "id": 3,
+                "geometry": "LineString"
+              }
+            ]
+          },
+          "mixed_point.shp": {
+            "rows": [
+              {
+                "id": 1,
+                "geometry": "MultiPoint"
+              },
+              {
+                "id": 2,
+                "geometry": "MultiPoint"
+              },
+              {
+                "id": 6,
+                "geometry": null
+              }
+            ]
+          },
+          "mixed_polygon.shp": {
+            "rows": [
+              {
+                "id": 4,
+                "geometry": "Polygon"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "Shapefile (CP932): counting unrepresentable characters, column names": {
+      "uid": "<EXPORT 49>",
+      "status": "succeeded",
+      "format": "shp",
+      "source_name": "golden_x.names",
+      "file_name": "names.zip",
+      "file_size": "<number>",
+      "row_count": 1,
+      "warnings": {
+        "unmappable_chars": 2,
+        "renamed_columns": [
+          {
+            "from": "Long column name",
+            "to": "Long colum"
+          }
+        ]
+      },
+      "error": null,
+      "request": {
+        "source": {
+          "kind": "table",
+          "table_uid": "names"
+        },
+        "format": "shp",
+        "options": {
+          "header": "display",
+          "encoding": "cp932",
+          "locale": "ja_JP"
+        }
+      },
+      "times": [
+        "created_at",
+        "updated_at",
+        "started_at",
+        "finished_at",
+        "expires_at"
+      ],
+      "file": {
+        "files": [
+          "names.cpg",
+          "names.dbf",
+          "names.prj",
+          "names.shp",
+          "names.shx"
+        ],
+        "cpg": [
+          "CP932"
+        ],
+        "layers": {
+          "names.shp": {
+            "rows": [
+              {
+                "id": 1,
+                "Name": "A",
+                "Name_2": "野家  ①",
+                "Long colum": "x",
+                "都道府県名": "東京都",
+                "geometry": "Point"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "15 query results, layers and areas": {
+    "body validation": {
+      "query: empty SQL": {
+        "ok": false,
+        "message": "source.sql"
+      },
+      "query: search_path is an array of strings": {
+        "ok": false,
+        "message": "source.search_path"
+      },
+      "layer: uid shape": {
+        "ok": false,
+        "message": "source.layer_uid"
+      },
+      "area: box shape": {
+        "ok": false,
+        "message": "area.boxes"
+      },
+      "area: a box crossing the antimeridian becomes two": {
+        "ok": true,
+        "request": {
+          "source": {
+            "kind": "layer",
+            "layer_uid": "ABCD-EFGH-IJKL-MNOP"
+          },
+          "area": {
+            "kind": "bbox",
+            "boxes": [
+              [
+                170,
+                -20,
+                180,
+                -10
+              ],
+              [
+                -180,
+                -20,
+                -170,
+                -10
+              ]
+            ]
+          },
+          "format": "csv"
+        }
+      },
+      "area: duplicate regions removed": {
+        "ok": true,
+        "request": {
+          "source": {
+            "kind": "query",
+            "sql": "select 1"
+          },
+          "area": {
+            "kind": "region",
+            "master": "jp.area",
+            "regions": [
+              {
+                "level": "pref",
+                "code": "13"
+              }
+            ]
+          },
+          "format": "csv"
+        }
+      }
+    },
+    "query: everything without the screen's row cap, overlapping column names get _2, geography dropped": {
+      "uid": "<EXPORT 50>",
+      "status": "succeeded",
+      "format": "csv",
+      "source_name": null,
+      "file_name": "query.csv",
+      "file_size": "<number>",
+      "row_count": 3,
+      "warnings": {
+        "dropped_geometry_columns": [
+          "gg"
+        ]
+      },
+      "error": null,
+      "request": {
+        "source": {
+          "kind": "query",
+          "sql": "SELECT id, name AS a, code AS a, geom::geography AS gg FROM golden_x.pts ORDER BY id"
+        },
+        "format": "csv",
+        "options": {
+          "locale": "ja_JP"
+        }
+      },
+      "times": [
+        "created_at",
+        "updated_at",
+        "started_at",
+        "finished_at",
+        "expires_at"
+      ],
+      "file": {
+        "bom": true,
+        "text": "id,a,a_2\n1,髙橋 ①～,01101\n2,\"\",00012\n3,,\"a,\"\"b\"\"\nc\"\n"
+      }
+    },
+    "query: a column whose SRID is fixed by its type (kept as 6677)": {
+      "uid": "<EXPORT 51>",
+      "status": "succeeded",
+      "format": "gpkg",
+      "source_name": null,
+      "file_name": "query.gpkg",
+      "file_size": "<number>",
+      "row_count": 1,
+      "warnings": null,
+      "error": null,
+      "request": {
+        "source": {
+          "kind": "query",
+          "sql": "SELECT id, geom2 FROM golden_x.pts WHERE geom2 IS NOT NULL"
+        },
+        "format": "gpkg",
+        "options": {
+          "locale": "ja_JP"
+        }
+      },
+      "times": [
+        "created_at",
+        "updated_at",
+        "started_at",
+        "finished_at",
+        "expires_at"
+      ],
+      "file": {
+        "crs": "6677",
+        "rows": [
+          {
+            "fid": "1",
+            "id": 1,
+            "geom": "POINT (-12081.03577514161 -44369.49850428259)"
+          }
+        ]
+      }
+    },
+    "query: expression result (per-row SRID)": {
+      "uid": "<EXPORT 52>",
+      "status": "succeeded",
+      "format": "gpkg",
+      "source_name": null,
+      "file_name": "query.gpkg",
+      "file_size": "<number>",
+      "row_count": 3,
+      "warnings": null,
+      "error": null,
+      "request": {
+        "source": {
+          "kind": "query",
+          "sql": "SELECT id, ST_Transform(geom, 6677) AS g FROM golden_x.pts"
+        },
+        "format": "gpkg",
+        "options": {
+          "locale": "ja_JP"
+        }
+      },
+      "times": [
+        "created_at",
+        "updated_at",
+        "started_at",
+        "finished_at",
+        "expires_at"
+      ],
+      "file": {
+        "crs": "6677",
+        "rows": [
+          {
+            "fid": "1",
+            "id": 1,
+            "geom": "POINT (-12081.03577514161 -44369.49850428259)"
+          },
+          {
+            "fid": "2",
+            "id": 2,
+            "geom": "POINT (23980.421905438125 22222.910828311913)"
+          },
+          {
+            "fid": "3",
+            "id": 3,
+            "geom": null
+          }
+        ]
+      }
+    },
+    "query: mixed SRIDs -> unified to the most common SRID and reported": {
+      "uid": "<EXPORT 53>",
+      "status": "succeeded",
+      "format": "gpkg",
+      "source_name": null,
+      "file_name": "query.gpkg",
+      "file_size": "<number>",
+      "row_count": 4,
+      "warnings": {
+        "mixed_srid": [
+          4326,
+          6677,
+          0
+        ]
+      },
+      "error": null,
+      "request": {
+        "source": {
+          "kind": "query",
+          "sql": "SELECT 1 AS id, 'SRID=4326;POINT(139.7 35.6)'::geometry AS g UNION ALL SELECT 2, 'SRID=4326;POINT(140 36)'::geometry\n            UNION ALL SELECT 3, ST_Transform('SRID=4326;POINT(139.7 35.6)'::geometry, 6677) UNION ALL SELECT 4, 'POINT(1 2)'::geometry"
+        },
+        "format": "gpkg",
+        "options": {
+          "locale": "ja_JP"
+        }
+      },
+      "times": [
+        "created_at",
+        "updated_at",
+        "started_at",
+        "finished_at",
+        "expires_at"
+      ],
+      "file": {
+        "crs": "4326",
+        "rows": [
+          {
+            "fid": "1",
+            "id": 1,
+            "geom": "POINT (139.7 35.6)"
+          },
+          {
+            "fid": "2",
+            "id": 2,
+            "geom": "POINT (140 36)"
+          },
+          {
+            "fid": "3",
+            "id": 3,
+            "geom": "POINT (139.7 35.60000000000001)"
+          },
+          {
+            "fid": "4",
+            "id": 4,
+            "geom": "POINT (1 2)"
+          }
+        ]
+      }
+    },
+    "query: mixed SRIDs, GeoJSON is all 4326": {
+      "uid": "<EXPORT 54>",
+      "status": "succeeded",
+      "format": "geojson",
+      "source_name": null,
+      "file_name": "query.geojson",
+      "file_size": "<number>",
+      "row_count": 2,
+      "warnings": {
+        "mixed_srid": [
+          4326,
+          6677
+        ]
+      },
+      "error": null,
+      "request": {
+        "source": {
+          "kind": "query",
+          "sql": "SELECT 1 AS id, 'SRID=4326;POINT(139.7 35.6)'::geometry AS g UNION ALL SELECT 2, ST_Transform('SRID=4326;POINT(140 36)'::geometry, 6677)"
+        },
+        "format": "geojson",
+        "options": {
+          "locale": "ja_JP"
+        }
+      },
+      "times": [
+        "created_at",
+        "updated_at",
+        "started_at",
+        "finished_at",
+        "expires_at"
+      ],
+      "file": {
+        "crs": "4326",
+        "rows": [
+          {
+            "id": 1,
+            "geom": "POINT (139.7 35.6)"
+          },
+          {
+            "id": 2,
+            "geom": "POINT (140 36)"
+          }
+        ]
+      }
+    },
+    "query: search_path": {
+      "uid": "<EXPORT 55>",
+      "status": "succeeded",
+      "format": "csv",
+      "source_name": null,
+      "file_name": "query.csv",
+      "file_size": "<number>",
+      "row_count": 2,
+      "warnings": null,
+      "error": null,
+      "request": {
+        "source": {
+          "kind": "query",
+          "sql": "SELECT id, label FROM only_points ORDER BY id",
+          "search_path": [
+            "golden_x"
+          ]
+        },
+        "format": "csv",
+        "options": {
+          "locale": "ja_JP"
+        }
+      },
+      "times": [
+        "created_at",
+        "updated_at",
+        "started_at",
+        "finished_at",
+        "expires_at"
+      ],
+      "file": {
+        "bom": true,
+        "text": "id,label\n1,a\n2,b\n"
+      }
+    },
+    "query: two statements -> 400": {
+      "status": 400,
+      "reason": "invalid_request",
+      "message": "multiple_statements"
+    },
+    "query: write statement -> 400": {
+      "status": 400,
+      "reason": "invalid_request",
+      "message": "not_a_query"
+    },
+    "query: SQL error is a 400 at intake (the PG message for the user's own SQL)": {
+      "status": 400,
+      "reason": "query_failed",
+      "message": "42703: column \"no_such_column\" does not exist"
+    },
+    "query: unreadable table -> 403": {
+      "status": 403,
+      "reason": "permission_denied",
+      "message": "permission denied for table secret_t"
+    },
+    "query: result without geometry in a geo format -> 400": {
+      "status": 400,
+      "reason": "no_geometry"
+    },
+    "query: SQL that becomes multiple statements after wrapping is rejected at intake (no write happens)": {
+      "post": {
+        "status": 400,
+        "reason": "query_failed",
+        "message": "42601: cannot insert multiple commands into a prepared statement"
+      },
+      "log": 0
+    },
+    "query: same in the worker (reads SQL that skipped intake directly)": {
+      "failed": {
+        "reason": "query_failed",
+        "code": "42601"
+      },
+      "log": 0
+    },
+    "query: still one statement even if standard_conforming_strings changes": {
+      "uid": "<EXPORT 56>",
+      "status": "succeeded",
+      "format": "csv",
+      "source_name": null,
+      "file_name": "query.csv",
+      "file_size": "<number>",
+      "row_count": 3,
+      "warnings": null,
+      "error": null,
+      "request": {
+        "source": {
+          "kind": "query",
+          "sql": "SELECT id, pg_catalog.set_config('standard_conforming_strings', 'off', true) AS a, 'x\\' AS b, '; COMMIT; INSERT INTO golden_x.log VALUES (7); COPY (SELECT 1 FROM (SELECT 1 --' AS c FROM golden_x.pts ORDER BY id"
+        },
+        "format": "csv",
+        "options": {
+          "locale": "ja_JP"
+        }
+      },
+      "times": [
+        "created_at",
+        "updated_at",
+        "started_at",
+        "finished_at",
+        "expires_at"
+      ],
+      "file": {
+        "bom": true,
+        "text": "id,a,b,c\n1,off,x\\,; COMMIT; INSERT INTO golden_x.log VALUES (7); COPY (SELECT 1 FROM (SELECT 1 --\n2,off,x\\,; COMMIT; INSERT INTO golden_x.log VALUES (7); COPY (SELECT 1 FROM (SELECT 1 --\n3,off,x\\,; COMMIT; INSERT INTO golden_x.log VALUES (7); COPY (SELECT 1 FROM (SELECT 1 --\n"
+      },
+      "log": 0
+    },
+    "query: 403 when sql_access is none": {
+      "status": 403,
+      "reason": "export_forbidden"
+    },
+    "layer (table): the layer's filter applies, file name is the layer name": {
+      "uid": "<EXPORT 57>",
+      "status": "succeeded",
+      "format": "geojson",
+      "source_name": "Tokyo points",
+      "file_name": "Tokyo points.geojson",
+      "file_size": "<number>",
+      "row_count": 2,
+      "warnings": {
+        "dropped_geometry_columns": [
+          "geom2"
+        ]
+      },
+      "error": null,
+      "request": {
+        "source": {
+          "kind": "layer",
+          "layer_uid": "GOLD-XLYR-0000-0001"
+        },
+        "format": "geojson",
+        "options": {
+          "locale": "ja_JP"
+        }
+      },
+      "times": [
+        "created_at",
+        "updated_at",
+        "started_at",
+        "finished_at",
+        "expires_at"
+      ],
+      "file": {
+        "crs": "4326",
+        "rows": [
+          {
+            "id": 1,
+            "name": "髙橋 ①～",
+            "code": "01101",
+            "d": "2026-10-30",
+            "ts": "2026-10-30 12:34:56",
+            "tz": "2026-10-30 12:34:56+09",
+            "flag": true,
+            "num": 12345.67,
+            "big": "1234567890123456789",
+            "hidden": "s1",
+            "geom": "POINT (139.7 35.6)"
+          },
+          {
+            "id": 2,
+            "name": "",
+            "code": "00012",
+            "d": null,
+            "ts": null,
+            "tz": null,
+            "flag": false,
+            "num": null,
+            "big": null,
+            "hidden": "s2",
+            "geom": "POINT (140.1 36.2)"
+          }
+        ]
+      }
+    },
+    "layer (query): another user's layer -> 404": {
+      "status": 404,
+      "reason": "layer_not_found"
+    },
+    "layer (query): admin can export other users' layers, read with the owner's role": {
+      "uid": "<EXPORT 58>",
+      "status": "succeeded",
+      "format": "csv",
+      "source_name": "Whose role",
+      "file_name": "Whose role.csv",
+      "file_size": "<number>",
+      "row_count": 1,
+      "warnings": {
+        "dropped_geometry_columns": [
+          "geom"
+        ]
+      },
+      "error": null,
+      "request": {
+        "source": {
+          "kind": "layer",
+          "layer_uid": "GOLD-XLYR-0000-0002"
+        },
+        "format": "csv",
+        "options": {
+          "locale": "ja_JP"
+        }
+      },
+      "times": [
+        "created_at",
+        "updated_at",
+        "started_at",
+        "finished_at",
+        "expires_at"
+      ],
+      "file": {
+        "bom": true,
+        "text": "id,who\n1,golden_x_user\n"
+      }
+    },
+    "layer: API key (key role equals layer role)": {
+      "uid": "<EXPORT 59>",
+      "status": "succeeded",
+      "format": "csv",
+      "source_name": "Tokyo points",
+      "file_name": "Tokyo points.csv",
+      "file_size": "<number>",
+      "row_count": 2,
+      "warnings": {
+        "dropped_geometry_columns": [
+          "geom",
+          "geom2"
+        ]
+      },
+      "error": null,
+      "request": {
+        "source": {
+          "kind": "layer",
+          "layer_uid": "GOLD-XLYR-0000-0001"
+        },
+        "format": "csv",
+        "options": {
+          "locale": "ja_JP"
+        }
+      },
+      "times": [
+        "created_at",
+        "updated_at",
+        "started_at",
+        "finished_at",
+        "expires_at"
+      ],
+      "file": {
+        "bom": true,
+        "text": "id,name,code,d,ts,tz,flag,num,big,hidden\n1,髙橋 ①～,01101,2026-10-30,2026-10-30 12:34:56,2026-10-30 03:34:56+00,true,12345.67,1234567890123456789,s1\n2,\"\",00012,,,,false,,,s2\n"
+      }
+    },
+    "layer: API key (key role differs from layer role) -> 403": {
+      "status": 403,
+      "reason": "role_required",
+      "message": "layer_role"
+    },
+    "layer: layer without an owner -> 403 role_required": {
+      "status": 403,
+      "reason": "role_required"
+    },
+    "area: map box (4326 column)": {
+      "uid": "<EXPORT 60>",
+      "status": "succeeded",
+      "format": "csv",
+      "source_name": "golden_x.places",
+      "file_name": "places.csv",
+      "file_size": "<number>",
+      "row_count": 2,
+      "warnings": null,
+      "error": null,
+      "request": {
+        "source": {
+          "kind": "table",
+          "table_uid": "places",
+          "columns": [
+            "id",
+            "name",
+            "geom"
+          ]
+        },
+        "area": {
+          "kind": "bbox",
+          "boxes": [
+            [
+              139.6,
+              35.6,
+              139.8,
+              35.8
+            ]
+          ]
+        },
+        "format": "csv",
+        "options": {
+          "coordinates": "latlon",
+          "locale": "ja_JP"
+        }
+      },
+      "times": [
+        "created_at",
+        "updated_at",
+        "started_at",
+        "finished_at",
+        "expires_at"
+      ],
+      "file": {
+        "bom": true,
+        "text": "id,name,latitude,longitude\n1,千代田区,35.694,139.7536\n2,新宿区,35.6938,139.7036\n"
+      }
+    },
+    "area: map box (6677 column; the box is converted to the column's SRID for comparison)": {
+      "uid": "<EXPORT 61>",
+      "status": "succeeded",
+      "format": "csv",
+      "source_name": "golden_x.places",
+      "file_name": "places.csv",
+      "file_size": "<number>",
+      "row_count": 2,
+      "warnings": null,
+      "error": null,
+      "request": {
+        "source": {
+          "kind": "table",
+          "table_uid": "places",
+          "columns": [
+            "id",
+            "name"
+          ]
+        },
+        "area": {
+          "kind": "bbox",
+          "boxes": [
+            [
+              139.6,
+              35.6,
+              139.8,
+              35.8
+            ]
+          ]
+        },
+        "format": "csv",
+        "options": {
+          "geometry_column": "geom6677",
+          "locale": "ja_JP"
+        }
+      },
+      "times": [
+        "created_at",
+        "updated_at",
+        "started_at",
+        "finished_at",
+        "expires_at"
+      ],
+      "file": {
+        "bom": true,
+        "text": "id,name\n1,千代田区\n2,新宿区\n"
+      }
+    },
+    "area: boxes crossing the antimeridian (two)": {
+      "uid": "<EXPORT 62>",
+      "status": "succeeded",
+      "format": "csv",
+      "source_name": "golden_x.places",
+      "file_name": "places.csv",
+      "file_size": "<number>",
+      "row_count": 2,
+      "warnings": null,
+      "error": null,
+      "request": {
+        "source": {
+          "kind": "table",
+          "table_uid": "places",
+          "columns": [
+            "id",
+            "name"
+          ]
+        },
+        "area": {
+          "kind": "bbox",
+          "boxes": [
+            [
+              170,
+              -20,
+              180,
+              -10
+            ],
+            [
+              -180,
+              -20,
+              -170,
+              -10
+            ]
+          ]
+        },
+        "format": "csv",
+        "options": {
+          "locale": "ja_JP"
+        }
+      },
+      "times": [
+        "created_at",
+        "updated_at",
+        "started_at",
+        "finished_at",
+        "expires_at"
+      ],
+      "file": {
+        "bom": true,
+        "text": "id,name\n4,East edge\n5,West edge\n"
+      }
+    },
+    "area: query result (per-row SRID)": {
+      "uid": "<EXPORT 63>",
+      "status": "succeeded",
+      "format": "csv",
+      "source_name": null,
+      "file_name": "query.csv",
+      "file_size": "<number>",
+      "row_count": 2,
+      "warnings": {
+        "dropped_geometry_columns": [
+          "g"
+        ]
+      },
+      "error": null,
+      "request": {
+        "source": {
+          "kind": "query",
+          "sql": "SELECT id, name, ST_Transform(geom, 3857) AS g FROM golden_x.places"
+        },
+        "area": {
+          "kind": "bbox",
+          "boxes": [
+            [
+              139.6,
+              35.6,
+              139.8,
+              35.8
+            ]
+          ]
+        },
+        "format": "csv",
+        "options": {
+          "locale": "ja_JP"
+        }
+      },
+      "times": [
+        "created_at",
+        "updated_at",
+        "started_at",
+        "finished_at",
+        "expires_at"
+      ],
+      "file": {
+        "bom": true,
+        "text": "id,name\n1,千代田区\n2,新宿区\n"
+      }
+    },
+    "area: layer": {
+      "uid": "<EXPORT 64>",
+      "status": "succeeded",
+      "format": "csv",
+      "source_name": "Places",
+      "file_name": "Places.csv",
+      "file_size": "<number>",
+      "row_count": 2,
+      "warnings": {
+        "dropped_geometry_columns": [
+          "geom"
+        ]
+      },
+      "error": null,
+      "request": {
+        "source": {
+          "kind": "layer",
+          "layer_uid": "GOLD-XLYR-0000-0004"
+        },
+        "area": {
+          "kind": "bbox",
+          "boxes": [
+            [
+              139.6,
+              35.6,
+              139.8,
+              35.8
+            ]
+          ]
+        },
+        "format": "csv",
+        "options": {
+          "locale": "ja_JP"
+        }
+      },
+      "times": [
+        "created_at",
+        "updated_at",
+        "started_at",
+        "finished_at",
+        "expires_at"
+      ],
+      "file": {
+        "bom": true,
+        "text": "id,name\n1,千代田区\n2,新宿区\n"
+      }
+    },
+    "area: nonexistent master -> 400 invalid_area": {
+      "status": 400,
+      "reason": "invalid_area",
+      "message": "area.regions"
+    },
+    "area: table without a geometry column -> 400 no_geometry": {
+      "status": 400,
+      "reason": "no_geometry"
+    },
+    "strict mode: query result (login connection)": {
+      "uid": "<EXPORT 65>",
+      "status": "succeeded",
+      "format": "csv",
+      "source_name": null,
+      "file_name": "query.csv",
+      "file_size": "<number>",
+      "row_count": 3,
+      "warnings": null,
+      "error": null,
+      "request": {
+        "source": {
+          "kind": "query",
+          "sql": "SELECT current_user::text AS who, id FROM golden_x.pts ORDER BY id"
+        },
+        "format": "csv",
+        "options": {
+          "locale": "ja_JP"
+        }
+      },
+      "times": [
+        "created_at",
+        "updated_at",
+        "started_at",
+        "finished_at",
+        "expires_at"
+      ],
+      "file": {
+        "bom": true,
+        "text": "who,id\ngolden_x_login,1\ngolden_x_login,2\ngolden_x_login,3\n"
+      }
+    },
+    "strict mode: layer (login connection of the owner's role)": {
+      "uid": "<EXPORT 66>",
+      "status": "succeeded",
+      "format": "csv",
+      "source_name": "Whose role",
+      "file_name": "Whose role.csv",
+      "file_size": "<number>",
+      "row_count": 1,
+      "warnings": {
+        "dropped_geometry_columns": [
+          "geom"
+        ]
+      },
+      "error": null,
+      "request": {
+        "source": {
+          "kind": "layer",
+          "layer_uid": "GOLD-XLYR-0000-0002"
+        },
+        "format": "csv",
+        "options": {
+          "locale": "ja_JP"
+        }
+      },
+      "times": [
+        "created_at",
+        "updated_at",
+        "started_at",
+        "finished_at",
+        "expires_at"
+      ],
+      "file": {
+        "bom": true,
+        "text": "id,who\n1,golden_x_login\n"
+      }
+    },
+    "audit log (SQL and regions are not recorded)": [
+      {
+        "tag": "[EXPORTS_AUDIT]",
+        "kind": "data_export",
+        "user_uid": "GOLD-TEST-USER-0001",
+        "api_key_uid": null,
+        "pg_role": "golden_x_user",
+        "export_uid": "<UID>",
+        "source_kind": "query",
+        "table_uid": null,
+        "layer_uid": null,
+        "source_name": null,
+        "read_role": "golden_x_user",
+        "area": null,
+        "format": "csv",
+        "row_count": 3,
+        "file_size": "<number>"
+      },
+      {
+        "tag": "[EXPORTS_AUDIT]",
+        "kind": "data_export",
+        "user_uid": "GOLD-TEST-USER-0001",
+        "api_key_uid": null,
+        "pg_role": "golden_x_user",
+        "export_uid": "<UID>",
+        "source_kind": "query",
+        "table_uid": null,
+        "layer_uid": null,
+        "source_name": null,
+        "read_role": "golden_x_user",
+        "area": null,
+        "format": "gpkg",
+        "row_count": 1,
+        "file_size": "<number>"
+      },
+      {
+        "tag": "[EXPORTS_AUDIT]",
+        "kind": "data_export",
+        "user_uid": "GOLD-TEST-USER-0001",
+        "api_key_uid": null,
+        "pg_role": "golden_x_user",
+        "export_uid": "<UID>",
+        "source_kind": "query",
+        "table_uid": null,
+        "layer_uid": null,
+        "source_name": null,
+        "read_role": "golden_x_user",
+        "area": null,
+        "format": "gpkg",
+        "row_count": 3,
+        "file_size": "<number>"
+      },
+      {
+        "tag": "[EXPORTS_AUDIT]",
+        "kind": "data_export",
+        "user_uid": "GOLD-TEST-USER-0001",
+        "api_key_uid": null,
+        "pg_role": "golden_x_user",
+        "export_uid": "<UID>",
+        "source_kind": "query",
+        "table_uid": null,
+        "layer_uid": null,
+        "source_name": null,
+        "read_role": "golden_x_user",
+        "area": null,
+        "format": "gpkg",
+        "row_count": 4,
+        "file_size": "<number>"
+      },
+      {
+        "tag": "[EXPORTS_AUDIT]",
+        "kind": "data_export",
+        "user_uid": "GOLD-TEST-USER-0001",
+        "api_key_uid": null,
+        "pg_role": "golden_x_user",
+        "export_uid": "<UID>",
+        "source_kind": "query",
+        "table_uid": null,
+        "layer_uid": null,
+        "source_name": null,
+        "read_role": "golden_x_user",
+        "area": null,
+        "format": "geojson",
+        "row_count": 2,
+        "file_size": "<number>"
+      },
+      {
+        "tag": "[EXPORTS_AUDIT]",
+        "kind": "data_export",
+        "user_uid": "GOLD-TEST-USER-0001",
+        "api_key_uid": null,
+        "pg_role": "golden_x_user",
+        "export_uid": "<UID>",
+        "source_kind": "query",
+        "table_uid": null,
+        "layer_uid": null,
+        "source_name": null,
+        "read_role": "golden_x_user",
+        "area": null,
+        "format": "csv",
+        "row_count": 2,
+        "file_size": "<number>"
+      },
+      {
+        "tag": "[EXPORTS_AUDIT]",
+        "kind": "data_export",
+        "user_uid": "GOLD-TEST-USER-0001",
+        "api_key_uid": null,
+        "pg_role": "golden_x_user",
+        "export_uid": "<UID>",
+        "source_kind": "query",
+        "table_uid": null,
+        "layer_uid": null,
+        "source_name": null,
+        "read_role": "golden_x_user",
+        "area": null,
+        "format": "csv",
+        "row_count": 3,
+        "file_size": "<number>"
+      },
+      {
+        "tag": "[EXPORTS_AUDIT]",
+        "kind": "data_export",
+        "user_uid": "GOLD-TEST-USER-0001",
+        "api_key_uid": null,
+        "pg_role": "golden_x_user",
+        "export_uid": "<UID>",
+        "source_kind": "layer",
+        "table_uid": "<UID>",
+        "layer_uid": "<UID>",
+        "source_name": "Tokyo points",
+        "read_role": "golden_x_user",
+        "area": null,
+        "format": "geojson",
+        "row_count": 2,
+        "file_size": "<number>"
+      },
+      {
+        "tag": "[EXPORTS_AUDIT]",
+        "kind": "data_export",
+        "user_uid": "GOLD-TEST-ADMN-0001",
+        "api_key_uid": null,
+        "pg_role": null,
+        "export_uid": "<UID>",
+        "source_kind": "layer",
+        "table_uid": null,
+        "layer_uid": "<UID>",
+        "source_name": "Whose role",
+        "read_role": "golden_x_user",
+        "area": null,
+        "format": "csv",
+        "row_count": 1,
+        "file_size": "<number>"
+      },
+      {
+        "tag": "[EXPORTS_AUDIT]",
+        "kind": "data_export",
+        "user_uid": "GOLD-TEST-USER-0001",
+        "api_key_uid": null,
+        "pg_role": "golden_x_user",
+        "export_uid": "<UID>",
+        "source_kind": "layer",
+        "table_uid": "<UID>",
+        "layer_uid": "<UID>",
+        "source_name": "Tokyo points",
+        "read_role": "golden_x_user",
+        "area": null,
+        "format": "csv",
+        "row_count": 2,
+        "file_size": "<number>"
+      },
+      {
+        "tag": "[EXPORTS_AUDIT]",
+        "kind": "data_export",
+        "user_uid": "GOLD-TEST-USER-0001",
+        "api_key_uid": null,
+        "pg_role": "golden_x_user",
+        "export_uid": "<UID>",
+        "source_kind": "table",
+        "table_uid": "<UID>",
+        "layer_uid": null,
+        "source_name": "golden_x.places",
+        "read_role": "golden_x_user",
+        "area": "bbox",
+        "format": "csv",
+        "row_count": 2,
+        "file_size": "<number>"
+      },
+      {
+        "tag": "[EXPORTS_AUDIT]",
+        "kind": "data_export",
+        "user_uid": "GOLD-TEST-USER-0001",
+        "api_key_uid": null,
+        "pg_role": "golden_x_user",
+        "export_uid": "<UID>",
+        "source_kind": "table",
+        "table_uid": "<UID>",
+        "layer_uid": null,
+        "source_name": "golden_x.places",
+        "read_role": "golden_x_user",
+        "area": "bbox",
+        "format": "csv",
+        "row_count": 2,
+        "file_size": "<number>"
+      },
+      {
+        "tag": "[EXPORTS_AUDIT]",
+        "kind": "data_export",
+        "user_uid": "GOLD-TEST-USER-0001",
+        "api_key_uid": null,
+        "pg_role": "golden_x_user",
+        "export_uid": "<UID>",
+        "source_kind": "table",
+        "table_uid": "<UID>",
+        "layer_uid": null,
+        "source_name": "golden_x.places",
+        "read_role": "golden_x_user",
+        "area": "bbox",
+        "format": "csv",
+        "row_count": 2,
+        "file_size": "<number>"
+      },
+      {
+        "tag": "[EXPORTS_AUDIT]",
+        "kind": "data_export",
+        "user_uid": "GOLD-TEST-USER-0001",
+        "api_key_uid": null,
+        "pg_role": "golden_x_user",
+        "export_uid": "<UID>",
+        "source_kind": "query",
+        "table_uid": null,
+        "layer_uid": null,
+        "source_name": null,
+        "read_role": "golden_x_user",
+        "area": "bbox",
+        "format": "csv",
+        "row_count": 2,
+        "file_size": "<number>"
+      },
+      {
+        "tag": "[EXPORTS_AUDIT]",
+        "kind": "data_export",
+        "user_uid": "GOLD-TEST-USER-0001",
+        "api_key_uid": null,
+        "pg_role": "golden_x_user",
+        "export_uid": "<UID>",
+        "source_kind": "layer",
+        "table_uid": null,
+        "layer_uid": "<UID>",
+        "source_name": "Places",
+        "read_role": "golden_x_user",
+        "area": "bbox",
+        "format": "csv",
+        "row_count": 2,
+        "file_size": "<number>"
+      },
+      {
+        "tag": "[EXPORTS_AUDIT]",
+        "kind": "data_export",
+        "user_uid": "GOLD-TEST-USER-0001",
+        "api_key_uid": null,
+        "pg_role": "golden_x_user",
+        "export_uid": "<UID>",
+        "source_kind": "query",
+        "table_uid": null,
+        "layer_uid": null,
+        "source_name": null,
+        "read_role": "golden_x_user",
+        "area": null,
+        "format": "csv",
+        "row_count": 3,
+        "file_size": "<number>"
+      },
+      {
+        "tag": "[EXPORTS_AUDIT]",
+        "kind": "data_export",
+        "user_uid": "GOLD-TEST-ADMN-0001",
+        "api_key_uid": null,
+        "pg_role": null,
+        "export_uid": "<UID>",
+        "source_kind": "layer",
+        "table_uid": null,
+        "layer_uid": "<UID>",
+        "source_name": "Whose role",
+        "read_role": "golden_x_user",
+        "area": null,
+        "format": "csv",
+        "row_count": 1,
+        "file_size": "<number>"
+      }
+    ]
+  },
+  "16 screen endpoints": {
+    "/auth/me canDataExport (user when the setting is absent)": {
+      "user": true,
+      "admin": true
+    },
+    "master list (id and levels)": [],
+    "nonexistent master -> 404": {
+      "master": {
+        "status": 404,
+        "reason": null
+      }
+    },
+    "access: none -> me is false, list is 403": {
+      "me": false,
+      "list": {
+        "status": 403,
+        "reason": "export_forbidden"
+      }
+    }
+  },
+  "17 regions with data and their counts": {
+    "nonexistent master -> 404": {
+      "status": 404,
+      "reason": null
+    }
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "01 default (TILE_SERVER_AUTH not set)": {
+    "create without a key (401)": {
+      "status": 401
+    },
+    "GET /connection without a key (401)": {
+      "status": 401
+    },
+    "create with a key": {
+      "status": 200,
+      "pg_role_set": false,
+      "pg_role_ignored": false
+    },
+    "startup warning (none)": []
+  },
+  "02 TILE_SERVER_AUTH=none (no render user)": {
+    "create without a key": {
+      "status": 200,
+      "pg_role_set": true,
+      "pg_role_ignored": false
+    },
+    "GET /connection without a key": {
+      "status": 200
+    },
+    "GET /layers?ids= without a key": {
+      "status": 200,
+      "pg_role_set": true,
+      "pg_role_ignored": false
+    },
+    "PUT /setup without a key (key required)": {
+      "status": 401
+    },
+    "POST /setup without a key (key required)": {
+      "status": 401
+    },
+    "POST /setup/revert without a key (key required)": {
+      "status": 401
+    },
+    "tile (switch mode, so it runs as pg_role)": {
+      "status": 200,
+      "who": [
+        "tar[golden_tar_reader]"
+      ]
+    },
+    "startup warning ([SECURITY]: open, no render user)": [
+      "[SECURITY] TILE_SERVER_AUTH=none: management requests (layers with user SQL, destinations, connection) are accepted without a key. Anyone who can reach tile-server can run SQL on its DB. Keep it on an internal network or restrict it in front, and set a render user (db.yaml render). /setup still needs TILE_SERVER_API_KEY.",
+      "[SECURITY] TILE_SERVER_AUTH=none without a render user (db.yaml render): anyone who can reach tile-server can send user SQL, and it can leave the layer's DB role (RESET ROLE) and act as tile-server's DB user, which owns the tile-server tables. Set a render user."
+    ]
+  },
+  "03 TILE_SERVER_AUTH=none (with render user)": {
+    "create without a key": {
+      "status": 200,
+      "pg_role_set": true,
+      "pg_role_ignored": false
+    },
+    "tile (switches from the render user to pg_role)": {
+      "status": 200,
+      "who": [
+        "tar[golden_tar_reader]"
+      ]
+    },
+    "startup warning ([SECURITY]: open, layer created without pg_role in 01)": [
+      "[SECURITY] TILE_SERVER_AUTH=none: management requests (layers with user SQL, destinations, connection) are accepted without a key. Anyone who can reach tile-server can run SQL on its DB. Keep it on an internal network or restrict it in front, and set a render user (db.yaml render). /setup still needs TILE_SERVER_API_KEY.",
+      "[SECURITY] 1 layer(s) have no pg_role. They run on tile-server's own connection as before (the render user \"golden_tar_render\" does not protect them). Give those layers a pg_role to run them through the render user."
+    ]
+  },
+  "04 unknown value for TILE_SERVER_AUTH (does not start)": {
+    "exit": 1,
+    "logs": [
+      "[CONFIG] TILE_SERVER_AUTH must be \"key\" or \"none\" (got \"open\")"
+    ]
+  },
+  "05 role_mode: ignore (no render user)": {
+    "create with pg_role (recorded but not used)": {
+      "status": 200,
+      "pg_role_set": true,
+      "pg_role_ignored": true
+    },
+    "create without pg_role": {
+      "status": 200,
+      "pg_role_set": false,
+      "pg_role_ignored": false
+    },
+    "role_login: true (403)": {
+      "status": 403,
+      "reason": "role_not_configured"
+    },
+    "tile (runs as the connection user)": {
+      "status": 200,
+      "who": [
+        "tar[golden_tar_app]"
+      ]
+    },
+    "tile of the layer created in 02 (connection user even though pg_role is recorded)": {
+      "status": 200,
+      "who": [
+        "tar[golden_tar_app]"
+      ]
+    },
+    "startup warning ([SECURITY]: no render user)": [
+      "[SECURITY] db.yaml role_mode: ignore without a render user: user SQL of every layer runs as tile-server's DB user \"golden_tar_app\", which owns the tile-server tables. A layer's SQL can read and rewrite other layers. Set a render user (db.yaml render) that owns nothing and has SELECT on the data."
+    ]
+  },
+  "06 role_mode: ignore (with render user, missing GRANT)": {
+    "tile (runs as the render user)": {
+      "status": 200,
+      "who": [
+        "tar[golden_tar_render]"
+      ]
+    },
+    "layer without pg_role also runs as the render user": {
+      "status": 200,
+      "who": [
+        "tar[golden_tar_render]"
+      ]
+    },
+    "create cache (render user lacks CREATE on the dedicated schema)": {
+      "status": 422,
+      "reason": "sql_permission_error"
+    },
+    "startup warning ([CONFIG]: cannot SET ROLE, no CREATE)": [
+      "[CONFIG] db.yaml role_mode: ignore: tile-server's DB user \"golden_tar_app\" cannot SET ROLE to the render user \"golden_tar_render\". Cache tables made by the render user cannot be dropped (rebuilds and GC fail with 42501). GRANT \"golden_tar_render\" TO \"golden_tar_app\" (PostgreSQL 16 and later: WITH INHERIT FALSE, SET TRUE).",
+      "[CONFIG] db.yaml role_mode: ignore: the render user \"golden_tar_render\" has no USAGE and CREATE on the cache table schema \"golden_tar_tile_cache\"; building cache layers fails with 42501. GRANT USAGE, CREATE ON SCHEMA \"golden_tar_tile_cache\" TO \"golden_tar_render\"."
+    ]
+  },
+  "07 role_mode: ignore (with render user, GRANT done)": {
+    "create cache": {
+      "status": 200,
+      "pg_role_set": true,
+      "pg_role_ignored": true
+    },
+    "tile (cache)": {
+      "status": 200,
+      "who": [
+        "tar[golden_tar_render]"
+      ]
+    },
+    "cache tables (owned by the render user)": [
+      {
+        "owner": "golden_tar_render",
+        "tables": 1
+      }
+    ],
+    "rebuild (the render user can rebuild)": {
+      "status": 200,
+      "pg_role_set": true,
+      "pg_role_ignored": true
+    },
+    "tile after rebuild": {
+      "status": 200,
+      "who": [
+        "tar[golden_tar_render]"
+      ]
+    },
+    "cache tables after rebuild (the previous generation is dropped after a grace period)": [
+      {
+        "owner": "golden_tar_render",
+        "tables": 2
+      }
+    ],
+    "startup warning (none)": []
+  },
+  "08 back to role_mode: switch (runs as the recorded pg_role)": {
+    "tile": {
+      "status": 200,
+      "who": [
+        "tar[golden_tar_reader]"
+      ]
+    },
+    "layer row (pg_role_ignored goes back to false)": {
+      "status": 200,
+      "pg_role_set": true,
+      "pg_role_ignored": false
+    }
+  },
+  "09 role_mode: ignore with strict mode (503)": {
+    "create": {
+      "status": 503,
+      "reason": "invalid_config"
+    },
+    "tile": {
+      "status": 503,
+      "reason": "invalid_config"
+    },
+    "startup warning ([CONFIG])": [
+      "[CONFIG] db.yaml role_mode: ignore cannot be combined with sql_mode: strict. Layers and tiles respond 503 until it is fixed."
+    ]
+  },
+  "10 unknown role_mode (503)": {
+    "create": {
+      "status": 503,
+      "reason": "invalid_config"
+    },
+    "startup warning ([CONFIG])": [
+      "[CONFIG] db.yaml role_mode must be \"switch\" or \"ignore\". Layers and tiles respond 503 until it is fixed."
+    ]
+  },
+  "11 passwords do not appear": []
+}

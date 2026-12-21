@@ -1,0 +1,26 @@
+{
+    "compilerOptions": {
+        "target": "es2025",
+        "module": "esnext",
+        "moduleResolution": "bundler",
+        "allowJs": true,
+        "checkJs": false,
+        "rootDir": "./src",
+        "outDir": "./dist",
+        "strict": false,
+        "strictNullChecks": true,
+        "useUnknownInCatchVariables": true,
+        "esModuleInterop": true,
+        "skipLibCheck": false,
+        "forceConsistentCasingInFileNames": true,
+
+        "paths": {
+            "@src/*": ["./src/*"],
+            "@manager/*": ["./src/manager/*"],
+            "@service/*": ["./src/service/*"],
+            "@gateway/*": ["./src/gateway/*"],
+        }
+    },
+    "include": ["src/**/*"],
+    "exclude": ["node_modules", "dist"],
+}

@@ -1,0 +1,517 @@
+{
+  "01 initial": {
+    "owner state": {
+      "status": 200,
+      "allowed": true,
+      "role_required": false,
+      "token": null,
+      "app_origin": null,
+      "tile_columns": [
+        {
+          "layer_uid": "GSP-LAYER-000000001",
+          "name": "Public open",
+          "all": true,
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "layer_uid": "GSP-LAYER-000000002",
+          "name": "Public closed",
+          "all": true,
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "layer_uid": "GSP-LAYER-000000003",
+          "name": "Public rls",
+          "all": true,
+          "columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    "a user without a share is not told it exists -> 404": {
+      "status": 404,
+      "reason": null
+    },
+    "nonexistent token -> 404": {
+      "status": 404,
+      "reason": null,
+      "cache": null
+    }
+  },
+  "02 create": {
+    "response": {
+      "status": 200,
+      "allowed": true,
+      "role_required": false,
+      "token": "<token1>",
+      "app_origin": null,
+      "tile_columns": [
+        {
+          "layer_uid": "GSP-LAYER-000000001",
+          "name": "Public open",
+          "all": true,
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "layer_uid": "GSP-LAYER-000000002",
+          "name": "Public closed",
+          "all": true,
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "layer_uid": "GSP-LAYER-000000003",
+          "name": "Public rls",
+          "all": true,
+          "columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    "token format (32 base64url characters)": true,
+    "opens without sign-in": {
+      "status": 200,
+      "kind": "map",
+      "name": "Map to publish",
+      "cache": "no-store",
+      "items": [
+        {
+          "layer_uid": "GSP-LAYER-000000001",
+          "visible": true,
+          "opacity": 1
+        },
+        {
+          "layer_uid": "GSP-LAYER-000000002",
+          "visible": false,
+          "opacity": 0.5
+        },
+        {
+          "layer_uid": "GSP-LAYER-000000003",
+          "visible": true,
+          "opacity": 1
+        }
+      ],
+      "layer_names": [
+        "Public open",
+        "Public closed",
+        "Public rls"
+      ],
+      "basemap": null,
+      "view": null
+    },
+    "layer fields (only what is needed to draw)": [
+      "color",
+      "geom_column",
+      "geom_type",
+      "key_kind",
+      "key_property",
+      "label_columns",
+      "layer_id",
+      "name",
+      "overview",
+      "source_layer",
+      "srid",
+      "style",
+      "tile_url",
+      "uid",
+      "updated_at"
+    ],
+    "response keys": [
+      "basemap",
+      "cache",
+      "cover",
+      "extent",
+      "items",
+      "kind",
+      "layers",
+      "name",
+      "settings",
+      "status",
+      "view"
+    ],
+    "does not include the owner uid, email, SQL or table name": [],
+    "has basemap settings": true,
+    "the same operation adds no version (enable again)": {
+      "same_token": true,
+      "versions_added": 0
+    },
+    "not mixed into the map share (users, everyone) response": {
+      "status": 200,
+      "all": null,
+      "all_hide_sql": false,
+      "users": []
+    },
+    "is not the token of another map": {
+      "status": 404,
+      "reason": null,
+      "cache": null
+    },
+    "malformed token (short, symbols) -> 404": [
+      {
+        "status": 404,
+        "reason": null,
+        "cache": null
+      },
+      {
+        "status": 404,
+        "reason": null,
+        "cache": null
+      },
+      {
+        "status": 404,
+        "reason": null,
+        "cache": null
+      }
+    ]
+  },
+  "03 permissions": {
+    "a user with an edit share cannot view -> 403 not_owner": {
+      "status": 403,
+      "reason": "not_owner"
+    },
+    "a user with an edit share cannot create, recreate or stop": [
+      {
+        "status": 403,
+        "reason": "not_owner"
+      },
+      {
+        "status": 403,
+        "reason": "not_owner"
+      }
+    ],
+    "the token is unchanged": 200,
+    "admin can view (token)": {
+      "status": 200,
+      "allowed": true,
+      "role_required": false,
+      "token": "<token1>",
+      "app_origin": null,
+      "tile_columns": [
+        {
+          "layer_uid": "GSP-LAYER-000000001",
+          "name": "Public open",
+          "all": true,
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "layer_uid": "GSP-LAYER-000000002",
+          "name": "Public closed",
+          "all": true,
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "layer_uid": "GSP-LAYER-000000003",
+          "name": "Public rls",
+          "all": true,
+          "columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    "another map (no share) is 404 for OTHER": {
+      "status": 404,
+      "reason": null
+    },
+    "invalid op -> 400": {
+      "status": 400,
+      "reason": "invalid_body"
+    },
+    "no body -> 400": {
+      "status": 400,
+      "reason": "invalid_body"
+    }
+  },
+  "04 recreate": {
+    "the token changes": true,
+    "the previous token cannot be opened -> 404": {
+      "status": 404,
+      "reason": null,
+      "cache": null
+    },
+    "the new token opens": 200,
+    "still one link (a version is added to the same row)": 1,
+    "the share history is kept as versions": 2
+  },
+  "05 stop": {
+    "response (token is null)": {
+      "status": 200,
+      "allowed": true,
+      "role_required": false,
+      "token": null,
+      "app_origin": null,
+      "tile_columns": [
+        {
+          "layer_uid": "GSP-LAYER-000000001",
+          "name": "Public open",
+          "all": true,
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "layer_uid": "GSP-LAYER-000000002",
+          "name": "Public closed",
+          "all": true,
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "layer_uid": "GSP-LAYER-000000003",
+          "name": "Public rls",
+          "all": true,
+          "columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    "a stopped token cannot be opened -> 404": {
+      "status": 404,
+      "reason": null,
+      "cache": null
+    },
+    "stop again (no-op)": {
+      "status": 200,
+      "allowed": true,
+      "role_required": false,
+      "token": null,
+      "app_origin": null,
+      "tile_columns": [
+        {
+          "layer_uid": "GSP-LAYER-000000001",
+          "name": "Public open",
+          "all": true,
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "layer_uid": "GSP-LAYER-000000002",
+          "name": "Public closed",
+          "all": true,
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "layer_uid": "GSP-LAYER-000000003",
+          "name": "Public rls",
+          "all": true,
+          "columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    "regenerate alone creates one if none exists": {
+      "created": true,
+      "new_token": true
+    }
+  },
+  "06 public links not allowed (public_link: false)": {
+    "an already created link cannot be opened either -> 404": {
+      "status": 404,
+      "reason": null,
+      "cache": null
+    },
+    "state is allowed: false (the token is returned, so it can be copied again)": {
+      "status": 200,
+      "allowed": false,
+      "role_required": false,
+      "token": "<token4>",
+      "app_origin": null,
+      "tile_columns": [
+        {
+          "layer_uid": "GSP-LAYER-000000001",
+          "name": "Public open",
+          "all": true,
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "layer_uid": "GSP-LAYER-000000002",
+          "name": "Public closed",
+          "all": true,
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "layer_uid": "GSP-LAYER-000000003",
+          "name": "Public rls",
+          "all": true,
+          "columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    "cannot create -> 403 public_link_disabled": {
+      "status": 403,
+      "reason": "public_link_disabled"
+    },
+    "cannot recreate -> 403": {
+      "status": 403,
+      "reason": "public_link_disabled"
+    },
+    "stopping is possible": {
+      "status": 200,
+      "allowed": false,
+      "role_required": false,
+      "token": null,
+      "app_origin": null,
+      "tile_columns": [
+        {
+          "layer_uid": "GSP-LAYER-000000001",
+          "name": "Public open",
+          "all": true,
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "layer_uid": "GSP-LAYER-000000002",
+          "name": "Public closed",
+          "all": true,
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "layer_uid": "GSP-LAYER-000000003",
+          "name": "Public rls",
+          "all": true,
+          "columns": [
+            "id"
+          ]
+        }
+      ]
+    }
+  },
+  "07 allowed again": {
+    "opens": 200
+  },
+  "08 public link of a layer": {
+    "can create": {
+      "status": 200,
+      "allowed": true,
+      "role_required": false,
+      "token": "<token6>",
+      "app_origin": null,
+      "tile_columns": [
+        {
+          "layer_uid": "GSP-LAYER-000000001",
+          "name": "Public open",
+          "all": true,
+          "columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    "opens without sign-in": {
+      "status": 200,
+      "kind": "layer",
+      "name": "Public open",
+      "items": [
+        {
+          "layer_uid": "GSP-LAYER-000000001",
+          "visible": true,
+          "opacity": 1
+        }
+      ],
+      "layers": [
+        "GSP-LAYER-000000001"
+      ],
+      "basemap": null
+    },
+    "does not include SQL or the owner": [],
+    "the kind is decided by the token (kind in the response is layer)": "layer",
+    "only the owner can create (a user with a view share cannot)": {
+      "status": 403,
+      "reason": "not_owner"
+    }
+  },
+  "09 after deletion": {
+    "link of a deleted layer -> 404": {
+      "status": 404,
+      "reason": null,
+      "cache": null
+    },
+    "the map remains (only the row of the deleted layer is dropped)": [
+      "GSP-LAYER-000000002",
+      "GSP-LAYER-000000003"
+    ],
+    "link of a deleted map -> 404": {
+      "status": 404,
+      "reason": null,
+      "cache": null
+    }
+  },
+  "10 strict mode": {
+    "no role for public links: state is role_required": {
+      "status": 200,
+      "allowed": true,
+      "role_required": true,
+      "token": "<token7>",
+      "app_origin": null,
+      "tile_columns": []
+    },
+    "no role for public links: cannot open -> 404": {
+      "status": 404,
+      "reason": null,
+      "cache": null
+    },
+    "no role for public links: cannot create -> 400 public_role_required": {
+      "status": 400,
+      "reason": "public_role_required"
+    },
+    "no role for public links: stopping is possible": {
+      "status": 200,
+      "allowed": true,
+      "role_required": true,
+      "token": null,
+      "app_origin": null,
+      "tile_columns": []
+    },
+    "golden_sp_full: only readable layers (layers with RLS or without privilege are removed row by row)": [
+      "GSP-LAYER-000000001"
+    ],
+    "golden_sp_full: the link of an RLS layer cannot be opened -> 404": {
+      "status": 404,
+      "reason": null,
+      "cache": null
+    },
+    "golden_sp_full: can create": 200,
+    "golden_sp_full: the link of a layer without privilege cannot be opened -> 404": {
+      "status": 404,
+      "reason": null,
+      "cache": null
+    },
+    "golden_sp_none: nothing is readable (the map opens but its item list is empty)": [],
+    "role not in roles of db.yaml: cannot decide, so nothing is handed over": []
+  },
+  "11 simple mode does not check": {
+    "hands over everything even without a role": [
+      "GSP-LAYER-000000001",
+      "GSP-LAYER-000000002",
+      "GSP-LAYER-000000003"
+    ]
+  }
+}

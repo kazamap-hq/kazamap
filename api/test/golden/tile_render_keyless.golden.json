@@ -1,0 +1,93 @@
+{
+  "01 the render user's password is correct": {
+    "create without a key (with pg_role, cache)": {
+      "status": 200
+    },
+    "tile (built on the render user's connection)": {
+      "status": 200,
+      "who": [
+        "trk[golden_trk_render]"
+      ]
+    },
+    "[SECURITY] render user lines": 0
+  },
+  "02 wrong render user password (city-r with auth: none)": {
+    "startup [SECURITY] (cannot log in as the render user)": [
+      "[SECURITY] cannot connect as the render user \"golden_trk_render\" (servers.yaml tenant \"city-r\" render): <28P01>. User SQL runs on tile-server's own connection as before (the render user does not protect anything). Fix it and restart tile-server."
+    ],
+    "create": {
+      "no key, with pg_role": {
+        "status": 503,
+        "reason": "render_user_unavailable"
+      },
+      "no key, with pg_role (direct)": {
+        "status": 503,
+        "reason": "render_user_unavailable"
+      },
+      "no key, no pg_role (meta from the start)": {
+        "status": 200
+      },
+      "admin key, with pg_role (falls back to meta)": {
+        "status": 200
+      }
+    },
+    "what remains": {
+      "rows of the layer that gave 503 without a key (map_configs, materialized_queries)": {
+        "map_configs": 0,
+        "materialized_queries": 0
+      }
+    },
+    "rebuild (async)": {
+      "enqueue without a key": {
+        "status": 200
+      },
+      "generation of the keyless job": "error",
+      "failed job": [
+        {
+          "keyless": true,
+          "failedReason": "the render user (servers.yaml tenant \"city-r\" render) cannot be used, and this tile server accepts management requests without a key; fix the render user and restart tile-server"
+        }
+      ],
+      "enqueue with the admin key": {
+        "status": 200
+      },
+      "generation of the admin-key job": "active",
+      "generation": [
+        {
+          "generation": 1,
+          "status": "stale"
+        },
+        {
+          "generation": 2,
+          "status": "error"
+        },
+        {
+          "generation": 3,
+          "status": "active"
+        }
+      ]
+    },
+    "tile (served even without a key)": {
+      "golden-trk-cache": {
+        "status": 200,
+        "who": [
+          "trk[golden_trk_r_app]"
+        ]
+      },
+      "golden-trk-admin": {
+        "status": 200,
+        "who": [
+          "trk[golden_trk_r_app]"
+        ]
+      },
+      "golden-trk-keyless-norole": {
+        "status": 200,
+        "who": [
+          "trk[golden_trk_r_app]"
+        ]
+      }
+    },
+    "[SECURITY] lines added after startup (not printed on every failure)": 0
+  },
+  "03 no password or key printed": []
+}

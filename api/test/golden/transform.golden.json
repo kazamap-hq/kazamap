@@ -1,0 +1,491 @@
+{
+  "check": {
+    "accepted": {
+      "simple": {
+        "ok": "SELECT upper(\"name\") AS \"name\", CAST(pop AS INTEGER) AS pop FROM \"source\" WHERE (pop IS NOT NULL)"
+      },
+      "upper_case_source": {
+        "ok": "SELECT * FROM \"SOURCE\""
+      },
+      "cte": {
+        "ok": "WITH a AS (SELECT * FROM \"source\"), b AS (SELECT * FROM a WHERE (pop > 1))SELECT * FROM b"
+      },
+      "join_values": {
+        "ok": "SELECT s.*, v.\"label\" FROM \"source\" AS s LEFT JOIN (SELECT * FROM (VALUES ('1', 'one')) AS valueslist) AS v(k, \"label\") ON ((s.code = v.k))"
+      },
+      "union": {
+        "ok": "(SELECT \"name\" FROM \"source\") UNION ALL (SELECT \"name\" FROM \"source\")"
+      },
+      "window": {
+        "ok": "SELECT *, row_number() OVER (PARTITION BY code ORDER BY pop DESC) AS rn FROM \"source\" QUALIFY (rn = 1)"
+      },
+      "spatial": {
+        "ok": "SELECT \"name\", st_point(CAST(lon AS DOUBLE), CAST(lat AS DOUBLE)) AS geom FROM \"source\""
+      },
+      "comment_and_semicolon": {
+        "ok": "SELECT * FROM \"source\""
+      },
+      "subquery_in_expr": {
+        "ok": "SELECT *, (SELECT count_star() FROM \"source\") AS total FROM \"source\""
+      },
+      "recursive_cte": {
+        "ok": "WITH RECURSIVE r AS ((SELECT 1 AS n) UNION  ALL (SELECT (n + 1) FROM r WHERE (n < 3)))SELECT s.*, r.n FROM \"source\" AS s , r"
+      },
+      "cte_in_subquery": {
+        "ok": "SELECT * FROM (WITH a AS (SELECT * FROM \"source\")SELECT * FROM a)"
+      }
+    },
+    "rejected": {
+      "copy": {
+        "reason": "syntax",
+        "detail": "Only SELECT statements can be serialized to json!"
+      },
+      "attach": {
+        "reason": "syntax",
+        "detail": "Only SELECT statements can be serialized to json!"
+      },
+      "set": {
+        "reason": "syntax",
+        "detail": "Only SELECT statements can be serialized to json!"
+      },
+      "two_statements": {
+        "reason": "multiple_statements",
+        "detail": null
+      },
+      "read_text": {
+        "reason": "forbidden_table",
+        "detail": "read_text"
+      },
+      "read_csv_in_join": {
+        "reason": "forbidden_table",
+        "detail": "read_csv"
+      },
+      "st_read": {
+        "reason": "forbidden_table",
+        "detail": "st_read"
+      },
+      "query_function": {
+        "reason": "forbidden_table",
+        "detail": "query"
+      },
+      "table_function_in_subquery": {
+        "reason": "forbidden_table",
+        "detail": "read_blob"
+      },
+      "settings_function": {
+        "reason": "forbidden_table",
+        "detail": "duckdb_settings"
+      },
+      "schema_qualified": {
+        "reason": "forbidden_table",
+        "detail": "main.source"
+      },
+      "catalog_view": {
+        "reason": "forbidden_table",
+        "detail": "information_schema.tables"
+      },
+      "other_table": {
+        "reason": "forbidden_table",
+        "detail": "sqlite_master"
+      },
+      "describe": {
+        "reason": "forbidden_table",
+        "detail": "SHOW_REF"
+      },
+      "parameter_q": {
+        "reason": "parameter",
+        "detail": null
+      },
+      "parameter_dollar": {
+        "reason": "parameter",
+        "detail": null
+      },
+      "current_setting": {
+        "reason": "forbidden_function",
+        "detail": "current_setting"
+      },
+      "syntax": {
+        "reason": "syntax",
+        "detail": "syntax error at or near \"SELEC\""
+      },
+      "break_out": {
+        "reason": "syntax",
+        "detail": "syntax error at or near \")\""
+      },
+      "cte_out_of_scope": {
+        "reason": "forbidden_table",
+        "detail": "pg_settings"
+      },
+      "cte_self_reference": {
+        "reason": "forbidden_table",
+        "detail": "duckdb_databases"
+      },
+      "cte_forward_reference": {
+        "reason": "forbidden_table",
+        "detail": "b"
+      },
+      "cte_sibling_subquery": {
+        "reason": "forbidden_table",
+        "detail": "sqlite_master"
+      }
+    }
+  },
+  "read": {
+    "filter_and_compute": {
+      "columns": [
+        {
+          "name": "code",
+          "type": "text"
+        },
+        {
+          "name": "name",
+          "type": "text"
+        },
+        {
+          "name": "pop_k",
+          "type": "double precision"
+        }
+      ],
+      "geometry": null,
+      "rows": 3,
+      "null_geometry_rows": 0,
+      "values": [
+        [
+          "01101",
+          "札幌市中央区",
+          "250.0"
+        ],
+        [
+          "13101",
+          "千代田区",
+          "67.0"
+        ],
+        [
+          "13102",
+          "中央区",
+          "170.0"
+        ]
+      ]
+    },
+    "columns_and_code": {
+      "columns": [
+        {
+          "name": "city_code",
+          "type": "text"
+        },
+        {
+          "name": "label",
+          "type": "text"
+        }
+      ],
+      "geometry": null,
+      "rows": 4,
+      "null_geometry_rows": 0,
+      "values": [
+        [
+          "01101",
+          "札幌市中央区（01101）"
+        ],
+        [
+          "13101",
+          "千代田区（13101）"
+        ],
+        [
+          "13102",
+          "中央区（13102）"
+        ],
+        [
+          "99999",
+          "不明（99999）"
+        ]
+      ]
+    },
+    "native_geometry": {
+      "columns": [
+        {
+          "name": "code",
+          "type": "text"
+        }
+      ],
+      "geometry": {
+        "column": "geom",
+        "geomType": "Point",
+        "srid": 4326
+      },
+      "rows": 3,
+      "null_geometry_rows": 0,
+      "values": [
+        [
+          "01101",
+          "010100000017D9CEF753AB6140D7A3703D0A874540"
+        ],
+        [
+          "13101",
+          "01010000006ABC74931878614046B6F3FDD4D84140"
+        ],
+        [
+          "13102",
+          "010100000062105839B4786140F6285C8FC2D54140"
+        ]
+      ]
+    },
+    "xy_and_lookup": {
+      "columns": [
+        {
+          "name": "code",
+          "type": "text"
+        },
+        {
+          "name": "ward",
+          "type": "text"
+        }
+      ],
+      "geometry": {
+        "column": "geom",
+        "geomType": "Point",
+        "srid": 4326
+      },
+      "rows": 4,
+      "null_geometry_rows": 1,
+      "values": [
+        [
+          "01101",
+          null,
+          "010100000017D9CEF753AB6140D7A3703D0A874540"
+        ],
+        [
+          "13101",
+          "千代田",
+          "01010000006ABC74931878614046B6F3FDD4D84140"
+        ],
+        [
+          "13102",
+          "中央",
+          "010100000062105839B4786140F6285C8FC2D54140"
+        ],
+        [
+          "99999",
+          null,
+          null
+        ]
+      ]
+    },
+    "unknown_column": {
+      "error": "invalid_transform",
+      "message": "Binder Error: Referenced column \"nope\" not found in FROM clause!\nCandidate bindings: \"pop\", \"code\", \"name\", \"lon\""
+    },
+    "forbidden": {
+      "error": "invalid_transform",
+      "message": "forbidden_table: read_text"
+    },
+    "not_select": {
+      "error": "invalid_transform",
+      "message": "syntax: Only SELECT statements can be serialized to json!"
+    },
+    "missing_source": {
+      "error": "column_not_found",
+      "message": "name"
+    },
+    "no_rows": {
+      "error": "no_rows",
+      "message": "no_rows"
+    }
+  },
+  "merged": {
+    "union_then_aggregate": {
+      "columns": [
+        {
+          "name": "n",
+          "type": "bigint"
+        },
+        {
+          "name": "first_code",
+          "type": "text"
+        },
+        {
+          "name": "last_code",
+          "type": "text"
+        }
+      ],
+      "geometry": null,
+      "rows": 1,
+      "values": [
+        [
+          "6",
+          "01101",
+          "99999"
+        ]
+      ]
+    },
+    "filter_both": {
+      "columns": [
+        {
+          "name": "code",
+          "type": "text"
+        },
+        {
+          "name": "name",
+          "type": "text"
+        },
+        {
+          "name": "pop_k",
+          "type": "double precision"
+        }
+      ],
+      "geometry": null,
+      "rows": 5,
+      "values": [
+        [
+          "01101",
+          "札幌市中央区",
+          "250.0"
+        ],
+        [
+          "13101",
+          "千代田区",
+          "67.0"
+        ],
+        [
+          "13102",
+          "中央区",
+          "170.0"
+        ],
+        [
+          "27100",
+          "大阪市",
+          "2750.0"
+        ],
+        [
+          "40130",
+          "福岡市",
+          "1640.0"
+        ]
+      ]
+    },
+    "columns_and_geometry": {
+      "columns": [
+        {
+          "name": "city_code",
+          "type": "text"
+        },
+        {
+          "name": "name",
+          "type": "text"
+        }
+      ],
+      "geometry": {
+        "column": "geom",
+        "geomType": "Point",
+        "srid": 4326
+      },
+      "rows": 5,
+      "values": [
+        [
+          "01101",
+          "札幌市中央区",
+          "010100000017D9CEF753AB6140D7A3703D0A874540"
+        ],
+        [
+          "13101",
+          "千代田区",
+          "01010000006ABC74931878614046B6F3FDD4D84140"
+        ],
+        [
+          "13102",
+          "中央区",
+          "010100000062105839B4786140F6285C8FC2D54140"
+        ],
+        [
+          "27100",
+          "大阪市",
+          "0101000000F2D24D6210F0604046B6F3FDD4584140"
+        ],
+        [
+          "40130",
+          "福岡市",
+          "0101000000BE9F1A2FDD4C6040EC51B81E85CB4040"
+        ]
+      ]
+    },
+    "with_source_column": {
+      "issues": [
+        {
+          "path": "source_column",
+          "reason": "not_applicable"
+        }
+      ]
+    }
+  },
+  "input_uid": {
+    "both_inputs": {
+      "columns": [
+        {
+          "name": "name",
+          "type": "text"
+        }
+      ],
+      "source_uid": true,
+      "values": [
+        [
+          "AAAA-BBBB-CCCC-0001",
+          "東京"
+        ],
+        [
+          "AAAA-BBBB-CCCC-0002",
+          "新宿"
+        ],
+        [
+          "AAAA-BBBB-CCCC-0003",
+          "品川"
+        ]
+      ]
+    },
+    "columns_include_uid": {
+      "columns": [
+        {
+          "name": "name",
+          "type": "text"
+        }
+      ],
+      "source_uid": true,
+      "values": [
+        [
+          "AAAA-BBBB-CCCC-0001",
+          "東京"
+        ],
+        [
+          "AAAA-BBBB-CCCC-0002",
+          "新宿"
+        ],
+        [
+          "AAAA-BBBB-CCCC-0003",
+          "品川"
+        ]
+      ]
+    },
+    "columns_without_uid": {
+      "columns": [
+        {
+          "name": "name",
+          "type": "text"
+        }
+      ],
+      "source_uid": false,
+      "values": [
+        [
+          "東京"
+        ],
+        [
+          "新宿"
+        ],
+        [
+          "品川"
+        ]
+      ]
+    },
+    "one_input_only": {
+      "error": "invalid_key",
+      "message": "1 rows have an empty or malformed kz_uid"
+    }
+  }
+}

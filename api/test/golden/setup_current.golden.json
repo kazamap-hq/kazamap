@@ -1,0 +1,933 @@
+{
+  "01 MaskSecrets": {
+    "app": {
+      "cors": false,
+      "tile_server_endpoint": "/tiles",
+      "ai": {
+        "provider": "anthropic",
+        "api_key": {
+          "$secret": "ai.api_key"
+        },
+        "model": "m"
+      },
+      "notify": {
+        "email": {
+          "to": [
+            "admin@example.jp"
+          ]
+        },
+        "webhooks": [
+          {
+            "type": "slack",
+            "url": {
+              "$secret": "notify.webhooks.0.url"
+            }
+          },
+          {
+            "type": "slack_bot",
+            "token": {
+              "$secret": "notify.webhooks.1.token"
+            },
+            "channel": "C1"
+          },
+          {
+            "type": "json",
+            "url": {
+              "$secret": "notify.webhooks.2.url"
+            },
+            "headers": {
+              "$secret": "notify.webhooks.2.headers"
+            }
+          }
+        ]
+      },
+      "mail": {
+        "host": "smtp.example.jp",
+        "port": 587,
+        "user": "kazamap",
+        "pass": {
+          "$secret": "mail.pass"
+        },
+        "from": "kazamap <noreply@example.jp>"
+      }
+    },
+    "empty, missing, and environment variable names only are not masked": {
+      "host": "h",
+      "pass": ""
+    },
+    "environment variable name only": {
+      "type": "oidc",
+      "client_secret": "${KZ_ENV_OIDC_SECRET}"
+    },
+    "names mixed with text are masked": {
+      "type": "oidc",
+      "client_secret": {
+        "$secret": "client_secret"
+      }
+    },
+    "names not starting with KZ_ENV_ are masked": {
+      "host": "h",
+      "password": {
+        "$secret": "password"
+      }
+    },
+    "db ssl.key, passphrase, pfx (ca and cert are not masked)": {
+      "host": "h",
+      "ssl": {
+        "rejectUnauthorized": false,
+        "key": {
+          "$secret": "ssl.key"
+        },
+        "passphrase": {
+          "$secret": "ssl.passphrase"
+        },
+        "pfx": {
+          "$secret": "ssl.pfx"
+        },
+        "cert": "-----BEGIN CERTIFICATE-----public"
+      }
+    },
+    "ssl in roles too": {
+      "host": "h",
+      "roles": {
+        "a": {
+          "password": {
+            "$secret": "roles.a.password"
+          },
+          "ssl": {
+            "key": {
+              "$secret": "roles.a.ssl.key"
+            },
+            "ca": "public-ca"
+          }
+        }
+      }
+    },
+    "password and ssl of render (the rendering user) too": {
+      "host": "h",
+      "render": {
+        "user": "kazamap_render",
+        "password": {
+          "$secret": "render.password"
+        },
+        "ssl": {
+          "key": {
+            "$secret": "render.ssl.key"
+          },
+          "ca": "public-ca"
+        }
+      }
+    },
+    "does not modify the original value": {
+      "pass": "p"
+    }
+  },
+  "02 GET /setup/current": {
+    "response": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "result": true,
+        "rows": [
+          {
+            "values": {
+              "db": {
+                "host": "localhost",
+                "port": 5433,
+                "user": "kazamap_app",
+                "password": {
+                  "$secret": "password"
+                },
+                "database": "kazamap_golden",
+                "system_schema": "kazamap",
+                "system_prefix": "",
+                "roles": {
+                  "analyst": {
+                    "user": "analyst_login",
+                    "password": {
+                      "$secret": "roles.analyst.password"
+                    }
+                  }
+                }
+              },
+              "redis": {
+                "host": "redis.internal",
+                "port": 6379,
+                "password": {
+                  "$secret": "password"
+                },
+                "user": "default",
+                "database": 3
+              },
+              "auth": {
+                "type": "oidc",
+                "issuer_url": "https://idp.example.jp",
+                "client_id": "${KZ_ENV_GOLDEN_CUR_OIDC}",
+                "client_secret": {
+                  "$secret": "client_secret"
+                }
+              },
+              "app": {
+                "cors": false,
+                "tile_server_endpoint": "/tiles",
+                "notify": {
+                  "email": {
+                    "to": [
+                      "admin@example.jp"
+                    ]
+                  },
+                  "webhooks": [
+                    {
+                      "type": "slack",
+                      "url": {
+                        "$secret": "notify.webhooks.0.url"
+                      }
+                    },
+                    {
+                      "type": "slack_bot",
+                      "token": {
+                        "$secret": "notify.webhooks.1.token"
+                      },
+                      "channel": "C1"
+                    },
+                    {
+                      "type": "json",
+                      "url": {
+                        "$secret": "notify.webhooks.2.url"
+                      },
+                      "headers": {
+                        "$secret": "notify.webhooks.2.headers"
+                      }
+                    }
+                  ]
+                }
+              },
+              "mail": {
+                "host": "smtp.example.jp",
+                "port": 587,
+                "user": "kazamap",
+                "pass": {
+                  "$secret": "pass"
+                },
+                "from": "kazamap <noreply@example.jp>"
+              },
+              "ai": {
+                "provider": "anthropic",
+                "api_key": {
+                  "$secret": "api_key"
+                },
+                "model": "m"
+              },
+              "error_report": {}
+            },
+            "revision": "<16-digit hex>",
+            "hints": {
+              "env_api_base_url": null,
+              "kz_env_public_url": null
+            }
+          }
+        ]
+      }
+    },
+    "no secret value is exposed": [],
+    "${ENV} is not expanded": "${KZ_ENV_GOLDEN_CUR_OIDC}",
+    "admin only, API keys not allowed": {
+      "role": "admin",
+      "denyApiKey": true
+    }
+  },
+  "03 RestoreSecrets": {
+    "unchanged placeholder keeps the current value": {
+      "cors": false,
+      "tile_server_endpoint": "/tiles",
+      "ai": {
+        "provider": "anthropic",
+        "api_key": "<ai>",
+        "model": "m"
+      },
+      "notify": {
+        "email": {
+          "to": [
+            "admin@example.jp"
+          ]
+        },
+        "webhooks": [
+          {
+            "type": "slack",
+            "url": "<slack>"
+          },
+          {
+            "type": "slack_bot",
+            "token": "<bot>",
+            "channel": "C1"
+          },
+          {
+            "type": "json",
+            "url": "<json>",
+            "headers": {
+              "Authorization": "<header>"
+            }
+          }
+        ]
+      },
+      "mail": {
+        "host": "smtp.example.jp",
+        "port": 587,
+        "user": "kazamap",
+        "pass": "<mail>",
+        "from": "kazamap <noreply@example.jp>"
+      }
+    },
+    "a rewritten value is kept as is": {
+      "host": "smtp.example.jp",
+      "port": 587,
+      "user": "kazamap",
+      "pass": "new-pass",
+      "from": "kazamap <noreply@example.jp>"
+    },
+    "a placeholder with a changed destination (host) is an error": [
+      "pass"
+    ],
+    "a placeholder with a changed port is also an error": [
+      "pass"
+    ],
+    "a placeholder with a changed ai base_url is an error": [
+      "ai.api_key"
+    ],
+    "ai section: unchanged placeholder keeps the current value": {
+      "provider": "anthropic",
+      "api_key": "<ai>",
+      "model": "m"
+    },
+    "ai section: a placeholder with a changed provider is not restored": [
+      "api_key"
+    ],
+    "ai section: a placeholder with an added base_url is not restored": [
+      "api_key"
+    ],
+    "ai section: environment variable names only are not masked": {
+      "provider": "anthropic",
+      "api_key": "${KZ_ENV_ANTHROPIC_API_KEY}"
+    },
+    "a client_secret placeholder with a changed issuer_url is an error": [
+      "client_secret"
+    ],
+    "a placeholder in a place not in the table is an error (client_secret in issuer_url)": [
+      "issuer_url",
+      "client_secret"
+    ],
+    "a placeholder pointing at another row's secret is an error (token in headers)": [
+      "notify.webhooks.0.headers"
+    ],
+    "a placeholder without an original value is an error": [
+      "password"
+    ],
+    "a top-level placeholder is an error": [
+      "$secret"
+    ],
+    "secrets follow their webhooks when reordered": {
+      "notify": {
+        "webhooks": [
+          {
+            "type": "json",
+            "url": "<json>",
+            "headers": {
+              "Authorization": "<header>"
+            }
+          },
+          {
+            "type": "slack",
+            "url": "<slack>"
+          },
+          {
+            "type": "slack_bot",
+            "token": "<bot>",
+            "channel": "C1"
+          }
+        ]
+      }
+    },
+    "removing a webhook does not give its neighbor's secret": {
+      "notify": {
+        "webhooks": [
+          {
+            "type": "slack_bot",
+            "token": "<bot>",
+            "channel": "C1"
+          },
+          {
+            "type": "json",
+            "url": "<json>",
+            "headers": {
+              "Authorization": "<header>"
+            }
+          }
+        ]
+      }
+    },
+    "a headers placeholder is an error when the json url is changed": [
+      "notify.webhooks.0.headers"
+    ],
+    "a headers placeholder passes when a non-placeholder url is written with the same value": [],
+    "db roles and ssl.key": {
+      "host": "h",
+      "port": 5432,
+      "ssl": {
+        "key": "<sslKey>"
+      },
+      "roles": {
+        "a": {
+          "password": "<roleDb>"
+        }
+      }
+    },
+    "ssl.key is an error when the db host is changed": [
+      "ssl.key"
+    ],
+    "a roles password is an error when the main host is changed (when the role omits host)": [
+      "roles.a.password"
+    ],
+    "a roles password is an error when the role's host is changed": [
+      "roles.a.password"
+    ],
+    "a render password is an error when the render host is changed": [
+      "render.password"
+    ],
+    "a render password passes when the host is the same": [],
+    "renaming a role passes when the host is the same": [],
+    "a __proto__ key does not pollute Object.prototype": {
+      "errors": [],
+      "polluted": false,
+      "ownKey": [
+        "__proto__"
+      ]
+    }
+  },
+  "04 the connection test endpoints also restore placeholders": {
+    "valid_mail (unchanged placeholder)": {
+      "result": {
+        "result": true,
+        "rows": [
+          {
+            "status": true
+          }
+        ]
+      },
+      "verified": [
+        {
+          "host": "smtp.example.jp",
+          "pass": "<kept>"
+        }
+      ]
+    },
+    "valid_mail (placeholder with a changed host)": {
+      "result": {
+        "result": true,
+        "rows": [
+          {
+            "status": "SECRET_REENTER_REQUIRED"
+          }
+        ]
+      },
+      "verified": []
+    },
+    "check (a section with a changed-destination placeholder returns a code)": {
+      "result": true,
+      "rows": [
+        {
+          "mail": "SECRET_REENTER_REQUIRED"
+        }
+      ]
+    },
+    "placeholders are not restored before setup": {
+      "valid_db": {
+        "result": true,
+        "rows": [
+          {
+            "status": "SECRET_REENTER_REQUIRED"
+          }
+        ]
+      },
+      "check": {
+        "result": true,
+        "rows": [
+          {
+            "db": "SECRET_REENTER_REQUIRED"
+          }
+        ]
+      }
+    }
+  },
+  "05 PUT /setup: secrets remain when saved with unchanged placeholders": {
+    "result": {
+      "status": 200,
+      "last": {
+        "app": "DONE",
+        "ai": "DONE"
+      }
+    },
+    "secrets in app.yaml": {
+      "ai": {
+        "provider": "anthropic",
+        "api_key": "<ai>",
+        "model": "m"
+      },
+      "notify": {
+        "email": {
+          "to": [
+            "admin@example.jp"
+          ]
+        },
+        "webhooks": [
+          {
+            "type": "slack",
+            "url": "<slack>"
+          },
+          {
+            "type": "slack_bot",
+            "token": "<bot>",
+            "channel": "C1"
+          },
+          {
+            "type": "json",
+            "url": "<json>",
+            "headers": {
+              "Authorization": "<header>"
+            }
+          }
+        ]
+      },
+      "mail": {
+        "host": "smtp.example.jp",
+        "port": 587,
+        "user": "kazamap",
+        "pass": "<mail>",
+        "from": "kazamap <noreply@example.jp>"
+      }
+    },
+    "change records (none, as nothing changed)": 0
+  },
+  "05b PUT /setup: placeholders with a missing or wrong revision": {
+    "missing": {
+      "status": 500,
+      "last": {
+        "app": "CONFIG_CHANGED",
+        "mail": "CONFIG_CHANGED"
+      }
+    },
+    "wrong": {
+      "status": 500,
+      "last": {
+        "app": "CONFIG_CHANGED"
+      }
+    },
+    "revision is not needed without placeholders": {
+      "status": 200,
+      "last": {
+        "app": "DONE",
+        "ai": "DONE"
+      }
+    }
+  },
+  "06 PUT /setup: rewriting changes the value": {
+    "result": {
+      "status": 200,
+      "last": {
+        "app": "DONE",
+        "ai": "DONE"
+      }
+    },
+    "app.yaml": {
+      "ai": {
+        "provider": "anthropic",
+        "api_key": "<ai>",
+        "model": "m2"
+      },
+      "notify": {
+        "email": {
+          "to": [
+            "admin@example.jp"
+          ]
+        },
+        "webhooks": [
+          {
+            "type": "json",
+            "url": "<json>",
+            "headers": {
+              "Authorization": "<header>"
+            }
+          },
+          {
+            "type": "slack",
+            "url": "https://hooks.slack.com/services/NEW"
+          }
+        ]
+      },
+      "mail": {
+        "host": "smtp.example.jp",
+        "port": 587,
+        "user": "kazamap",
+        "pass": "new-mail-pass",
+        "from": "kazamap <noreply@example.jp>"
+      }
+    }
+  },
+  "06b PUT /setup: placeholders after another save since reading give CONFIG_CHANGED": {
+    "result": {
+      "status": 500,
+      "last": {
+        "app": "CONFIG_CHANGED"
+      }
+    },
+    "app.yaml is unchanged": true
+  },
+  "07 PUT /setup: a placeholder with a changed destination writes nothing": {
+    "result": {
+      "status": 500,
+      "last": {
+        "mail": "SECRET_REENTER_REQUIRED",
+        "auth": "SECRET_REENTER_REQUIRED"
+      }
+    },
+    "app.yaml is unchanged": true,
+    "auth.yaml is unchanged": true,
+    "verification was not reached": []
+  },
+  "08 PUT /setup: db is DB_CHANGE_NOT_SUPPORTED as before": {
+    "status": 500,
+    "last": {
+      "db": "DB_CHANGE_NOT_SUPPORTED"
+    }
+  },
+  "08b PUT /setup: ai": {
+    "a placeholder with a changed provider writes nothing": {
+      "status": 500,
+      "last": {
+        "ai": "SECRET_REENTER_REQUIRED"
+      }
+    },
+    "a malformed value (effort) writes nothing": {
+      "status": 500,
+      "last": {
+        "app": "CHECKED",
+        "ai": "invalid_parameter"
+      }
+    },
+    "app.yaml is unchanged": true,
+    "also checks the shape of ai written directly in app's YAML": {
+      "status": 500,
+      "last": {
+        "app": "CHECKED",
+        "ai": "invalid_parameter"
+      }
+    },
+    "app.yaml is still unchanged": true,
+    "adds only user_key (placeholder unchanged)": {
+      "status": 200,
+      "last": {
+        "app": "DONE",
+        "ai": "DONE"
+      }
+    },
+    "ai in app.yaml": {
+      "provider": "anthropic",
+      "api_key": "<ai>",
+      "model": "m2",
+      "user_key": {
+        "access": "admin"
+      }
+    }
+  },
+  "08c PUT /setup: turning ai off (user_key is kept)": {
+    "result": {
+      "status": 200,
+      "last": {
+        "app": "DONE",
+        "ai": "DONE"
+      }
+    },
+    "ai in app.yaml": {
+      "user_key": {
+        "access": "admin"
+      }
+    },
+    "ai from GET": {
+      "user_key": {
+        "access": "admin"
+      }
+    }
+  },
+  "09 change records": {
+    "rows": [
+      {
+        "kind": "settings",
+        "section": "app",
+        "keys": [
+          "ai.model",
+          "mail.pass",
+          "notify.webhooks"
+        ],
+        "created_user_uid": "GOLD-SCUR-ADMN-0001",
+        "db_case": null,
+        "db_before": null,
+        "db_after": null
+      },
+      {
+        "kind": "settings",
+        "section": "app",
+        "keys": [
+          "ai.user_key"
+        ],
+        "created_user_uid": "GOLD-SCUR-ADMN-0001",
+        "db_case": null,
+        "db_before": null,
+        "db_after": null
+      },
+      {
+        "kind": "settings",
+        "section": "app",
+        "keys": [
+          "ai.api_key",
+          "ai.model",
+          "ai.provider"
+        ],
+        "created_user_uid": "GOLD-SCUR-ADMN-0001",
+        "db_case": null,
+        "db_before": null,
+        "db_after": null
+      }
+    ],
+    "no values or secrets included": []
+  },
+  "10 ChangedKeys": {
+    "absent -> present": [
+      "a",
+      "b"
+    ],
+    "removed": [
+      "a"
+    ],
+    "swapping a leaf and an object": [
+      "cors"
+    ],
+    "arrays are taken whole": [
+      "l"
+    ],
+    "same": []
+  },
+  "11 PUT /setup: a null section is removed": {
+    "result": {
+      "status": 200,
+      "last": {
+        "app": "DONE"
+      }
+    },
+    "keys of app.yaml": [
+      "cors",
+      "notify",
+      "tile_server_endpoint"
+    ],
+    "records": [
+      {
+        "section": "app",
+        "keys": [
+          "ai",
+          "mail"
+        ]
+      }
+    ]
+  },
+  "12 config secrets: configuration without encryption": {
+    "GET /system/config_secrets": {
+      "result": true,
+      "rows": [
+        {
+          "encryption": false,
+          "keyring": {
+            "source": "file",
+            "current_key_id": null,
+            "key_ids": [],
+            "on_container_layer": false
+          },
+          "locations": []
+        }
+      ]
+    },
+    "POST /system/config_secrets/encrypt is 409": {
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "result": false,
+        "rows": [],
+        "position": "CONFIG_SECRETS",
+        "reason": "config_secret_encryption_off"
+      },
+      "statusCode": 409
+    },
+    "the key directory was created": false,
+    "admin only, API keys not allowed": [
+      {
+        "role": "admin",
+        "denyApiKey": true
+      },
+      {
+        "role": "admin",
+        "denyApiKey": true,
+        "enableSubPath": true
+      }
+    ]
+  },
+  "12b config secrets: PUT /setup with encryption": {
+    "GET /system/config_secrets (lists plaintext written by hand)": {
+      "result": true,
+      "rows": [
+        {
+          "encryption": true,
+          "keyring": {
+            "source": "file",
+            "current_key_id": null,
+            "key_ids": [],
+            "on_container_layer": false
+          },
+          "locations": [
+            {
+              "file": "db.yaml",
+              "path": "password",
+              "state": "plain"
+            },
+            {
+              "file": "db.yaml",
+              "path": "roles.analyst.password",
+              "state": "plain"
+            },
+            {
+              "file": "redis.yaml",
+              "path": "password",
+              "state": "plain"
+            },
+            {
+              "file": "auth.yaml",
+              "path": "client_secret",
+              "state": "plain"
+            },
+            {
+              "file": "app.yaml",
+              "path": "notify.webhooks.0.url",
+              "state": "plain"
+            },
+            {
+              "file": "app.yaml",
+              "path": "notify.webhooks.1.url",
+              "state": "plain"
+            },
+            {
+              "file": "app.yaml",
+              "path": "notify.webhooks.0.headers.Authorization",
+              "state": "plain"
+            }
+          ]
+        }
+      ]
+    },
+    "PUT /setup": {
+      "status": 200,
+      "last": {
+        "app": "DONE",
+        "ai": "DONE"
+      }
+    },
+    "plaintext in app.yaml and .bak": [],
+    "number of ciphertexts in app.yaml": 5,
+    "GET /setup/current exposes no secret value": [],
+    "GET /setup/current exposes no ciphertext": false,
+    "mail and ai of GET /setup/current": {
+      "mail": {
+        "host": "smtp.example.jp",
+        "port": 587,
+        "user": "kazamap",
+        "pass": {
+          "$secret": "pass"
+        },
+        "from": "kazamap <noreply@example.jp>"
+      },
+      "ai": {
+        "provider": "anthropic",
+        "api_key": {
+          "$secret": "api_key"
+        },
+        "model": "m"
+      }
+    },
+    "saves again with unchanged placeholders": {
+      "status": 200,
+      "last": {
+        "app": "DONE",
+        "ai": "DONE"
+      }
+    },
+    "unchanged secrets keep the previous ciphertext": true
+  },
+  "12c config secrets: encrypt": {
+    "POST /system/config_secrets/encrypt": {
+      "result": true,
+      "rows": [
+        {
+          "encryption": true,
+          "keyring": {
+            "source": "file",
+            "current_key_id": "<key id>",
+            "key_ids": [
+              "<key id>"
+            ],
+            "on_container_layer": false
+          },
+          "locations": [],
+          "files": [
+            {
+              "file": "db.yaml",
+              "status": "rewritten"
+            },
+            {
+              "file": "redis.yaml",
+              "status": "rewritten"
+            },
+            {
+              "file": "auth.yaml",
+              "status": "rewritten"
+            },
+            {
+              "file": "app.yaml",
+              "status": "unchanged"
+            }
+          ],
+          "removed_key_ids": [],
+          "kept_key_ids": []
+        }
+      ]
+    },
+    "files still containing plaintext": [],
+    "the response exposes no secret value": [],
+    "second time": [
+      {
+        "file": "db.yaml",
+        "status": "unchanged"
+      },
+      {
+        "file": "redis.yaml",
+        "status": "unchanged"
+      },
+      {
+        "file": "auth.yaml",
+        "status": "unchanged"
+      },
+      {
+        "file": "app.yaml",
+        "status": "unchanged"
+      }
+    ],
+    "other paths are 404": 404
+  }
+}

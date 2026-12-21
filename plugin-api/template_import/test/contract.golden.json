@@ -1,0 +1,33 @@
+{
+  "pack": "template_import",
+  "scenarios": {
+    "template_import.facilities": {
+      "scopes": [],
+      "files": [
+        {
+          "file": {
+            "format": "csv",
+            "columns": [
+              "name",
+              "category",
+              "lat",
+              "lon"
+            ]
+          },
+          "detected": "template_import.facilities"
+        },
+        {
+          "file": {
+            "format": "csv",
+            "columns": [
+              "name",
+              "address"
+            ]
+          },
+          "detected": null
+        }
+      ],
+      "columns": []
+    }
+  }
+}

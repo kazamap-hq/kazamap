@@ -1,0 +1,330 @@
+{
+  "01 refresh in the detail": {
+    "uniq: owner": {
+      "allowed": true,
+      "populated": true,
+      "concurrently": true
+    },
+    "uniq: role granted MAINTAIN": {
+      "allowed": true,
+      "populated": true,
+      "concurrently": true
+    },
+    "uniq: SELECT only": {
+      "allowed": false,
+      "populated": true,
+      "concurrently": true
+    },
+    "uniq: kazamap_app (neither owner nor MAINTAIN)": {
+      "allowed": false,
+      "populated": true,
+      "concurrently": true
+    },
+    "nouniq: owner (no UNIQUE index)": {
+      "allowed": true,
+      "populated": true,
+      "concurrently": false
+    },
+    "expr: owner (only expression / WHERE UNIQUE indexes)": {
+      "allowed": true,
+      "populated": true,
+      "concurrently": false
+    },
+    "empty: owner (WITH NO DATA)": {
+      "allowed": true,
+      "populated": false,
+      "concurrently": false
+    },
+    "base (table)": null,
+    "v (VIEW)": null
+  },
+  "02 REFRESH": {
+    "GET (not run yet)": {
+      "status": "idle",
+      "concurrently": null,
+      "started_at": null,
+      "finished_at": null,
+      "reason": null,
+      "message": null
+    },
+    "uniq: owner -> 202 (CONCURRENTLY)": {
+      "status": "running",
+      "concurrently": true,
+      "started_at": "<time>",
+      "finished_at": null,
+      "reason": null,
+      "message": null
+    },
+    "uniq: finished": {
+      "status": "succeeded",
+      "concurrently": true,
+      "started_at": "<time>",
+      "finished_at": "<time>",
+      "reason": null,
+      "message": null
+    },
+    "uniq: row count (the 4th row is included)": 4,
+    "uniq: MAINTAIN -> 202": {
+      "status": "running",
+      "concurrently": true,
+      "started_at": "<time>",
+      "finished_at": null,
+      "reason": null,
+      "message": null
+    },
+    "uniq: MAINTAIN finished": {
+      "status": "succeeded",
+      "concurrently": true,
+      "started_at": "<time>",
+      "finished_at": "<time>",
+      "reason": null,
+      "message": null
+    },
+    "nouniq: owner -> 202 (not CONCURRENTLY)": {
+      "status": "running",
+      "concurrently": false,
+      "started_at": "<time>",
+      "finished_at": null,
+      "reason": null,
+      "message": null
+    },
+    "nouniq: finished": {
+      "status": "succeeded",
+      "concurrently": false,
+      "started_at": "<time>",
+      "finished_at": "<time>",
+      "reason": null,
+      "message": null
+    },
+    "nouniq: row count": 4,
+    "empty: owner -> 202 (not CONCURRENTLY because not populated)": {
+      "status": "running",
+      "concurrently": false,
+      "started_at": "<time>",
+      "finished_at": null,
+      "reason": null,
+      "message": null
+    },
+    "empty: finished": {
+      "status": "succeeded",
+      "concurrently": false,
+      "started_at": "<time>",
+      "finished_at": "<time>",
+      "reason": null,
+      "message": null
+    },
+    "empty: detail afterwards (populated, CONCURRENTLY possible)": {
+      "allowed": true,
+      "populated": true,
+      "concurrently": true
+    },
+    "no advisory lock remains once finished": 0
+  },
+  "03 rejections": {
+    "SELECT only -> 403": {
+      "status": 403,
+      "reason": "forbidden"
+    },
+    "kazamap_app → 403": {
+      "status": 403,
+      "reason": "forbidden"
+    },
+    "MAINTAIN on uniq only -> 403 for nouniq": {
+      "status": 403,
+      "reason": "forbidden"
+    },
+    "invisible role -> 404": {
+      "status": 404,
+      "reason": null
+    },
+    "GET by invisible role -> 404": {
+      "status": 404
+    },
+    "table -> 400": {
+      "status": 400,
+      "reason": "not_mview"
+    },
+    "VIEW → 400": {
+      "status": 400,
+      "reason": "not_mview"
+    },
+    "renamed -> 409": {
+      "status": 409,
+      "reason": "rescan_required"
+    },
+    "unknown uid -> 404": 404,
+    "extra path -> 404": 404,
+    "no advisory lock remains": 0
+  },
+  "04 running": {
+    "slow: 202": {
+      "status": "running",
+      "concurrently": false,
+      "started_at": "<time>",
+      "finished_at": null,
+      "reason": null,
+      "message": null
+    },
+    "again while running -> 409": {
+      "status": 409,
+      "reason": "refresh_running"
+    },
+    "GET while running": {
+      "status": "running",
+      "concurrently": false,
+      "started_at": "<time>",
+      "finished_at": null,
+      "reason": null,
+      "message": null
+    },
+    "another MVIEW can run (the key is per MVIEW)": {
+      "status": "running",
+      "concurrently": false,
+      "started_at": "<time>",
+      "finished_at": null,
+      "reason": null,
+      "message": null
+    },
+    "pg_stat_activity (login role and application_name)": [
+      {
+        "usename": "kazamap_app",
+        "application_name": "kazamap:refresh:GOLD-TEST-USER-0001",
+        "query": "REFRESH MATERIALIZED VIEW \"golden_rf\".\"slow\""
+      }
+    ],
+    "slow: finished": {
+      "status": "succeeded",
+      "concurrently": false,
+      "started_at": "<time>",
+      "finished_at": "<time>",
+      "reason": null,
+      "message": null
+    },
+    "nouniq: finished": {
+      "status": "succeeded",
+      "concurrently": false,
+      "started_at": "<time>",
+      "finished_at": "<time>",
+      "reason": null,
+      "message": null
+    },
+    "running in another instance: GET": {
+      "status": "running",
+      "concurrently": null,
+      "started_at": null,
+      "finished_at": null,
+      "reason": null,
+      "message": null
+    },
+    "running in another instance: POST -> 409": {
+      "status": 409,
+      "reason": "refresh_running"
+    },
+    "running in another instance: POST by invisible role -> 404": {
+      "status": 404,
+      "reason": null
+    },
+    "previous result once released": {
+      "status": "succeeded",
+      "concurrently": true,
+      "started_at": "<time>",
+      "finished_at": "<time>",
+      "reason": null,
+      "message": null
+    }
+  },
+  "05 failures": {
+    "statement_timeout: 202": {
+      "status": "running",
+      "concurrently": false,
+      "started_at": "<time>",
+      "finished_at": null,
+      "reason": null,
+      "message": null
+    },
+    "statement_timeout: result": {
+      "status": "failed",
+      "concurrently": false,
+      "started_at": "<time>",
+      "finished_at": "<time>",
+      "reason": "statement_timeout",
+      "message": "canceling statement due to statement timeout"
+    },
+    "lock wait: 202": {
+      "status": "running",
+      "concurrently": false,
+      "started_at": "<time>",
+      "finished_at": null,
+      "reason": null,
+      "message": null
+    },
+    "lock wait: result": {
+      "status": "failed",
+      "concurrently": false,
+      "started_at": "<time>",
+      "finished_at": "<time>",
+      "reason": "locked",
+      "message": "canceling statement due to lock timeout"
+    },
+    "no advisory lock remains after a failure": 0,
+    "can run after a failure": {
+      "status": "running",
+      "concurrently": false,
+      "started_at": "<time>",
+      "finished_at": null,
+      "reason": null,
+      "message": null
+    },
+    "can run after a failure: result": {
+      "status": "succeeded",
+      "concurrently": false,
+      "started_at": "<time>",
+      "finished_at": "<time>",
+      "reason": null,
+      "message": null
+    }
+  },
+  "06 concurrency limit": {
+    "limit 1: slow -> 202": {
+      "status": "running",
+      "concurrently": false,
+      "started_at": "<time>",
+      "finished_at": null,
+      "reason": null,
+      "message": null
+    },
+    "limit 1: another MVIEW while slow runs -> 429": {
+      "status": 429,
+      "reason": "refresh_busy"
+    },
+    "limit 1: slow finished": {
+      "status": "succeeded",
+      "concurrently": false,
+      "started_at": "<time>",
+      "finished_at": "<time>",
+      "reason": null,
+      "message": null
+    },
+    "limit 1: can run once finished": {
+      "status": "running",
+      "concurrently": false,
+      "started_at": "<time>",
+      "finished_at": null,
+      "reason": null,
+      "message": null
+    },
+    "limit 1: its result": {
+      "status": "succeeded",
+      "concurrently": false,
+      "started_at": "<time>",
+      "finished_at": "<time>",
+      "reason": null,
+      "message": null
+    },
+    "limit 0 -> 429": {
+      "status": 429,
+      "reason": "refresh_busy"
+    },
+    "no advisory lock remains": 0
+  }
+}

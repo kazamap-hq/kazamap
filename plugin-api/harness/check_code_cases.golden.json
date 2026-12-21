@@ -1,0 +1,701 @@
+{
+  "1a 文字列の // の後ろ": {
+    "errors": [
+      "shared/index.ts:1: global fetch is not allowed (not on the allowlist; nothing that reaches the network, the screen or the runtime environment) (code: fetch)"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "1b 文字列の /* */ で挟む": {
+    "errors": [
+      "shared/index.ts:1: global fetch is not allowed (not on the allowlist; nothing that reaches the network, the screen or the runtime environment) (code: fetch)"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "2a fetch を \\u0066etch と書く": {
+    "errors": [
+      "shared/index.ts:1: identifiers must use only ASCII letters, digits, _ and $ (no Unicode escapes or non-ASCII characters) (code: \\u0066etch)",
+      "shared/index.ts:1: global fetch is not allowed (not on the allowlist; nothing that reaches the network, the screen or the runtime environment) (code: \\u0066etch)"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "2b プロパティ名のエスケープ": {
+    "errors": [
+      "shared/index.ts:1: identifiers must use only ASCII letters, digits, _ and $ (no Unicode escapes or non-ASCII characters) (code: \\u0063onstructor)",
+      "shared/index.ts:1: do not use property constructor (an escape route to rebuilding functions or reaching prototypes) (code: \\u0063onstructor)"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "3a (0, eval)(…)": {
+    "errors": [
+      "shared/index.ts:1: global eval is not allowed (not on the allowlist; nothing that reaches the network, the screen or the runtime environment) (code: eval)"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "3b new の無い Function(…)": {
+    "errors": [
+      "shared/index.ts:1: global Function is not allowed (not on the allowlist; nothing that reaches the network, the screen or the runtime environment) (code: Function)"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "3c \"\".constructor.constructor": {
+    "errors": [
+      "shared/index.ts:1: do not use property constructor (an escape route to rebuilding functions or reaching prototypes) (code: constructor)",
+      "shared/index.ts:1: do not use property constructor (an escape route to rebuilding functions or reaching prototypes) (code: constructor)"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "3d navigator.sendBeacon": {
+    "errors": [
+      "shared/index.ts:1: global navigator is not allowed (not on the allowlist; nothing that reaches the network, the screen or the runtime environment) (code: navigator)"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "3e new Image().src": {
+    "errors": [
+      "shared/index.ts:1: global Image is not allowed (not on the allowlist; nothing that reaches the network, the screen or the runtime environment) (code: Image)"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "3f document.cookie": {
+    "errors": [
+      "shared/index.ts:1: global document is not allowed (not on the allowlist; nothing that reaches the network, the screen or the runtime environment) (code: document)"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "3g localStorage": {
+    "errors": [
+      "shared/index.ts:1: global localStorage is not allowed (not on the allowlist; nothing that reaches the network, the screen or the runtime environment) (code: localStorage)"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "3h location": {
+    "errors": [
+      "shared/index.ts:1: global location is not allowed (not on the allowlist; nothing that reaches the network, the screen or the runtime environment) (code: location)"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "3i import.meta": {
+    "errors": [
+      "shared/index.ts:1: type error TS2339 (Property 'url' does not exist on type 'ImportMeta'.)",
+      "shared/index.ts:1: do not use import.meta or new.target (code: import.meta)"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "3j globalThis": {
+    "errors": [
+      "shared/index.ts:1: global globalThis is not allowed (not on the allowlist; nothing that reaches the network, the screen or the runtime environment) (code: globalThis)"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "3k self・window・top": {
+    "errors": [
+      "shared/index.ts:1: global self is not allowed (not on the allowlist; nothing that reaches the network, the screen or the runtime environment) (code: self)",
+      "shared/index.ts:1: global window is not allowed (not on the allowlist; nothing that reaches the network, the screen or the runtime environment) (code: window)",
+      "shared/index.ts:1: global top is not allowed (not on the allowlist; nothing that reaches the network, the screen or the runtime environment) (code: top)"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "3l 動的な import()": {
+    "errors": [
+      "shared/index.ts:1: do not use dynamic import() (code: import(\"node:fs\"))"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "3m require": {
+    "errors": [
+      "shared/index.ts:1: global require is not allowed (not on the allowlist; nothing that reaches the network, the screen or the runtime environment) (code: require)"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "3n process.env": {
+    "errors": [
+      "shared/index.ts:1: global process is not allowed (not on the allowlist; nothing that reaches the network, the screen or the runtime environment) (code: process)"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "3o タイマー": {
+    "errors": [
+      "shared/index.ts:1: global setTimeout is not allowed (not on the allowlist; nothing that reaches the network, the screen or the runtime environment) (code: setTimeout)"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "3p Reflect・Proxy": {
+    "errors": [
+      "shared/index.ts:1: global Reflect is not allowed (not on the allowlist; nothing that reaches the network, the screen or the runtime environment) (code: Reflect)",
+      "shared/index.ts:1: global Proxy is not allowed (not on the allowlist; nothing that reaches the network, the screen or the runtime environment) (code: Proxy)"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "3q WebAssembly": {
+    "errors": [
+      "shared/index.ts:1: global WebAssembly is not allowed (not on the allowlist; nothing that reaches the network, the screen or the runtime environment) (code: WebAssembly)"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "3r crypto・performance・console": {
+    "errors": [
+      "shared/index.ts:1: global console is not allowed (not on the allowlist; nothing that reaches the network, the screen or the runtime environment) (code: console)",
+      "shared/index.ts:1: global crypto is not allowed (not on the allowlist; nothing that reaches the network, the screen or the runtime environment) (code: crypto)",
+      "shared/index.ts:1: global performance is not allowed (not on the allowlist; nothing that reaches the network, the screen or the runtime environment) (code: performance)"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "3s import の node の API": {
+    "errors": [
+      "shared/index.ts:1: imports node:fs (only the types of the contract kazamap-plugin-api and files in the pack are allowed; see docs/plugins/README.md, section 0) (code: import { readFileSync } from \"node:fs\")",
+      "shared/index.ts:2: readFileSync is a value from outside the pack (only declarations in the pack and allowed globals may be used) (code: readFileSync)"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "3t コントラクトを値で import": {
+    "errors": [
+      "shared/index.ts:1: import kazamap-plugin-api with `import type` (code: import { MAP_PURPOSES } from \"kazamap-plugin-api\")",
+      "shared/index.ts:2: MAP_PURPOSES is a value from outside the pack (only declarations in the pack and allowed globals may be used) (code: MAP_PURPOSES)"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "3u パックの外を import": {
+    "errors": [
+      "shared/index.ts:1: type error TS2307 (Cannot find module '../../outside' or its corresponding type declarations.)",
+      "shared/index.ts:1: imports from outside the pack (../../outside; only the contract kazamap-plugin-api is allowed) (code: import x from \"../../outside\")",
+      "shared/index.ts:2: x is a value from outside the pack (only declarations in the pack and allowed globals may be used) (code: x)"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "3v export * from": {
+    "errors": [
+      "shared/index.ts:1: imports node:child_process (only the types of the contract kazamap-plugin-api and files in the pack are allowed; see docs/plugins/README.md, section 0) (code: export * from \"node:child_process\")"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "3w 副作用だけの import": {
+    "errors": [
+      "shared/index.ts:1: do not use side-effect-only imports (code: import \"./a\")"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "3x タグ付きテンプレート": {
+    "errors": [
+      "shared/index.ts:2: tagged templates: only String.raw is allowed (code: tag`x`)"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "3y this（関数の中）": {
+    "errors": [
+      "shared/index.ts:1: type error TS2683 ('this' implicitly has type 'any' because it does not have a type annotation.)",
+      "shared/index.ts:1: this only inside class methods (this in a plain function can be the global object; super in an object literal is Object.prototype) (code: this)"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "3z arguments": {
+    "errors": [
+      "shared/index.ts:1: do not use arguments (use rest parameters ...args) (code: arguments)"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "4a declare で宣言だけ置く": {
+    "errors": [
+      "shared/index.ts:1: do not use declare (ambient declarations can hide run-time globals from the type check) (code: declare const fetch: (u: string) => void)"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "4b スクリプトのファイルのグローバル": {
+    "errors": [
+      "shared/g.ts: no import or export (files in shared must be modules)"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "4c declare global": {
+    "errors": [
+      "shared/index.ts:1: do not use declare (ambient declarations can hide run-time globals from the type check) (code: declare global { var leak: string })",
+      "shared/index.ts:1: do not use namespace, declare module or declare global (code: declare global { var leak: string })"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "4d namespace": {
+    "errors": [
+      "shared/index.ts:1: do not use namespace, declare module or declare global (code: namespace N { export const a = 1 })"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "4e .js のファイル": {
+    "errors": [
+      "shared/x.js: shared code must be .ts only (no .d.ts, .tsx or .js)"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "4f /// <reference>": {
+    "errors": [
+      "shared/index.ts: do not use /// <reference> (dom)"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "4g 本体の無い関数の宣言": {
+    "errors": [
+      "shared/index.ts:1: type error TS2391 (Function implementation is missing or not immediately following the declaration.)",
+      "shared/index.ts:1: fetch points to a declaration that does not exist at run time (import type, a function without a body); it vanishes in the build and becomes the global of the same name (code: fetch)",
+      "shared/index.ts:2: fetch points to a declaration that does not exist at run time (import type, a function without a body); it vanishes in the build and becomes the global of the same name (code: fetch)"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "4h import type（default）": {
+    "errors": [
+      "shared/index.ts:2: type error TS1361 ('process' cannot be used as a value because it was imported using 'import type'.)",
+      "shared/index.ts:2: type error TS2339 (Property 'env' does not exist on type '1'.)",
+      "shared/index.ts:2: process points to a declaration that does not exist at run time (import type, a function without a body); it vanishes in the build and becomes the global of the same name (code: process)"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "4i import { type x }": {
+    "errors": [
+      "shared/index.ts:2: type error TS1361 ('g' cannot be used as a value because it was imported using 'import type'.)",
+      "shared/index.ts:2: g points to a declaration that does not exist at run time (import type, a function without a body); it vanishes in the build and becomes the global of the same name (code: g)"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "4j export type を挟む": {
+    "errors": [
+      "shared/index.ts:2: type error TS1362 ('fetch' cannot be used as a value because it was exported using 'export type'.)",
+      "shared/index.ts:2: fetch points to a declaration that does not exist at run time (import type, a function without a body); it vanishes in the build and becomes the global of the same name (code: fetch)"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "4k 型のエラー": {
+    "errors": [
+      "shared/index.ts:1: type error TS2322 (Type 'string' is not assignable to type 'number'.)"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "4m 計算キーの中の this": {
+    "errors": [
+      "shared/index.ts:2: type error TS1166 (A computed property name in a class property declaration must have a simple literal type or a 'unique symbol' type.)",
+      "shared/index.ts:2: type error TS2465 ('this' cannot be referenced in a computed property name.)",
+      "shared/index.ts:2: this only inside class methods (this in a plain function can be the global object; super in an object literal is Object.prototype) (code: this)"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "4n @ts-ignore": {
+    "errors": [
+      "shared/index.ts:1: do not use @ts-ignore (type errors are part of the check)"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "4o @ts-nocheck": {
+    "errors": [
+      "shared/index.ts:1: do not use @ts-nocheck (type errors are part of the check)"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "4p クラスの計算キーの定数は通る": {
+    "errors": [],
+    "candidates": [],
+    "regexps": []
+  },
+  "4l 本体のあるオーバーロード": {
+    "errors": [],
+    "candidates": [],
+    "regexps": []
+  },
+  "5a Math を別名にする": {
+    "errors": [
+      "shared/index.ts:1: global Math is used as a value (aliasing it, passing it to a function or reassigning it is not allowed; use it as Math.m(…)) (code: Math)"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "5b Math.round を書き換える": {
+    "errors": [
+      "shared/index.ts:1: Math.round is reassigned (do not modify built-ins) (code: Math.round)"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "5c JSON.parse を書き換える": {
+    "errors": [
+      "shared/index.ts:1: JSON.parse is reassigned (do not modify built-ins) (code: JSON.parse)"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "5d Object.getPrototypeOf": {
+    "errors": [
+      "shared/index.ts:1: Object.getPrototypeOf is not allowed (code: Object.getPrototypeOf)"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "5e Object.assign で組み込みへ": {
+    "errors": [
+      "shared/index.ts:1: Object.assign is not allowed (code: Object.assign)",
+      "shared/index.ts:1: global Math is used as a value (aliasing it, passing it to a function or reassigning it is not allowed; use it as Math.m(…)) (code: Math)"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "5f __proto__": {
+    "errors": [
+      "shared/index.ts:2: do not use property __proto__ (an escape route to rebuilding functions or reaching prototypes) (code: __proto__)"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "5g [\"__proto__\"]": {
+    "errors": [
+      "shared/index.ts:2: do not use property __proto__ (an escape route to rebuilding functions or reaching prototypes) (code: o[\"__proto__\"])"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "5h 分割代入の constructor": {
+    "errors": [
+      "shared/index.ts:1: do not use property constructor (an escape route to rebuilding functions or reaching prototypes) (code: constructor)"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "5i オブジェクトの __proto__: で継ぐ": {
+    "errors": [
+      "shared/index.ts:1: do not use property __proto__ (an escape route to rebuilding functions or reaching prototypes) (code: __proto__)"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "5j Error.prepareStackTrace": {
+    "errors": [
+      "shared/index.ts:1: global Error is used as a value (aliasing it, passing it to a function or reassigning it is not allowed; use it as Error(…), new Error(…); to pass it to a function, write x => Error(x)) (code: Error)",
+      "shared/index.ts:1: do not use property prepareStackTrace (an escape route to rebuilding functions or reaching prototypes) (code: prepareStackTrace)"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "5k Error.captureStackTrace": {
+    "errors": [
+      "shared/index.ts:2: type error TS2339 (Property 'captureStackTrace' does not exist on type 'ErrorConstructor'.)",
+      "shared/index.ts:2: Error.captureStackTrace is not allowed (code: Error.captureStackTrace)",
+      "shared/index.ts:2: do not use property captureStackTrace (an escape route to rebuilding functions or reaching prototypes) (code: captureStackTrace)"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "5l キーの合併型に constructor": {
+    "errors": [
+      "shared/index.ts:2: uses an escape-route property name as a key (code: o[k])"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "5m (Math).random": {
+    "errors": [
+      "shared/index.ts:1: global Math is used as a value (aliasing it, passing it to a function or reassigning it is not allowed; use it as Math.m(…)) (code: Math)"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "5n Number を自前の関数に渡す": {
+    "errors": [
+      "shared/index.ts:2: global Number is used as a value (aliasing it, passing it to a function or reassigning it is not allowed; use it as Number.m(…), Number(…); to pass it to a function, write x => Number(x)) (code: Number)"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "5p 分割代入の省略形の constructor": {
+    "errors": [
+      "shared/index.ts:1: do not use property constructor (an escape route to rebuilding functions or reaching prototypes) (code: constructor)"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "5q 定数から組み立てたキー": {
+    "errors": [
+      "shared/index.ts:3: do not use property constructor (an escape route to rebuilding functions or reaching prototypes) (code: o[\"\" + K])"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "5r .filter(Boolean)・.map(Number)": {
+    "errors": [
+      "shared/index.ts:1: global Boolean is used as a value (aliasing it, passing it to a function or reassigning it is not allowed; use it as Boolean(…); to pass it to a function, write x => Boolean(x)) (code: Boolean)",
+      "shared/index.ts:1: global Number is used as a value (aliasing it, passing it to a function or reassigning it is not allowed; use it as Number.m(…), Number(…); to pass it to a function, write x => Number(x)) (code: Number)"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "5s Symbol.toPrimitive": {
+    "errors": [
+      "shared/index.ts:1: Symbol.toPrimitive is not allowed (code: Symbol.toPrimitive)"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "5t Symbol.for": {
+    "errors": [
+      "shared/index.ts:1: Symbol.for is not allowed (code: Symbol.for)"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "5o オブジェクトのメソッドの super": {
+    "errors": [
+      "shared/index.ts:1: super only inside class methods (this in a plain function can be the global object; super in an object literal is Object.prototype) (code: super)"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "6a Date.now()": {
+    "errors": [
+      "shared/index.ts:1: Date.now is not allowed (code: Date.now)"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "6b 引数の無い new Date()": {
+    "errors": [
+      "shared/index.ts:1: do not use new Date() without arguments (it gives the current time; packs must be deterministic) (code: new Date())"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "6c new Date(...[])": {
+    "errors": [
+      "shared/index.ts:2: do not use new Date() without arguments (it gives the current time; packs must be deterministic) (code: new Date(...a))"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "6d new の無い Date()": {
+    "errors": [
+      "shared/index.ts:1: Date cannot be called (code: Date())"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "6e Math.random()": {
+    "errors": [
+      "shared/index.ts:1: Math.random is not allowed (it gives a different value on each run; packs must be deterministic) (code: Math.random)"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "6f Math[\"random\"]()": {
+    "errors": [
+      "shared/index.ts:1: Math.random is not allowed (it gives a different value on each run; packs must be deterministic) (code: Math[\"random\"])"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "7a 双方向の制御文字（コメントの中）": {
+    "errors": [
+      "shared/index.ts:1: invisible character (U+202E) (a bidirectional control or zero-width character; the diff would not show what the code is)"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "7b 幅の無い文字（文字列の中）": {
+    "errors": [
+      "shared/index.ts:1: invisible character (U+200B) (a bidirectional control or zero-width character; the diff would not show what the code is)"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "7c 非 ASCII の識別子": {
+    "errors": [
+      "shared/index.ts:1: identifiers must use only ASCII letters, digits, _ and $ (no Unicode escapes or non-ASCII characters) (code: аdmin)",
+      "shared/index.ts:2: identifiers must use only ASCII letters, digits, _ and $ (no Unicode escapes or non-ASCII characters) (code: аdmin)"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "8a *.gen.ts に関数": {
+    "errors": [
+      "shared/a.gen.ts:1: generated files (*.gen.ts) may contain only const literals (no functions, calls or references to other values) (code: export const A = (() => 1)())"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "9a string のキーで読む": {
+    "errors": [],
+    "candidates": [
+      "shared/index.ts:2: read T[k] (key type string; a person checks that it cannot be __proto__ or constructor; guarding it with a Map or Object.hasOwn is preferred)"
+    ],
+    "regexps": []
+  },
+  "9b string のキーで書く": {
+    "errors": [],
+    "candidates": [
+      "shared/index.ts:1: write o[k] (key type string; a person checks that it cannot be __proto__ or constructor; guarding it with a Map or Object.hasOwn is preferred)"
+    ],
+    "regexps": []
+  },
+  "9c キーを引数から組み立てる": {
+    "errors": [],
+    "candidates": [
+      "shared/index.ts:2: read o[a + \"uctor\"] (key type string; a person checks that it cannot be __proto__ or constructor; guarding it with a Map or Object.hasOwn is preferred)"
+    ],
+    "regexps": []
+  },
+  "9d 動的な正規表現": {
+    "errors": [],
+    "candidates": [
+      "shared/index.ts:1: dynamic regular expression new RegExp(s) (a person checks it for ReDoS)"
+    ],
+    "regexps": []
+  },
+  "9g 型を偽ったキー（静的には出ない）": {
+    "errors": [],
+    "candidates": [],
+    "regexps": []
+  },
+  "11a 守りの関数の名前を隠す": {
+    "errors": [
+      "shared/index.ts:1: do not use names starting with __kz_ (reserved for the guard function and marker added at build time) (code: __kz_key)",
+      "shared/index.ts:1: do not use names starting with __kz_ (reserved for the guard function and marker added at build time) (code: __kz_key)"
+    ],
+    "candidates": [
+      "shared/index.ts:1: read o[__kz_key(k)] (key type string; a person checks that it cannot be __proto__ or constructor; guarding it with a Map or Object.hasOwn is preferred)"
+    ],
+    "regexps": []
+  },
+  "11b 印を偽る": {
+    "errors": [
+      "shared/index.ts:1: do not use names starting with __kz_ (reserved for the guard function and marker added at build time) (code: __kz_guarded)"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "11c 文字列の export 名": {
+    "errors": [
+      "shared/index.ts:2: do not use strings as import or export names (code: g as \"x\")"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "11d shared の外を import": {
+    "errors": [
+      "shared/index.ts:1: imports from outside shared/ (../tools/x; code in shared/ imports only from shared/) (code: import { x } from \"../tools/x\")"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "11e 分割代入の代入の計算したキー": {
+    "errors": [],
+    "candidates": [
+      "shared/index.ts:1: read [k] (key type string; a person checks that it cannot be __proto__ or constructor; guarding it with a Map or Object.hasOwn is preferred)"
+    ],
+    "regexps": []
+  },
+  "9e ReDoS の形": {
+    "errors": [],
+    "candidates": [],
+    "regexps": [
+      "shared/index.ts:1: /^(a+)+$/ (ReDoS risk: exponential)"
+    ]
+  },
+  "9f 定数から組み立てた正規表現の ReDoS": {
+    "errors": [],
+    "candidates": [],
+    "regexps": [
+      "shared/index.ts:2: /^(\\w+\\s?)+$/ (ReDoS risk: exponential)"
+    ]
+  },
+  "10a ふつうのパック": {
+    "errors": [],
+    "candidates": [],
+    "regexps": []
+  },
+  "M-12a export { fetch }": {
+    "errors": [
+      "shared/index.ts:1: exported fetch is not declared in the pack (code: fetch)"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "M-12b export { document as d }": {
+    "errors": [
+      "shared/index.ts:1: exported document is not declared in the pack (code: document as d)"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "M-12c export { Number }（lib にある名前）": {
+    "errors": [
+      "shared/index.ts:1: type error TS2661 (Cannot export 'Number'. Only local declarations can be exported from a module.)",
+      "shared/index.ts:1: exported Number is not a value in the pack (a global, something outside the pack, or a declaration that does not exist at run time) (code: Number)"
+    ],
+    "candidates": [],
+    "regexps": []
+  },
+  "M-12d パックの中の値と型の export は通る": {
+    "errors": [],
+    "candidates": [],
+    "regexps": []
+  },
+  "M-12e import したパックの中の値の export は通る": {
+    "errors": [],
+    "candidates": [],
+    "regexps": []
+  },
+  "M-14a 本体のある同名のローカル関数はグローバルでない": {
+    "errors": [],
+    "candidates": [],
+    "regexps": []
+  },
+  "M-14b 型の位置の import(\"node:fs\")": {
+    "errors": [],
+    "candidates": [],
+    "regexps": []
+  },
+  "M-1 __kz_ で始まる名前（守りの関数を隠す）": {
+    "errors": [
+      "shared/index.ts:2: do not use names starting with __kz_ (reserved for the guard function and marker added at build time) (code: __kz_key)"
+    ],
+    "candidates": [
+      "shared/index.ts:3: read o[k][k] (key type string; a person checks that it cannot be __proto__ or constructor; guarding it with a Map or Object.hasOwn is preferred)",
+      "shared/index.ts:3: read o[k] (key type string; a person checks that it cannot be __proto__ or constructor; guarding it with a Map or Object.hasOwn is preferred)"
+    ],
+    "regexps": []
+  }
+}

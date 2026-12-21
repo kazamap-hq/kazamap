@@ -1,0 +1,296 @@
+{
+  "01 initial": {
+    "city-a layer": {
+      "status": 200
+    },
+    "city-b layer": {
+      "status": 200
+    },
+    "city-a tile": {
+      "status": 200,
+      "who": [
+        "tr[golden_tr_a]"
+      ]
+    },
+    "city-b tile": {
+      "status": 200,
+      "who": [
+        "tr[golden_tr_b]"
+      ]
+    },
+    "city-c(does not exist yet)": {
+      "status": 404,
+      "reason": "tenant_not_found"
+    }
+  },
+  "02 YAML that fails the check": {
+    "unknown key": {
+      "code": 1,
+      "changes nothing": true,
+      "no request": true
+    },
+    "password that cannot connect": {
+      "code": 1,
+      "changes nothing": true,
+      "no request": true
+    },
+    "YAML syntax error": {
+      "code": 1,
+      "changes nothing": true,
+      "no request": true
+    },
+    "city-cstays absent": {
+      "status": 404,
+      "reason": "tenant_not_found"
+    },
+    "city-akeeps serving": {
+      "status": 200,
+      "who": [
+        "tr[golden_tr_a]"
+      ]
+    }
+  },
+  "03 no change": {
+    "code": 0,
+    "results": [
+      "OK <task> reload <id> unchanged <at>"
+    ]
+  },
+  "04 reload (add / change connection)": {
+    "code": 0,
+    "results": [
+      "OK <task> reload <id> applied <at> (add city-c; retarget city-b)"
+    ],
+    "city-a tile (during reload)": {
+      "count": true,
+      "non-200": []
+    },
+    "city-c(auth: none)": {
+      "status": 200
+    },
+    "city-c layer and tile": {
+      "create": {
+        "status": 200
+      },
+      "tile": {
+        "status": 200,
+        "who": [
+          "tr[golden_tr_c]"
+        ]
+      }
+    },
+    "city-b 's previous layer (absent in b2)": {
+      "status": 404
+    },
+    "city-b 's new layer (b2 DB)": {
+      "create": {
+        "status": 200
+      },
+      "tile": {
+        "status": 200,
+        "who": [
+          "tr[golden_tr_b2]"
+        ]
+      }
+    },
+    "job tagged with the previous destination remains": "delayed",
+    "untagged job is removed": true,
+    "request is gone": true
+  },
+  "05 running the job tagged with the previous destination fails": {
+    "state": "failed",
+    "reason": "tenant_target_changed"
+  },
+  "06 remove (waits for running jobs)": {
+    "rebuild was running": true,
+    "code": 0,
+    "results": [
+      "OK <task> reload <id> applied <at> (remove city-c)"
+    ],
+    "waited (longer than 1 s)": true,
+    "city-c": {
+      "status": 404,
+      "reason": "tenant_not_found"
+    },
+    "city-akeeps serving": {
+      "status": 200,
+      "who": [
+        "tr[golden_tr_a]"
+      ]
+    },
+    "removed tenant's job remains": "delayed",
+    "fails when run": {
+      "state": "failed",
+      "reason": "unknown_tenant"
+    }
+  },
+  "07 does not wait past --timeout": {
+    "re-added": {
+      "code": 0,
+      "results": [
+        "OK <task> reload <id> applied <at> (add city-c)"
+      ]
+    },
+    "rebuild was running": true,
+    "code": 0,
+    "results": [
+      "OK <task> reload <id> applied <at> (remove city-c), wait limit exceeded"
+    ],
+    "city-c": {
+      "status": 404,
+      "reason": "tenant_not_found"
+    }
+  },
+  "07b change only the key": {
+    "code": 0,
+    "results": [
+      "OK <task> reload <id> applied <at> (change auth city-a)"
+    ],
+    "previous key": 401,
+    "new key": 200,
+    "city-a tile": {
+      "status": 200,
+      "who": [
+        "tr[golden_tr_a]"
+      ]
+    }
+  },
+  "07c tenant add": {
+    "without --yes (not a TTY)": {
+      "code": 1,
+      "hints --yes": true
+    },
+    "--yes": {
+      "code": 0,
+      "audit": true,
+      "key shown once": true,
+      "password not printed": true,
+      "hash only, key not written": true,
+      "previous tenants' formatting kept (appended at the end)": true,
+      ".bak": true
+    },
+    "same name": {
+      "code": 1,
+      "already exists": true
+    },
+    "same DB, env var missing": {
+      "code": 1,
+      "lines": [
+        "[tenant add] tenant \"city-e\": environment variables are not set or not allowed (only KZ_ENV_*): KZ_ENV_GOLDEN_TR_NOPE",
+        "[tenant add] not adding the tenant"
+      ]
+    },
+    "reload": {
+      "code": 0,
+      "results": [
+        "OK <task> reload <id> applied <at> (add city-d)"
+      ]
+    },
+    "city-dissued key": 200,
+    "city-dwithout key": 401,
+    "city-d tile (c's DB)": {
+      "create": {
+        "status": 200
+      },
+      "tile": {
+        "status": 200,
+        "who": [
+          "tr[golden_tr_c]"
+        ]
+      }
+    }
+  },
+  "08 --at scheduling and --cancel": {
+    "schedule": {
+      "reload": 0,
+      "restart": 0
+    },
+    "shown in status (reload first)": [
+      "reload",
+      "restart"
+    ],
+    "task waits for the schedule": true,
+    "control in HTTP detail": {
+      "keys": [
+        "last",
+        "request",
+        "scheduled",
+        "state"
+      ],
+      "state": "scheduled",
+      "scheduled": [
+        "reload",
+        "restart"
+      ]
+    },
+    "not exposed on the tenant endpoint": true,
+    "same kind cannot be queued twice": {
+      "code": 1,
+      "scheduled request exists": true
+    },
+    "--cancel": {
+      "reload": 0,
+      "restart": 0,
+      "audit": true
+    },
+    "--cancel with nothing scheduled": 1,
+    "removed from status": true,
+    "task's last result": "reload/restart: last restart <id> cancelled <at>",
+    "usage errors": {
+      "--at in the past": 1,
+      "negative --timeout": 1,
+      "--cancel with --force": 1
+    }
+  },
+  "09 restart --force": {
+    "rebuild was running": true,
+    "code": 0,
+    "task running the CLI (same hostname) is told it restarts last": true,
+    "tile-server exited (exit code)": 0,
+    "restart lock": [
+      "at",
+      "request_id",
+      "task"
+    ],
+    "result": {
+      "result": "restarting",
+      "released_jobs": 1,
+      "timed_out": null
+    },
+    "returned to the queue": true,
+    "after restart": {
+      "lock released": true,
+      "previous request is not run (result stays restarting)": "restarting",
+      "returned jobs run to completion": "active",
+      "city-a tile": {
+        "status": 200,
+        "who": [
+          "tr[golden_tr_a]"
+        ]
+      },
+      "city-b tile (b2)": {
+        "status": 200,
+        "who": [
+          "tr[golden_tr_b2]"
+        ]
+      }
+    }
+  },
+  "10 [CONTROL] log": [
+    "[CONTROL] reload <id>: unchanged",
+    "[CONTROL] reload <id>: applied",
+    "[CONTROL] reload <id>: applied",
+    "[CONTROL] reload <id>: applied",
+    "[CONTROL] reload <id>: applied (timed out; did not wait for the running jobs)",
+    "[CONTROL] reload <id>: applied",
+    "[CONTROL] reload <id>: applied",
+    "[CONTROL] reload <id> is scheduled at <at>",
+    "[CONTROL] restart <id> is scheduled at <at>",
+    "[CONTROL] reload <id>: cancelled",
+    "[CONTROL] restart <id>: cancelled",
+    "[CONTROL] cancelled 1 running statement(s) before stopping",
+    "[CONTROL] restart <id>: restarting",
+    "[CONTROL] released the restart lock of <task> (it has restarted and this process is up)"
+  ],
+  "11 no password or key printed": []
+}

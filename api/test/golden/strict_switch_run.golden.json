@@ -1,0 +1,1622 @@
+{
+  "01 cannot wait for the lock -> STRICT_SWITCH_LOCK_TIMEOUT (nothing changes)": {
+    "outcome": {
+      "ok": false,
+      "status": {
+        "db": "STRICT_SWITCH_LOCK_TIMEOUT",
+        "jobs": "DB_SWITCH_JOBS_STOPPED",
+        "encryption": "DONE"
+      }
+    },
+    "steps": [
+      {
+        "db": "STRICT_SWITCH_CHECKING"
+      },
+      {
+        "db": "CHECKED"
+      },
+      {
+        "db": "CHECKED",
+        "jobs": "DB_SWITCH_WAITING_JOBS"
+      },
+      {
+        "db": "CHECKED",
+        "jobs": "DB_SWITCH_JOBS_STOPPED"
+      },
+      {
+        "db": "CHECKED",
+        "jobs": "DB_SWITCH_JOBS_STOPPED",
+        "encryption": "STRICT_SWITCH_ENABLING_ENCRYPTION"
+      },
+      {
+        "db": "CHECKED",
+        "jobs": "DB_SWITCH_JOBS_STOPPED",
+        "encryption": "DONE"
+      },
+      {
+        "db": "STRICT_SWITCH_APPLYING_SQL",
+        "jobs": "DB_SWITCH_JOBS_STOPPED",
+        "encryption": "DONE"
+      },
+      {
+        "db": "STRICT_SWITCH_LOCK_TIMEOUT",
+        "jobs": "DB_SWITCH_JOBS_STOPPED",
+        "encryption": "DONE"
+      }
+    ],
+    "roles": [
+      "golden_ssr_admin",
+      "golden_ssr_ext",
+      "golden_ssr_ext_login"
+    ],
+    "yaml": {
+      "user": "golden_ssr_admin",
+      "sql_mode": null,
+      "system_role": null,
+      "encrypt_secrets": true,
+      "roles": null,
+      "plain_password_in_file": false
+    },
+    "tile": {
+      "puts": 0,
+      "encrypts": 1
+    },
+    "db": {
+      "owners": [
+        {
+          "name": "golden_ssr_tile.layers",
+          "owner": "golden_ssr_admin"
+        },
+        {
+          "name": "golden_ssr_tile_cache.c_abc",
+          "owner": "golden_ssr_admin"
+        },
+        {
+          "name": "public.golden_points",
+          "owner": "golden_ssr_admin"
+        },
+        {
+          "name": "public.golden_points_id_seq",
+          "owner": "golden_ssr_admin"
+        },
+        {
+          "name": "public.golden_points_mv",
+          "owner": "golden_ssr_admin"
+        }
+      ],
+      "system": [
+        {
+          "owner": "golden_ssr_admin",
+          "n": 181
+        }
+      ],
+      "schemas": [
+        {
+          "name": "golden_ssr_kz",
+          "owner": "golden_ssr_admin"
+        },
+        {
+          "name": "golden_ssr_tile",
+          "owner": "golden_ssr_admin"
+        },
+        {
+          "name": "golden_ssr_tile_cache",
+          "owner": "golden_ssr_admin"
+        },
+        {
+          "name": "public",
+          "owner": "pg_database_owner"
+        }
+      ],
+      "changes": [
+        {
+          "kind": "strict_switch",
+          "section": "db",
+          "keys": [
+            "sql_mode",
+            "roles",
+            "user",
+            "password",
+            "system_role",
+            "encrypt_secrets"
+          ],
+          "db_case": "builtin_unseparated",
+          "db_stage": "started",
+          "db_before": {
+            "host": "localhost",
+            "port": 5433,
+            "database": "golden_ssr_db",
+            "user": "golden_ssr_admin"
+          },
+          "db_after": {
+            "host": "localhost",
+            "port": 5433,
+            "database": "golden_ssr_db",
+            "user": "golden_ssr_app"
+          }
+        },
+        {
+          "kind": "strict_switch",
+          "section": "db",
+          "keys": [
+            "sql_mode",
+            "roles",
+            "user",
+            "password",
+            "system_role",
+            "encrypt_secrets"
+          ],
+          "db_case": "builtin_unseparated",
+          "db_stage": "failed",
+          "db_before": {
+            "host": "localhost",
+            "port": 5433,
+            "database": "golden_ssr_db",
+            "user": "golden_ssr_admin"
+          },
+          "db_after": {
+            "host": "localhost",
+            "port": 5433,
+            "database": "golden_ssr_db",
+            "user": "golden_ssr_app"
+          }
+        }
+      ],
+      "users": [
+        {
+          "uid": "GOLD-SSRN-ADMN-0001",
+          "pg_role": null,
+          "pg_roles": []
+        },
+        {
+          "uid": "GOLD-SSRN-USER-0002",
+          "pg_role": null,
+          "pg_roles": []
+        },
+        {
+          "uid": "GOLD-SSRN-USER-0003",
+          "pg_role": "someone",
+          "pg_roles": [
+            "someone"
+          ]
+        }
+      ],
+      "layers": [
+        {
+          "uid": "GOLD-SSRN-LAYR-0001",
+          "pg_role": null,
+          "versions": 1,
+          "search_path": null
+        },
+        {
+          "uid": "GOLD-SSRN-LAYR-0002",
+          "pg_role": null,
+          "versions": 1,
+          "search_path": null
+        },
+        {
+          "uid": "GOLD-SSRN-LAYR-0003",
+          "pg_role": null,
+          "versions": 1,
+          "search_path": null
+        },
+        {
+          "uid": "GOLD-SSRN-LAYR-0004",
+          "pg_role": "someone",
+          "versions": 1,
+          "search_path": null
+        },
+        {
+          "uid": "GOLD-SSRN-LAYR-0005",
+          "pg_role": null,
+          "versions": 1,
+          "search_path": null
+        }
+      ],
+      "schedules": [
+        {
+          "uid": "GOLD-SSRN-SCHD-0001",
+          "pg_role": null,
+          "updated_user_uid": null,
+          "versions": 1
+        },
+        {
+          "uid": "GOLD-SSRN-SCHD-0002",
+          "pg_role": null,
+          "updated_user_uid": null,
+          "versions": 1
+        },
+        {
+          "uid": "GOLD-SSRN-SCHD-0003",
+          "pg_role": "someone",
+          "updated_user_uid": null,
+          "versions": 1
+        }
+      ]
+    }
+  },
+  "02 tile-server does not accept the replacement -> db_changed (the config stays simple)": {
+    "outcome": {
+      "ok": false,
+      "status": {
+        "db": "STRICT_SWITCH_CHECKING_LOGINS",
+        "jobs": "DB_SWITCH_JOBS_STOPPED",
+        "encryption": "DONE",
+        "tile_server": "db_role_connect_error"
+      },
+      "db_changed": true,
+      "left_roles": [
+        "golden_ssr_viewer",
+        "golden_ssr_viewer_login",
+        "golden_ssr_editor",
+        "golden_ssr_editor_login",
+        "golden_ssr_app",
+        "golden_ssr_kz",
+        "golden_ssr_kz_tile"
+      ]
+    },
+    "steps": [
+      {
+        "db": "STRICT_SWITCH_CHECKING"
+      },
+      {
+        "db": "CHECKED"
+      },
+      {
+        "db": "CHECKED",
+        "jobs": "DB_SWITCH_WAITING_JOBS"
+      },
+      {
+        "db": "CHECKED",
+        "jobs": "DB_SWITCH_JOBS_STOPPED"
+      },
+      {
+        "db": "CHECKED",
+        "jobs": "DB_SWITCH_JOBS_STOPPED",
+        "encryption": "STRICT_SWITCH_ENABLING_ENCRYPTION"
+      },
+      {
+        "db": "CHECKED",
+        "jobs": "DB_SWITCH_JOBS_STOPPED",
+        "encryption": "DONE"
+      },
+      {
+        "db": "STRICT_SWITCH_APPLYING_SQL",
+        "jobs": "DB_SWITCH_JOBS_STOPPED",
+        "encryption": "DONE"
+      },
+      {
+        "db": "STRICT_SWITCH_CHECKING_LOGINS",
+        "jobs": "DB_SWITCH_JOBS_STOPPED",
+        "encryption": "DONE"
+      },
+      {
+        "db": "STRICT_SWITCH_CHECKING_LOGINS",
+        "jobs": "DB_SWITCH_JOBS_STOPPED",
+        "encryption": "DONE",
+        "tile_server": "STRICT_SWITCH_TILE_SERVER_SWITCHING"
+      },
+      {
+        "db": "STRICT_SWITCH_CHECKING_LOGINS",
+        "jobs": "DB_SWITCH_JOBS_STOPPED",
+        "encryption": "DONE",
+        "tile_server": "db_role_connect_error"
+      }
+    ],
+    "roles": [
+      "golden_ssr_admin",
+      "golden_ssr_app",
+      "golden_ssr_editor",
+      "golden_ssr_editor_login",
+      "golden_ssr_ext",
+      "golden_ssr_ext_login",
+      "golden_ssr_kz",
+      "golden_ssr_kz_tile",
+      "golden_ssr_viewer",
+      "golden_ssr_viewer_login"
+    ],
+    "yaml": {
+      "user": "golden_ssr_admin",
+      "sql_mode": null,
+      "system_role": null,
+      "encrypt_secrets": true,
+      "roles": null,
+      "plain_password_in_file": false
+    },
+    "tile": {
+      "puts": [
+        {
+          "body": {
+            "db": {
+              "sql_mode": "strict",
+              "roles": {
+                "golden_ssr_viewer": {
+                  "user": "golden_ssr_viewer_login",
+                  "password": "<password:24>"
+                },
+                "golden_ssr_editor": {
+                  "user": "golden_ssr_editor_login",
+                  "password": "<password:24>"
+                }
+              },
+              "user": "golden_ssr_app",
+              "password": "<password:24>",
+              "system_role": "golden_ssr_kz_tile"
+            },
+            "same_db": true
+          },
+          "connects": {
+            "user": true,
+            "roles": {
+              "golden_ssr_viewer": true,
+              "golden_ssr_editor": true
+            }
+          }
+        }
+      ],
+      "reverts": []
+    },
+    "sql_mode": "simple",
+    "db": {
+      "owners": [
+        {
+          "name": "golden_ssr_tile.layers",
+          "owner": "golden_ssr_kz_tile"
+        },
+        {
+          "name": "public.golden_points",
+          "owner": "golden_ssr_editor"
+        },
+        {
+          "name": "public.golden_points_id_seq",
+          "owner": "golden_ssr_editor"
+        },
+        {
+          "name": "public.golden_points_mv",
+          "owner": "golden_ssr_editor"
+        }
+      ],
+      "system": [
+        {
+          "owner": "golden_ssr_kz",
+          "n": 181
+        }
+      ],
+      "schemas": [
+        {
+          "name": "golden_ssr_kz",
+          "owner": "golden_ssr_kz"
+        },
+        {
+          "name": "golden_ssr_tile",
+          "owner": "golden_ssr_kz_tile"
+        },
+        {
+          "name": "golden_ssr_tile_cache",
+          "owner": "golden_ssr_kz_tile"
+        },
+        {
+          "name": "public",
+          "owner": "pg_database_owner"
+        }
+      ],
+      "changes": [
+        {
+          "kind": "strict_switch",
+          "section": "db",
+          "keys": [
+            "sql_mode",
+            "roles",
+            "user",
+            "password",
+            "system_role",
+            "encrypt_secrets"
+          ],
+          "db_case": "builtin_unseparated",
+          "db_stage": "started",
+          "db_before": {
+            "host": "localhost",
+            "port": 5433,
+            "database": "golden_ssr_db",
+            "user": "golden_ssr_admin"
+          },
+          "db_after": {
+            "host": "localhost",
+            "port": 5433,
+            "database": "golden_ssr_db",
+            "user": "golden_ssr_app"
+          }
+        },
+        {
+          "kind": "strict_switch",
+          "section": "db",
+          "keys": [
+            "sql_mode",
+            "roles",
+            "user",
+            "password",
+            "system_role",
+            "encrypt_secrets"
+          ],
+          "db_case": "builtin_unseparated",
+          "db_stage": "failed",
+          "db_before": {
+            "host": "localhost",
+            "port": 5433,
+            "database": "golden_ssr_db",
+            "user": "golden_ssr_admin"
+          },
+          "db_after": {
+            "host": "localhost",
+            "port": 5433,
+            "database": "golden_ssr_db",
+            "user": "golden_ssr_app"
+          }
+        }
+      ],
+      "users": [
+        {
+          "uid": "GOLD-SSRN-ADMN-0001",
+          "pg_role": null,
+          "pg_roles": []
+        },
+        {
+          "uid": "GOLD-SSRN-USER-0002",
+          "pg_role": null,
+          "pg_roles": []
+        },
+        {
+          "uid": "GOLD-SSRN-USER-0003",
+          "pg_role": "someone",
+          "pg_roles": [
+            "someone"
+          ]
+        }
+      ],
+      "layers": [
+        {
+          "uid": "GOLD-SSRN-LAYR-0001",
+          "pg_role": null,
+          "versions": 1,
+          "search_path": null
+        },
+        {
+          "uid": "GOLD-SSRN-LAYR-0002",
+          "pg_role": null,
+          "versions": 1,
+          "search_path": null
+        },
+        {
+          "uid": "GOLD-SSRN-LAYR-0003",
+          "pg_role": null,
+          "versions": 1,
+          "search_path": null
+        },
+        {
+          "uid": "GOLD-SSRN-LAYR-0004",
+          "pg_role": "someone",
+          "versions": 1,
+          "search_path": null
+        },
+        {
+          "uid": "GOLD-SSRN-LAYR-0005",
+          "pg_role": null,
+          "versions": 1,
+          "search_path": null
+        }
+      ],
+      "schedules": [
+        {
+          "uid": "GOLD-SSRN-SCHD-0001",
+          "pg_role": null,
+          "updated_user_uid": null,
+          "versions": 1
+        },
+        {
+          "uid": "GOLD-SSRN-SCHD-0002",
+          "pg_role": null,
+          "updated_user_uid": null,
+          "versions": 1
+        },
+        {
+          "uid": "GOLD-SSRN-SCHD-0003",
+          "pg_role": "someone",
+          "updated_user_uid": null,
+          "versions": 1
+        }
+      ]
+    }
+  },
+  "02b tile-server is unreachable just before running the SQL -> STRICT_SWITCH_TILE_SERVER_UNREACHABLE (the DB does not change)": {
+    "outcome": {
+      "ok": false,
+      "status": {
+        "db": "CHECKED",
+        "jobs": "DB_SWITCH_JOBS_STOPPED",
+        "encryption": "DONE",
+        "tile_server": "STRICT_SWITCH_TILE_SERVER_UNREACHABLE"
+      }
+    },
+    "steps": [
+      {
+        "db": "STRICT_SWITCH_CHECKING"
+      },
+      {
+        "db": "CHECKED"
+      },
+      {
+        "db": "CHECKED",
+        "jobs": "DB_SWITCH_WAITING_JOBS"
+      },
+      {
+        "db": "CHECKED",
+        "jobs": "DB_SWITCH_JOBS_STOPPED"
+      },
+      {
+        "db": "CHECKED",
+        "jobs": "DB_SWITCH_JOBS_STOPPED",
+        "encryption": "STRICT_SWITCH_ENABLING_ENCRYPTION"
+      },
+      {
+        "db": "CHECKED",
+        "jobs": "DB_SWITCH_JOBS_STOPPED",
+        "encryption": "DONE"
+      },
+      {
+        "db": "CHECKED",
+        "jobs": "DB_SWITCH_JOBS_STOPPED",
+        "encryption": "DONE",
+        "tile_server": "STRICT_SWITCH_TILE_SERVER_UNREACHABLE"
+      }
+    ],
+    "roles": [
+      "golden_ssr_admin",
+      "golden_ssr_ext",
+      "golden_ssr_ext_login"
+    ],
+    "yaml": {
+      "user": "golden_ssr_admin",
+      "sql_mode": null,
+      "system_role": null,
+      "encrypt_secrets": true,
+      "roles": null,
+      "plain_password_in_file": false
+    },
+    "tile": {
+      "puts": 0,
+      "reverts": 0
+    },
+    "db": {
+      "owners": [
+        {
+          "name": "golden_ssr_tile.layers",
+          "owner": "golden_ssr_admin"
+        },
+        {
+          "name": "golden_ssr_tile_cache.c_abc",
+          "owner": "golden_ssr_admin"
+        },
+        {
+          "name": "public.golden_points",
+          "owner": "golden_ssr_admin"
+        },
+        {
+          "name": "public.golden_points_id_seq",
+          "owner": "golden_ssr_admin"
+        },
+        {
+          "name": "public.golden_points_mv",
+          "owner": "golden_ssr_admin"
+        }
+      ],
+      "system": [
+        {
+          "owner": "golden_ssr_admin",
+          "n": 181
+        }
+      ],
+      "schemas": [
+        {
+          "name": "golden_ssr_kz",
+          "owner": "golden_ssr_admin"
+        },
+        {
+          "name": "golden_ssr_tile",
+          "owner": "golden_ssr_admin"
+        },
+        {
+          "name": "golden_ssr_tile_cache",
+          "owner": "golden_ssr_admin"
+        },
+        {
+          "name": "public",
+          "owner": "pg_database_owner"
+        }
+      ],
+      "changes": [
+        {
+          "kind": "strict_switch",
+          "section": "db",
+          "keys": [
+            "sql_mode",
+            "roles",
+            "user",
+            "password",
+            "system_role",
+            "encrypt_secrets"
+          ],
+          "db_case": "builtin_unseparated",
+          "db_stage": "started",
+          "db_before": {
+            "host": "localhost",
+            "port": 5433,
+            "database": "golden_ssr_db",
+            "user": "golden_ssr_admin"
+          },
+          "db_after": {
+            "host": "localhost",
+            "port": 5433,
+            "database": "golden_ssr_db",
+            "user": "golden_ssr_app"
+          }
+        },
+        {
+          "kind": "strict_switch",
+          "section": "db",
+          "keys": [
+            "sql_mode",
+            "roles",
+            "user",
+            "password",
+            "system_role",
+            "encrypt_secrets"
+          ],
+          "db_case": "builtin_unseparated",
+          "db_stage": "failed",
+          "db_before": {
+            "host": "localhost",
+            "port": 5433,
+            "database": "golden_ssr_db",
+            "user": "golden_ssr_admin"
+          },
+          "db_after": {
+            "host": "localhost",
+            "port": 5433,
+            "database": "golden_ssr_db",
+            "user": "golden_ssr_app"
+          }
+        }
+      ],
+      "users": [
+        {
+          "uid": "GOLD-SSRN-ADMN-0001",
+          "pg_role": null,
+          "pg_roles": []
+        },
+        {
+          "uid": "GOLD-SSRN-USER-0002",
+          "pg_role": null,
+          "pg_roles": []
+        },
+        {
+          "uid": "GOLD-SSRN-USER-0003",
+          "pg_role": "someone",
+          "pg_roles": [
+            "someone"
+          ]
+        }
+      ],
+      "layers": [
+        {
+          "uid": "GOLD-SSRN-LAYR-0001",
+          "pg_role": null,
+          "versions": 1,
+          "search_path": null
+        },
+        {
+          "uid": "GOLD-SSRN-LAYR-0002",
+          "pg_role": null,
+          "versions": 1,
+          "search_path": null
+        },
+        {
+          "uid": "GOLD-SSRN-LAYR-0003",
+          "pg_role": null,
+          "versions": 1,
+          "search_path": null
+        },
+        {
+          "uid": "GOLD-SSRN-LAYR-0004",
+          "pg_role": "someone",
+          "versions": 1,
+          "search_path": null
+        },
+        {
+          "uid": "GOLD-SSRN-LAYR-0005",
+          "pg_role": null,
+          "versions": 1,
+          "search_path": null
+        }
+      ],
+      "schedules": [
+        {
+          "uid": "GOLD-SSRN-SCHD-0001",
+          "pg_role": null,
+          "updated_user_uid": null,
+          "versions": 1
+        },
+        {
+          "uid": "GOLD-SSRN-SCHD-0002",
+          "pg_role": null,
+          "updated_user_uid": null,
+          "versions": 1
+        },
+        {
+          "uid": "GOLD-SSRN-SCHD-0003",
+          "pg_role": "someone",
+          "updated_user_uid": null,
+          "versions": 1
+        }
+      ]
+    }
+  },
+  "03 bundled, not split (passes)": {
+    "outcome": {
+      "ok": true,
+      "status": {
+        "db": "DONE",
+        "jobs": "DB_SWITCH_JOBS_STOPPED",
+        "encryption": "DONE",
+        "tile_server": "DONE",
+        "users": "DONE",
+        "layers": "DONE",
+        "admin_password": "DONE"
+      },
+      "done": {
+        "result": true,
+        "created_roles": [
+          {
+            "pg_role": "golden_ssr_viewer",
+            "user": "golden_ssr_viewer_login",
+            "password": "<generated>"
+          },
+          {
+            "pg_role": "golden_ssr_editor",
+            "user": "golden_ssr_editor_login",
+            "password": "<generated>"
+          }
+        ],
+        "app_user": "golden_ssr_app",
+        "admin_password": "<generated>",
+        "resaved": {
+          "pg_role": "golden_ssr_editor",
+          "layers": 2,
+          "schedules": 1,
+          "failed_layers": [
+            {
+              "uid": "GOLD-SSRN-LAYR-0002",
+              "name": "GOLD-SSRN-LAYR-0002",
+              "reason": "query_error"
+            },
+            {
+              "uid": "GOLD-SSRN-LAYR-0003",
+              "name": "GOLD-SSRN-LAYR-0003",
+              "reason": "owner_without_role"
+            }
+          ],
+          "failed_schedules": [
+            {
+              "uid": "GOLD-SSRN-SCHD-0002",
+              "name": "public.golden_points",
+              "reason": "owner_without_role"
+            }
+          ]
+        },
+        "warnings": [
+          "STRICT_SWITCH_RESAVE_INCOMPLETE"
+        ]
+      }
+    },
+    "steps": [
+      {
+        "db": "STRICT_SWITCH_CHECKING"
+      },
+      {
+        "db": "CHECKED"
+      },
+      {
+        "db": "CHECKED",
+        "jobs": "DB_SWITCH_WAITING_JOBS"
+      },
+      {
+        "db": "CHECKED",
+        "jobs": "DB_SWITCH_JOBS_STOPPED"
+      },
+      {
+        "db": "CHECKED",
+        "jobs": "DB_SWITCH_JOBS_STOPPED",
+        "encryption": "STRICT_SWITCH_ENABLING_ENCRYPTION"
+      },
+      {
+        "db": "CHECKED",
+        "jobs": "DB_SWITCH_JOBS_STOPPED",
+        "encryption": "DONE"
+      },
+      {
+        "db": "STRICT_SWITCH_APPLYING_SQL",
+        "jobs": "DB_SWITCH_JOBS_STOPPED",
+        "encryption": "DONE"
+      },
+      {
+        "db": "STRICT_SWITCH_CHECKING_LOGINS",
+        "jobs": "DB_SWITCH_JOBS_STOPPED",
+        "encryption": "DONE"
+      },
+      {
+        "db": "STRICT_SWITCH_CHECKING_LOGINS",
+        "jobs": "DB_SWITCH_JOBS_STOPPED",
+        "encryption": "DONE",
+        "tile_server": "STRICT_SWITCH_TILE_SERVER_SWITCHING"
+      },
+      {
+        "db": "STRICT_SWITCH_CHECKING_LOGINS",
+        "jobs": "DB_SWITCH_JOBS_STOPPED",
+        "encryption": "DONE",
+        "tile_server": "DONE"
+      },
+      {
+        "db": "DB_SWITCH_REPLACING",
+        "jobs": "DB_SWITCH_JOBS_STOPPED",
+        "encryption": "DONE",
+        "tile_server": "DONE"
+      },
+      {
+        "db": "DB_SWITCH_REPLACING",
+        "jobs": "DB_SWITCH_JOBS_STOPPED",
+        "encryption": "DONE",
+        "tile_server": "DONE",
+        "users": "STRICT_SWITCH_SETTING_ROLES"
+      },
+      {
+        "db": "DB_SWITCH_REPLACING",
+        "jobs": "DB_SWITCH_JOBS_STOPPED",
+        "encryption": "DONE",
+        "tile_server": "DONE",
+        "users": "DONE"
+      },
+      {
+        "db": "DB_SWITCH_REPLACING",
+        "jobs": "DB_SWITCH_JOBS_STOPPED",
+        "encryption": "DONE",
+        "tile_server": "DONE",
+        "users": "DONE",
+        "layers": "STRICT_SWITCH_RESAVING"
+      },
+      {
+        "db": "DB_SWITCH_REPLACING",
+        "jobs": "DB_SWITCH_JOBS_STOPPED",
+        "encryption": "DONE",
+        "tile_server": "DONE",
+        "users": "DONE",
+        "layers": "DONE"
+      },
+      {
+        "db": "DB_SWITCH_REPLACING",
+        "jobs": "DB_SWITCH_JOBS_STOPPED",
+        "encryption": "DONE",
+        "tile_server": "DONE",
+        "users": "DONE",
+        "layers": "DONE",
+        "admin_password": "STRICT_SWITCH_CHANGING_ADMIN_PASSWORD"
+      },
+      {
+        "db": "DB_SWITCH_REPLACING",
+        "jobs": "DB_SWITCH_JOBS_STOPPED",
+        "encryption": "DONE",
+        "tile_server": "DONE",
+        "users": "DONE",
+        "layers": "DONE",
+        "admin_password": "DONE"
+      },
+      {
+        "db": "DONE",
+        "jobs": "DB_SWITCH_JOBS_STOPPED",
+        "encryption": "DONE",
+        "tile_server": "DONE",
+        "users": "DONE",
+        "layers": "DONE",
+        "admin_password": "DONE"
+      }
+    ],
+    "roles": [
+      "golden_ssr_admin",
+      "golden_ssr_app",
+      "golden_ssr_editor",
+      "golden_ssr_editor_login",
+      "golden_ssr_ext",
+      "golden_ssr_ext_login",
+      "golden_ssr_kz",
+      "golden_ssr_kz_tile",
+      "golden_ssr_viewer",
+      "golden_ssr_viewer_login"
+    ],
+    "yaml": {
+      "user": "golden_ssr_app",
+      "sql_mode": "strict",
+      "system_role": "golden_ssr_kz",
+      "encrypt_secrets": true,
+      "roles": {
+        "golden_ssr_viewer": {
+          "user": "golden_ssr_viewer_login",
+          "password": "string"
+        },
+        "golden_ssr_editor": {
+          "user": "golden_ssr_editor_login",
+          "password": "string"
+        }
+      },
+      "plain_password_in_file": false
+    },
+    "sql_mode": "strict",
+    "tile": {
+      "puts": [
+        {
+          "body": {
+            "db": {
+              "sql_mode": "strict",
+              "roles": {
+                "golden_ssr_viewer": {
+                  "user": "golden_ssr_viewer_login",
+                  "password": "<password:24>"
+                },
+                "golden_ssr_editor": {
+                  "user": "golden_ssr_editor_login",
+                  "password": "<password:24>"
+                }
+              },
+              "user": "golden_ssr_app",
+              "password": "<password:24>",
+              "system_role": "golden_ssr_kz_tile"
+            },
+            "same_db": true
+          },
+          "connects": {
+            "user": true,
+            "roles": {
+              "golden_ssr_viewer": true,
+              "golden_ssr_editor": true
+            }
+          }
+        }
+      ],
+      "reverts": [],
+      "encrypts": 1,
+      "user": "golden_ssr_app",
+      "patches": [
+        {
+          "layer_id": "GOLD-SSRN-LAYR-0001",
+          "pg_role": "golden_ssr_editor",
+          "role_login": true,
+          "cache_mode": "auto",
+          "bump_cache_buster": true,
+          "sql": "SELECT q.\"c1\" AS \"id\", q.\"c2\" AS \"name\", q.\"c3\" AS \"geom\" FROM (\nSELECT id, name, ST_SetSRID(ST_MakePoint(139, 35), 4326) AS geom FROM public.golden_points\n) AS q(\"c1\", \"c2\", \"c3\")",
+          "search_path": [
+            "public"
+          ]
+        },
+        {
+          "layer_id": "GOLD-SSRN-LAYR-0005",
+          "pg_role": "golden_ssr_editor",
+          "role_login": true,
+          "cache_mode": "direct",
+          "bump_cache_buster": true,
+          "sql": "SELECT pg_catalog.json_build_array((t.\"id\")::text)::text AS __kazamap_key, t.\"geom\", t.\"id\", t.\"name\"\nFROM \"public\".\"golden_points\" AS t",
+          "search_path": []
+        }
+      ]
+    },
+    "connects": {
+      "app": true,
+      "logins": {
+        "golden_ssr_viewer_login": true,
+        "golden_ssr_editor_login": true
+      },
+      "admin user's old password": false,
+      "admin user's new password": true
+    },
+    "behaviour": [
+      {
+        "sql": "SELECT count(*)::int AS n FROM golden_ssr_kz.users_live",
+        "ok": true,
+        "rows": [
+          {
+            "n": 3
+          }
+        ]
+      },
+      {
+        "sql": "SELECT count(*)::int AS n FROM public.golden_points",
+        "ok": false,
+        "error": "permission denied for table golden_points"
+      },
+      {
+        "sql": "SET ROLE golden_ssr_editor",
+        "ok": true,
+        "rows": []
+      },
+      {
+        "sql": "INSERT INTO public.golden_points (name) VALUES ('x') RETURNING id",
+        "ok": true,
+        "rows": [
+          {
+            "id": 1
+          }
+        ]
+      },
+      {
+        "sql": "REFRESH MATERIALIZED VIEW public.golden_points_mv",
+        "ok": true,
+        "rows": []
+      },
+      {
+        "sql": "SET ROLE golden_ssr_viewer",
+        "ok": true,
+        "rows": []
+      },
+      {
+        "sql": "SELECT count(*)::int AS n FROM public.golden_points",
+        "ok": true,
+        "rows": [
+          {
+            "n": 1
+          }
+        ]
+      },
+      {
+        "sql": "INSERT INTO public.golden_points (name) VALUES ('y')",
+        "ok": false,
+        "error": "permission denied for table golden_points"
+      },
+      {
+        "sql": "RESET ROLE",
+        "ok": true,
+        "rows": []
+      }
+    ],
+    "db": {
+      "owners": [
+        {
+          "name": "golden_ssr_tile.layers",
+          "owner": "golden_ssr_kz_tile"
+        },
+        {
+          "name": "public.golden_points",
+          "owner": "golden_ssr_editor"
+        },
+        {
+          "name": "public.golden_points_id_seq",
+          "owner": "golden_ssr_editor"
+        },
+        {
+          "name": "public.golden_points_mv",
+          "owner": "golden_ssr_editor"
+        }
+      ],
+      "system": [
+        {
+          "owner": "golden_ssr_kz",
+          "n": 181
+        }
+      ],
+      "schemas": [
+        {
+          "name": "golden_ssr_kz",
+          "owner": "golden_ssr_kz"
+        },
+        {
+          "name": "golden_ssr_tile",
+          "owner": "golden_ssr_kz_tile"
+        },
+        {
+          "name": "golden_ssr_tile_cache",
+          "owner": "golden_ssr_kz_tile"
+        },
+        {
+          "name": "public",
+          "owner": "pg_database_owner"
+        }
+      ],
+      "changes": [
+        {
+          "kind": "strict_switch",
+          "section": "db",
+          "keys": [
+            "sql_mode",
+            "roles",
+            "user",
+            "password",
+            "system_role",
+            "encrypt_secrets"
+          ],
+          "db_case": "builtin_unseparated",
+          "db_stage": "started",
+          "db_before": {
+            "host": "localhost",
+            "port": 5433,
+            "database": "golden_ssr_db",
+            "user": "golden_ssr_admin"
+          },
+          "db_after": {
+            "host": "localhost",
+            "port": 5433,
+            "database": "golden_ssr_db",
+            "user": "golden_ssr_app"
+          }
+        },
+        {
+          "kind": "strict_switch",
+          "section": "db",
+          "keys": [
+            "sql_mode",
+            "roles",
+            "user",
+            "password",
+            "system_role",
+            "encrypt_secrets"
+          ],
+          "db_case": "builtin_unseparated",
+          "db_stage": "done",
+          "db_before": {
+            "host": "localhost",
+            "port": 5433,
+            "database": "golden_ssr_db",
+            "user": "golden_ssr_admin"
+          },
+          "db_after": {
+            "host": "localhost",
+            "port": 5433,
+            "database": "golden_ssr_db",
+            "user": "golden_ssr_app"
+          }
+        }
+      ],
+      "users": [
+        {
+          "uid": "GOLD-SSRN-ADMN-0001",
+          "pg_role": "golden_ssr_editor",
+          "pg_roles": [
+            "golden_ssr_editor",
+            "golden_ssr_viewer"
+          ]
+        },
+        {
+          "uid": "GOLD-SSRN-USER-0002",
+          "pg_role": "golden_ssr_viewer",
+          "pg_roles": [
+            "golden_ssr_viewer"
+          ]
+        },
+        {
+          "uid": "GOLD-SSRN-USER-0003",
+          "pg_role": "someone",
+          "pg_roles": [
+            "someone"
+          ]
+        }
+      ],
+      "layers": [
+        {
+          "uid": "GOLD-SSRN-LAYR-0001",
+          "pg_role": "golden_ssr_editor",
+          "versions": 2,
+          "search_path": [
+            "public"
+          ]
+        },
+        {
+          "uid": "GOLD-SSRN-LAYR-0002",
+          "pg_role": null,
+          "versions": 1,
+          "search_path": null
+        },
+        {
+          "uid": "GOLD-SSRN-LAYR-0003",
+          "pg_role": null,
+          "versions": 1,
+          "search_path": null
+        },
+        {
+          "uid": "GOLD-SSRN-LAYR-0004",
+          "pg_role": "someone",
+          "versions": 1,
+          "search_path": null
+        },
+        {
+          "uid": "GOLD-SSRN-LAYR-0005",
+          "pg_role": "golden_ssr_editor",
+          "versions": 2,
+          "search_path": null
+        }
+      ],
+      "schedules": [
+        {
+          "uid": "GOLD-SSRN-SCHD-0001",
+          "pg_role": "golden_ssr_editor",
+          "updated_user_uid": "GOLD-SSRN-ADMN-0001",
+          "versions": 2
+        },
+        {
+          "uid": "GOLD-SSRN-SCHD-0002",
+          "pg_role": null,
+          "updated_user_uid": null,
+          "versions": 1
+        },
+        {
+          "uid": "GOLD-SSRN-SCHD-0003",
+          "pg_role": "someone",
+          "updated_user_uid": null,
+          "versions": 1
+        }
+      ]
+    },
+    "check again -> STRICT_SWITCH_ALREADY_STRICT": "STRICT_SWITCH_ALREADY_STRICT"
+  },
+  "04 existing DB (passes)": {
+    "outcome": {
+      "ok": true,
+      "status": {
+        "db": "DONE",
+        "jobs": "DB_SWITCH_JOBS_STOPPED",
+        "encryption": "DONE",
+        "tile_server": "DONE",
+        "users": "DONE",
+        "layers": "DONE"
+      },
+      "done": {
+        "result": true,
+        "resaved": {
+          "pg_role": "golden_ssr_ext",
+          "layers": 0,
+          "schedules": 1,
+          "failed_layers": [
+            {
+              "uid": "GOLD-SSRN-LAYR-0001",
+              "name": "GOLD-SSRN-LAYR-0001",
+              "reason": "permission_denied"
+            },
+            {
+              "uid": "GOLD-SSRN-LAYR-0002",
+              "name": "GOLD-SSRN-LAYR-0002",
+              "reason": "query_error"
+            },
+            {
+              "uid": "GOLD-SSRN-LAYR-0003",
+              "name": "GOLD-SSRN-LAYR-0003",
+              "reason": "owner_without_role"
+            },
+            {
+              "uid": "GOLD-SSRN-LAYR-0005",
+              "name": "GOLD-SSRN-LAYR-0005",
+              "reason": "table_not_visible"
+            }
+          ],
+          "failed_schedules": [
+            {
+              "uid": "GOLD-SSRN-SCHD-0002",
+              "name": "public.golden_points",
+              "reason": "owner_without_role"
+            }
+          ]
+        },
+        "warnings": [
+          "STRICT_SWITCH_RESAVE_INCOMPLETE"
+        ]
+      }
+    },
+    "steps": [
+      {
+        "db": "STRICT_SWITCH_CHECKING"
+      },
+      {
+        "db": "CHECKED"
+      },
+      {
+        "db": "CHECKED",
+        "jobs": "DB_SWITCH_WAITING_JOBS"
+      },
+      {
+        "db": "CHECKED",
+        "jobs": "DB_SWITCH_JOBS_STOPPED"
+      },
+      {
+        "db": "CHECKED",
+        "jobs": "DB_SWITCH_JOBS_STOPPED",
+        "encryption": "STRICT_SWITCH_ENABLING_ENCRYPTION"
+      },
+      {
+        "db": "CHECKED",
+        "jobs": "DB_SWITCH_JOBS_STOPPED",
+        "encryption": "DONE"
+      },
+      {
+        "db": "STRICT_SWITCH_CHECKING_LOGINS",
+        "jobs": "DB_SWITCH_JOBS_STOPPED",
+        "encryption": "DONE"
+      },
+      {
+        "db": "STRICT_SWITCH_CHECKING_LOGINS",
+        "jobs": "DB_SWITCH_JOBS_STOPPED",
+        "encryption": "DONE",
+        "tile_server": "STRICT_SWITCH_TILE_SERVER_SWITCHING"
+      },
+      {
+        "db": "STRICT_SWITCH_CHECKING_LOGINS",
+        "jobs": "DB_SWITCH_JOBS_STOPPED",
+        "encryption": "DONE",
+        "tile_server": "DONE"
+      },
+      {
+        "db": "DB_SWITCH_REPLACING",
+        "jobs": "DB_SWITCH_JOBS_STOPPED",
+        "encryption": "DONE",
+        "tile_server": "DONE"
+      },
+      {
+        "db": "DB_SWITCH_REPLACING",
+        "jobs": "DB_SWITCH_JOBS_STOPPED",
+        "encryption": "DONE",
+        "tile_server": "DONE",
+        "users": "STRICT_SWITCH_SETTING_ROLES"
+      },
+      {
+        "db": "DB_SWITCH_REPLACING",
+        "jobs": "DB_SWITCH_JOBS_STOPPED",
+        "encryption": "DONE",
+        "tile_server": "DONE",
+        "users": "DONE"
+      },
+      {
+        "db": "DB_SWITCH_REPLACING",
+        "jobs": "DB_SWITCH_JOBS_STOPPED",
+        "encryption": "DONE",
+        "tile_server": "DONE",
+        "users": "DONE",
+        "layers": "STRICT_SWITCH_RESAVING"
+      },
+      {
+        "db": "DB_SWITCH_REPLACING",
+        "jobs": "DB_SWITCH_JOBS_STOPPED",
+        "encryption": "DONE",
+        "tile_server": "DONE",
+        "users": "DONE",
+        "layers": "DONE"
+      },
+      {
+        "db": "DONE",
+        "jobs": "DB_SWITCH_JOBS_STOPPED",
+        "encryption": "DONE",
+        "tile_server": "DONE",
+        "users": "DONE",
+        "layers": "DONE"
+      }
+    ],
+    "roles": [
+      "golden_ssr_admin",
+      "golden_ssr_ext",
+      "golden_ssr_ext_login"
+    ],
+    "yaml": {
+      "user": "golden_ssr_admin",
+      "sql_mode": "strict",
+      "system_role": null,
+      "encrypt_secrets": true,
+      "roles": {
+        "golden_ssr_ext": {
+          "user": "golden_ssr_ext_login",
+          "password": "string"
+        }
+      },
+      "plain_password_in_file": false
+    },
+    "sql_mode": "strict",
+    "tile": {
+      "puts": [
+        {
+          "body": {
+            "db": {
+              "sql_mode": "strict",
+              "roles": {
+                "golden_ssr_ext": {
+                  "user": "golden_ssr_ext_login",
+                  "password": "<password:21>"
+                }
+              }
+            },
+            "same_db": true
+          },
+          "connects": {
+            "user": "kept",
+            "roles": {
+              "golden_ssr_ext": true
+            }
+          }
+        }
+      ],
+      "reverts": []
+    },
+    "db": {
+      "owners": [
+        {
+          "name": "golden_ssr_tile.layers",
+          "owner": "golden_ssr_admin"
+        },
+        {
+          "name": "golden_ssr_tile_cache.c_abc",
+          "owner": "golden_ssr_admin"
+        },
+        {
+          "name": "public.golden_points",
+          "owner": "golden_ssr_admin"
+        },
+        {
+          "name": "public.golden_points_id_seq",
+          "owner": "golden_ssr_admin"
+        },
+        {
+          "name": "public.golden_points_mv",
+          "owner": "golden_ssr_admin"
+        }
+      ],
+      "system": [
+        {
+          "owner": "golden_ssr_admin",
+          "n": 181
+        }
+      ],
+      "schemas": [
+        {
+          "name": "golden_ssr_kz",
+          "owner": "golden_ssr_admin"
+        },
+        {
+          "name": "golden_ssr_tile",
+          "owner": "golden_ssr_admin"
+        },
+        {
+          "name": "golden_ssr_tile_cache",
+          "owner": "golden_ssr_admin"
+        },
+        {
+          "name": "public",
+          "owner": "pg_database_owner"
+        }
+      ],
+      "changes": [
+        {
+          "kind": "strict_switch",
+          "section": "db",
+          "keys": [
+            "sql_mode",
+            "roles",
+            "encrypt_secrets"
+          ],
+          "db_case": "existing",
+          "db_stage": "started",
+          "db_before": {
+            "host": "localhost",
+            "port": 5433,
+            "database": "golden_ssr_db",
+            "user": "golden_ssr_admin"
+          },
+          "db_after": {
+            "host": "localhost",
+            "port": 5433,
+            "database": "golden_ssr_db",
+            "user": "golden_ssr_admin"
+          }
+        },
+        {
+          "kind": "strict_switch",
+          "section": "db",
+          "keys": [
+            "sql_mode",
+            "roles",
+            "encrypt_secrets"
+          ],
+          "db_case": "existing",
+          "db_stage": "done",
+          "db_before": {
+            "host": "localhost",
+            "port": 5433,
+            "database": "golden_ssr_db",
+            "user": "golden_ssr_admin"
+          },
+          "db_after": {
+            "host": "localhost",
+            "port": 5433,
+            "database": "golden_ssr_db",
+            "user": "golden_ssr_admin"
+          }
+        }
+      ],
+      "users": [
+        {
+          "uid": "GOLD-SSRN-ADMN-0001",
+          "pg_role": "golden_ssr_ext",
+          "pg_roles": [
+            "golden_ssr_ext"
+          ]
+        },
+        {
+          "uid": "GOLD-SSRN-USER-0002",
+          "pg_role": null,
+          "pg_roles": []
+        },
+        {
+          "uid": "GOLD-SSRN-USER-0003",
+          "pg_role": "someone",
+          "pg_roles": [
+            "someone"
+          ]
+        }
+      ],
+      "layers": [
+        {
+          "uid": "GOLD-SSRN-LAYR-0001",
+          "pg_role": null,
+          "versions": 1,
+          "search_path": null
+        },
+        {
+          "uid": "GOLD-SSRN-LAYR-0002",
+          "pg_role": null,
+          "versions": 1,
+          "search_path": null
+        },
+        {
+          "uid": "GOLD-SSRN-LAYR-0003",
+          "pg_role": null,
+          "versions": 1,
+          "search_path": null
+        },
+        {
+          "uid": "GOLD-SSRN-LAYR-0004",
+          "pg_role": "someone",
+          "versions": 1,
+          "search_path": null
+        },
+        {
+          "uid": "GOLD-SSRN-LAYR-0005",
+          "pg_role": null,
+          "versions": 1,
+          "search_path": null
+        }
+      ],
+      "schedules": [
+        {
+          "uid": "GOLD-SSRN-SCHD-0001",
+          "pg_role": "golden_ssr_ext",
+          "updated_user_uid": "GOLD-SSRN-ADMN-0001",
+          "versions": 2
+        },
+        {
+          "uid": "GOLD-SSRN-SCHD-0002",
+          "pg_role": null,
+          "updated_user_uid": null,
+          "versions": 1
+        },
+        {
+          "uid": "GOLD-SSRN-SCHD-0003",
+          "pg_role": "someone",
+          "updated_user_uid": null,
+          "versions": 1
+        }
+      ]
+    }
+  },
+  "05 no password appears in the logs": {
+    "generated": 4,
+    "created passwords": true,
+    "admin user and existing roles": true
+  }
+}

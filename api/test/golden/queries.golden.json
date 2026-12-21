@@ -1,0 +1,2593 @@
+{
+  "01 settings": {
+    "user (default sql_access: user)": {
+      "status": 200,
+      "enabled": true,
+      "sql_access": "user",
+      "sql_mode": "simple",
+      "connection_superuser": false,
+      "connection_role": "kazamap_app",
+      "role_configured": true,
+      "limit": {
+        "min": 100,
+        "max": 10000,
+        "default": 1000
+      },
+      "sql_write": {
+        "access": "admin",
+        "allowed": false
+      }
+    },
+    "with pg_role": {
+      "status": 200,
+      "enabled": true,
+      "sql_access": "user",
+      "sql_mode": "simple",
+      "connection_superuser": false,
+      "connection_role": "kazamap_app",
+      "role_configured": true,
+      "limit": {
+        "min": 100,
+        "max": 10000,
+        "default": 1000
+      },
+      "sql_write": {
+        "access": "admin",
+        "allowed": false
+      }
+    }
+  },
+  "02 types": {
+    "status": 200,
+    "columns": [
+      {
+        "name": "id",
+        "type": "integer",
+        "type_oid": 23,
+        "kind": "integer"
+      },
+      {
+        "name": "name",
+        "type": "text",
+        "type_oid": 25,
+        "kind": "other"
+      },
+      {
+        "name": "geom",
+        "type": "geometry(Geometry,4326)",
+        "type_oid": "<extension>",
+        "kind": "geometry"
+      },
+      {
+        "name": "g3857",
+        "type": "geometry(Point,3857)",
+        "type_oid": "<extension>",
+        "kind": "geometry"
+      },
+      {
+        "name": "g0",
+        "type": "geometry(Point)",
+        "type_oid": "<extension>",
+        "kind": "geometry"
+      },
+      {
+        "name": "geog",
+        "type": "geography(Point,4326)",
+        "type_oid": "<extension>",
+        "kind": "geometry"
+      },
+      {
+        "name": "big",
+        "type": "bigint",
+        "type_oid": 20,
+        "kind": "decimal"
+      },
+      {
+        "name": "num",
+        "type": "numeric",
+        "type_oid": 1700,
+        "kind": "decimal"
+      },
+      {
+        "name": "f",
+        "type": "double precision",
+        "type_oid": 701,
+        "kind": "float"
+      },
+      {
+        "name": "r",
+        "type": "real",
+        "type_oid": 700,
+        "kind": "float"
+      },
+      {
+        "name": "ts",
+        "type": "timestamp with time zone",
+        "type_oid": 1184,
+        "kind": "timestamptz"
+      },
+      {
+        "name": "d",
+        "type": "date",
+        "type_oid": 1082,
+        "kind": "datetime"
+      },
+      {
+        "name": "iv",
+        "type": "interval",
+        "type_oid": 1186,
+        "kind": "datetime"
+      },
+      {
+        "name": "flag",
+        "type": "boolean",
+        "type_oid": 16,
+        "kind": "boolean"
+      },
+      {
+        "name": "doc",
+        "type": "jsonb",
+        "type_oid": 3802,
+        "kind": "json"
+      },
+      {
+        "name": "raw",
+        "type": "bytea",
+        "type_oid": 17,
+        "kind": "binary"
+      },
+      {
+        "name": "tags",
+        "type": "text[]",
+        "type_oid": 1009,
+        "kind": "other"
+      }
+    ],
+    "rows": [
+      [
+        1,
+        "Tokyo",
+        {
+          "type": "POINT",
+          "points": 1,
+          "srid": 4326,
+          "geojson": {
+            "type": "Point",
+            "coordinates": [
+              139.7671,
+              35.6812
+            ]
+          }
+        },
+        {
+          "type": "POINT",
+          "points": 1,
+          "srid": 3857,
+          "geojson": {
+            "type": "Point",
+            "coordinates": [
+              139.7671,
+              35.6812
+            ]
+          }
+        },
+        {
+          "type": "POINT",
+          "points": 1,
+          "srid": 0,
+          "geojson": null
+        },
+        {
+          "type": "POINT",
+          "points": 1,
+          "srid": 4326,
+          "geojson": {
+            "type": "Point",
+            "coordinates": [
+              139.7671,
+              35.6812
+            ]
+          }
+        },
+        "9007199254740993",
+        "12345678901234567890.123456789",
+        "NaN",
+        "1.5",
+        "2026-01-01 18:04:05.123456+00",
+        "2026-01-02",
+        "1 day 02:03:04",
+        true,
+        {
+          "a": [
+            1,
+            {
+              "b": null
+            }
+          ]
+        },
+        {
+          "bytes": 2
+        },
+        [
+          "x",
+          "y z"
+        ]
+      ],
+      [
+        2,
+        "Osaka",
+        null,
+        null,
+        null,
+        null,
+        "-1",
+        "-0.5",
+        "Infinity",
+        "-0.25",
+        null,
+        null,
+        null,
+        false,
+        null,
+        {
+          "bytes": 0
+        },
+        []
+      ],
+      [
+        3,
+        null,
+        {
+          "type": "LINESTRING",
+          "points": 2,
+          "srid": 4326,
+          "geojson": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                135,
+                34
+              ],
+              [
+                135.5,
+                34.5
+              ]
+            ]
+          }
+        },
+        null,
+        null,
+        null,
+        null,
+        "NaN",
+        "-Infinity",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    ],
+    "truncated": false,
+    "truncated_by": null,
+    "limit": 1000,
+    "offset": 0,
+    "ordered": true
+  },
+  "03 wrapping": {
+    "duplicate column names": {
+      "status": 200,
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "type_oid": 23,
+          "kind": "integer"
+        },
+        {
+          "name": "id",
+          "type": "integer",
+          "type_oid": 23,
+          "kind": "integer"
+        },
+        {
+          "name": "id",
+          "type": "text",
+          "type_oid": 25,
+          "kind": "other"
+        }
+      ],
+      "rows": [
+        [
+          1,
+          1,
+          "Tokyo"
+        ],
+        [
+          2,
+          2,
+          "Osaka"
+        ]
+      ],
+      "truncated": false,
+      "truncated_by": null,
+      "limit": 1000,
+      "offset": 0,
+      "ordered": true
+    },
+    "trailing ; and comment": {
+      "status": 200,
+      "columns": [
+        {
+          "name": "a",
+          "type": "integer",
+          "type_oid": 23,
+          "kind": "integer"
+        }
+      ],
+      "rows": [
+        [
+          1
+        ]
+      ],
+      "truncated": false,
+      "truncated_by": null,
+      "limit": 1000,
+      "offset": 0,
+      "ordered": false
+    },
+    "leading and trailing comments (no newline)": {
+      "status": 200,
+      "columns": [
+        {
+          "name": "b",
+          "type": "integer",
+          "type_oid": 23,
+          "kind": "integer"
+        }
+      ],
+      "rows": [
+        [
+          2
+        ]
+      ],
+      "truncated": false,
+      "truncated_by": null,
+      "limit": 1000,
+      "offset": 0,
+      "ordered": false
+    },
+    "WITH, VALUES, TABLE": [
+      {
+        "status": 200,
+        "columns": [
+          {
+            "name": "n",
+            "type": "integer",
+            "type_oid": 23,
+            "kind": "integer"
+          }
+        ],
+        "rows": [
+          [
+            1
+          ]
+        ],
+        "truncated": false,
+        "truncated_by": null,
+        "limit": 1000,
+        "offset": 0,
+        "ordered": false
+      },
+      {
+        "status": 200,
+        "columns": [
+          {
+            "name": "column1",
+            "type": "integer",
+            "type_oid": 23,
+            "kind": "integer"
+          },
+          {
+            "name": "column2",
+            "type": "text",
+            "type_oid": 25,
+            "kind": "other"
+          }
+        ],
+        "rows": [
+          [
+            1,
+            "a"
+          ],
+          [
+            2,
+            "b"
+          ]
+        ],
+        "truncated": false,
+        "truncated_by": null,
+        "limit": 1000,
+        "offset": 0,
+        "ordered": false
+      },
+      {
+        "status": 200,
+        "columns": [
+          {
+            "name": "id",
+            "type": "integer",
+            "type_oid": 23,
+            "kind": "integer"
+          }
+        ],
+        "rows": [],
+        "truncated": false,
+        "truncated_by": null,
+        "limit": 1000,
+        "offset": 0,
+        "ordered": false
+      }
+    ],
+    "no columns": {
+      "status": 200,
+      "columns": [],
+      "rows": [
+        [],
+        [],
+        []
+      ],
+      "truncated": false,
+      "truncated_by": null,
+      "limit": 1000,
+      "offset": 0,
+      "ordered": false
+    },
+    "$T{ is not expanded": {
+      "status": 200,
+      "columns": [
+        {
+          "name": "t",
+          "type": "text",
+          "type_oid": 25,
+          "kind": "other"
+        },
+        {
+          "name": "s",
+          "type": "text",
+          "type_oid": 25,
+          "kind": "other"
+        }
+      ],
+      "rows": [
+        [
+          "$T{users}",
+          "${schema}"
+        ]
+      ],
+      "truncated": false,
+      "truncated_by": null,
+      "limit": 1000,
+      "offset": 0,
+      "ordered": false
+    },
+    "$1 gets no value": {
+      "status": 400,
+      "reason": "parameters_not_supported",
+      "detail": {
+        "code": "42P02",
+        "position": 8,
+        "hint": null
+      },
+      "message": "there is no parameter $1"
+    },
+    "$2 after Japanese text is rejected with a position": {
+      "status": 400,
+      "reason": "parameters_not_supported",
+      "detail": {
+        "code": "42P02",
+        "position": 54,
+        "hint": null
+      },
+      "message": "there is no parameter $2"
+    },
+    "$1 inside a string or identifier is not a parameter": {
+      "status": 200,
+      "columns": [
+        {
+          "name": "a$1",
+          "type": "text",
+          "type_oid": 25,
+          "kind": "other"
+        }
+      ],
+      "rows": [
+        [
+          "$1"
+        ]
+      ],
+      "truncated": false,
+      "truncated_by": null,
+      "limit": 1000,
+      "offset": 0,
+      "ordered": false
+    },
+    "search_path is the connection default (the kazamap schema is not put first)": {
+      "status": 200,
+      "columns": [
+        {
+          "name": "sp",
+          "type": "text",
+          "type_oid": 25,
+          "kind": "other"
+        }
+      ],
+      "rows": [
+        [
+          "\"$user\", public"
+        ]
+      ],
+      "truncated": false,
+      "truncated_by": null,
+      "limit": 1000,
+      "offset": 0,
+      "ordered": false
+    },
+    "error position after Japanese text (in characters)": {
+      "status": 400,
+      "reason": "query_error",
+      "detail": {
+        "code": "42703",
+        "position": 25,
+        "hint": null
+      },
+      "message": "column \"nosuchcol\" does not exist"
+    },
+    "syntax error position": {
+      "status": 400,
+      "reason": "query_error",
+      "detail": {
+        "code": "42601",
+        "position": 15,
+        "hint": null
+      },
+      "message": "syntax error at or near \"FROM\""
+    },
+    "error without a position (PG returns no position)": {
+      "status": 400,
+      "reason": "query_error",
+      "detail": {
+        "code": "XX000",
+        "position": null,
+        "hint": null
+      },
+      "message": "Invalid reserved SRID (999999)"
+    }
+  },
+  "04 rejection": {
+    "empty": {
+      "status": 400,
+      "reason": "empty_sql"
+    },
+    "2 statements": {
+      "status": 400,
+      "reason": "multiple_statements"
+    },
+    "not SELECT": {
+      "status": 400,
+      "reason": "not_a_query"
+    },
+    "INSERT": {
+      "status": 400,
+      "reason": "not_a_query"
+    },
+    "not a string": {
+      "status": 400,
+      "reason": "invalid_body"
+    },
+    "too long": {
+      "status": 400,
+      "reason": "sql_too_long"
+    },
+    "limit 99": {
+      "status": 400,
+      "reason": "invalid_limit"
+    },
+    "limit 10001": {
+      "status": 400,
+      "reason": "invalid_limit"
+    },
+    "limit as a string": {
+      "status": 400,
+      "reason": "invalid_limit"
+    },
+    "limit as a decimal": {
+      "status": 400,
+      "reason": "invalid_limit"
+    }
+  },
+  "05 limits": {
+    "150 rows with limit 100 -> truncated": {
+      "status": 200,
+      "rows": 100,
+      "first": [
+        1
+      ],
+      "last": [
+        100
+      ],
+      "truncated": true,
+      "truncated_by": "limit",
+      "limit": 100
+    },
+    "exactly 100 rows with limit 100": {
+      "status": 200,
+      "rows": 100,
+      "first": [
+        1
+      ],
+      "last": [
+        100
+      ],
+      "truncated": false,
+      "truncated_by": null,
+      "limit": 100
+    },
+    "limit omitted -> 1000": {
+      "status": 200,
+      "rows": 1000,
+      "first": [
+        1
+      ],
+      "last": [
+        1000
+      ],
+      "truncated": true,
+      "truncated_by": "limit",
+      "limit": 1000
+    },
+    "size limit (300 bytes) -> truncated_by size": {
+      "status": 200,
+      "rows": 17,
+      "first": [
+        1,
+        "xxxxxxxxxx"
+      ],
+      "last": [
+        17,
+        "xxxxxxxxxx"
+      ],
+      "truncated": true,
+      "truncated_by": "size",
+      "limit": 100
+    },
+    "a result with large rows is cut at the limit (fewer rows than the limit)": {
+      "status": 200,
+      "rows": 2,
+      "last": [
+        2,
+        10000
+      ],
+      "truncated": true,
+      "truncated_by": "size",
+      "limit": 1000
+    },
+    "a result whose first row is small and later rows are large is also cut at the limit": {
+      "status": 200,
+      "rows": 3,
+      "last": [
+        3
+      ],
+      "truncated": true,
+      "truncated_by": "size",
+      "limit": 1000
+    }
+  },
+  "05b reading in small pieces (same connection)": {
+    "cut by size": {
+      "rows": 17,
+      "last": [
+        17,
+        "xxxxxxxxxx"
+      ],
+      "truncated_by": "size"
+    },
+    "next query on the same connection": {
+      "rows": 100,
+      "last": [
+        100
+      ],
+      "truncated_by": "limit"
+    },
+    "error on the second read (division by zero at row 15)": {
+      "reason": "query_error",
+      "code": "22012"
+    },
+    "runs on the same connection after ROLLBACK": [
+      {
+        "one": 1
+      }
+    ]
+  },
+  "06 READ ONLY and timeout": {
+    "nextval → read_only": {
+      "status": 400,
+      "reason": "read_only",
+      "detail": {
+        "code": "25006",
+        "position": null,
+        "hint": null
+      },
+      "message": "cannot execute nextval() in a read-only transaction"
+    },
+    "a data-modifying WITH cannot be wrapped": {
+      "status": 400,
+      "reason": "query_error",
+      "detail": {
+        "code": "0A000",
+        "position": 6,
+        "hint": null
+      },
+      "message": "WITH clause containing a data-modifying statement must be at the top level"
+    },
+    "transaction_read_only cannot be turned off": {
+      "status": 400,
+      "reason": "query_error",
+      "detail": {
+        "code": "25001",
+        "position": null,
+        "hint": null
+      },
+      "message": "transaction read-write mode must be set before any query"
+    },
+    "pg_sleep(2) → 504": {
+      "status": 504,
+      "reason": "statement_timeout",
+      "detail": {
+        "code": "57014",
+        "position": null,
+        "hint": null
+      },
+      "message": "canceling statement due to statement timeout"
+    },
+    "cannot COMMIT and write with SQL that becomes multiple statements after wrapping": {
+      "status": 400,
+      "reason": "query_error",
+      "detail": {
+        "code": "42601",
+        "position": 9,
+        "hint": null
+      },
+      "message": "syntax error at or near \")\""
+    },
+    "nothing was written": {
+      "n": 0
+    },
+    "504 even if statement_timeout is turned off on row 1": {
+      "status": 504,
+      "reason": "statement_timeout",
+      "detail": {
+        "code": "57014",
+        "position": null,
+        "hint": null
+      },
+      "message": "canceling statement due to statement timeout"
+    },
+    "takes a session advisory lock": {
+      "status": 200,
+      "columns": [
+        {
+          "name": "got",
+          "type": "boolean",
+          "type_oid": 16,
+          "kind": "boolean"
+        }
+      ],
+      "rows": [
+        [
+          true
+        ]
+      ],
+      "truncated": false,
+      "truncated_by": null,
+      "limit": 1000,
+      "offset": 0,
+      "ordered": false
+    },
+    "not left after returning": {
+      "n": 0
+    }
+  },
+  "07 simple mode": {
+    "without pg_role": {
+      "status": 200,
+      "columns": [
+        {
+          "name": "cu",
+          "type": "name",
+          "type_oid": 19,
+          "kind": "other"
+        },
+        {
+          "name": "su",
+          "type": "name",
+          "type_oid": 19,
+          "kind": "other"
+        }
+      ],
+      "rows": [
+        [
+          "kazamap_app",
+          "kazamap_app"
+        ]
+      ],
+      "truncated": false,
+      "truncated_by": null,
+      "limit": 1000,
+      "offset": 0,
+      "ordered": false
+    },
+    "with pg_role": {
+      "status": 200,
+      "columns": [
+        {
+          "name": "cu",
+          "type": "name",
+          "type_oid": 19,
+          "kind": "other"
+        },
+        {
+          "name": "su",
+          "type": "name",
+          "type_oid": 19,
+          "kind": "other"
+        }
+      ],
+      "rows": [
+        [
+          "golden_reader",
+          "kazamap_app"
+        ]
+      ],
+      "truncated": false,
+      "truncated_by": null,
+      "limit": 1000,
+      "offset": 0,
+      "ordered": false
+    },
+    "unreadable table -> 403": {
+      "status": 403,
+      "reason": "permission_denied",
+      "detail": {
+        "code": "42501",
+        "position": null,
+        "hint": null
+      },
+      "message": "permission denied for table secret"
+    },
+    "unreadable role -> 403": {
+      "status": 403,
+      "reason": "permission_denied",
+      "detail": {
+        "code": "42501",
+        "position": null,
+        "hint": null
+      },
+      "message": "permission denied for table places"
+    },
+    "then without pg_role: the previous role does not remain": {
+      "status": 200,
+      "columns": [
+        {
+          "name": "cu",
+          "type": "name",
+          "type_oid": 19,
+          "kind": "other"
+        },
+        {
+          "name": "app",
+          "type": "text",
+          "type_oid": 25,
+          "kind": "other"
+        }
+      ],
+      "rows": [
+        [
+          "kazamap_app",
+          "kazamap:query:GOLD-TEST-USER-0001"
+        ]
+      ],
+      "truncated": false,
+      "truncated_by": null,
+      "limit": 1000,
+      "offset": 0,
+      "ordered": false
+    }
+  },
+  "08 sql_access": {
+    "admin: user gets 403": {
+      "status": 403,
+      "reason": "forbidden"
+    },
+    "admin: admin can run": {
+      "status": 200,
+      "columns": [
+        {
+          "name": "x",
+          "type": "integer",
+          "type_oid": 23,
+          "kind": "integer"
+        }
+      ],
+      "rows": [
+        [
+          1
+        ]
+      ],
+      "truncated": false,
+      "truncated_by": null,
+      "limit": 1000,
+      "offset": 0,
+      "ordered": false
+    },
+    "admin: settings for user": {
+      "status": 200,
+      "enabled": false,
+      "sql_access": "admin",
+      "sql_mode": "simple",
+      "connection_superuser": false,
+      "connection_role": "kazamap_app",
+      "role_configured": true,
+      "limit": {
+        "min": 100,
+        "max": 10000,
+        "default": 1000
+      },
+      "sql_write": {
+        "access": "admin",
+        "allowed": false
+      }
+    },
+    "none: admin gets 403 too": {
+      "status": 403,
+      "reason": "forbidden"
+    },
+    "none: saving a layer is 403 too": {
+      "status": 403,
+      "reason": "forbidden"
+    },
+    "none: settings": {
+      "status": 200,
+      "enabled": false,
+      "sql_access": "none",
+      "sql_mode": "simple",
+      "connection_superuser": false,
+      "connection_role": "kazamap_app",
+      "role_configured": true,
+      "limit": {
+        "min": 100,
+        "max": 10000,
+        "default": 1000
+      },
+      "sql_write": {
+        "access": "admin",
+        "allowed": false
+      }
+    },
+    "unknown value is user": {
+      "status": 200,
+      "columns": [
+        {
+          "name": "x",
+          "type": "integer",
+          "type_oid": 23,
+          "kind": "integer"
+        }
+      ],
+      "rows": [
+        [
+          1
+        ]
+      ],
+      "truncated": false,
+      "truncated_by": null,
+      "limit": 1000,
+      "offset": 0,
+      "ordered": false
+    }
+  },
+  "09 saving a layer": {
+    "response (uid masked)": {
+      "status": 200,
+      "uid": "<uid>",
+      "name": "Tokyo point",
+      "layer_id": "<= uid>",
+      "tile_url": "/tiles/<uid>/{z}/{x}/{y}.pbf?v=1",
+      "source_layer": "<= uid>",
+      "geom_column": "geog",
+      "srid": 4326
+    },
+    "body sent to the tile-server": {
+      "layer_id": "<= uid>",
+      "sql": "SELECT q.\"c1\" AS \"id\", q.\"c2\" AS \"id_2\", q.\"c3\" AS \"name\", q.\"c5\"::\"public\".geometry AS \"geog\", q.\"c6\" AS \"raw\" FROM (\nSELECT id, id, name, geom, geog, raw FROM golden_q.places WHERE geom IS NOT NULL\n) AS q(\"c1\", \"c2\", \"c3\", \"c4\", \"c5\", \"c6\")",
+      "search_path": [
+        "public"
+      ],
+      "values": [],
+      "geom_column": "geog",
+      "cache_mode": "auto",
+      "auto_seed_max_zoom": null,
+      "auto_seed_raster": null,
+      "auto_pmtiles": null,
+      "simplify": null,
+      "columns": null,
+      "tags": [
+        "kazamap:map_layer",
+        "kazamap:table:<table uid>"
+      ],
+      "pg_role": "golden_reader",
+      "style": {
+        "version": 8,
+        "glyphs": "/fonts/{fontstack}/{range}.pbf",
+        "sources": {
+          "kz-<uid>": {
+            "type": "vector",
+            "tiles": [
+              "/tiles/<uid>/{z}/{x}/{y}.pbf"
+            ]
+          }
+        },
+        "layers": [
+          {
+            "id": "kz-<uid>-fill",
+            "type": "fill",
+            "source": "kz-<uid>",
+            "source-layer": "<uid>",
+            "filter": [
+              "in",
+              [
+                "geometry-type"
+              ],
+              [
+                "literal",
+                [
+                  "Polygon",
+                  "MultiPolygon"
+                ]
+              ]
+            ],
+            "paint": {
+              "fill-opacity": 0.25,
+              "fill-color": "#F28E2B"
+            },
+            "metadata": {
+              "kazamap:layer": {
+                "uid": "<uid>",
+                "name": "Tokyo point",
+                "sublayer": 0,
+                "sublayer_id": "fill"
+              }
+            }
+          },
+          {
+            "id": "kz-<uid>-line",
+            "type": "line",
+            "source": "kz-<uid>",
+            "source-layer": "<uid>",
+            "filter": [
+              "in",
+              [
+                "geometry-type"
+              ],
+              [
+                "literal",
+                [
+                  "Polygon",
+                  "MultiPolygon"
+                ]
+              ]
+            ],
+            "paint": {
+              "line-opacity": 1,
+              "line-color": "#F28E2B",
+              "line-width": 1.25
+            },
+            "metadata": {
+              "kazamap:layer": {
+                "uid": "<uid>",
+                "name": "Tokyo point",
+                "sublayer": 1,
+                "sublayer_id": "outline"
+              }
+            }
+          },
+          {
+            "id": "kz-<uid>-line-2",
+            "type": "line",
+            "source": "kz-<uid>",
+            "source-layer": "<uid>",
+            "filter": [
+              "in",
+              [
+                "geometry-type"
+              ],
+              [
+                "literal",
+                [
+                  "LineString",
+                  "MultiLineString"
+                ]
+              ]
+            ],
+            "paint": {
+              "line-opacity": 1,
+              "line-color": "#F28E2B",
+              "line-width": 2
+            },
+            "metadata": {
+              "kazamap:layer": {
+                "uid": "<uid>",
+                "name": "Tokyo point",
+                "sublayer": 2,
+                "sublayer_id": "line"
+              }
+            }
+          },
+          {
+            "id": "kz-<uid>-circle",
+            "type": "circle",
+            "source": "kz-<uid>",
+            "source-layer": "<uid>",
+            "filter": [
+              "in",
+              [
+                "geometry-type"
+              ],
+              [
+                "literal",
+                [
+                  "Point",
+                  "MultiPoint"
+                ]
+              ]
+            ],
+            "paint": {
+              "circle-radius": 4,
+              "circle-color": "#F28E2B",
+              "circle-opacity": 1,
+              "circle-stroke-width": 1,
+              "circle-stroke-color": "#ffffff",
+              "circle-stroke-opacity": 1
+            },
+            "metadata": {
+              "kazamap:layer": {
+                "uid": "<uid>",
+                "name": "Tokyo point",
+                "sublayer": 3,
+                "sublayer_id": "circle"
+              }
+            }
+          }
+        ]
+      },
+      "label_columns": null
+    },
+    "map_layers": [
+      {
+        "uid": "<= uid>",
+        "created_user_uid": "GOLD-TEST-USER-0001",
+        "name": "Tokyo point",
+        "table_uid_matches": true,
+        "has_hash": true,
+        "query": "SELECT id, id, name, geom, geog, raw FROM golden_q.places WHERE geom IS NOT NULL",
+        "geom_column": {
+          "geom_column": "geog",
+          "geom_type": null,
+          "geom_srid": null
+        },
+        "properties": {
+          "source": "query_tab"
+        }
+      }
+    ],
+    "result of the SQL that was sent": [
+      {
+        "id": 1,
+        "id_2": 1,
+        "name": "Tokyo",
+        "geog": "0101000020E6…",
+        "raw": "<2 bytes>"
+      },
+      {
+        "id": 3,
+        "id_2": 3,
+        "name": null,
+        "geog": null,
+        "raw": null
+      }
+    ],
+    "'$1' and '$T{x}' in strings are passed to the tile-server as is": {
+      "status": 200,
+      "sql": "SELECT q.\"c1\" AS \"geom\", q.\"c2\" AS \"d\", q.\"c3\" AS \"t\" FROM (\nSELECT geom, '$1' AS d, '$T{x}' AS t FROM golden_q.places WHERE geom IS NOT NULL\n) AS q(\"c1\", \"c2\", \"c3\")",
+      "values": [],
+      "ran": [
+        {
+          "d": "$1",
+          "t": "$T{x}"
+        },
+        {
+          "d": "$1",
+          "t": "$T{x}"
+        }
+      ]
+    },
+    "the uid of an invisible table is not recorded": {
+      "status": 200,
+      "rows": [
+        {
+          "table_uid": null,
+          "table_structure_hash": null
+        }
+      ]
+    }
+  },
+  "10 saving a layer is rejected": {
+    "column that is not geometry": {
+      "status": 400,
+      "reason": "invalid_geom_column"
+    },
+    "column out of range": {
+      "status": 400,
+      "reason": "invalid_geom_column"
+    },
+    "column is not a number": {
+      "status": 400,
+      "reason": "invalid_geom_column"
+    },
+    "empty name": {
+      "status": 400,
+      "reason": "invalid_name"
+    },
+    "name too long": {
+      "status": 400,
+      "reason": "invalid_name"
+    },
+    "real parameter $1 -> 400 (PG error in the LIMIT 0 check)": {
+      "status": 400,
+      "reason": "parameters_not_supported",
+      "detail": {
+        "code": "42P02",
+        "position": 45,
+        "hint": null
+      },
+      "message": "there is no parameter $1"
+    },
+    "unreadable role -> 403 (not sent to the tile-server)": {
+      "status": 403,
+      "reason": "permission_denied",
+      "detail": {
+        "code": "42501",
+        "position": null,
+        "hint": null
+      },
+      "message": "permission denied for table places"
+    },
+    "SQL error (with position)": {
+      "status": 400,
+      "reason": "query_error",
+      "detail": {
+        "code": "42703",
+        "position": 14,
+        "hint": null
+      },
+      "message": "column \"nosuch\" does not exist"
+    },
+    "tile-server returns a privilege error -> 403": {
+      "status": 403,
+      "reason": "permission_denied"
+    },
+    "table_uid is not a string": {
+      "status": 400,
+      "reason": "invalid_body"
+    },
+    "map_layers did not grow": 0
+  },
+  "10b list of own layers": {
+    "own (newest first)": [
+      {
+        "uid": "<uid>",
+        "name": "x",
+        "layer_id": "<= uid>",
+        "tile_url": "/tiles/<uid>/{z}/{x}/{y}.pbf?v=<cache_buster>",
+        "source_layer": "<= uid>",
+        "geom_column": "geom",
+        "srid": 4326
+      },
+      {
+        "uid": "<uid>",
+        "name": "dollar",
+        "layer_id": "<= uid>",
+        "tile_url": "/tiles/<uid>/{z}/{x}/{y}.pbf?v=<cache_buster>",
+        "source_layer": "<= uid>",
+        "geom_column": "geom",
+        "srid": 4326
+      },
+      {
+        "uid": "<uid>",
+        "name": "Tokyo point",
+        "layer_id": "<= uid>",
+        "tile_url": "/tiles/<uid>/{z}/{x}/{y}.pbf?v=<cache_buster>",
+        "source_layer": "<= uid>",
+        "geom_column": "geog",
+        "srid": 4326
+      }
+    ],
+    "seen from another user, only that user's": [
+      "Another user"
+    ],
+    "user who saved nothing": 0,
+    "no uid": 0
+  },
+  "12 lazy load": {
+    "page 1 (offset 0)": {
+      "rows": 100,
+      "first": [
+        1,
+        1,
+        1,
+        {
+          "g": 1
+        }
+      ],
+      "last": [
+        100,
+        1,
+        100,
+        {
+          "g": 100
+        }
+      ],
+      "truncated_by": "limit",
+      "offset": 0,
+      "ordered": true
+    },
+    "page 2 (offset 100)": {
+      "rows": 100,
+      "first": [
+        101,
+        2,
+        101,
+        {
+          "g": 101
+        }
+      ],
+      "last": [
+        200,
+        2,
+        200,
+        {
+          "g": 200
+        }
+      ],
+      "truncated_by": "limit",
+      "offset": 100,
+      "ordered": true
+    },
+    "last page (offset 200)": {
+      "rows": 50,
+      "first": [
+        201,
+        0,
+        201,
+        {
+          "g": 201
+        }
+      ],
+      "last": [
+        250,
+        1,
+        250,
+        {
+          "g": 250
+        }
+      ],
+      "truncated_by": null,
+      "offset": 200,
+      "ordered": true
+    },
+    "out of range (offset 300)": {
+      "rows": 0,
+      "truncated_by": null,
+      "offset": 300,
+      "ordered": true
+    },
+    "descending (g)": {
+      "rows": 100,
+      "first": [
+        250,
+        1,
+        250,
+        {
+          "g": 250
+        }
+      ],
+      "last": [
+        151,
+        1,
+        151,
+        {
+          "g": 151
+        }
+      ],
+      "truncated_by": "limit",
+      "offset": 0,
+      "ordered": true
+    },
+    "NULL is last in ascending order (n, offset 200)": {
+      "rows": 50,
+      "first": [
+        202,
+        1,
+        202,
+        {
+          "g": 202
+        }
+      ],
+      "last": [
+        50,
+        2,
+        null,
+        {
+          "g": 50
+        }
+      ],
+      "truncated_by": null,
+      "offset": 200,
+      "ordered": true
+    },
+    "NULL is first in descending order (n)": {
+      "rows": 100,
+      "first": [
+        50,
+        2,
+        null,
+        {
+          "g": 50
+        }
+      ],
+      "last": [
+        152,
+        2,
+        152,
+        {
+          "g": 152
+        }
+      ],
+      "truncated_by": "limit",
+      "offset": 0,
+      "ordered": true
+    },
+    "json is sorted as text": {
+      "rows": 100,
+      "first": [
+        1,
+        1,
+        1,
+        {
+          "g": 1
+        }
+      ],
+      "last": [
+        189,
+        0,
+        189,
+        {
+          "g": 189
+        }
+      ],
+      "truncated_by": "limit",
+      "offset": 0,
+      "ordered": true
+    },
+    "presence of ORDER BY": {
+      "with ORDER BY": true,
+      "without ORDER BY": false,
+      "only inside a subquery": false,
+      "ORDER BY of the whole UNION": true,
+      "ORDER BY after WITH": true,
+      "cannot be parsed (left to PG)": 400
+    },
+    "rejection": {
+      "negative offset": {
+        "status": 400,
+        "reason": "invalid_offset"
+      },
+      "offset at the limit": {
+        "status": 400,
+        "reason": "invalid_offset"
+      },
+      "offset as a string": {
+        "status": 400,
+        "reason": "invalid_offset"
+      },
+      "sort column out of range": {
+        "status": 400,
+        "reason": "invalid_sort"
+      },
+      "sort column is geometry": {
+        "status": 400,
+        "reason": "invalid_sort"
+      },
+      "sort column is bytea": {
+        "status": 400,
+        "reason": "invalid_sort"
+      },
+      "sort has no desc": {
+        "status": 400,
+        "reason": "invalid_sort"
+      },
+      "extra key in sort": {
+        "status": 400,
+        "reason": "invalid_sort"
+      },
+      "sort is an array": {
+        "status": 400,
+        "reason": "invalid_sort"
+      }
+    }
+  },
+  "13 search_path": {
+    "schema list (kazamap_app)": {
+      "schemas": [
+        {
+          "name": "golden sp\"q",
+          "public_create": false,
+          "others_can_create": false
+        },
+        {
+          "name": "golden_q",
+          "public_create": false,
+          "others_can_create": false
+        },
+        {
+          "name": "golden_sp",
+          "public_create": false,
+          "others_can_create": false
+        },
+        {
+          "name": "golden_sp_app",
+          "public_create": false,
+          "others_can_create": false
+        },
+        {
+          "name": "golden_sp_public",
+          "public_create": true,
+          "others_can_create": true
+        },
+        {
+          "name": "golden_sp_shared",
+          "public_create": false,
+          "others_can_create": true
+        },
+        {
+          "name": "public",
+          "public_create": false,
+          "others_can_create": false
+        }
+      ],
+      "default_search_path": [
+        "public"
+      ]
+    },
+    "schema list (golden_reader; golden_sp_app has no USAGE so it is not shown)": {
+      "schemas": [
+        {
+          "name": "golden sp\"q",
+          "public_create": false,
+          "others_can_create": false
+        },
+        {
+          "name": "golden_q",
+          "public_create": false,
+          "others_can_create": false
+        },
+        {
+          "name": "golden_sp",
+          "public_create": false,
+          "others_can_create": false
+        },
+        {
+          "name": "golden_sp_public",
+          "public_create": true,
+          "others_can_create": true
+        },
+        {
+          "name": "golden_sp_shared",
+          "public_create": false,
+          "others_can_create": true
+        },
+        {
+          "name": "public",
+          "public_create": false,
+          "others_can_create": false
+        }
+      ],
+      "default_search_path": [
+        "public"
+      ]
+    },
+    "resolves unqualified names with the chosen order": {
+      "rows": [
+        [
+          "\"golden_sp\", \"public\"",
+          1
+        ]
+      ]
+    },
+    "empty order (pg_catalog only)": {
+      "rows": [
+        [
+          [
+            "pg_catalog"
+          ]
+        ]
+      ]
+    },
+    "nothing resolves with an empty order": {
+      "status": 400,
+      "reason": "query_error",
+      "detail": {
+        "code": "42P01",
+        "position": 16,
+        "hint": null
+      },
+      "message": "relation \"spot\" does not exist"
+    },
+    "null is the connection default": {
+      "rows": [
+        [
+          "\"$user\", public"
+        ]
+      ]
+    },
+    "a space and \" in a name are one identifier": {
+      "rows": [
+        [
+          "\"golden sp\"\"q\"",
+          42
+        ]
+      ]
+    },
+    "a name that would break the order is one identifier (nothing resolves because it does not exist)": {
+      "rows": [
+        [
+          "\"x\"\", public, \"\"golden_sp\"",
+          []
+        ]
+      ]
+    },
+    "duplicates are removed": {
+      "rows": [
+        [
+          "\"golden_sp\""
+        ]
+      ]
+    },
+    "same with pg_role (kept after the role switch)": {
+      "rows": [
+        [
+          "golden_reader",
+          "\"golden_sp\"",
+          1
+        ]
+      ]
+    },
+    "then omitted: the previous order does not remain": {
+      "rows": [
+        [
+          "\"$user\", public"
+        ]
+      ]
+    },
+    "rejection": {
+      "not an array": {
+        "status": 400,
+        "reason": "invalid_search_path"
+      },
+      "pg_catalog": {
+        "status": 400,
+        "reason": "invalid_search_path"
+      },
+      "pg_temp": {
+        "status": 400,
+        "reason": "invalid_search_path"
+      },
+      "empty name": {
+        "status": 400,
+        "reason": "invalid_search_path"
+      },
+      "not a string": {
+        "status": 400,
+        "reason": "invalid_search_path"
+      },
+      "64 bytes": {
+        "status": 400,
+        "reason": "invalid_search_path"
+      },
+      "21 Japanese characters (63 bytes) pass": {
+        "rows": [
+          [
+            1
+          ]
+        ]
+      },
+      "17 entries": {
+        "status": 400,
+        "reason": "invalid_search_path"
+      }
+    },
+    "saving a layer: the chosen order is saved and passed to the tile-server": {
+      "status": 200,
+      "sent": [
+        "golden_sp"
+      ],
+      "map_layers": [
+        "golden_sp"
+      ]
+    },
+    "saving a layer: when omitted, the resolved default (golden_reader has no \"$user\" schema, so public)": {
+      "status": 200,
+      "sent": [
+        "public"
+      ]
+    },
+    "saving a layer: unqualified names do not resolve with a different order (400)": {
+      "status": 400,
+      "reason": "query_error",
+      "detail": {
+        "code": "42P01",
+        "position": 18,
+        "hint": null
+      },
+      "message": "relation \"spot\" does not exist"
+    },
+    "saving a layer: wrong shape is 400": {
+      "status": 400,
+      "reason": "invalid_search_path"
+    }
+  },
+  "14 writing": {
+    "settings (admin)": {
+      "status": 200,
+      "enabled": true,
+      "sql_access": "user",
+      "sql_mode": "simple",
+      "connection_superuser": false,
+      "connection_role": "kazamap_app",
+      "role_configured": true,
+      "limit": {
+        "min": 100,
+        "max": 10000,
+        "default": 1000
+      },
+      "sql_write": {
+        "access": "admin",
+        "allowed": true
+      }
+    },
+    "settings (user)": {
+      "status": 200,
+      "enabled": true,
+      "sql_access": "user",
+      "sql_mode": "simple",
+      "connection_superuser": false,
+      "connection_role": "kazamap_app",
+      "role_configured": true,
+      "limit": {
+        "min": 100,
+        "max": 10000,
+        "default": 1000
+      },
+      "sql_write": {
+        "access": "admin",
+        "allowed": false
+      }
+    },
+    "INSERT ... RETURNING (admin)": {
+      "status": 200,
+      "kind": "write",
+      "command": "INSERT",
+      "row_count": 2,
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "type_oid": 23,
+          "kind": "other"
+        },
+        {
+          "name": "cu",
+          "type": "name",
+          "type_oid": 19,
+          "kind": "other"
+        }
+      ],
+      "rows": [
+        [
+          "1",
+          "kazamap_app"
+        ],
+        [
+          "2",
+          "kazamap_app"
+        ]
+      ],
+      "truncated": false,
+      "truncated_by": null,
+      "limit": 1000,
+      "effect": "commit",
+      "rescanned": null
+    },
+    "written only once (2 rows added)": 2,
+    "UPDATE returns only the row count": {
+      "status": 200,
+      "kind": "write",
+      "command": "UPDATE",
+      "row_count": 2,
+      "columns": [],
+      "rows": [],
+      "truncated": false,
+      "truncated_by": null,
+      "limit": 1000,
+      "effect": "commit",
+      "rescanned": null
+    },
+    "a data-modifying WITH goes through the write path": {
+      "status": 200,
+      "kind": "write",
+      "command": "SELECT",
+      "row_count": 1,
+      "columns": [
+        {
+          "name": "n",
+          "type": "bigint",
+          "type_oid": 20,
+          "kind": "other"
+        }
+      ],
+      "rows": [
+        [
+          "1"
+        ]
+      ],
+      "truncated": false,
+      "truncated_by": null,
+      "limit": 1000,
+      "effect": "commit",
+      "rescanned": null
+    },
+    "RETURNING rows up to limit (the row count is the total)": {
+      "status": 200,
+      "kind": "write",
+      "command": "INSERT",
+      "row_count": 150,
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "type_oid": 23,
+          "kind": "other"
+        }
+      ],
+      "rows": 100,
+      "truncated": true,
+      "truncated_by": "limit",
+      "limit": 100,
+      "effect": "commit",
+      "rescanned": null,
+      "first": [
+        "1"
+      ]
+    },
+    "EXPLAIN can run too (no scan)": {
+      "status": 200,
+      "command": "EXPLAIN",
+      "rows": 1,
+      "rescanned": null
+    },
+    "effect": {
+      "SHOW is none": "none",
+      "EXPLAIN is none": "none",
+      "EXPLAIN (ANALYZE false) is none": "none",
+      "EXPLAIN ANALYZE is commit": "commit",
+      "SET is session": "session",
+      "RESET is session": "session",
+      "UPDATE is commit": "commit"
+    },
+    "CREATE TABLE -> scans": {
+      "status": 200,
+      "kind": "write",
+      "command": "CREATE",
+      "row_count": null,
+      "columns": [],
+      "rows": [],
+      "truncated": false,
+      "truncated_by": null,
+      "limit": 1000,
+      "effect": "commit",
+      "rescanned": true
+    },
+    "entered by the scan": {
+      "deleted": false
+    },
+    "DROP TABLE -> scans": {
+      "status": 200,
+      "kind": "write",
+      "command": "DROP",
+      "row_count": null,
+      "columns": [],
+      "rows": [],
+      "truncated": false,
+      "truncated_by": null,
+      "limit": 1000,
+      "effect": "commit",
+      "rescanned": true
+    },
+    "removed by the scan": {
+      "deleted": true
+    },
+    "SELECT ... INTO -> scans (stmtType is SelectStmt)": {
+      "status": 200,
+      "kind": "write",
+      "command": "SELECT",
+      "row_count": 1,
+      "columns": [],
+      "rows": [],
+      "truncated": false,
+      "truncated_by": null,
+      "limit": 1000,
+      "effect": "commit",
+      "rescanned": true
+    },
+    "SELECT INTO entered by the scan too": {
+      "deleted": false
+    },
+    "cleaning up after SELECT INTO": true,
+    "runtime error -> query_error": {
+      "status": 400,
+      "reason": "query_error",
+      "detail": {
+        "code": "22012",
+        "position": null,
+        "hint": null
+      },
+      "message": "division by zero"
+    },
+    "nothing is written on error (the row count does not change)": 0,
+    "deferred constraint that fails at COMMIT -> query_error, nothing remains": {
+      "status": 400,
+      "reason": "query_error",
+      "detail": {
+        "code": "23503",
+        "position": null,
+        "hint": null
+      },
+      "message": "insert or update on table \"child\" violates foreign key constraint \"child_pid_fkey\""
+    },
+    "child is empty": {
+      "n": 0
+    },
+    "switch to pg_role and write (same as reading; 403 without privileges)": {
+      "status": 403,
+      "reason": "permission_denied",
+      "detail": {
+        "code": "42501",
+        "position": null,
+        "hint": null
+      },
+      "message": "permission denied for table secret"
+    },
+    "BEGIN cannot run": {
+      "status": 400,
+      "reason": "unsupported_statement"
+    },
+    "COMMIT cannot run": {
+      "status": 400,
+      "reason": "unsupported_statement"
+    },
+    "syntax check only (POST /queries/parse): no error": {
+      "status": 200,
+      "ok": true,
+      "checked": true,
+      "statements": 1
+    },
+    "syntax check only: an error comes with a position (1-based character position)": {
+      "status": 400,
+      "reason": "query_error",
+      "detail": {
+        "code": "42601",
+        "position": 45,
+        "hint": null
+      },
+      "message": "syntax error at or near \"CONFLIK\""
+    },
+    "syntax check only: not executed (no rows added)": 0,
+    "syntax check only: wrong shape": {
+      "status": 400,
+      "reason": "invalid_body"
+    },
+    "COPY ... FROM STDIN cannot run": {
+      "status": 400,
+      "reason": "unsupported_statement"
+    },
+    "COPY ... TO STDOUT cannot run either": {
+      "status": 400,
+      "reason": "unsupported_statement"
+    },
+    "2 statements as before": {
+      "status": 400,
+      "reason": "multiple_statements"
+    },
+    "SQL that cannot be parsed goes through the read path (READ ONLY)": {
+      "status": 400,
+      "reason": "query_error",
+      "detail": {
+        "code": "42601",
+        "position": 43,
+        "hint": null
+      },
+      "message": "syntax error at or near \"CONFLIK\""
+    },
+    "nextval inside SELECT goes through the read path (read_only)": {
+      "status": 400,
+      "reason": "read_only",
+      "detail": {
+        "code": "25006",
+        "position": null,
+        "hint": null
+      },
+      "message": "cannot execute nextval() in a read-only transaction"
+    },
+    "PREPARE is discarded together with the committed connection": {
+      "status": 200,
+      "kind": "write",
+      "command": "PREPARE",
+      "row_count": null,
+      "columns": [],
+      "rows": [],
+      "truncated": false,
+      "truncated_by": null,
+      "limit": 1000,
+      "effect": "session",
+      "rescanned": null
+    },
+    "no PREPARE remains on the next connection": {
+      "status": 200,
+      "columns": [
+        {
+          "name": "n",
+          "type": "integer",
+          "type_oid": 23,
+          "kind": "integer"
+        }
+      ],
+      "rows": [
+        [
+          0
+        ]
+      ],
+      "truncated": false,
+      "truncated_by": null,
+      "limit": 1000,
+      "offset": 0,
+      "ordered": false
+    },
+    "user gets not_a_query as before": {
+      "status": 400,
+      "reason": "not_a_query"
+    },
+    "a user with permission can write": {
+      "status": 200,
+      "kind": "write",
+      "command": "UPDATE",
+      "row_count": 0,
+      "columns": [],
+      "rows": [],
+      "truncated": false,
+      "truncated_by": null,
+      "limit": 1000,
+      "effect": "commit",
+      "rescanned": null
+    },
+    "none: admin gets not_a_query too": {
+      "status": 400,
+      "reason": "not_a_query"
+    },
+    "none: settings": {
+      "status": 200,
+      "enabled": true,
+      "sql_access": "user",
+      "sql_mode": "simple",
+      "connection_superuser": false,
+      "connection_role": "kazamap_app",
+      "role_configured": true,
+      "limit": {
+        "min": 100,
+        "max": 10000,
+        "default": 1000
+      },
+      "sql_write": {
+        "access": "none",
+        "allowed": false
+      }
+    },
+    "none: a user with permission gets not_a_query too": {
+      "status": 400,
+      "reason": "not_a_query"
+    },
+    "unknown value is none (fails closed)": {
+      "status": 400,
+      "reason": "not_a_query"
+    },
+    "unknown value: settings": {
+      "status": 200,
+      "enabled": true,
+      "sql_access": "user",
+      "sql_mode": "simple",
+      "connection_superuser": false,
+      "connection_role": "kazamap_app",
+      "role_configured": true,
+      "limit": {
+        "min": 100,
+        "max": 10000,
+        "default": 1000
+      },
+      "sql_write": {
+        "access": "none",
+        "allowed": false
+      }
+    },
+    "an unknown value is rejected by the setup check": "invalid_parameter",
+    "none, admin and omitted pass": [
+      true,
+      true,
+      true
+    ],
+    "strict mode: admin gets not_a_query too": {
+      "status": 400,
+      "reason": "not_a_query"
+    },
+    "strict mode: settings": {
+      "status": 200,
+      "enabled": true,
+      "sql_access": "user",
+      "sql_mode": "strict",
+      "connection_superuser": false,
+      "connection_role": "golden_login",
+      "role_configured": true,
+      "limit": {
+        "min": 100,
+        "max": 10000,
+        "default": 1000
+      },
+      "sql_write": {
+        "access": "admin",
+        "allowed": false
+      }
+    },
+    "strict mode: a user with permission gets not_a_query too": {
+      "status": 400,
+      "reason": "not_a_query"
+    }
+  },
+  "15 paths not checked before": {
+    "value that is too large (max_result_bytes: 1000)": {
+      "text: row 3 exceeds the limit -> up to 2 rows, size": {
+        "columns": [
+          [
+            "g",
+            "integer",
+            "integer"
+          ],
+          [
+            "s",
+            "text",
+            "other"
+          ]
+        ],
+        "rows": [
+          [
+            1,
+            "a"
+          ],
+          [
+            2,
+            "a"
+          ]
+        ],
+        "truncated_by": "size"
+      },
+      "json: row 3 exceeds the limit": {
+        "columns": [
+          [
+            "g",
+            "integer",
+            "integer"
+          ],
+          [
+            "j",
+            "json",
+            "json"
+          ]
+        ],
+        "rows": [
+          [
+            1,
+            {}
+          ],
+          [
+            2,
+            {}
+          ]
+        ],
+        "truncated_by": "size"
+      },
+      "geometry: row 3 exceeds the limit": {
+        "columns": [
+          [
+            "g",
+            "integer",
+            "integer"
+          ],
+          [
+            "geom",
+            "geometry",
+            "geometry"
+          ]
+        ],
+        "rows": [
+          [
+            1,
+            {
+              "type": "POINT",
+              "points": 1,
+              "srid": 4326,
+              "geojson": {
+                "type": "Point",
+                "coordinates": [
+                  0,
+                  0
+                ]
+              }
+            }
+          ],
+          [
+            2,
+            {
+              "type": "POINT",
+              "points": 1,
+              "srid": 4326,
+              "geojson": {
+                "type": "Point",
+                "coordinates": [
+                  0,
+                  0
+                ]
+              }
+            }
+          ]
+        ],
+        "truncated_by": "size"
+      },
+      "a domain column is treated as its base type (same as before wrapping)": {
+        "columns": [
+          [
+            "dj",
+            "json",
+            "json"
+          ],
+          [
+            "db",
+            "boolean",
+            "boolean"
+          ]
+        ],
+        "rows": [
+          [
+            {
+              "a": 1
+            },
+            true
+          ]
+        ],
+        "truncated_by": null
+      }
+    },
+    "does not go down when connections are cut": {
+      "previous request": 200,
+      "a connection was terminated": true,
+      "the next statement on the borrowed connection errors": "error",
+      "the next request passes": {
+        "status": 200,
+        "columns": [
+          {
+            "name": "two",
+            "type": "integer",
+            "type_oid": 23,
+            "kind": "integer"
+          }
+        ],
+        "rows": [
+          [
+            2
+          ]
+        ],
+        "truncated": false,
+        "truncated_by": null,
+        "limit": 1000,
+        "offset": 0,
+        "ordered": false
+      },
+      "once more": {
+        "status": 200,
+        "columns": [
+          {
+            "name": "three",
+            "type": "integer",
+            "type_oid": 23,
+            "kind": "integer"
+          }
+        ],
+        "rows": [
+          [
+            3
+          ]
+        ],
+        "truncated": false,
+        "truncated_by": null,
+        "limit": 1000,
+        "offset": 0,
+        "ordered": false
+      }
+    },
+    "session state is not left to the next borrower": {
+      "the next borrower gets the same connection": true,
+      "what remains": {
+        "temp_views": 0,
+        "prepared": 0,
+        "cursors": 0,
+        "listening": 0
+      }
+    }
+  },
+  "11 strict mode": {
+    "settings (with connection info)": {
+      "status": 200,
+      "enabled": true,
+      "sql_access": "user",
+      "sql_mode": "strict",
+      "connection_superuser": false,
+      "connection_role": "golden_login",
+      "role_configured": true,
+      "limit": {
+        "min": 100,
+        "max": 10000,
+        "default": 1000
+      },
+      "sql_write": {
+        "access": "admin",
+        "allowed": false
+      }
+    },
+    "settings (without connection info)": {
+      "status": 200,
+      "enabled": true,
+      "sql_access": "user",
+      "sql_mode": "strict",
+      "connection_superuser": false,
+      "connection_role": null,
+      "role_configured": false,
+      "limit": {
+        "min": 100,
+        "max": 10000,
+        "default": 1000
+      },
+      "sql_write": {
+        "access": "admin",
+        "allowed": false
+      }
+    },
+    "runs with the login role": {
+      "status": 200,
+      "columns": [
+        {
+          "name": "cu",
+          "type": "name",
+          "type_oid": 19,
+          "kind": "other"
+        },
+        {
+          "name": "su",
+          "type": "name",
+          "type_oid": 19,
+          "kind": "other"
+        },
+        {
+          "name": "ro",
+          "type": "text",
+          "type_oid": 25,
+          "kind": "other"
+        }
+      ],
+      "rows": [
+        [
+          "golden_login",
+          "golden_login",
+          "on"
+        ]
+      ],
+      "truncated": false,
+      "truncated_by": null,
+      "limit": 1000,
+      "offset": 0,
+      "ordered": false
+    },
+    "readable table": {
+      "status": 200,
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "type_oid": 23,
+          "kind": "integer"
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "type_oid": 25,
+          "kind": "other"
+        }
+      ],
+      "rows": [
+        [
+          1,
+          "Tokyo"
+        ],
+        [
+          2,
+          "Osaka"
+        ],
+        [
+          3,
+          null
+        ]
+      ],
+      "truncated": false,
+      "truncated_by": null,
+      "limit": 1000,
+      "offset": 0,
+      "ordered": true
+    },
+    "unreadable table -> 403": {
+      "status": 403,
+      "reason": "permission_denied",
+      "detail": {
+        "code": "42501",
+        "position": null,
+        "hint": null
+      },
+      "message": "permission denied for table secret"
+    },
+    "cannot move to kazamap_app": {
+      "status": 403,
+      "reason": "permission_denied",
+      "detail": {
+        "code": "42501",
+        "position": null,
+        "hint": null
+      },
+      "message": "permission denied to set role \"kazamap_app\""
+    },
+    "still itself even after RESET ROLE": {
+      "status": 200,
+      "columns": [
+        {
+          "name": "r",
+          "type": "text",
+          "type_oid": 25,
+          "kind": "other"
+        },
+        {
+          "name": "cu",
+          "type": "name",
+          "type_oid": 19,
+          "kind": "other"
+        }
+      ],
+      "rows": [
+        [
+          "none",
+          "golden_login"
+        ]
+      ],
+      "truncated": false,
+      "truncated_by": null,
+      "limit": 1000,
+      "offset": 0,
+      "ordered": false
+    },
+    "pg_role without connection info -> 403": {
+      "status": 403,
+      "reason": "sql_role_not_configured"
+    },
+    "no pg_role -> 403": {
+      "status": 403,
+      "reason": "role_required"
+    },
+    "saving a layer: asks the tile-server for the login connection (role_login)": {
+      "status": 200,
+      "pg_role": "golden_reader",
+      "role_login": true
+    },
+    "saving a layer: the tile-server cannot use the login connection -> 403": {
+      "status": 403,
+      "reason": "role_not_configured"
+    },
+    "search_path can be chosen": {
+      "rows": [
+        [
+          "golden_login",
+          "\"golden_sp\"",
+          1
+        ]
+      ]
+    },
+    "omitted stays the login connection default": {
+      "rows": [
+        [
+          "\"$user\", public"
+        ]
+      ]
+    },
+    "schema list (login role)": {
+      "schemas": [
+        {
+          "name": "golden sp\"q",
+          "public_create": false,
+          "others_can_create": false
+        },
+        {
+          "name": "golden_q",
+          "public_create": false,
+          "others_can_create": false
+        },
+        {
+          "name": "golden_sp",
+          "public_create": false,
+          "others_can_create": false
+        },
+        {
+          "name": "golden_sp_public",
+          "public_create": true,
+          "others_can_create": true
+        },
+        {
+          "name": "golden_sp_shared",
+          "public_create": false,
+          "others_can_create": true
+        },
+        {
+          "name": "public",
+          "public_create": false,
+          "others_can_create": false
+        }
+      ],
+      "default_search_path": [
+        "public"
+      ]
+    }
+  }
+}

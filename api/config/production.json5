@@ -1,0 +1,3 @@
+// Production (NODE_ENV=production, the image default) has no values to layer over default.json5.
+// Without this file node-config prints "NODE_ENV value of 'production' did not match any deployment config file names" in red on every start.
+{}

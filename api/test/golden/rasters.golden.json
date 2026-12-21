@@ -1,0 +1,599 @@
+{
+  "01 rules": {
+    "resampling (auto)": {
+      "RGB Byte": "bilinear",
+      "single-band Byte (classification)": "nearest",
+      "single-band Int16": "nearest",
+      "palette": "nearest",
+      "Float32 (DEM)": "bilinear",
+      "a specified value is used as is": "cubic"
+    },
+    "overview": {
+      "nearest": "nearest",
+      "mode": "mode",
+      "bilinear": "average",
+      "cubic": "average"
+    },
+    "zoom": {
+      "156543 m (z0)": 0,
+      "9.55 m": 14,
+      "0.3 m": 19
+    },
+    "world file": {
+      "read": {
+        "a": 10,
+        "d": 0,
+        "b": 0,
+        "e": -10,
+        "c": -5995,
+        "f": -35005
+      },
+      "four corners (shifted half a pixel from the center of the upper-left pixel)": [
+        [
+          -6000,
+          -35000
+        ],
+        [
+          -5360,
+          -35000
+        ],
+        [
+          -5360,
+          -35480
+        ],
+        [
+          -6000,
+          -35480
+        ]
+      ],
+      "only 5 lines": null,
+      "not numbers": null,
+      "pixel size is 0": null
+    }
+  },
+  "02 Plan": {
+    "minimum (resampling is auto, srid is null)": {
+      "ok": true,
+      "plan": {
+        "version": 1,
+        "source": {
+          "type": "upload",
+          "filename": "a.tif"
+        },
+        "kind": "raster",
+        "format": "geotiff",
+        "name": "a.tif",
+        "srid": null,
+        "resampling": "auto",
+        "cog": true
+      }
+    },
+    "image with a world file": {
+      "ok": true,
+      "plan": {
+        "version": 1,
+        "source": {
+          "type": "upload",
+          "filename": "a.zip"
+        },
+        "kind": "raster",
+        "format": "image_world_file",
+        "name": "a.zip",
+        "world_file": "a.jgw",
+        "srid": 6677,
+        "resampling": "nearest",
+        "cog": true
+      }
+    },
+    "rejected: the name is only whitespace": {
+      "ok": false,
+      "issues": [
+        {
+          "path": [
+            "name"
+          ],
+          "code": "too_small"
+        }
+      ]
+    },
+    "rejected: unknown resampling": {
+      "ok": false,
+      "issues": [
+        {
+          "path": [
+            "resampling"
+          ],
+          "code": "invalid_value"
+        }
+      ]
+    }
+  },
+  "03 preprocessing": {
+    "GeoTIFF as is": {
+      "path": "source.tif",
+      "drivers": [
+        "GTiff"
+      ],
+      "world_file": false
+    },
+    "zip of a GeoTIFF (with .tfw)": {
+      "path": "unzipped/image.tif",
+      "drivers": [
+        "GTiff"
+      ],
+      "world_file": true
+    },
+    "image + world file (inside a folder, Japanese name)": {
+      "path": "unzipped/image.jpg",
+      "drivers": [
+        "JPEG"
+      ],
+      "world_file": true
+    },
+    "specified world file name (.wld)": {
+      "path": "unzipped/image.png",
+      "drivers": [
+        "PNG"
+      ],
+      "world_file": true
+    },
+    "rejected: no world file": {
+      "error": "world_file_not_found"
+    },
+    "rejected: two images": {
+      "error": "ambiguous_entry",
+      "message": "a.jpg, b.png"
+    },
+    "two images with entry specified": {
+      "path": "unzipped/image.png",
+      "drivers": [
+        "PNG"
+      ],
+      "world_file": true
+    },
+    "rejected: no GeoTIFF in the zip": {
+      "error": "entry_not_found"
+    },
+    "rejected: an image with a world file is not zipped": {
+      "error": "unsupported_source",
+      "message": "image with world file must be uploaded as a zip"
+    }
+  },
+  "04 import": {
+    "GeoTIFF (zone 9, RGB) -> COG in 3857": {
+      "status": "succeeded",
+      "target_schema": null,
+      "table_uid": null,
+      "summary": null,
+      "file_exists": true,
+      "raster": {
+        "uid": "<raster:1>",
+        "name": "Tokyo zone 9",
+        "source_name": "tokyo_9kei.tif",
+        "source_srid": 6677,
+        "bounds": [
+          [
+            139.767,
+            35.6802,
+            139.7741,
+            35.6845
+          ]
+        ],
+        "width": 512,
+        "height": 256,
+        "bands": [
+          {
+            "type": "Byte",
+            "nodata": null,
+            "min": 0,
+            "max": 252,
+            "color_interp": "Red"
+          },
+          {
+            "type": "Byte",
+            "nodata": null,
+            "min": 0,
+            "max": 234,
+            "color_interp": "Green"
+          },
+          {
+            "type": "Byte",
+            "nodata": null,
+            "min": 0,
+            "max": 2,
+            "color_interp": "Blue"
+          }
+        ],
+        "alpha": true,
+        "resampling": "bilinear",
+        "file_size": true,
+        "min_zoom": 13,
+        "max_zoom": 14,
+        "cog_url": "/cogs/<raster:1>/<generation:1>.tif",
+        "import_uid": true,
+        "created_user_uid": "GOLD-TEST-USER-0001",
+        "created_at": true,
+        "updated_at": true,
+        "can_edit": true,
+        "properties": null
+      }
+    },
+    "DEM (Float32, nodata; auto is bilinear)": {
+      "status": "succeeded",
+      "target_schema": null,
+      "table_uid": null,
+      "summary": null,
+      "file_exists": true,
+      "raster": {
+        "uid": "<raster:2>",
+        "name": "dem.tif",
+        "source_name": "dem.tif",
+        "source_srid": 4326,
+        "bounds": [
+          [
+            139.7,
+            35.65,
+            139.8,
+            35.7
+          ]
+        ],
+        "width": 256,
+        "height": 256,
+        "bands": [
+          {
+            "type": "Float32",
+            "nodata": -9999,
+            "min": 0,
+            "max": 98.6,
+            "color_interp": "Red"
+          }
+        ],
+        "alpha": false,
+        "resampling": "bilinear",
+        "file_size": true,
+        "min_zoom": 10,
+        "max_zoom": 10,
+        "cog_url": "/cogs/<raster:2>/<generation:2>.tif",
+        "import_uid": true,
+        "created_user_uid": "GOLD-TEST-USER-0001",
+        "created_at": true,
+        "updated_at": true,
+        "can_edit": true,
+        "properties": null
+      }
+    },
+    "classification (single-band Byte; auto is nearest)": {
+      "status": "succeeded",
+      "target_schema": null,
+      "table_uid": null,
+      "summary": null,
+      "file_exists": true,
+      "raster": {
+        "uid": "<raster:3>",
+        "name": "landuse.tif",
+        "source_name": "landuse.tif",
+        "source_srid": 6677,
+        "bounds": [
+          [
+            139.767,
+            35.6802,
+            139.7741,
+            35.6845
+          ]
+        ],
+        "width": 512,
+        "height": 256,
+        "bands": [
+          {
+            "type": "Byte",
+            "nodata": null,
+            "min": 0,
+            "max": 2,
+            "color_interp": "Blue"
+          }
+        ],
+        "alpha": true,
+        "resampling": "nearest",
+        "file_size": true,
+        "min_zoom": 13,
+        "max_zoom": 14,
+        "cog_url": "/cogs/<raster:3>/<generation:3>.tif",
+        "import_uid": true,
+        "created_user_uid": "GOLD-TEST-USER-0001",
+        "created_at": true,
+        "updated_at": true,
+        "can_edit": true,
+        "properties": null
+      }
+    },
+    "JPEG + world file (SRID specified)": {
+      "status": "succeeded",
+      "target_schema": null,
+      "table_uid": null,
+      "summary": null,
+      "file_exists": true,
+      "raster": {
+        "uid": "<raster:4>",
+        "name": "photo.zip",
+        "source_name": "photo.zip",
+        "source_srid": 6677,
+        "bounds": [
+          [
+            139.767,
+            35.6802,
+            139.7741,
+            35.6845
+          ]
+        ],
+        "width": 512,
+        "height": 256,
+        "bands": [
+          {
+            "type": "Byte",
+            "nodata": null,
+            "min": 0,
+            "max": 253,
+            "color_interp": "Red"
+          },
+          {
+            "type": "Byte",
+            "nodata": null,
+            "min": 0,
+            "max": 235,
+            "color_interp": "Green"
+          },
+          {
+            "type": "Byte",
+            "nodata": null,
+            "min": 0,
+            "max": 7,
+            "color_interp": "Blue"
+          }
+        ],
+        "alpha": true,
+        "resampling": "bilinear",
+        "file_size": true,
+        "min_zoom": 13,
+        "max_zoom": 14,
+        "cog_url": "/cogs/<raster:4>/<generation:4>.tif",
+        "import_uid": true,
+        "created_user_uid": "GOLD-TEST-USER-0001",
+        "created_at": true,
+        "updated_at": true,
+        "can_edit": true,
+        "properties": null
+      }
+    },
+    "failure: an image with a world file has no SRID (unknown_srid)": {
+      "status": "failed",
+      "reason": "unknown_srid"
+    },
+    "failure: no world file": {
+      "status": "failed",
+      "reason": "world_file_not_found"
+    },
+    "failure: a .tif whose content is a VRT (rejected with -if GTiff; /etc/passwd is not read)": {
+      "status": "failed",
+      "reason": "unsupported_raster",
+      "message": "ERROR 4: `<temp>/source.tif' not recognized as a supported file format."
+    },
+    "failure: broken GeoTIFF": {
+      "status": "failed",
+      "reason": "unsupported_raster",
+      "message": "ERROR 1: <temp>/source.tif: TIFFReadDirectory:IO error during reading of \"SampleFormat\""
+    },
+    "only successful ones are recorded in the ledger": 4
+  },
+  "05 list, change and delete": {
+    "list (the creator)": [
+      {
+        "uid": "<raster:4>",
+        "name": "photo.zip",
+        "can_edit": true
+      },
+      {
+        "uid": "<raster:3>",
+        "name": "landuse.tif",
+        "can_edit": true
+      },
+      {
+        "uid": "<raster:2>",
+        "name": "dem.tif",
+        "can_edit": true
+      },
+      {
+        "uid": "<raster:1>",
+        "name": "Tokyo zone 9",
+        "can_edit": true
+      }
+    ],
+    "list (visible to others; they cannot change it)": [
+      {
+        "uid": "<raster:4>",
+        "name": "photo.zip",
+        "can_edit": false
+      },
+      {
+        "uid": "<raster:3>",
+        "name": "landuse.tif",
+        "can_edit": false
+      },
+      {
+        "uid": "<raster:2>",
+        "name": "dem.tif",
+        "can_edit": false
+      },
+      {
+        "uid": "<raster:1>",
+        "name": "Tokyo zone 9",
+        "can_edit": false
+      }
+    ],
+    "rename (the creator)": {
+      "status": 200,
+      "name": "Tokyo Station zone 9"
+    },
+    "rejected: others cannot rename": {
+      "status": 403,
+      "reason": "forbidden"
+    },
+    "rename (admin)": {
+      "status": 200,
+      "name": "Tokyo Station"
+    },
+    "rejected: the name is empty": {
+      "status": 400,
+      "reason": "invalid_request"
+    },
+    "the renamed version is added to the ledger": [
+      {
+        "name": "Tokyo zone 9",
+        "created_by_user": true,
+        "updated_user_uid": "GOLD-TEST-USER-0001"
+      },
+      {
+        "name": "Tokyo Station zone 9",
+        "created_by_user": true,
+        "updated_user_uid": "GOLD-TEST-USER-0001"
+      },
+      {
+        "name": "Tokyo Station",
+        "created_by_user": true,
+        "updated_user_uid": "GOLD-TEST-ADMN-0001"
+      }
+    ],
+    "rejected: others cannot delete": {
+      "status": 403,
+      "reason": "forbidden"
+    },
+    "delete (the creator)": {
+      "status": 200
+    },
+    "after deletion the file is gone too": false,
+    "a deleted one gives 404": 404,
+    "delete again": {
+      "status": 404
+    },
+    "malformed uid": 404
+  },
+  "06 cleanup": {
+    "files just placed are not removed": [],
+    "files not in the ledger and old generations are removed": [
+      "<orphan>",
+      "<raster:4>/<old_gen>"
+    ],
+    "the current generation stays": true,
+    "no directory for a uid not in the ledger": false
+  },
+  "07 open data raster (WorldPop)": {
+    "Plan": {
+      "ok": true,
+      "plan": {
+        "version": 1,
+        "source": {
+          "type": "scenario",
+          "scopes": {
+            "country": [
+              "KEN"
+            ],
+            "year": [
+              "2026"
+            ]
+          }
+        },
+        "kind": "raster",
+        "format": "geotiff",
+        "scenario": {
+          "id": "global.worldpop.pop100m",
+          "version": "R2025A v1"
+        },
+        "name": "WorldPop Kenya 2026",
+        "srid": null,
+        "resampling": "auto",
+        "cog": true
+      }
+    },
+    "rejected: two countries": {
+      "ok": false,
+      "issues": [
+        {
+          "path": [
+            "source",
+            "scopes",
+            "country"
+          ],
+          "code": "custom"
+        }
+      ]
+    },
+    "rejected: no year": {
+      "ok": false,
+      "issues": [
+        {
+          "path": [
+            "source",
+            "scopes",
+            "year"
+          ],
+          "code": "custom"
+        }
+      ]
+    },
+    "rejected: a table scenario with kind: raster": {
+      "ok": false,
+      "issues": [
+        {
+          "path": [
+            "scenario",
+            "id"
+          ],
+          "code": "custom"
+        }
+      ]
+    },
+    "import (Kenya, 2026)": {
+      "status": "succeeded",
+      "target_schema": null,
+      "table_uid": null,
+      "summary": null,
+      "file_exists": true,
+      "raster": {
+        "name": "WorldPop Kenya 2026",
+        "bands": [
+          {
+            "type": "Float32",
+            "nodata": -9999,
+            "min": 0,
+            "max": 98.6,
+            "color_interp": "Red"
+          }
+        ],
+        "bounds": [
+          [
+            139.7,
+            35.65,
+            139.8,
+            35.7
+          ]
+        ]
+      }
+    },
+    "original file name and attribution in the ledger": {
+      "source_name": "ken_pop_2026_CN_100m_R2025A_v1.tif",
+      "source": {
+        "scenario": "global.worldpop.pop100m",
+        "version": "R2025A v1",
+        "title": "WorldPop (University of Southampton) › Population (100 m, per country)",
+        "publisher": "WorldPop (University of Southampton)",
+        "license_class": "open",
+        "license": "CC BY 4.0",
+        "attribution": "WorldPop (www.worldpop.org), University of Southampton. Global2 R2025A v1",
+        "homepage": "https://hub.worldpop.org/project/categories?id=3",
+        "imported_at": true
+      }
+    },
+    "fetched URLs": [
+      "https://data.worldpop.org/GIS/Population/Global_2015_2030/R2025A/2026/KEN/v1/100m/constrained/ken_pop_2026_CN_100m_R2025A_v1.tif"
+    ]
+  }
+}

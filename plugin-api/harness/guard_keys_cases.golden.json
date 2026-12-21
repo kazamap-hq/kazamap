@@ -1,0 +1,117 @@
+{
+  "transforms": {
+    "読み出し・書き込み・呼び出し・delete・複合代入・?.[]": {
+      "count": 6,
+      "code": "<guard>export const f = (o: any, k: string) => [o[__kz_key(k)], o[__kz_key(k)] = 1, o[__kz_key(k)](), delete o[__kz_key(k)], o[__kz_key(k)] += 1, o?.[__kz_key(k)]]"
+    },
+    "入れ子": {
+      "count": 3,
+      "code": "<guard>export const f = (o: any, k: string) => o[__kz_key(o[__kz_key(k)])][__kz_key(k)]"
+    },
+    "書き換えない：直書き・構文で数値": {
+      "count": 0,
+      "code": "export const f = (o: any, i: number) => [o[\"a\"], o[0], o[i - 1], o[i * 2 + 1], o[-1], o[i++], o[\"a\" as const]]"
+    },
+    "書き換える：識別子・呼び出し・+・テンプレート": {
+      "count": 5,
+      "code": "<guard>export const f = (o: any, i: number, s: string) => [o[__kz_key(i)], o[__kz_key(Math.floor(i))], o[__kz_key(i + s)], o[__kz_key(`${s}x`)], o[__kz_key(s + \"x\")]]"
+    },
+    "分割代入の計算したキー（作るほうの { [k]: v } は書き換えない）": {
+      "count": 4,
+      "code": "<guard>export const f = (o: any, k: string, j: string, xs: any[]) => { const { [__kz_key(k)]: a } = o; let b, c, d; ({ [__kz_key(j)]: b } = o); [{ [__kz_key(k)]: c }] = xs; for ({ [__kz_key(j)]: d } of xs) {} return { [k]: a, b, c, d } }"
+    },
+    "書き換えない：クラスの計算したキー・型": {
+      "count": 0,
+      "code": "const K = \"x\"\nexport class C { [K] = 1 }\nexport type T = { [P in \"a\"]: 1 }\nexport const n = 1"
+    },
+    "行番号が変わらない": {
+      "count": 1,
+      "code": "<guard>// 1 行目\nconst T: Record<string, number> = { a: 1 }\nexport const get = (k: string) => T[__kz_key(k)]\n"
+    }
+  },
+  "runtime": {
+    "型を偽ったキー（9g）": {
+      "guarded": "throws: kazamap: blocked property key: constructor",
+      "unguarded": "function Object"
+    },
+    "any のキー": {
+      "guarded": "throws: kazamap: blocked property key: constructor",
+      "unguarded": "function Object"
+    },
+    "呼び出し o[k](…)": {
+      "guarded": "throws: kazamap: blocked property key: constructor",
+      "unguarded": "\"return 1\""
+    },
+    "__proto__": {
+      "guarded": "throws: kazamap: blocked property key: __proto__",
+      "unguarded": "{}"
+    },
+    "分割代入 { [k]: v } = o": {
+      "guarded": "throws: kazamap: blocked property key: constructor",
+      "unguarded": "function Object"
+    },
+    "分割代入の代入 ({ [k]: v } = o)": {
+      "guarded": "throws: kazamap: blocked property key: constructor",
+      "unguarded": "function Object"
+    },
+    "書き込み o.__proto__ = …": {
+      "guarded": "throws: kazamap: blocked property key: __proto__",
+      "unguarded": "{}"
+    },
+    "作るほうの { [k]: v } は今までどおり": {
+      "guarded": "[\"constructor\"]",
+      "unguarded": "[\"constructor\"]"
+    },
+    "toString の副作用（1 回だけ文字列にする）": {
+      "guarded": "1",
+      "unguarded": "1"
+    },
+    "ふつうのキー・添字": {
+      "guarded": "[1,20,10,1]",
+      "unguarded": "[1,20,10,1]"
+    },
+    "メソッドの this": {
+      "guarded": "5",
+      "unguarded": "5"
+    },
+    "Symbol.iterator": {
+      "guarded": "[1]",
+      "unguarded": "[1]"
+    },
+    "偽の Math.floor と分割代入（M-14 GPT-1）": {
+      "guarded": "throws: kazamap: blocked property key: constructor",
+      "unguarded": "function Object"
+    },
+    "* で作ったキーは NaN（M-14 GRK-2。包まないが届かない）": {
+      "guarded": "1",
+      "unguarded": "1"
+    }
+  },
+  "entries": {
+    "tsx": {
+      "guarded": true,
+      "constructor": "throws: kazamap: blocked property key: constructor",
+      "a": "1"
+    },
+    "esbuild": {
+      "guarded": true,
+      "constructor": "throws: kazamap: blocked property key: constructor",
+      "a": "1"
+    },
+    "vite": {
+      "guarded": true,
+      "constructor": "throws: kazamap: blocked property key: constructor",
+      "a": "1"
+    }
+  },
+  "registry": {
+    "unguarded": [
+      "no",
+      "fake"
+    ],
+    "warnings": [
+      "[PLUGINS] plugin \"no\" is not guarded (run plugin-api/gen.mjs again)",
+      "[PLUGINS] plugin \"fake\" is not guarded (run plugin-api/gen.mjs again)"
+    ]
+  }
+}

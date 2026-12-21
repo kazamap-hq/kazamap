@@ -1,0 +1,54 @@
+{
+  "private: levels first, the layer last": {
+    "result": true,
+    "calls": [
+      "GET lookup",
+      "PATCH level 0",
+      "PATCH level 1",
+      "PATCH layer"
+    ]
+  },
+  "public: the layer first, then the levels": {
+    "result": true,
+    "calls": [
+      "PATCH layer",
+      "PATCH level 0",
+      "PATCH level 1"
+    ]
+  },
+  "private, the second level fails (the layer is not changed)": {
+    "result": "502 tile_server_error",
+    "calls": [
+      "GET lookup",
+      "PATCH level 0",
+      "PATCH level 1"
+    ]
+  },
+  "private, the layer itself is missing": {
+    "result": false,
+    "calls": [
+      "GET lookup"
+    ]
+  },
+  "public, the layer itself is missing (levels are not touched)": {
+    "result": false,
+    "calls": [
+      "PATCH layer"
+    ]
+  },
+  "private, a level is missing (skipped)": {
+    "result": true,
+    "calls": [
+      "GET lookup",
+      "PATCH level 0",
+      "PATCH level 1",
+      "PATCH layer"
+    ]
+  },
+  "private, the lookup fails (nothing is changed)": {
+    "result": "502 tile_server_error",
+    "calls": [
+      "GET lookup"
+    ]
+  }
+}

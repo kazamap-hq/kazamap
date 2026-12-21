@@ -1,0 +1,325 @@
+{
+  "1 registry": {
+    "packs": 0,
+    "failures": [],
+    "regions_default_jp": [
+      [],
+      [],
+      []
+    ],
+    "resolve": [],
+    "ingest": {
+      "normalizers": 0,
+      "code_keys": 1,
+      "grids": 1,
+      "readers": 0,
+      "srid_providers": 0
+    },
+    "scenarios": {
+      "scenarios": 18,
+      "groups": 7,
+      "column_presets": 0,
+      "fetch_hosts": [
+        "naciscdn.org",
+        "github.com",
+        "media.githubusercontent.com",
+        "data.humdata.org",
+        "s3.us-east-1.amazonaws.com",
+        "data.worldpop.org",
+        "minedbuildings.z5.web.core.windows.net",
+        "storage.googleapis.com"
+      ]
+    }
+  },
+  "2 map": {
+    "none": {
+      "basemaps": [
+        "openfreemap_positron",
+        "openfreemap_liberty",
+        "openfreemap_bright",
+        "openfreemap_dark",
+        "openfreemap_fiord",
+        "osm",
+        "osm_dark",
+        "s2cloudless_2016"
+      ],
+      "default_basemap": "openfreemap_dark",
+      "default_dark_basemap": "openfreemap_dark",
+      "fonts": [
+        "noto_sans"
+      ],
+      "served": [
+        "Noto Sans Regular",
+        "Noto Sans Bold"
+      ],
+      "default_font": null,
+      "default_font_for": {
+        "ja_JP": "Noto Sans Regular",
+        "en_US": "Noto Sans Regular"
+      }
+    },
+    "jp_era": {
+      "basemaps": [
+        "osm",
+        "osm_dark"
+      ],
+      "default_basemap": "osm_dark",
+      "default_dark_basemap": "osm_dark",
+      "fonts": [
+        "noto_sans"
+      ],
+      "served": [
+        "Noto Sans Regular",
+        "Noto Sans Bold"
+      ],
+      "default_font": null,
+      "default_font_for": {
+        "ja_JP": "Noto Sans Regular",
+        "en_US": "Noto Sans Regular"
+      }
+    }
+  },
+  "3 fonts": {
+    "save_issues": [
+      {
+        "layer": 0,
+        "path": [
+          "textFont"
+        ],
+        "code": "font",
+        "message": "font \"Noto Sans CJK JP Regular\" is not served. Available: Noto Sans Regular, Noto Sans Bold"
+      }
+    ],
+    "save_issues_zoom": [
+      {
+        "layer": 0,
+        "path": [
+          "textFont"
+        ],
+        "code": "font",
+        "message": "font \"Noto Sans CJK JP Regular\" is not served. Available: Noto Sans Regular, Noto Sans Bold"
+      }
+    ],
+    "display": [
+      "Noto Sans Regular"
+    ]
+  },
+  "4 Plan": {
+    "CSV, lon/lat (4326)": {
+      "ok": true
+    },
+    "GeoJSON": {
+      "ok": true
+    },
+    "Shapefile (no .prj, encoding)": {
+      "ok": true
+    },
+    "normalize date_ja (old ID)": {
+      "ok": false,
+      "issues": [
+        {
+          "path": "columns.0.normalize.0",
+          "reason": "plugin_required"
+        }
+      ]
+    },
+    "normalize jp.date_ja": {
+      "ok": false,
+      "issues": [
+        {
+          "path": "columns.0.normalize.0",
+          "reason": "plugin_required"
+        }
+      ]
+    },
+    "normalize number (core)": {
+      "ok": true
+    },
+    "geometry mesh (old)": {
+      "ok": false,
+      "issues": [
+        {
+          "path": "geometry.grid",
+          "reason": "plugin_required"
+        }
+      ]
+    },
+    "geometry grid jp.mesh": {
+      "ok": false,
+      "issues": [
+        {
+          "path": "geometry.grid",
+          "reason": "plugin_required"
+        }
+      ]
+    },
+    "code_join municipality (old ID)": {
+      "ok": false,
+      "issues": [
+        {
+          "path": "geometry.code",
+          "reason": "plugin_required"
+        }
+      ]
+    },
+    "code_join jp.postal": {
+      "ok": false,
+      "issues": [
+        {
+          "path": "geometry.code",
+          "reason": "plugin_required"
+        }
+      ]
+    },
+    "format fgd (old ID)": {
+      "ok": false,
+      "issues": [
+        {
+          "path": "format",
+          "reason": "unsupported_format"
+        }
+      ]
+    },
+    "format jp.fgd": {
+      "ok": false,
+      "issues": [
+        {
+          "path": "format",
+          "reason": "plugin_required"
+        }
+      ]
+    },
+    "raster fgd_dem (old ID)": {
+      "ok": false,
+      "issues": [
+        {
+          "path": "format",
+          "reason": "unsupported_format"
+        }
+      ]
+    },
+    "scenario jp.ksj.n03": {
+      "ok": false,
+      "issues": [
+        {
+          "path": "scenario.id",
+          "reason": "plugin_required"
+        }
+      ]
+    }
+  },
+  "4 JSON Schema has no jp IDs": true,
+  "5 import": {
+    "formats": [
+      "csv",
+      "tsv",
+      "xlsx",
+      "json",
+      "parquet",
+      "geojson",
+      "topojson",
+      "shapefile",
+      "gpkg",
+      "kml",
+      "kmz",
+      "gpx",
+      "flatgeobuf",
+      "gml",
+      "dxf",
+      "filegdb",
+      "geoparquet"
+    ],
+    "normalizers": [
+      "half_width",
+      "hyphen",
+      "number"
+    ],
+    "srid_options": [
+      4326,
+      3857
+    ],
+    "srid_candidates": [
+      "4326",
+      "4326:swap",
+      "3857"
+    ],
+    "srid_hints": {
+      "epsg": {
+        "srids": [
+          6677
+        ],
+        "zones": [],
+        "datum": null,
+        "subdivisions": []
+      },
+      "jp_words": {
+        "srids": [],
+        "zones": [],
+        "datum": null,
+        "subdivisions": []
+      }
+    },
+    "fallback_encoding": "windows-1252",
+    "macros": [
+      "kz_half_width",
+      "kz_hyphen",
+      "kz_number",
+      "kz_date_format_text",
+      "kz_date_format_days",
+      "kz_date_format_dow",
+      "kz_global_wm_code",
+      "kz_global_wm_d",
+      "kz_global_wm_sub_y",
+      "kz_global_wm_sub_x",
+      "kz_global_wm_o",
+      "kz_global_wm_h",
+      "kz_global_wm_level_h",
+      "kz_global_wm_valid",
+      "kz_global_wm_alat",
+      "kz_global_wm_alon",
+      "kz_global_wm_envelope",
+      "kz_global_wm_polygon",
+      "kz_global_wm_units",
+      "kz_global_wm_code_ab",
+      "kz_global_wm_code_at",
+      "kz_global_wm_cells"
+    ]
+  },
+  "6 geometry guessing": {
+    "lonlat_english": {
+      "type": "xy",
+      "x": "longitude",
+      "y": "latitude",
+      "by": "name",
+      "lonlat": true
+    },
+    "lonlat_short": {
+      "type": "xy",
+      "x": "lng",
+      "y": "lat",
+      "by": "name",
+      "lonlat": true
+    },
+    "wkt": {
+      "type": "wkt",
+      "source": "wkt",
+      "srid": null
+    },
+    "geojson": {
+      "type": "geojson",
+      "source": "g",
+      "srid": null
+    },
+    "lonlat_japanese": null,
+    "by_range": null,
+    "mesh_code": null,
+    "municipality_code": null
+  },
+  "warnings (once per id)": [
+    "[PLUGINS] region \"jp\" is not in this build (ignored)",
+    "[PLUGINS] region \"us\" is not in this build (ignored)",
+    "[SYSTEM] unknown basemap id in app.yaml gsi_pale",
+    "[SYSTEM] unknown font id in app.yaml noto_sans_cjk_jp",
+    "[style] layer label: text-font [\"Noto Sans CJK JP Bold\"] is not served. Using \"Noto Sans Regular\""
+  ]
+}

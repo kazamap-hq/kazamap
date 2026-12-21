@@ -1,0 +1,781 @@
+{
+  "00 tool definitions": [
+    {
+      "name": "list_tables",
+      "confirm": "none",
+      "sends": "meta",
+      "name is snake_case": true,
+      "description is English (ASCII)": true,
+      "schema rule violations": []
+    },
+    {
+      "name": "describe_table",
+      "confirm": "none",
+      "sends": "meta",
+      "name is snake_case": true,
+      "description is English (ASCII)": true,
+      "schema rule violations": []
+    },
+    {
+      "name": "get_rows",
+      "confirm": "none",
+      "sends": "rows",
+      "name is snake_case": true,
+      "description is English (ASCII)": true,
+      "schema rule violations": []
+    },
+    {
+      "name": "run_query",
+      "confirm": "none",
+      "sends": "rows",
+      "name is snake_case": true,
+      "description is English (ASCII)": true,
+      "schema rule violations": []
+    },
+    {
+      "name": "list_layers",
+      "confirm": "none",
+      "sends": "meta",
+      "name is snake_case": true,
+      "description is English (ASCII)": true,
+      "schema rule violations": []
+    },
+    {
+      "name": "get_layer",
+      "confirm": "none",
+      "sends": "meta",
+      "name is snake_case": true,
+      "description is English (ASCII)": true,
+      "schema rule violations": []
+    },
+    {
+      "name": "list_maps",
+      "confirm": "none",
+      "sends": "meta",
+      "name is snake_case": true,
+      "description is English (ASCII)": true,
+      "schema rule violations": []
+    },
+    {
+      "name": "get_map",
+      "confirm": "none",
+      "sends": "meta",
+      "name is snake_case": true,
+      "description is English (ASCII)": true,
+      "schema rule violations": []
+    },
+    {
+      "name": "list_rasters",
+      "confirm": "none",
+      "sends": "meta",
+      "name is snake_case": true,
+      "description is English (ASCII)": true,
+      "schema rule violations": []
+    },
+    {
+      "name": "list_import_targets",
+      "confirm": "none",
+      "sends": "meta",
+      "name is snake_case": true,
+      "description is English (ASCII)": true,
+      "schema rule violations": []
+    },
+    {
+      "name": "list_imports",
+      "confirm": "none",
+      "sends": "meta",
+      "name is snake_case": true,
+      "description is English (ASCII)": true,
+      "schema rule violations": []
+    },
+    {
+      "name": "get_import",
+      "confirm": "none",
+      "sends": "meta",
+      "name is snake_case": true,
+      "description is English (ASCII)": true,
+      "schema rule violations": []
+    },
+    {
+      "name": "get_guide",
+      "confirm": "none",
+      "sends": "meta",
+      "name is snake_case": true,
+      "description is English (ASCII)": true,
+      "schema rule violations": []
+    },
+    {
+      "name": "get_current_role",
+      "confirm": "none",
+      "sends": "meta",
+      "name is snake_case": true,
+      "description is English (ASCII)": true,
+      "schema rule violations": []
+    },
+    {
+      "name": "edit_rows",
+      "confirm": "two_step",
+      "sends": "rows",
+      "name is snake_case": true,
+      "description is English (ASCII)": true,
+      "schema rule violations": []
+    },
+    {
+      "name": "update_table_meta",
+      "confirm": "two_step",
+      "sends": "meta",
+      "name is snake_case": true,
+      "description is English (ASCII)": true,
+      "schema rule violations": []
+    },
+    {
+      "name": "rename_layer",
+      "confirm": "two_step",
+      "sends": "meta",
+      "name is snake_case": true,
+      "description is English (ASCII)": true,
+      "schema rule violations": []
+    },
+    {
+      "name": "cancel_import",
+      "confirm": "two_step",
+      "sends": "meta",
+      "name is snake_case": true,
+      "description is English (ASCII)": true,
+      "schema rule violations": []
+    },
+    {
+      "name": "refresh_table",
+      "confirm": "two_step",
+      "sends": "meta",
+      "name is snake_case": true,
+      "description is English (ASCII)": true,
+      "schema rule violations": []
+    },
+    {
+      "name": "scan_tables",
+      "confirm": "two_step",
+      "sends": "meta",
+      "name is snake_case": true,
+      "description is English (ASCII)": true,
+      "schema rule violations": []
+    },
+    {
+      "name": "save_query_layer",
+      "confirm": "two_step",
+      "sends": "meta",
+      "name is snake_case": true,
+      "description is English (ASCII)": true,
+      "schema rule violations": []
+    },
+    {
+      "name": "create_layer",
+      "confirm": "two_step",
+      "sends": "meta",
+      "name is snake_case": true,
+      "description is English (ASCII)": true,
+      "schema rule violations": []
+    },
+    {
+      "name": "update_layer_tags",
+      "confirm": "two_step",
+      "sends": "meta",
+      "name is snake_case": true,
+      "description is English (ASCII)": true,
+      "schema rule violations": []
+    },
+    {
+      "name": "duplicate_layer",
+      "confirm": "two_step",
+      "sends": "meta",
+      "name is snake_case": true,
+      "description is English (ASCII)": true,
+      "schema rule violations": []
+    },
+    {
+      "name": "delete_layer",
+      "confirm": "two_step",
+      "sends": "meta",
+      "name is snake_case": true,
+      "description is English (ASCII)": true,
+      "schema rule violations": []
+    },
+    {
+      "name": "create_map",
+      "confirm": "two_step",
+      "sends": "meta",
+      "name is snake_case": true,
+      "description is English (ASCII)": true,
+      "schema rule violations": []
+    },
+    {
+      "name": "update_map",
+      "confirm": "two_step",
+      "sends": "meta",
+      "name is snake_case": true,
+      "description is English (ASCII)": true,
+      "schema rule violations": []
+    },
+    {
+      "name": "delete_map",
+      "confirm": "two_step",
+      "sends": "meta",
+      "name is snake_case": true,
+      "description is English (ASCII)": true,
+      "schema rule violations": []
+    },
+    {
+      "name": "get_import_plan_schema",
+      "confirm": "none",
+      "sends": "meta",
+      "name is snake_case": true,
+      "description is English (ASCII)": true,
+      "schema rule violations": []
+    },
+    {
+      "name": "try_date_format",
+      "confirm": "none",
+      "sends": "meta",
+      "name is snake_case": true,
+      "description is English (ASCII)": true,
+      "schema rule violations": []
+    },
+    {
+      "name": "inspect_source",
+      "confirm": "none",
+      "sends": "rows",
+      "name is snake_case": true,
+      "description is English (ASCII)": true,
+      "schema rule violations": []
+    },
+    {
+      "name": "draft_import",
+      "confirm": "draft",
+      "sends": "meta",
+      "name is snake_case": true,
+      "description is English (ASCII)": true,
+      "schema rule violations": []
+    },
+    {
+      "name": "draft_create_table",
+      "confirm": "draft",
+      "sends": "meta",
+      "name is snake_case": true,
+      "description is English (ASCII)": true,
+      "schema rule violations": []
+    },
+    {
+      "name": "draft_schedule_import",
+      "confirm": "draft",
+      "sends": "meta",
+      "name is snake_case": true,
+      "description is English (ASCII)": true,
+      "schema rule violations": []
+    },
+    {
+      "name": "draft_sql",
+      "confirm": "draft",
+      "sends": "meta",
+      "name is snake_case": true,
+      "description is English (ASCII)": true,
+      "schema rule violations": []
+    },
+    {
+      "name": "draft_style",
+      "confirm": "draft",
+      "sends": "meta",
+      "name is snake_case": true,
+      "description is English (ASCII)": true,
+      "schema rule violations": []
+    },
+    {
+      "name": "draft_share",
+      "confirm": "draft",
+      "sends": "meta",
+      "name is snake_case": true,
+      "description is English (ASCII)": true,
+      "schema rule violations": []
+    }
+  ],
+  "01 tool names are unique": true,
+  "02 what the rule check catches": [
+    "$.a: type must be one of string/number/integer/boolean/array/object",
+    "$.b: \"minimum\" is not allowed",
+    "$.c: format must be date-time",
+    "$.d: \"additionalProperties\" is not allowed",
+    "$.e: type must be one of string/number/integer/boolean/array/object",
+    "$: required must name properties"
+  ],
+  "03 input validation": {
+    "passes": null,
+    "null on an optional field counts as absent": null,
+    "missing required": "input.uid is required",
+    "null on a required field": "input.uid is required",
+    "unknown field": "input.limit is not a known parameter",
+    "names inherited by objects are unknown fields too": [
+      "input.constructor is not a known parameter",
+      "input.__proto__ is not a known parameter"
+    ],
+    "not an integer": "input.offset must be an integer",
+    "outside the enum": "input.filters[0].op must be one of eq, ne, lt, le, gt, ge, contains, starts_with, is_null, not_null, in, not_in",
+    "missing nested required": "input.filters[0].column is required",
+    "not an object": "input must be an object"
+  },
+  "04 ViewUrl": {
+    "table": "/table/AB%2FCD",
+    "import": "/import",
+    "import_job": "/import/X1",
+    "layer": "/layer/L1",
+    "sql_with_layer": "/sql?layer=L1",
+    "map": "/map",
+    "saved_map": "/map/M1",
+    "draft": "/draft/D1",
+    "absolute": "https://kazamap.example.jp/tables"
+  },
+  "05 setup": {
+    "scan": 200,
+    "scan by a user without a role": 200,
+    "API key issue": 200
+  },
+  "10 list_tables (session)": {
+    "ok": true,
+    "role": "golden_ai_r",
+    "value": {
+      "tables": [
+        {
+          "uid": "<places>",
+          "schema": "golden_ai",
+          "name": "places",
+          "table_type": "table",
+          "geom_columns": [
+            {
+              "name": "geom",
+              "geom_type": "Point",
+              "srid": 4326
+            }
+          ],
+          "tags": []
+        },
+        {
+          "uid": "<wide>",
+          "schema": "golden_ai",
+          "name": "wide",
+          "table_type": "table",
+          "geom_columns": [],
+          "tags": []
+        }
+      ],
+      "total": 2
+    }
+  },
+  "11 list_tables filters": {
+    "case-insensitive": [
+      "places"
+    ],
+    "unknown tag": {
+      "tables": [],
+      "total": 0
+    }
+  },
+  "12 list_tables (API key) gives the same": true,
+  "13 describe_table": {
+    "ok": true,
+    "role": "golden_ai_r",
+    "value": {
+      "uid": "<places>",
+      "schema": "golden_ai",
+      "name": "places",
+      "table_type": "table",
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "not_null": true
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "not_null": true,
+          "comment": "display name"
+        },
+        {
+          "name": "note",
+          "type": "text",
+          "not_null": false
+        },
+        {
+          "name": "geom",
+          "type": "geometry(Point,4326)",
+          "not_null": false
+        }
+      ],
+      "primary_columns": [
+        "id"
+      ],
+      "primary_kind": "primary_key",
+      "edit_key_columns": [
+        "id"
+      ],
+      "geom_columns": [
+        {
+          "name": "geom",
+          "geom_type": "Point",
+          "srid": 4326
+        }
+      ],
+      "privileges": {
+        "select": true,
+        "insert": false,
+        "update": false,
+        "delete": false
+      },
+      "estimated_rows": 105,
+      "tags": []
+    },
+    "open_url": "https://kazamap.example.jp/table/<places>"
+  },
+  "14 invisible table": {
+    "present in the scan ledger": true,
+    "absent from list_tables": true,
+    "describe_table": "404 not_found",
+    "get_rows": "404 not_found",
+    "unknown uid": "404 not_found",
+    "a uid containing a path separator does not reach another endpoint": "404 not_found"
+  },
+  "20 get_rows (head)": {
+    "ok": true,
+    "role": "golden_ai_r",
+    "value": {
+      "columns": [
+        "id",
+        "name",
+        "note",
+        "geom"
+      ],
+      "rows": [
+        [
+          1,
+          "p001",
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…(500 chars)",
+          {
+            "geometry": "POINT",
+            "points": 1,
+            "srid": 4326
+          }
+        ],
+        [
+          2,
+          "p002",
+          null,
+          {
+            "geometry": "POINT",
+            "points": 1,
+            "srid": 4326
+          }
+        ],
+        [
+          3,
+          "p003",
+          null,
+          {
+            "geometry": "POINT",
+            "points": 1,
+            "srid": 4326
+          }
+        ]
+      ],
+      "offset": 0,
+      "next_offset": 30
+    },
+    "open_url": "https://kazamap.example.jp/table/<places>",
+    "rows_sent": 30,
+    "row count": 30
+  },
+  "21 get_rows paging": {
+    "offset 30": {
+      "ids": [
+        31,
+        60
+      ],
+      "n": 30,
+      "next_offset": 60,
+      "rows_sent": 30
+    },
+    "end of a block (offset 90 reaches row 100)": {
+      "ids": [
+        91,
+        100
+      ],
+      "n": 10,
+      "next_offset": 100,
+      "rows_sent": 10
+    },
+    "next block (offset 100)": {
+      "ids": [
+        101,
+        105
+      ],
+      "n": 5,
+      "next_offset": null,
+      "rows_sent": 5
+    },
+    "last (offset 104)": {
+      "ids": [
+        105,
+        105
+      ],
+      "n": 1,
+      "next_offset": null,
+      "rows_sent": 1
+    },
+    "beyond the rows (offset 200)": {
+      "ids": [
+        null,
+        null
+      ],
+      "n": 0,
+      "next_offset": null,
+      "rows_sent": 0
+    },
+    "sort (name descending)": {
+      "ids": [
+        105,
+        76
+      ],
+      "n": 30,
+      "next_offset": 30,
+      "rows_sent": 30
+    },
+    "filter (id le 3)": {
+      "ids": [
+        1,
+        3
+      ],
+      "n": 3,
+      "next_offset": null,
+      "rows_sent": 3
+    },
+    "negative offset": "400 invalid_input",
+    "sort by an unknown column": "400 invalid_column"
+  },
+  "22 get_rows (up to 40 columns)": {
+    "columns": 40,
+    "omitted_columns": [
+      "c40",
+      "c41",
+      "c42",
+      "c43",
+      "c44"
+    ],
+    "value of the last column": 39
+  },
+  "30 run_query": {
+    "ok": true,
+    "role": "golden_ai_r",
+    "value": {
+      "columns": [
+        "id",
+        "name",
+        "geom",
+        "note"
+      ],
+      "rows": [
+        [
+          1,
+          "p001",
+          {
+            "geometry": "POINT",
+            "points": 1,
+            "srid": 4326
+          },
+          "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…(500 chars)"
+        ],
+        [
+          2,
+          "p002",
+          {
+            "geometry": "POINT",
+            "points": 1,
+            "srid": 4326
+          },
+          null
+        ]
+      ],
+      "elapsed_ms": "number"
+    },
+    "open_url": "https://kazamap.example.jp/sql",
+    "rows_sent": 2
+  },
+  "31 run_query row limit": {
+    "n": 30,
+    "more_rows": true,
+    "rows_sent": 30
+  },
+  "32 run_query errors": {
+    "max_rows out of range": "400 invalid_input",
+    "SQL error": {
+      "status": 400,
+      "reason": "query_error"
+    },
+    "unreadable table": "403 permission_denied"
+  },
+  "33 even a writer (admin) cannot run a write statement": {
+    "run_query": "400 not_a_query",
+    "table was not created": true,
+    "INSERT too": "400 not_a_query",
+    "no rows were added": 105
+  },
+  "40 list_layers": {
+    "create": 200,
+    "layers": [
+      {
+        "uid": "string",
+        "name": "golden ai layer",
+        "source": "query",
+        "geom_column": "geom",
+        "geom_type": null,
+        "srid": 4326,
+        "tags": [],
+        "access": "owner",
+        "updated_at": "string"
+      }
+    ],
+    "open_url": "https://kazamap.example.jp/layers",
+    "tile_url and style are not returned": true
+  },
+  "40b shared layers also appear in list_layers": {
+    "share": 200,
+    "layers": [
+      {
+        "uid": "string",
+        "name": "golden ai layer",
+        "source": "query",
+        "geom_column": "geom",
+        "geom_type": null,
+        "srid": 4326,
+        "tags": [],
+        "access": "edit",
+        "owner_name": "u",
+        "updated_at": "string"
+      }
+    ],
+    "SQL is not returned": true
+  },
+  "41 list_rasters": {
+    "list": true,
+    "cog_url is not returned": true
+  },
+  "42 list_import_targets": {
+    "keys": [
+      "can_create_schema",
+      "default_schema",
+      "existing_schemas",
+      "master_fill",
+      "max_upload_bytes",
+      "references",
+      "report_ttl_days",
+      "scenario_fetch",
+      "schemas",
+      "sync",
+      "url_fetch",
+      "url_preview_max_bytes"
+    ],
+    "cannot create in golden_ai": true
+  },
+  "43 list_imports and get_import": {
+    "list (no own imports)": [],
+    "open_url": "https://kazamap.example.jp/import",
+    "unknown id": "404 not_found"
+  },
+  "50 get_guide": {
+    "guide": "existing-db#3.2",
+    "section heading": "### 3.2 App user",
+    "does not include the next section": true,
+    "does not cut at # inside a code block (in the middle of 3.2)": "### 3.2 B\n```\n# comment\n```\nafter",
+    "only the location when it cannot be loaded": {
+      "guide": "existing-db#7"
+    },
+    "unknown code": "404 unknown_code",
+    "names inherited by Object": "404 unknown_code"
+  },
+  "51 get_current_role": {
+    "session": {
+      "ok": true,
+      "value": {
+        "readable": true,
+        "strict": false,
+        "active": "golden_ai_r",
+        "default": "golden_ai_r",
+        "roles": [
+          "golden_ai_r"
+        ]
+      },
+      "role": "golden_ai_r"
+    },
+    "API key (the key's role only)": {
+      "ok": true,
+      "value": {
+        "readable": true,
+        "strict": false,
+        "active": "golden_ai_r",
+        "default": "golden_ai_r",
+        "roles": [
+          "golden_ai_r"
+        ],
+        "api_key": true,
+        "fixed": true
+      },
+      "role": "golden_ai_r"
+    },
+    "user without a role": {
+      "ok": true,
+      "value": {
+        "readable": true,
+        "strict": false,
+        "active": null,
+        "default": null,
+        "roles": []
+      },
+      "role": null
+    }
+  },
+  "60 no role in strict mode": {
+    "list_tables": 0,
+    "describe_table": {
+      "status": 404,
+      "reason": "not_found",
+      "message": "Not found, or not visible with the current role.",
+      "role": null
+    },
+    "get_rows": "403 role_required",
+    "run_query": "403 role_required",
+    "get_current_role": {
+      "ok": true,
+      "value": {
+        "readable": true,
+        "strict": true,
+        "active": null,
+        "default": null,
+        "roles": []
+      },
+      "role": null
+    }
+  },
+  "70 input errors return without calling the API": {
+    "role": "golden_ai_r",
+    "ok": false,
+    "error": {
+      "status": 400,
+      "reason": "invalid_input",
+      "message": "input.uid must be a string"
+    }
+  },
+  "71 cannot connect (no message is passed)": {
+    "ok": false,
+    "error": {
+      "status": 0,
+      "reason": "call_failed",
+      "message": "Could not reach the kazamap API."
+    }
+  }
+}

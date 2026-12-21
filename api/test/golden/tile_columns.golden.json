@@ -1,0 +1,237 @@
+{
+  "00 create": {
+    "columns omitted (all columns)": {
+      "status": 200
+    },
+    "id, name (direct)": {
+      "status": 200
+    },
+    "name (cache)": {
+      "status": 200
+    },
+    "empty array (no attributes)": {
+      "status": 200
+    },
+    "the geometry column may be listed": {
+      "status": 200
+    },
+    "label columns are inside columns (name)": {
+      "status": 200
+    },
+    "column not in the result -> 422": {
+      "status": 422,
+      "reason": "invalid_parameter",
+      "message": "columns not found in query result: nope"
+    },
+    "label column outside columns -> 422": {
+      "status": 422,
+      "reason": "invalid_parameter",
+      "message": "label_columns must be in columns: name"
+    },
+    "wrong shape -> 422": {
+      "status": 422,
+      "reason": "invalid_parameter",
+      "message": "columns must be an array of up to 1600 column names or null"
+    },
+    "filter column (secret) may be outside columns": {
+      "status": 200
+    }
+  },
+  "01 tiles": {
+    "tco-all": {
+      "tco-all": [
+        "id=1 name=alpha pop=10 secret=s1",
+        "id=2 name=beta pop=20 secret=s2"
+      ]
+    },
+    "tco-narrow": {
+      "tco-narrow": [
+        "id=1 name=alpha",
+        "id=2 name=beta"
+      ]
+    },
+    "tco-cache": {
+      "tco-cache": [
+        "name=alpha",
+        "name=beta"
+      ]
+    },
+    "tco-empty": {
+      "tco-empty": [
+        "(no attributes)",
+        "(no attributes)"
+      ]
+    },
+    "tco-geom": {
+      "tco-geom": [
+        "pop=10",
+        "pop=20"
+      ]
+    },
+    "tco-label (the :label layer also has name only)": {
+      "tco-label": [
+        "id=1 name=alpha",
+        "id=2 name=beta"
+      ],
+      "tco-label:label": [
+        "name=alpha",
+        "name=beta"
+      ]
+    },
+    "tco-filter (?q_secret=s2: rows are filtered, secret is not included)": {
+      "tco-filter": [
+        "id=2"
+      ]
+    }
+  },
+  "02 layer rows": {
+    "tco-all": {
+      "status": 200,
+      "columns": null,
+      "label_columns": null
+    },
+    "tco-narrow (sorted, duplicates removed)": {
+      "status": 200,
+      "columns": [
+        "id",
+        "name"
+      ],
+      "label_columns": null
+    },
+    "tco-empty": {
+      "status": 200,
+      "columns": [],
+      "label_columns": null
+    },
+    "tco-label": {
+      "status": 200,
+      "columns": [
+        "id",
+        "name"
+      ],
+      "label_columns": [
+        "name"
+      ]
+    }
+  },
+  "03 PATCH of columns only": {
+    "all columns -> id, pop (cache_buster goes up)": {
+      "status": 200,
+      "columns": [
+        "id",
+        "pop"
+      ],
+      "cache_buster_raised_by": 1
+    },
+    "same value (does not go up)": {
+      "status": 200,
+      "columns": [
+        "id",
+        "pop"
+      ],
+      "cache_buster_raised_by": 0
+    },
+    "column not in the result -> 422": {
+      "status": 422,
+      "reason": "invalid_parameter",
+      "message": "columns not found in query result: nope",
+      "columns": null,
+      "cache_buster_raised_by": 0
+    },
+    "dropping the label column (name) -> 422": {
+      "status": 422,
+      "reason": "invalid_parameter",
+      "message": "label_columns must be in columns: name",
+      "columns": null,
+      "cache_buster_raised_by": 0
+    },
+    "drop together with the label columns": {
+      "status": 200,
+      "columns": [
+        "id"
+      ],
+      "cache_buster_raised_by": 1
+    },
+    "moving only the label columns outside columns -> 422": {
+      "status": 422,
+      "reason": "invalid_parameter",
+      "message": "label_columns must be in columns: secret",
+      "columns": null,
+      "cache_buster_raised_by": 0
+    },
+    "cache: name -> secret": {
+      "status": 200,
+      "columns": [
+        "secret"
+      ],
+      "cache_buster_raised_by": 1
+    },
+    "generation (before -> after)": {
+      "before": {
+        "tco-all": 1,
+        "tco-cache": 1,
+        "tco-label": 1
+      },
+      "after": {
+        "tco-all": 1,
+        "tco-cache": 1,
+        "tco-label": 1
+      }
+    }
+  },
+  "04 tiles after PATCH": {
+    "tco-all (id, pop)": {
+      "tco-all": [
+        "id=1 pop=10",
+        "id=2 pop=20"
+      ]
+    },
+    "tco-label (id only, no :label layer)": {
+      "tco-label": [
+        "id=1",
+        "id=2"
+      ]
+    },
+    "tco-cache (secret)": {
+      "tco-cache": [
+        "secret=s1",
+        "secret=s2"
+      ]
+    }
+  },
+  "05 back to all columns (null)": {
+    "patch": {
+      "status": 200,
+      "columns": null,
+      "cache_buster_raised_by": 1
+    },
+    "tile": {
+      "tco-all": [
+        "id=1 name=alpha pop=10 secret=s1",
+        "id=2 name=beta pop=20 secret=s2"
+      ]
+    }
+  },
+  "06 PATCH that rebuilds (changes the SQL)": {
+    "a columns entry (pop) disappears from the SQL -> 422": {
+      "status": 422,
+      "reason": "invalid_parameter",
+      "message": "columns not found in query result: pop",
+      "columns": null,
+      "cache_buster_raised_by": 0
+    },
+    "change columns together": {
+      "status": 200,
+      "columns": [
+        "name"
+      ],
+      "cache_buster_raised_by": 0
+    },
+    "tile": {
+      "tco-geom": [
+        "name=alpha",
+        "name=beta"
+      ]
+    }
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "01 strict mode: building the cache by COPY (column types, SRID, parameters, write blocking)": {
+    "various column types": {
+      "create": {
+        "status": 200
+      },
+      "cache table": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "integer"
+          },
+          {
+            "name": "name",
+            "type": "text"
+          },
+          {
+            "name": "pop",
+            "type": "numeric(10,2)"
+          },
+          {
+            "name": "ok",
+            "type": "boolean"
+          },
+          {
+            "name": "ts",
+            "type": "timestamp with time zone"
+          },
+          {
+            "name": "tags",
+            "type": "text[]"
+          },
+          {
+            "name": "geom",
+            "type": "geometry(Geometry,3857)"
+          }
+        ],
+        "rows": 5,
+        "geom_srids": [
+          3857
+        ],
+        "ids": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "owner": "golden_tsc_reader"
+      },
+      "tile": {
+        "status": 200,
+        "empty": false,
+        "bytes": true
+      }
+    },
+    "parameters (id >= $1=3; the '$1' literal is left alone)": {
+      "create": {
+        "status": 200
+      },
+      "cache table": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "integer"
+          },
+          {
+            "name": "name",
+            "type": "text"
+          },
+          {
+            "name": "note",
+            "type": "text"
+          },
+          {
+            "name": "geom",
+            "type": "geometry(Geometry,3857)"
+          }
+        ],
+        "rows": 3,
+        "geom_srids": [
+          3857
+        ],
+        "ids": [
+          3,
+          4,
+          5
+        ],
+        "owner": "golden_tsc_reader"
+      },
+      "note (the '$1' in the string stays)": [
+        "$1 is a label"
+      ]
+    },
+    "VOLATILE write (swallowed by the function)": {
+      "create": {
+        "status": 200
+      },
+      "cache table": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "integer"
+          },
+          {
+            "name": "w",
+            "type": "text"
+          },
+          {
+            "name": "geom",
+            "type": "geometry(Geometry,3857)"
+          }
+        ],
+        "rows": 5,
+        "geom_srids": [
+          3857
+        ],
+        "ids": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "owner": "golden_tsc_reader"
+      },
+      "audit row count (not written = 0)": 0
+    },
+    "data-modifying CTE (cannot be swallowed = creation fails)": {
+      "create": {
+        "status": 422,
+        "reason": "sql_execution_error"
+      },
+      "cache table (not created)": null,
+      "audit row count (not written = 0)": 0
+    },
+    "cache table owner (pg_role)": [
+      {
+        "owner": "golden_tsc_reader",
+        "tables": 3
+      }
+    ]
+  },
+  "02 contrast: simple mode lets the write through (CTAS; shows the trap is real)": {
+    "VOLATILE write": {
+      "create": {
+        "status": 200
+      },
+      "audit row count (written = 1 or more)": 5
+    }
+  }
+}

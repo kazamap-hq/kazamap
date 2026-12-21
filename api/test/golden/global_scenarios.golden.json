@@ -1,0 +1,2402 @@
+{
+  "01 registration": {
+    "world-wide layers (all regions of the build)": {
+      "ids": [
+        "global.ne.admin0",
+        "global.ne.admin1",
+        "global.ne.places",
+        "global.gb.adm0",
+        "global.gb.adm1",
+        "global.gb.adm2",
+        "global.gb.adm3",
+        "global.gb.adm4",
+        "global.cod.adm0",
+        "global.cod.adm1",
+        "global.cod.adm2",
+        "global.cod.adm3",
+        "global.cod.adm4",
+        "global.gadm.boundaries",
+        "global.worldpop.pop100m",
+        "global.worldpop.pop1km",
+        "global.microsoft.buildings",
+        "global.google.buildings"
+      ],
+      "afterRegions": true
+    },
+    "still listed with all regions stopped": {
+      "ids": [
+        "global.ne.admin0",
+        "global.ne.admin1",
+        "global.ne.places",
+        "global.gb.adm0",
+        "global.gb.adm1",
+        "global.gb.adm2",
+        "global.gb.adm3",
+        "global.gb.adm4",
+        "global.cod.adm0",
+        "global.cod.adm1",
+        "global.cod.adm2",
+        "global.cod.adm3",
+        "global.cod.adm4",
+        "global.gadm.boundaries",
+        "global.worldpop.pop100m",
+        "global.worldpop.pop1km",
+        "global.microsoft.buildings",
+        "global.google.buildings"
+      ],
+      "groups": [
+        "global.naturalearth",
+        "global.geoboundaries",
+        "global.hdx",
+        "global.gadm",
+        "global.worldpop",
+        "global.microsoft",
+        "global.google"
+      ],
+      "anyRegion": false
+    },
+    "global is not in the pack list (Packs)": true,
+    "world-wide layer definitions pass the check": [],
+    "global cannot be used as a pack id": [
+      {
+        "id": "global",
+        "error": "reserved id"
+      }
+    ],
+    "scenario that filters rows with a rows scope passes": [],
+    "rows scope used for each": [
+      {
+        "id": "zz",
+        "error": "scenario \"zz.p\": unknown scope \"country\" in each (or it filters rows)"
+      }
+    ],
+    "shape of the rows column name": [
+      {
+        "id": "zz",
+        "error": "scenarios.0.acquire.scopes.0.rows.column: Invalid string: must match pattern /^[A-Za-z_][A-Za-z0-9_]{0,62}$/"
+      }
+    ],
+    "rows and list cannot be used together": [
+      {
+        "id": "zz",
+        "error": "scenario \"zz.p\": scope \"country\": rows cannot be used with list"
+      }
+    ],
+    "boundary policy (boundaryPolicy)": [],
+    "ask: items written in the plan pass": [],
+    "ask: items not in the plan are invalid": [
+      {
+        "id": "zz",
+        "error": "scenario \"zz.p\": ask: \"encoding\" is not in plan (what plan leaves out is asked anyway)"
+      }
+    ],
+    "ask: duplicates are invalid": [
+      {
+        "id": "zz",
+        "error": "scenario \"zz.p\": ask has duplicate keys"
+      }
+    ],
+    "ask: format cannot be asked": [
+      {
+        "id": "zz",
+        "error": "scenarios.0.ask.0: Invalid option: expected one of \"encoding\"|\"header_rows\"|\"columns\"|\"column_case\"|\"geometry\"|\"dissolve\"|\"indexes\""
+      }
+    ]
+  },
+  "02 scenarios": {
+    "list": [
+      {
+        "id": "global.ne.admin0",
+        "group": "global.naturalearth",
+        "version": "5.1.1",
+        "licenseClass": "public_domain",
+        "attribution": "Made with Natural Earth.",
+        "boundaryPolicy": {
+          "en_US": "De facto boundaries (drawn by who controls the territory). Disputed areas are in a separate Natural Earth theme."
+        },
+        "urls": [
+          "https://naciscdn.org/naturalearth/10m/cultural/ne_10m_admin_0_countries.zip"
+        ],
+        "hosts": [
+          "naciscdn.org"
+        ],
+        "rows": [
+          {
+            "column": "ISO_A2_EH"
+          }
+        ],
+        "countries": 239,
+        "defaultTable": "ne_countries",
+        "columns": [
+          "ISO_A2_EH→iso_a2:text",
+          "ISO_A3_EH→iso_a3:text",
+          "ISO_N3_EH→iso_n3:text",
+          "ADM0_A3→adm0_a3:text",
+          "NAME→name:text",
+          "NAME_LONG→name_long:text",
+          "FORMAL_EN→formal_en:text",
+          "ADMIN→admin:text",
+          "SOVEREIGNT→sovereignt:text",
+          "SOV_A3→sov_a3:text",
+          "TYPE→type:text",
+          "CONTINENT→continent:text",
+          "REGION_UN→region_un:text",
+          "SUBREGION→subregion:text",
+          "REGION_WB→region_wb:text",
+          "POP_EST→pop_est:bigint",
+          "POP_YEAR→pop_year:integer",
+          "GDP_MD→gdp_md:bigint",
+          "GDP_YEAR→gdp_year:integer",
+          "ECONOMY→economy:text",
+          "INCOME_GRP→income_grp:text",
+          "WIKIDATAID→wikidataid:text",
+          "NE_ID→ne_id:bigint",
+          "NAME_AR→name_ar:text",
+          "NAME_DE→name_de:text",
+          "NAME_EN→name_en:text",
+          "NAME_ES→name_es:text",
+          "NAME_FR→name_fr:text",
+          "NAME_JA→name_ja:text",
+          "NAME_KO→name_ko:text",
+          "NAME_PT→name_pt:text",
+          "NAME_RU→name_ru:text",
+          "NAME_ZH→name_zh:text"
+        ]
+      },
+      {
+        "id": "global.ne.admin1",
+        "group": "global.naturalearth",
+        "version": "5.1.1",
+        "licenseClass": "public_domain",
+        "attribution": "Made with Natural Earth.",
+        "boundaryPolicy": {
+          "en_US": "De facto boundaries (drawn by who controls the territory). Disputed areas are in a separate Natural Earth theme."
+        },
+        "urls": [
+          "https://naciscdn.org/naturalearth/10m/cultural/ne_10m_admin_1_states_provinces.zip"
+        ],
+        "hosts": [
+          "naciscdn.org"
+        ],
+        "rows": [
+          {
+            "column": "iso_a2"
+          }
+        ],
+        "countries": 239,
+        "defaultTable": "ne_admin1",
+        "columns": [
+          "iso_a2→iso_a2:text",
+          "adm0_a3→adm0_a3:text",
+          "admin→admin:text",
+          "adm1_code→adm1_code:text",
+          "iso_3166_2→iso_3166_2:text",
+          "code_hasc→code_hasc:text",
+          "name→name:text",
+          "name_alt→name_alt:text",
+          "name_local→name_local:text",
+          "type→type:text",
+          "type_en→type_en:text",
+          "region→region:text",
+          "postal→postal:text",
+          "latitude→latitude:double precision",
+          "longitude→longitude:double precision",
+          "wikidataid→wikidataid:text",
+          "ne_id→ne_id:bigint",
+          "name_ar→name_ar:text",
+          "name_de→name_de:text",
+          "name_en→name_en:text",
+          "name_es→name_es:text",
+          "name_fr→name_fr:text",
+          "name_ja→name_ja:text",
+          "name_ko→name_ko:text",
+          "name_pt→name_pt:text",
+          "name_ru→name_ru:text",
+          "name_zh→name_zh:text"
+        ]
+      },
+      {
+        "id": "global.ne.places",
+        "group": "global.naturalearth",
+        "version": "5.1.2",
+        "licenseClass": "public_domain",
+        "attribution": "Made with Natural Earth.",
+        "boundaryPolicy": {
+          "en_US": "De facto boundaries (drawn by who controls the territory). Disputed areas are in a separate Natural Earth theme."
+        },
+        "urls": [
+          "https://naciscdn.org/naturalearth/10m/cultural/ne_10m_populated_places.zip"
+        ],
+        "hosts": [
+          "naciscdn.org"
+        ],
+        "rows": [
+          {
+            "column": "ISO_A2"
+          }
+        ],
+        "countries": 239,
+        "defaultTable": "ne_places",
+        "columns": [
+          "ISO_A2→iso_a2:text",
+          "ADM0_A3→adm0_a3:text",
+          "ADM0NAME→adm0name:text",
+          "ADM1NAME→adm1name:text",
+          "NAME→name:text",
+          "NAMEASCII→nameascii:text",
+          "FEATURECLA→featurecla:text",
+          "ADM0CAP→adm0cap:integer",
+          "WORLDCITY→worldcity:integer",
+          "MEGACITY→megacity:integer",
+          "SCALERANK→scalerank:integer",
+          "POP_MAX→pop_max:bigint",
+          "POP_MIN→pop_min:bigint",
+          "LATITUDE→latitude:double precision",
+          "LONGITUDE→longitude:double precision",
+          "TIMEZONE→timezone:text",
+          "WIKIDATAID→wikidataid:text",
+          "NE_ID→ne_id:bigint",
+          "NAME_AR→name_ar:text",
+          "NAME_DE→name_de:text",
+          "NAME_EN→name_en:text",
+          "NAME_ES→name_es:text",
+          "NAME_FR→name_fr:text",
+          "NAME_JA→name_ja:text",
+          "NAME_KO→name_ko:text",
+          "NAME_PT→name_pt:text",
+          "NAME_RU→name_ru:text",
+          "NAME_ZH→name_zh:text"
+        ]
+      },
+      {
+        "id": "global.gb.adm0",
+        "group": "global.geoboundaries",
+        "version": "9469f09",
+        "licenseClass": "open",
+        "attribution": "geoBoundaries (https://www.geoboundaries.org)",
+        "boundaryPolicy": {
+          "en_US": "Lines of each country's source (OpenStreetMap, national statistics offices, OCHA, …). Disputed areas follow each source."
+        },
+        "urls": [
+          "https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/{country}/ADM0/geoBoundaries-{country}-ADM0-all.zip"
+        ],
+        "hosts": [
+          "github.com",
+          "media.githubusercontent.com"
+        ],
+        "rows": [
+          null
+        ],
+        "countries": 230,
+        "defaultTable": "gb_adm0",
+        "columns": [
+          "shapeGroup→country_iso3:text",
+          "shapeType→level:text",
+          "shapeName→name:text",
+          "shapeISO→iso_code:text",
+          "shapeID→shape_id:text"
+        ]
+      },
+      {
+        "id": "global.gb.adm1",
+        "group": "global.geoboundaries",
+        "version": "9469f09",
+        "licenseClass": "open",
+        "attribution": "geoBoundaries (https://www.geoboundaries.org)",
+        "boundaryPolicy": {
+          "en_US": "Lines of each country's source (OpenStreetMap, national statistics offices, OCHA, …). Disputed areas follow each source."
+        },
+        "urls": [
+          "https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/{country}/ADM1/geoBoundaries-{country}-ADM1-all.zip"
+        ],
+        "hosts": [
+          "github.com",
+          "media.githubusercontent.com"
+        ],
+        "rows": [
+          null
+        ],
+        "countries": 199,
+        "defaultTable": "gb_adm1",
+        "columns": [
+          "shapeGroup→country_iso3:text",
+          "shapeType→level:text",
+          "shapeName→name:text",
+          "shapeISO→iso_code:text",
+          "shapeID→shape_id:text"
+        ]
+      },
+      {
+        "id": "global.gb.adm2",
+        "group": "global.geoboundaries",
+        "version": "9469f09",
+        "licenseClass": "open",
+        "attribution": "geoBoundaries (https://www.geoboundaries.org)",
+        "boundaryPolicy": {
+          "en_US": "Lines of each country's source (OpenStreetMap, national statistics offices, OCHA, …). Disputed areas follow each source."
+        },
+        "urls": [
+          "https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/{country}/ADM2/geoBoundaries-{country}-ADM2-all.zip"
+        ],
+        "hosts": [
+          "github.com",
+          "media.githubusercontent.com"
+        ],
+        "rows": [
+          null
+        ],
+        "countries": 179,
+        "defaultTable": "gb_adm2",
+        "columns": [
+          "shapeGroup→country_iso3:text",
+          "shapeType→level:text",
+          "shapeName→name:text",
+          "shapeISO→iso_code:text",
+          "shapeID→shape_id:text"
+        ]
+      },
+      {
+        "id": "global.gb.adm3",
+        "group": "global.geoboundaries",
+        "version": "9469f09",
+        "licenseClass": "open",
+        "attribution": "geoBoundaries (https://www.geoboundaries.org)",
+        "boundaryPolicy": {
+          "en_US": "Lines of each country's source (OpenStreetMap, national statistics offices, OCHA, …). Disputed areas follow each source."
+        },
+        "urls": [
+          "https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/{country}/ADM3/geoBoundaries-{country}-ADM3-all.zip"
+        ],
+        "hosts": [
+          "github.com",
+          "media.githubusercontent.com"
+        ],
+        "rows": [
+          null
+        ],
+        "countries": 77,
+        "defaultTable": "gb_adm3",
+        "columns": [
+          "shapeGroup→country_iso3:text",
+          "shapeType→level:text",
+          "shapeName→name:text",
+          "shapeISO→iso_code:text",
+          "shapeID→shape_id:text"
+        ]
+      },
+      {
+        "id": "global.gb.adm4",
+        "group": "global.geoboundaries",
+        "version": "9469f09",
+        "licenseClass": "open",
+        "attribution": "geoBoundaries (https://www.geoboundaries.org)",
+        "boundaryPolicy": {
+          "en_US": "Lines of each country's source (OpenStreetMap, national statistics offices, OCHA, …). Disputed areas follow each source."
+        },
+        "urls": [
+          "https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/{country}/ADM4/geoBoundaries-{country}-ADM4-all.zip"
+        ],
+        "hosts": [
+          "github.com",
+          "media.githubusercontent.com"
+        ],
+        "rows": [
+          null
+        ],
+        "countries": 20,
+        "defaultTable": "gb_adm4",
+        "columns": [
+          "shapeGroup→country_iso3:text",
+          "shapeType→level:text",
+          "shapeName→name:text",
+          "shapeISO→iso_code:text",
+          "shapeID→shape_id:text"
+        ]
+      },
+      {
+        "id": "global.cod.adm0",
+        "group": "global.hdx",
+        "version": "2026-08-07",
+        "licenseClass": "open",
+        "attribution": "OCHA Common Operational Datasets - Administrative Boundaries (COD-AB), via HDX (https://data.humdata.org)",
+        "boundaryPolicy": {
+          "en_US": "Lines collected by OCHA from each country's government and others (used in common by UN agencies in humanitarian operations)"
+        },
+        "urls": [
+          "https://data.humdata.org/dataset/cod-ab-{country.iso}/resource/{country.resource}/download/{country.iso}_admin_boundaries.shp.zip"
+        ],
+        "hosts": [
+          "data.humdata.org",
+          "s3.us-east-1.amazonaws.com"
+        ],
+        "rows": [
+          null
+        ],
+        "countries": 111,
+        "defaultTable": "cod_adm0",
+        "columns": [
+          "adm0_pcode→pcode:text",
+          "adm0_name→name:text",
+          "adm0_name1→name1:text",
+          "adm0_name2→name2:text",
+          "adm0_name3→name3:text",
+          "lang→lang:text",
+          "lang1→lang1:text",
+          "lang2→lang2:text",
+          "lang3→lang3:text",
+          "valid_on→valid_on:date",
+          "version→version:text"
+        ]
+      },
+      {
+        "id": "global.cod.adm1",
+        "group": "global.hdx",
+        "version": "2026-08-07",
+        "licenseClass": "open",
+        "attribution": "OCHA Common Operational Datasets - Administrative Boundaries (COD-AB), via HDX (https://data.humdata.org)",
+        "boundaryPolicy": {
+          "en_US": "Lines collected by OCHA from each country's government and others (used in common by UN agencies in humanitarian operations)"
+        },
+        "urls": [
+          "https://data.humdata.org/dataset/cod-ab-{country.iso}/resource/{country.resource}/download/{country.iso}_admin_boundaries.shp.zip"
+        ],
+        "hosts": [
+          "data.humdata.org",
+          "s3.us-east-1.amazonaws.com"
+        ],
+        "rows": [
+          null
+        ],
+        "countries": 110,
+        "defaultTable": "cod_adm1",
+        "columns": [
+          "adm1_pcode→pcode:text",
+          "adm1_name→name:text",
+          "adm1_name1→name1:text",
+          "adm1_name2→name2:text",
+          "adm1_name3→name3:text",
+          "adm0_pcode→parent_pcode:text",
+          "lang→lang:text",
+          "lang1→lang1:text",
+          "lang2→lang2:text",
+          "lang3→lang3:text",
+          "valid_on→valid_on:date",
+          "version→version:text"
+        ]
+      },
+      {
+        "id": "global.cod.adm2",
+        "group": "global.hdx",
+        "version": "2026-08-07",
+        "licenseClass": "open",
+        "attribution": "OCHA Common Operational Datasets - Administrative Boundaries (COD-AB), via HDX (https://data.humdata.org)",
+        "boundaryPolicy": {
+          "en_US": "Lines collected by OCHA from each country's government and others (used in common by UN agencies in humanitarian operations)"
+        },
+        "urls": [
+          "https://data.humdata.org/dataset/cod-ab-{country.iso}/resource/{country.resource}/download/{country.iso}_admin_boundaries.shp.zip"
+        ],
+        "hosts": [
+          "data.humdata.org",
+          "s3.us-east-1.amazonaws.com"
+        ],
+        "rows": [
+          null
+        ],
+        "countries": 98,
+        "defaultTable": "cod_adm2",
+        "columns": [
+          "adm2_pcode→pcode:text",
+          "adm2_name→name:text",
+          "adm2_name1→name1:text",
+          "adm2_name2→name2:text",
+          "adm2_name3→name3:text",
+          "adm1_pcode→parent_pcode:text",
+          "adm0_pcode→country_pcode:text",
+          "lang→lang:text",
+          "lang1→lang1:text",
+          "lang2→lang2:text",
+          "lang3→lang3:text",
+          "valid_on→valid_on:date",
+          "version→version:text"
+        ]
+      },
+      {
+        "id": "global.cod.adm3",
+        "group": "global.hdx",
+        "version": "2026-08-07",
+        "licenseClass": "open",
+        "attribution": "OCHA Common Operational Datasets - Administrative Boundaries (COD-AB), via HDX (https://data.humdata.org)",
+        "boundaryPolicy": {
+          "en_US": "Lines collected by OCHA from each country's government and others (used in common by UN agencies in humanitarian operations)"
+        },
+        "urls": [
+          "https://data.humdata.org/dataset/cod-ab-{country.iso}/resource/{country.resource}/download/{country.iso}_admin_boundaries.shp.zip"
+        ],
+        "hosts": [
+          "data.humdata.org",
+          "s3.us-east-1.amazonaws.com"
+        ],
+        "rows": [
+          null
+        ],
+        "countries": 52,
+        "defaultTable": "cod_adm3",
+        "columns": [
+          "adm3_pcode→pcode:text",
+          "adm3_name→name:text",
+          "adm3_name1→name1:text",
+          "adm3_name2→name2:text",
+          "adm3_name3→name3:text",
+          "adm2_pcode→parent_pcode:text",
+          "adm0_pcode→country_pcode:text",
+          "lang→lang:text",
+          "lang1→lang1:text",
+          "lang2→lang2:text",
+          "lang3→lang3:text",
+          "valid_on→valid_on:date",
+          "version→version:text"
+        ]
+      },
+      {
+        "id": "global.cod.adm4",
+        "group": "global.hdx",
+        "version": "2026-08-07",
+        "licenseClass": "open",
+        "attribution": "OCHA Common Operational Datasets - Administrative Boundaries (COD-AB), via HDX (https://data.humdata.org)",
+        "boundaryPolicy": {
+          "en_US": "Lines collected by OCHA from each country's government and others (used in common by UN agencies in humanitarian operations)"
+        },
+        "urls": [
+          "https://data.humdata.org/dataset/cod-ab-{country.iso}/resource/{country.resource}/download/{country.iso}_admin_boundaries.shp.zip"
+        ],
+        "hosts": [
+          "data.humdata.org",
+          "s3.us-east-1.amazonaws.com"
+        ],
+        "rows": [
+          null
+        ],
+        "countries": 14,
+        "defaultTable": "cod_adm4",
+        "columns": [
+          "adm4_pcode→pcode:text",
+          "adm4_name→name:text",
+          "adm4_name1→name1:text",
+          "adm4_name2→name2:text",
+          "adm4_name3→name3:text",
+          "adm3_pcode→parent_pcode:text",
+          "adm0_pcode→country_pcode:text",
+          "lang→lang:text",
+          "lang1→lang1:text",
+          "lang2→lang2:text",
+          "lang3→lang3:text",
+          "valid_on→valid_on:date",
+          "version→version:text"
+        ]
+      },
+      {
+        "id": "global.gadm.boundaries",
+        "group": "global.gadm",
+        "version": "4.1",
+        "licenseClass": "noncommercial",
+        "attribution": "GADM (https://gadm.org)",
+        "boundaryPolicy": {
+          "en_US": "GADM's own lines (a single line per border; disputed areas as GADM decides)"
+        },
+        "urls": null,
+        "hosts": null,
+        "rows": null,
+        "countries": null,
+        "defaultTable": null,
+        "columns": null
+      },
+      {
+        "id": "global.worldpop.pop100m",
+        "group": "global.worldpop",
+        "version": "R2025A v1",
+        "licenseClass": "open",
+        "attribution": "WorldPop (www.worldpop.org), University of Southampton. Global2 R2025A v1",
+        "urls": [
+          "https://data.worldpop.org/GIS/Population/Global_2015_2030/R2025A/{year}/{country}/v1/100m/constrained/{country.iso}_pop_{year}_CN_100m_R2025A_v1.tif"
+        ],
+        "hosts": [
+          "data.worldpop.org"
+        ],
+        "rows": [
+          null,
+          null
+        ],
+        "countries": 242,
+        "defaultTable": null,
+        "columns": null
+      },
+      {
+        "id": "global.worldpop.pop1km",
+        "group": "global.worldpop",
+        "version": "R2025A v1",
+        "licenseClass": "open",
+        "attribution": "WorldPop (www.worldpop.org), University of Southampton. Global2 R2025A v1",
+        "urls": [
+          "https://data.worldpop.org/GIS/Population/Global_2015_2030/R2025A/{year}/0_Mosaicked/v1/1km_ua/constrained/global_pop_{year}_CN_1km_R2025A_UA_v1.tif"
+        ],
+        "hosts": [
+          "data.worldpop.org"
+        ],
+        "rows": [
+          null
+        ],
+        "countries": 16,
+        "defaultTable": null,
+        "columns": null
+      },
+      {
+        "id": "global.microsoft.buildings",
+        "group": "global.microsoft",
+        "version": "2026-02-03",
+        "licenseClass": "open",
+        "attribution": "Microsoft Global ML Building Footprints (CDLA-Permissive-2.0)",
+        "urls": [
+          "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName={tile.region}/quadkey={tile.quadkey}/part-{tile.part}-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz"
+        ],
+        "hosts": [
+          "minedbuildings.z5.web.core.windows.net"
+        ],
+        "rows": [
+          null
+        ],
+        "countries": 30344,
+        "defaultTable": "ms_buildings",
+        "columns": [
+          "height→height:double precision",
+          "confidence→confidence:double precision"
+        ]
+      },
+      {
+        "id": "global.google.buildings",
+        "group": "global.google",
+        "version": "v3",
+        "licenseClass": "open",
+        "attribution": "Google Open Buildings v3",
+        "urls": [
+          "https://storage.googleapis.com/open-buildings-data/v3/polygons_s2_level_6_gzip_no_header/{tile}_buildings.csv.gz"
+        ],
+        "hosts": [
+          "storage.googleapis.com"
+        ],
+        "rows": [
+          null,
+          null
+        ],
+        "countries": 3330,
+        "defaultTable": "google_buildings",
+        "columns": [
+          "area_in_meters→area_in_meters:double precision",
+          "confidence→confidence:double precision",
+          "full_plus_code→full_plus_code:text"
+        ]
+      }
+    ],
+    "admin-0 Plan (Japan, France)": {
+      "version": 1,
+      "kind": "table",
+      "source": {
+        "type": "scenario",
+        "scopes": {
+          "country": [
+            "JP",
+            "FR"
+          ]
+        }
+      },
+      "scenario": {
+        "id": "global.ne.admin0",
+        "version": "5.1.1"
+      },
+      "target": {
+        "schema": "golden_w",
+        "table": "ne_countries",
+        "create_schema": false,
+        "if_exists": "error"
+      },
+      "table_mode": "plain",
+      "format": "shapefile",
+      "columns": [
+        {
+          "source": "ISO_A2_EH",
+          "name": "iso_a2",
+          "type": "text"
+        },
+        {
+          "source": "ISO_A3_EH",
+          "name": "iso_a3",
+          "type": "text"
+        },
+        {
+          "source": "ISO_N3_EH",
+          "name": "iso_n3",
+          "type": "text"
+        },
+        {
+          "source": "ADM0_A3",
+          "name": "adm0_a3",
+          "type": "text"
+        },
+        {
+          "source": "NAME",
+          "name": "name",
+          "type": "text"
+        },
+        {
+          "source": "NAME_LONG",
+          "name": "name_long",
+          "type": "text"
+        },
+        {
+          "source": "FORMAL_EN",
+          "name": "formal_en",
+          "type": "text"
+        },
+        {
+          "source": "ADMIN",
+          "name": "admin",
+          "type": "text"
+        },
+        {
+          "source": "SOVEREIGNT",
+          "name": "sovereignt",
+          "type": "text"
+        },
+        {
+          "source": "SOV_A3",
+          "name": "sov_a3",
+          "type": "text"
+        },
+        {
+          "source": "TYPE",
+          "name": "type",
+          "type": "text"
+        },
+        {
+          "source": "CONTINENT",
+          "name": "continent",
+          "type": "text"
+        },
+        {
+          "source": "REGION_UN",
+          "name": "region_un",
+          "type": "text"
+        },
+        {
+          "source": "SUBREGION",
+          "name": "subregion",
+          "type": "text"
+        },
+        {
+          "source": "REGION_WB",
+          "name": "region_wb",
+          "type": "text"
+        },
+        {
+          "source": "POP_EST",
+          "name": "pop_est",
+          "type": "bigint"
+        },
+        {
+          "source": "POP_YEAR",
+          "name": "pop_year",
+          "type": "integer"
+        },
+        {
+          "source": "GDP_MD",
+          "name": "gdp_md",
+          "type": "bigint"
+        },
+        {
+          "source": "GDP_YEAR",
+          "name": "gdp_year",
+          "type": "integer"
+        },
+        {
+          "source": "ECONOMY",
+          "name": "economy",
+          "type": "text"
+        },
+        {
+          "source": "INCOME_GRP",
+          "name": "income_grp",
+          "type": "text"
+        },
+        {
+          "source": "WIKIDATAID",
+          "name": "wikidataid",
+          "type": "text"
+        },
+        {
+          "source": "NE_ID",
+          "name": "ne_id",
+          "type": "bigint"
+        },
+        {
+          "source": "NAME_AR",
+          "name": "name_ar",
+          "type": "text"
+        },
+        {
+          "source": "NAME_DE",
+          "name": "name_de",
+          "type": "text"
+        },
+        {
+          "source": "NAME_EN",
+          "name": "name_en",
+          "type": "text"
+        },
+        {
+          "source": "NAME_ES",
+          "name": "name_es",
+          "type": "text"
+        },
+        {
+          "source": "NAME_FR",
+          "name": "name_fr",
+          "type": "text"
+        },
+        {
+          "source": "NAME_JA",
+          "name": "name_ja",
+          "type": "text"
+        },
+        {
+          "source": "NAME_KO",
+          "name": "name_ko",
+          "type": "text"
+        },
+        {
+          "source": "NAME_PT",
+          "name": "name_pt",
+          "type": "text"
+        },
+        {
+          "source": "NAME_RU",
+          "name": "name_ru",
+          "type": "text"
+        },
+        {
+          "source": "NAME_ZH",
+          "name": "name_zh",
+          "type": "text"
+        }
+      ],
+      "geometry": {
+        "type": "native",
+        "column": "geom",
+        "srid": 4326
+      }
+    },
+    "Plan validation": [
+      {
+        "ok": true
+      },
+      {
+        "ok": true
+      },
+      {
+        "ok": true
+      }
+    ],
+    "URLs to fetch (the same single file whichever country is chosen)": [
+      [
+        {
+          "url": "https://naciscdn.org/naturalearth/10m/cultural/ne_10m_admin_0_countries.zip",
+          "entry": "ne_10m_admin_0_countries.shp"
+        }
+      ],
+      [
+        {
+          "url": "https://naciscdn.org/naturalearth/10m/cultural/ne_10m_admin_0_countries.zip",
+          "entry": "ne_10m_admin_0_countries.shp"
+        }
+      ]
+    ],
+    "row conditions": {
+      "none chosen": [],
+      "Japan, France": [
+        {
+          "column": "ISO_A2_EH",
+          "values": [
+            "JP",
+            "FR"
+          ]
+        }
+      ]
+    },
+    "scope check": {
+      "unknown code": [
+        {
+          "path": [
+            "country",
+            0
+          ],
+          "reason": "invalid_scope_value",
+          "message": "not a value you can choose"
+        }
+      ],
+      "entries without a code (-99) cannot be chosen": [
+        {
+          "path": [
+            "country",
+            0
+          ],
+          "reason": "invalid_scope_value",
+          "message": "not a value you can choose"
+        }
+      ],
+      "with SQL": [
+        {
+          "path": [
+            "country",
+            0
+          ],
+          "reason": "invalid_scope_value",
+          "message": "not a value you can choose"
+        }
+      ],
+      "overlap": [
+        {
+          "path": [
+            "country"
+          ],
+          "reason": "duplicate",
+          "message": "duplicated"
+        }
+      ]
+    },
+    "validation: unknown code": {
+      "ok": false,
+      "issues": [
+        {
+          "path": [
+            "source",
+            "scopes",
+            "country",
+            0
+          ],
+          "reason": "invalid_scope_value"
+        }
+      ]
+    },
+    "GET /scenarios?region=global": {
+      "status": 200,
+      "groups": [
+        "global.naturalearth",
+        "global.geoboundaries",
+        "global.hdx",
+        "global.gadm",
+        "global.worldpop",
+        "global.microsoft",
+        "global.google"
+      ],
+      "scenarios": [
+        "global:global.ne.admin0",
+        "global:global.ne.admin1",
+        "global:global.ne.places",
+        "global:global.gb.adm0",
+        "global:global.gb.adm1",
+        "global:global.gb.adm2",
+        "global:global.gb.adm3",
+        "global:global.gb.adm4",
+        "global:global.cod.adm0",
+        "global:global.cod.adm1",
+        "global:global.cod.adm2",
+        "global:global.cod.adm3",
+        "global:global.cod.adm4",
+        "global:global.gadm.boundaries",
+        "global:global.worldpop.pop100m",
+        "global:global.worldpop.pop1km",
+        "global:global.microsoft.buildings",
+        "global:global.google.buildings"
+      ]
+    }
+  },
+  "03 auto fetch": {
+    "Japan, France": {
+      "status": "succeeded",
+      "row_count": 3,
+      "error": null,
+      "source_name": "global.ne.admin0"
+    },
+    "Japan, France rows": [
+      {
+        "iso_a2": "FR",
+        "name": "France",
+        "pop_est": "1",
+        "type": "ST_Polygon",
+        "srid": 4326
+      },
+      {
+        "iso_a2": "FR",
+        "name": "Clipperton I.",
+        "pop_est": "1",
+        "type": "ST_Polygon",
+        "srid": 4326
+      },
+      {
+        "iso_a2": "JP",
+        "name": "Japan",
+        "pop_est": "1",
+        "type": "ST_Polygon",
+        "srid": 4326
+      }
+    ],
+    "world-wide (no scope chosen)": {
+      "status": "succeeded",
+      "row_count": 5,
+      "error": null,
+      "source_name": "global.ne.admin0"
+    },
+    "world-wide rows": [
+      {
+        "iso_a2": "-99",
+        "name": "Somaliland"
+      },
+      {
+        "iso_a2": "FR",
+        "name": "France"
+      },
+      {
+        "iso_a2": "FR",
+        "name": "Clipperton I."
+      },
+      {
+        "iso_a2": "JP",
+        "name": "Japan"
+      },
+      {
+        "iso_a2": "KR",
+        "name": "South Korea"
+      }
+    ],
+    "indexes": [
+      "CREATE INDEX <name> ON golden_w.ne_countries_all USING btree (iso_a2)",
+      "CREATE UNIQUE INDEX <name> ON golden_w.ne_countries_all USING btree (kz_uid)",
+      "CREATE INDEX <name> ON golden_w.ne_countries USING btree (iso_a2)",
+      "CREATE UNIQUE INDEX <name> ON golden_w.ne_countries USING btree (kz_uid)"
+    ],
+    "fetched URLs": [
+      "https://naciscdn.org/naturalearth/10m/cultural/ne_10m_admin_0_countries.zip",
+      "https://naciscdn.org/naturalearth/10m/cultural/ne_10m_admin_0_countries.zip"
+    ],
+    "unknown code is rejected at intake": {
+      "accepted": {
+        "status": 400,
+        "reason": "invalid_plan"
+      }
+    }
+  },
+  "04 country codes": {
+    "JS and PG": [
+      {
+        "value": "JP",
+        "js": "JP",
+        "pg": "JP",
+        "same": true
+      },
+      {
+        "value": "jp",
+        "js": "JP",
+        "pg": "JP",
+        "same": true
+      },
+      {
+        "value": " JPN ",
+        "js": "JP",
+        "pg": "JP",
+        "same": true
+      },
+      {
+        "value": "392",
+        "js": "JP",
+        "pg": "JP",
+        "same": true
+      },
+      {
+        "value": "36",
+        "js": "AU",
+        "pg": "AU",
+        "same": true
+      },
+      {
+        "value": "036.0",
+        "js": "AU",
+        "pg": "AU",
+        "same": true
+      },
+      {
+        "value": "4",
+        "js": "AF",
+        "pg": "AF",
+        "same": true
+      },
+      {
+        "value": "UK",
+        "js": "GB",
+        "pg": "GB",
+        "same": true
+      },
+      {
+        "value": "EL",
+        "js": "GR",
+        "pg": "GR",
+        "same": true
+      },
+      {
+        "value": "XK",
+        "js": "XK",
+        "pg": "XK",
+        "same": true
+      },
+      {
+        "value": "XKX",
+        "js": "XK",
+        "pg": "XK",
+        "same": true
+      },
+      {
+        "value": "gb",
+        "js": "GB",
+        "pg": "GB",
+        "same": true
+      },
+      {
+        "value": "GBR",
+        "js": "GB",
+        "pg": "GB",
+        "same": true
+      },
+      {
+        "value": "826",
+        "js": "GB",
+        "pg": "GB",
+        "same": true
+      },
+      {
+        "value": "ZZ",
+        "js": null,
+        "pg": null,
+        "same": true
+      },
+      {
+        "value": "ZZZ",
+        "js": null,
+        "pg": null,
+        "same": true
+      },
+      {
+        "value": "999",
+        "js": null,
+        "pg": null,
+        "same": true
+      },
+      {
+        "value": "-99",
+        "js": null,
+        "pg": null,
+        "same": true
+      },
+      {
+        "value": "Japan",
+        "js": null,
+        "pg": null,
+        "same": true
+      },
+      {
+        "value": "日本",
+        "js": null,
+        "pg": null,
+        "same": true
+      },
+      {
+        "value": "",
+        "js": null,
+        "pg": null,
+        "same": true
+      },
+      {
+        "value": null,
+        "js": null,
+        "pg": null,
+        "same": true
+      },
+      {
+        "value": "ıt",
+        "js": null,
+        "pg": null,
+        "same": true
+      },
+      {
+        "value": "JP1",
+        "js": null,
+        "pg": null,
+        "same": true
+      },
+      {
+        "value": "１",
+        "js": null,
+        "pg": null,
+        "same": true
+      }
+    ],
+    "column guess": {
+      "iso_a2": true,
+      "country_code (alpha-3)": true,
+      "Country Code (numeric)": true,
+      "alpha-3 sequence without a column name": true,
+      "alpha-2 without a column name (may be a state abbreviation)": false,
+      "numbers without a column name (may be population)": false,
+      "country (country name)": false,
+      "currency (no column name)": false
+    },
+    "geometry guess": {
+      "type": "code_join",
+      "source": "iso3",
+      "code": "global.iso3166_1"
+    },
+    "code_join import": {
+      "status": "succeeded",
+      "row_count": 8,
+      "error": null,
+      "source_name": "data.csv"
+    },
+    "code_join rows": [
+      {
+        "code": "JP",
+        "name": "01 alpha-2",
+        "type": "ST_MultiPolygon",
+        "srid": 4326,
+        "parts": 1
+      },
+      {
+        "code": "JPN",
+        "name": "02 alpha-3",
+        "type": "ST_MultiPolygon",
+        "srid": 4326,
+        "parts": 1
+      },
+      {
+        "code": "392",
+        "name": "03 numeric",
+        "type": "ST_MultiPolygon",
+        "srid": 4326,
+        "parts": 1
+      },
+      {
+        "code": "fr",
+        "name": "04 lowercase (mainland and Clipperton Island)",
+        "type": "ST_MultiPolygon",
+        "srid": 4326,
+        "parts": 2
+      },
+      {
+        "code": "250",
+        "name": "05 numeric code for France",
+        "type": "ST_MultiPolygon",
+        "srid": 4326,
+        "parts": 2
+      },
+      {
+        "code": "KR",
+        "name": "06 country not in the reference data",
+        "type": null,
+        "srid": null,
+        "parts": null
+      },
+      {
+        "code": "ZZ",
+        "name": "07 cannot be a key",
+        "type": null,
+        "srid": null,
+        "parts": null
+      },
+      {
+        "code": null,
+        "name": "08 empty",
+        "type": null,
+        "srid": null,
+        "parts": null
+      }
+    ],
+    "POST /imports/match": {
+      "values": 5,
+      "invalid": 1,
+      "matched": 3,
+      "unmatched_keys": [
+        {
+          "key": "KR",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "05 geoBoundaries": {
+    "number of countries per level": [
+      "global.gb.adm0:230",
+      "global.gb.adm1:199",
+      "global.gb.adm2:179",
+      "global.gb.adm3:77",
+      "global.gb.adm4:20"
+    ],
+    "license class per value": [
+      [
+        "open",
+        306
+      ],
+      [
+        "public_domain",
+        118
+      ],
+      [
+        "share_alike",
+        275
+      ],
+      [
+        "usage_dependent",
+        6
+      ]
+    ],
+    "URLs to fetch": [
+      {
+        "url": "https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/KEN/ADM1/geoBoundaries-KEN-ADM1-all.zip",
+        "entry": "geoBoundaries-KEN-ADM1.geojson"
+      },
+      {
+        "url": "https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/JPN/ADM1/geoBoundaries-JPN-ADM1-all.zip",
+        "entry": "geoBoundaries-JPN-ADM1.geojson"
+      }
+    ],
+    "effective licenses (Kenya, Japan, Nigeria)": [
+      {
+        "licenseClass": "open",
+        "license": "CC BY 4.0 (geoBoundaries) + the license of each country's source",
+        "attribution": "geoBoundaries (https://www.geoboundaries.org)",
+        "url": "https://www.geoboundaries.org/",
+        "values": []
+      },
+      {
+        "licenseClass": "public_domain",
+        "license": "Public Domain",
+        "attribution": "RCMRD GeoPortal, Africa GeoPortal, 2020",
+        "url": "https://rcmrd.africageoportal.com/datasets/africageoportal",
+        "values": [
+          "KEN"
+        ]
+      },
+      {
+        "licenseClass": "share_alike",
+        "license": "Open Data Commons Open Database License 1.0",
+        "attribution": "OpenStreetMap, Wambacher, 2017",
+        "url": "https://www.openstreetmap.org/copyright",
+        "values": [
+          "JPN"
+        ]
+      },
+      {
+        "licenseClass": "open",
+        "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+        "attribution": "GRID3, 2022",
+        "url": "https://data.grid3.org/datasets/grid3-nigeria-state-boundaries/explore?location=8.992006%2C8.685290%2C6.82",
+        "values": [
+          "NGA"
+        ]
+      }
+    ],
+    "strictest class": {
+      "Kenya": "open",
+      "Kenya, Japan": "share_alike"
+    },
+    "needs confirmation (Japan is ODbL)": {
+      "Kenya": false,
+      "Japan": true
+    },
+    "size of the chosen part": 51584435,
+    "intake rejects a request with no scope chosen": {
+      "accepted": {
+        "status": 400,
+        "reason": "invalid_plan"
+      }
+    },
+    "Kenya (follows the LFS redirect, GeoJSON inside a zip)": {
+      "status": "succeeded",
+      "row_count": 2,
+      "error": null,
+      "source_name": "global.gb.adm1"
+    },
+    "Kenya rows": [
+      {
+        "country_iso3": "KEN",
+        "level": "ADM1",
+        "name": "Mombasa",
+        "iso_code": "KE-28",
+        "type": "ST_Polygon",
+        "srid": 4326
+      },
+      {
+        "country_iso3": "KEN",
+        "level": "ADM1",
+        "name": "Nairobi",
+        "iso_code": "KE-30",
+        "type": "ST_Polygon",
+        "srid": 4326
+      }
+    ],
+    "Kenya attribution": {
+      "scenario": "global.gb.adm1",
+      "version": "9469f09",
+      "title": "geoBoundaries (William & Mary) › First-level divisions (ADM1: states, provinces, …)",
+      "publisher": "geoBoundaries (William & Mary geoLab)",
+      "license_class": "open",
+      "license": "CC BY 4.0 (geoBoundaries) + the license of each country's source",
+      "attribution": "geoBoundaries (https://www.geoboundaries.org); RCMRD GeoPortal, Africa GeoPortal, 2020",
+      "homepage": "https://www.geoboundaries.org/",
+      "licenses": [
+        {
+          "license_class": "public_domain",
+          "license": "Public Domain",
+          "attribution": "RCMRD GeoPortal, Africa GeoPortal, 2020",
+          "url": "https://rcmrd.africageoportal.com/datasets/africageoportal",
+          "values": [
+            "KEN"
+          ]
+        }
+      ],
+      "imported_at": true
+    },
+    "Japan (redirect to a host that is not allowed)": {
+      "status": "failed",
+      "row_count": null,
+      "error": "url_not_allowed",
+      "source_name": "global.gb.adm1"
+    },
+    "fetched URLs": [
+      "https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/KEN/ADM1/geoBoundaries-KEN-ADM1-all.zip",
+      "https://media.githubusercontent.com/media/wmgeolab/geoBoundaries/9469f09592ced973a3448cf66b6100b741b64c0d/releaseData/gbOpen/KEN/ADM1/geoBoundaries-KEN-ADM1-all.zip",
+      "https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/JPN/ADM1/geoBoundaries-JPN-ADM1-all.zip"
+    ],
+    "shape of the license url": [
+      {
+        "id": "zz",
+        "error": "scenarios.0.acquire.scopes.0.values.0.license.url: Invalid string: must match pattern /^https?:\\/\\/[^\\s\"'<>]+$/"
+      }
+    ],
+    "shape of the license class": [
+      {
+        "id": "zz",
+        "error": "scenarios.0.acquire.scopes.0.values.0.license.licenseClass: Invalid option: expected one of \"public_domain\"|\"open\"|\"commercial_ok\"|\"share_alike\"|\"noncommercial\"|\"partial\"|\"usage_dependent\""
+      }
+    ]
+  },
+  "06 COD-AB": {
+    "number of countries per level": [
+      "global.cod.adm0:111",
+      "global.cod.adm1:110",
+      "global.cod.adm2:98",
+      "global.cod.adm3:52",
+      "global.cod.adm4:14"
+    ],
+    "license class per value": [
+      [
+        "open",
+        96
+      ],
+      [
+        "usage_dependent",
+        14
+      ]
+    ],
+    "URLs to fetch (Kenya, Angola)": [
+      {
+        "url": "https://data.humdata.org/dataset/cod-ab-ken/resource/c3ade183-9655-4d3e-918a-cc4b2c600e1b/download/ken_admin_boundaries.shp.zip",
+        "entry": "ken_admin1.shp"
+      },
+      {
+        "url": "https://data.humdata.org/dataset/cod-ab-ago/resource/e793b6b3-77df-4e06-a7f5-2fac6882863f/download/ago_admin_boundaries.shp.zip",
+        "entry": "ago_admin1.shp"
+      }
+    ],
+    "effective licenses (Kenya, Angola = from GADM)": [
+      {
+        "licenseClass": "open",
+        "license": "CC BY-IGO 3.0 (most countries) / the license of each country's file",
+        "values": []
+      },
+      {
+        "licenseClass": "open",
+        "license": "Creative Commons Attribution for Intergovernmental Organisations (CC BY-IGO)",
+        "values": [
+          "KEN"
+        ]
+      },
+      {
+        "licenseClass": "usage_dependent",
+        "license": "Creative Commons Attribution for Intergovernmental Organisations (CC BY-IGO) (source includes GADM)",
+        "values": [
+          "AGO"
+        ]
+      }
+    ],
+    "part check": {
+      "parts held by every value pass": [],
+      "some values lack it": [
+        {
+          "id": "zz",
+          "error": "scenario \"zz.p\": placeholder \"{country.iso}\" must be the each scope, a required scope with max 1, or a part every value of it has: https://example.com/{country.iso}.zip"
+        }
+      ],
+      "/ in a part value": [
+        {
+          "id": "zz",
+          "error": "scenarios.0.acquire.scopes.0.values.0.parts.iso: Invalid string: must match pattern /^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/"
+        }
+      ],
+      "shape of a part name": [
+        {
+          "id": "zz",
+          "error": "scenarios.0.acquire.scopes.0.values.0.parts.a.b: Invalid key in record"
+        }
+      ],
+      "parts of a scope that is not each": [
+        {
+          "id": "zz",
+          "error": "scenario \"zz.p\": placeholder \"{other.iso}\" must be the each scope, a required scope with max 1, or a part every value of it has: https://example.com/{other.iso}.zip"
+        }
+      ],
+      "parts of a scope without a fixed list (pattern)": [
+        {
+          "id": "zz",
+          "error": "scenario \"zz.p\": placeholder \"{country.iso}\" must be the each scope, a required scope with max 1, or a part every value of it has: https://example.com/{country.iso}.zip"
+        }
+      ]
+    },
+    "Kenya (HDX -> S3 redirect, admin1 inside a zip)": {
+      "status": "succeeded",
+      "row_count": 2,
+      "error": null,
+      "source_name": "global.cod.adm1"
+    },
+    "Kenya rows": [
+      {
+        "pcode": "KE021",
+        "name": "Murang'a",
+        "parent_pcode": "KE",
+        "lang": "en",
+        "valid_on": "2019-10-31",
+        "version": "v01",
+        "type": "ST_Polygon",
+        "srid": 4326
+      },
+      {
+        "pcode": "KE030",
+        "name": "Baringo",
+        "parent_pcode": "KE",
+        "lang": "en",
+        "valid_on": "2019-10-31",
+        "version": "v01",
+        "type": "ST_Polygon",
+        "srid": 4326
+      }
+    ],
+    "fetched URLs": [
+      "https://data.humdata.org/dataset/cod-ab-ken/resource/c3ade183-9655-4d3e-918a-cc4b2c600e1b/download/ken_admin_boundaries.shp.zip",
+      "https://s3.us-east-1.amazonaws.com/hdx-production-filestore/resources/c3ade183-9655-4d3e-918a-cc4b2c600e1b/ken_admin_boundaries.shp.zip?Signature=x"
+    ],
+    "GADM (guidance only)": {
+      "id": "global.gadm.boundaries",
+      "licenseClass": "noncommercial",
+      "acquire": null,
+      "plan": null,
+      "guide": "https://gadm.org/download_country.html"
+    }
+  },
+  "07 WorldPop": {
+    "list": [
+      {
+        "id": "global.worldpop.pop100m",
+        "version": "R2025A v1",
+        "licenseClass": "open",
+        "attribution": "WorldPop (www.worldpop.org), University of Southampton. Global2 R2025A v1",
+        "raster": {
+          "format": "geotiff",
+          "fileImportable": true
+        },
+        "urls": [
+          "https://data.worldpop.org/GIS/Population/Global_2015_2030/R2025A/{year}/{country}/v1/100m/constrained/{country.iso}_pop_{year}_CN_100m_R2025A_v1.tif"
+        ],
+        "scopes": [
+          "country:242:true:1",
+          "year:16:true:1"
+        ],
+        "plan": null
+      },
+      {
+        "id": "global.worldpop.pop1km",
+        "version": "R2025A v1",
+        "licenseClass": "open",
+        "attribution": "WorldPop (www.worldpop.org), University of Southampton. Global2 R2025A v1",
+        "raster": {
+          "format": "geotiff",
+          "fileImportable": true
+        },
+        "urls": [
+          "https://data.worldpop.org/GIS/Population/Global_2015_2030/R2025A/{year}/0_Mosaicked/v1/1km_ua/constrained/global_pop_{year}_CN_1km_R2025A_UA_v1.tif"
+        ],
+        "scopes": [
+          "year:16:true:1"
+        ],
+        "plan": null
+      }
+    ],
+    "URLs to fetch (Kenya 2026, Kosovo 2020, world 2030)": [
+      [
+        {
+          "url": "https://data.worldpop.org/GIS/Population/Global_2015_2030/R2025A/2026/KEN/v1/100m/constrained/ken_pop_2026_CN_100m_R2025A_v1.tif",
+          "entry": "ken_pop_2026_CN_100m_R2025A_v1.tif"
+        }
+      ],
+      [
+        {
+          "url": "https://data.worldpop.org/GIS/Population/Global_2015_2030/R2025A/2020/XKX/v1/100m/constrained/xkx_pop_2020_CN_100m_R2025A_v1.tif",
+          "entry": "xkx_pop_2020_CN_100m_R2025A_v1.tif"
+        }
+      ],
+      [
+        {
+          "url": "https://data.worldpop.org/GIS/Population/Global_2015_2030/R2025A/2030/0_Mosaicked/v1/1km_ua/constrained/global_pop_2030_CN_1km_R2025A_UA_v1.tif",
+          "entry": "global_pop_2030_CN_1km_R2025A_UA_v1.tif"
+        }
+      ]
+    ],
+    "size of the chosen part (year not counted)": 70090793,
+    "Plan validation": {
+      "Kenya 2026": {
+        "ok": true
+      },
+      "rejected: two countries": {
+        "ok": false,
+        "issues": [
+          {
+            "path": [
+              "source",
+              "scopes",
+              "country"
+            ],
+            "reason": "scope_too_many"
+          }
+        ]
+      },
+      "rejected: no year": {
+        "ok": false,
+        "issues": [
+          {
+            "path": [
+              "source",
+              "scopes",
+              "year"
+            ],
+            "reason": "scope_required"
+          }
+        ]
+      },
+      "rejected: raster scenario for a table Plan": {
+        "ok": false,
+        "issues": [
+          {
+            "path": [
+              "scenario",
+              "id"
+            ],
+            "reason": "not_applicable"
+          }
+        ]
+      },
+      "pass a file (fileImportable)": {
+        "ok": true
+      }
+    },
+    "POST /scenarios/:id/plan": {
+      "name omitted (title and chosen values)": {
+        "result": true,
+        "rows": [
+          {
+            "version": 1,
+            "kind": "raster",
+            "source": {
+              "type": "scenario",
+              "scopes": {
+                "country": [
+                  "KEN"
+                ],
+                "year": [
+                  "2026"
+                ]
+              }
+            },
+            "scenario": {
+              "id": "global.worldpop.pop100m",
+              "version": "R2025A v1"
+            },
+            "format": "geotiff",
+            "name": "Population (100 m, per country) Kenya 2026",
+            "srid": null,
+            "resampling": "auto",
+            "cog": true
+          }
+        ]
+      },
+      "name given": {
+        "result": true,
+        "rows": [
+          {
+            "version": 1,
+            "kind": "raster",
+            "source": {
+              "type": "scenario",
+              "scopes": {
+                "year": [
+                  "2030"
+                ]
+              }
+            },
+            "scenario": {
+              "id": "global.worldpop.pop1km",
+              "version": "R2025A v1"
+            },
+            "format": "geotiff",
+            "name": "World population",
+            "srid": null,
+            "resampling": "auto",
+            "cog": true
+          }
+        ]
+      },
+      "rejected: no year": {
+        "status": 400,
+        "reason": "invalid_plan"
+      }
+    },
+    "registration check": {
+      "country and year (year is not each, exactly one) pass": [],
+      "together with plan": [
+        {
+          "id": "zz",
+          "error": "scenario \"zz.p\": raster cannot be used with plan, provides, detect or columnPreset"
+        }
+      ],
+      "two files": [
+        {
+          "id": "zz",
+          "error": "scenario \"zz.p\": raster: acquire needs exactly one file (without part, ifEmpty, onlyIfEmpty or only)"
+        }
+      ],
+      "each scopes are not limited to one": [
+        {
+          "id": "zz",
+          "error": "scenario \"zz.p\": raster: the each scope \"country\" must be required with max 1"
+        }
+      ],
+      "scope that is not each is not always exactly one": [
+        {
+          "id": "zz",
+          "error": "scenario \"zz.p\": placeholder \"{year}\" must be the each scope, a required scope with max 1, or a part every value of it has: https://example.com/{year}/{country}.tif"
+        }
+      ],
+      "a table scenario can also have exactly one scope that is not each": []
+    }
+  },
+  "08 building footprints": {
+    "list": [
+      {
+        "id": "global.microsoft.buildings",
+        "group": "global.microsoft",
+        "version": "2026-02-03",
+        "licenseClass": "open",
+        "license": "CDLA-Permissive-2.0",
+        "attribution": "Microsoft Global ML Building Footprints (CDLA-Permissive-2.0)",
+        "hosts": [
+          "minedbuildings.z5.web.core.windows.net"
+        ],
+        "urls": [
+          "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName={tile.region}/quadkey={tile.quadkey}/part-{tile.part}-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz"
+        ],
+        "tiles": 30344,
+        "everyHasBBox": true,
+        "max": null,
+        "scopes": [
+          {
+            "id": "tile",
+            "list": {
+              "data": "data/buildings_microsoft.json"
+            },
+            "required": true,
+            "max": null,
+            "values": null
+          }
+        ],
+        "plan": {
+          "format": "json",
+          "encoding": "utf-8",
+          "columns": [
+            {
+              "source": "height",
+              "name": "height",
+              "type": "double precision"
+            },
+            {
+              "source": "confidence",
+              "name": "confidence",
+              "type": "double precision"
+            }
+          ],
+          "geometry": {
+            "type": "native",
+            "column": "geom",
+            "srid": 4326
+          },
+          "defaultTable": "ms_buildings",
+          "fileImportable": false,
+          "transform": {
+            "sql": "SELECT properties.height AS height, properties.confidence AS confidence,\n    ST_GeomFromGeoJSON(to_json(geometry)) AS geom\nFROM source"
+          }
+        }
+      },
+      {
+        "id": "global.google.buildings",
+        "group": "global.google",
+        "version": "v3",
+        "licenseClass": "open",
+        "license": "CC BY 4.0 or ODbL 1.0 (at your choice)",
+        "attribution": "Google Open Buildings v3",
+        "hosts": [
+          "storage.googleapis.com"
+        ],
+        "urls": [
+          "https://storage.googleapis.com/open-buildings-data/v3/polygons_s2_level_6_gzip_no_header/{tile}_buildings.csv.gz"
+        ],
+        "tiles": 3330,
+        "everyHasBBox": true,
+        "max": null,
+        "scopes": [
+          {
+            "id": "tile",
+            "list": {
+              "data": "data/buildings_google.json"
+            },
+            "required": true,
+            "max": null,
+            "values": null
+          },
+          {
+            "id": "license",
+            "list": null,
+            "required": true,
+            "max": 1,
+            "values": [
+              {
+                "value": "cc_by_4_0",
+                "label": {
+                  "en_US": "CC BY 4.0"
+                },
+                "license": {
+                  "licenseClass": "open",
+                  "license": "CC BY 4.0",
+                  "attribution": "CC BY 4.0",
+                  "url": "https://creativecommons.org/licenses/by/4.0/"
+                }
+              },
+              {
+                "value": "odbl_1_0",
+                "label": {
+                  "en_US": "ODbL 1.0"
+                },
+                "license": {
+                  "licenseClass": "share_alike",
+                  "license": "ODbL 1.0",
+                  "attribution": "ODbL 1.0",
+                  "url": "https://opendatacommons.org/licenses/odbl/1-0/"
+                }
+              }
+            ]
+          }
+        ],
+        "plan": {
+          "format": "csv",
+          "encoding": "utf-8",
+          "header_rows": 0,
+          "columns": [
+            {
+              "source": "area_in_meters",
+              "name": "area_in_meters",
+              "type": "double precision"
+            },
+            {
+              "source": "confidence",
+              "name": "confidence",
+              "type": "double precision"
+            },
+            {
+              "source": "full_plus_code",
+              "name": "full_plus_code",
+              "type": "text"
+            }
+          ],
+          "geometry": {
+            "type": "native",
+            "column": "geom",
+            "srid": 4326
+          },
+          "defaultTable": "google_buildings",
+          "fileImportable": false,
+          "transform": {
+            "sql": "SELECT column2 AS area_in_meters, column3 AS confidence, column5 AS full_plus_code, ST_GeomFromText(column4) AS geom\nFROM source"
+          }
+        }
+      }
+    ],
+    "tiles (2 for Japan, 1 for Google)": [
+      {
+        "value": "131221223.0",
+        "label": {
+          "en_US": "Japan 131221223"
+        },
+        "approxBytes": 1100000,
+        "parts": {
+          "region": "Japan",
+          "quadkey": "131221223",
+          "part": "00089"
+        },
+        "bbox": [
+          141.32813,
+          45.08904,
+          142.03125,
+          45.58329
+        ]
+      },
+      {
+        "value": "133002112.0",
+        "label": {
+          "en_US": "Japan 133002112"
+        },
+        "approxBytes": 292400000,
+        "parts": {
+          "region": "Japan",
+          "quadkey": "133002112",
+          "part": "00008"
+        },
+        "bbox": [
+          139.21875,
+          35.46067,
+          139.92188,
+          36.03133
+        ]
+      },
+      {
+        "value": "182f",
+        "label": {
+          "en_US": "182f (1.5°S 36.6°E)"
+        },
+        "approxBytes": 295951975,
+        "bbox": [
+          35.915,
+          -1.994,
+          37.298,
+          -0.964
+        ]
+      }
+    ],
+    "quadkey values at the border": [
+      {
+        "value": "033113112.0",
+        "label": {
+          "en_US": "Africa 033113112"
+        },
+        "parts": {
+          "region": "Africa",
+          "quadkey": "033113112",
+          "part": "00093"
+        }
+      },
+      {
+        "value": "033113112.1",
+        "label": {
+          "en_US": "Algeria 033113112"
+        },
+        "parts": {
+          "region": "Algeria",
+          "quadkey": "033113112",
+          "part": "00043"
+        }
+      }
+    ],
+    "URLs to fetch": [
+      [
+        {
+          "url": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Japan/quadkey=131221223/part-00089-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+          "entry": "Japan_131221223.geojsonl.gz"
+        },
+        {
+          "url": "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Japan/quadkey=133002112/part-00008-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+          "entry": "Japan_133002112.geojsonl.gz"
+        }
+      ],
+      [
+        {
+          "url": "https://storage.googleapis.com/open-buildings-data/v3/polygons_s2_level_6_gzip_no_header/182f_buildings.csv.gz",
+          "entry": "182f_buildings.csv.gz"
+        }
+      ]
+    ],
+    "scope check": {
+      "unknown tile": [
+        {
+          "path": [
+            "tile",
+            0
+          ],
+          "reason": "invalid_scope_value",
+          "message": "not a value you can choose"
+        }
+      ],
+      "21 tiles (no upper limit on the count)": [],
+      "Google with no license chosen": [
+        {
+          "path": [
+            "license"
+          ],
+          "reason": "scope_required",
+          "message": "choose at least one"
+        }
+      ],
+      "Google with two licenses chosen": [
+        {
+          "path": [
+            "license"
+          ],
+          "reason": "scope_too_many",
+          "message": "up to 1"
+        }
+      ]
+    },
+    "size of the chosen part": 293500000,
+    "Google effective licenses (chosen at import)": {
+      "CC BY 4.0": [
+        {
+          "licenseClass": "open",
+          "license": "CC BY 4.0 or ODbL 1.0 (at your choice)",
+          "attribution": "Google Open Buildings v3",
+          "url": "https://sites.research.google/gr/open-buildings/",
+          "values": []
+        },
+        {
+          "licenseClass": "open",
+          "license": "CC BY 4.0",
+          "attribution": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/",
+          "values": [
+            {
+              "scope": "license",
+              "value": "cc_by_4_0"
+            }
+          ]
+        }
+      ],
+      "ODbL 1.0 (inheritance needs confirmation)": {
+        "licenses": [
+          {
+            "licenseClass": "open",
+            "license": "CC BY 4.0 or ODbL 1.0 (at your choice)",
+            "attribution": "Google Open Buildings v3",
+            "url": "https://sites.research.google/gr/open-buildings/",
+            "values": []
+          },
+          {
+            "licenseClass": "share_alike",
+            "license": "ODbL 1.0",
+            "attribution": "ODbL 1.0",
+            "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+            "values": [
+              {
+                "scope": "license",
+                "value": "odbl_1_0"
+              }
+            ]
+          }
+        ],
+        "strictest": "share_alike",
+        "confirm": true
+      }
+    },
+    "bbox check of values": {
+      "box that crosses the antimeridian (west > east) passes": [],
+      "longitude over 180": [
+        {
+          "id": "zz",
+          "error": "scenarios.0.acquire.scopes.0.values.0.bbox.0: Too big: expected number to be <=180; scenarios.0.acquire.scopes.0.values.0.bbox: invalid bbox (1 box, or 1-2 boxes split at the antimeridian; south must be less than north)"
+        }
+      ],
+      "north and south reversed": [
+        {
+          "id": "zz",
+          "error": "scenarios.0.acquire.scopes.0.values.0.bbox: invalid bbox (1 box, or 1-2 boxes split at the antimeridian; south must be less than north)"
+        }
+      ]
+    },
+    "Microsoft (2 tiles, gzip GeoJSONL)": {
+      "status": "succeeded",
+      "row_count": 3,
+      "error": null,
+      "source_name": "global.microsoft.buildings"
+    },
+    "Microsoft rows": [
+      {
+        "height": 12,
+        "confidence": -1,
+        "geom": "POLYGON((139 0,139.5 0,139.5 0.5,139 0.5,139 0))",
+        "srid": 4326
+      },
+      {
+        "height": -1,
+        "confidence": -1,
+        "geom": "POLYGON((141 0,141.5 0,141.5 0.5,141 0.5,141 0))",
+        "srid": 4326
+      },
+      {
+        "height": 6.5,
+        "confidence": 0.9,
+        "geom": "POLYGON((142 0,142.5 0,142.5 0.5,142 0.5,142 0))",
+        "srid": 4326
+      }
+    ],
+    "Google (gzip CSV without a header)": {
+      "status": "succeeded",
+      "row_count": 2,
+      "error": null,
+      "source_name": "global.google.buildings"
+    },
+    "Google rows": [
+      {
+        "area_in_meters": 15.47,
+        "confidence": 0.65,
+        "full_plus_code": "6GCRMWW5+22",
+        "type": "ST_Polygon",
+        "srid": 4326
+      },
+      {
+        "area_in_meters": 24.89,
+        "confidence": 0.7192,
+        "full_plus_code": "6GCRPR6C+24",
+        "type": "ST_Polygon",
+        "srid": 4326
+      }
+    ],
+    "fetched URLs": [
+      "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Japan/quadkey=131221223/part-00089-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+      "https://minedbuildings.z5.web.core.windows.net/global-buildings/2026-02-03/global-buildings.geojsonl/RegionName=Japan/quadkey=133002112/part-00008-4feead82-d499-422b-94cb-c036c212127a.c000.csv.gz",
+      "https://storage.googleapis.com/open-buildings-data/v3/polygons_s2_level_6_gzip_no_header/182f_buildings.csv.gz"
+    ],
+    "attribution of the imported table (Google)": [
+      {
+        "attribution": "Google Open Buildings v3; CC BY 4.0",
+        "license_class": "open",
+        "licenses": [
+          {
+            "license_class": "open",
+            "license": "CC BY 4.0",
+            "attribution": "CC BY 4.0",
+            "url": "https://creativecommons.org/licenses/by/4.0/",
+            "values": [
+              "cc_by_4_0"
+            ]
+          }
+        ]
+      },
+      {
+        "attribution": "Google Open Buildings v3; CC BY 4.0",
+        "license_class": "open",
+        "licenses": [
+          {
+            "license_class": "open",
+            "license": "CC BY 4.0",
+            "attribution": "CC BY 4.0",
+            "url": "https://creativecommons.org/licenses/by/4.0/",
+            "values": [
+              "cc_by_4_0"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "09 scope data file list": {
+    "summary (summary.ts) matches the list": {
+      "bytes": true,
+      "ms": true,
+      "codab": true
+    },
+    "Microsoft region names without a Japanese name (shown as the region name)": [],
+    "number of world-wide layers in the list": {
+      "data/buildings_microsoft.json": 30344,
+      "data/buildings_google.json": 3330,
+      "data/geoboundaries_adm0.json": 230,
+      "data/geoboundaries_adm1.json": 199,
+      "data/geoboundaries_adm2.json": 179,
+      "data/geoboundaries_adm3.json": 77,
+      "data/geoboundaries_adm4.json": 20,
+      "data/codab_adm0.json": 111,
+      "data/codab_adm1.json": 110,
+      "data/codab_adm2.json": 98,
+      "data/codab_adm3.json": 52,
+      "data/codab_adm4.json": 14
+    },
+    "list.data scopes get values at registration (JSON in the pack directory)": {
+      "failures": [],
+      "values": [
+        {
+          "value": "a",
+          "label": {
+            "en_US": "A"
+          },
+          "approxBytes": 10,
+          "parts": {
+            "key": "k1"
+          },
+          "bbox": [
+            179,
+            -17,
+            -179,
+            -16
+          ]
+        },
+        {
+          "value": "b",
+          "label": {
+            "en_US": "B"
+          },
+          "approxBytes": 20,
+          "parts": {
+            "key": "k2"
+          },
+          "bbox": [
+            0,
+            0,
+            1,
+            1
+          ]
+        }
+      ],
+      "list": {
+        "data": "data/tiles.json"
+      }
+    },
+    "nothing to read (webui): passes without values and skips checks that need the list": {
+      "failures": [],
+      "values": null
+    },
+    "when the list is readable, part names are checked too": [
+      {
+        "id": "zd",
+        "error": "scenario \"zd.p\": placeholder \"{tile.nothing}\" must be the each scope, a required scope with max 1, or a part every value of it has: https://example.com/{tile.nothing}.zip"
+      }
+    ],
+    "no file": [
+      {
+        "id": "zd",
+        "error": "scenarios.zd.p.scope \"tile\": cannot read data/none.json: file not found"
+      }
+    ],
+    "wrong shape": [
+      {
+        "id": "zd",
+        "error": "scenarios.zd.p.scope \"tile\": data/bad.json: 0.label: Invalid input: expected record, received undefined"
+      }
+    ],
+    "both values and list.data": [
+      {
+        "id": "zd",
+        "error": "scenarios.zd.p.scope \"tile\": values cannot be used with list.data"
+      }
+    ],
+    "file name shape (.json under data/)": [
+      [
+        {
+          "id": "zd",
+          "error": "scenarios.0.acquire.scopes.0.list.data: Invalid string: must match pattern /^data\\/(?:[a-z0-9_-]+\\/)*[a-z0-9_-]+\\.json$/"
+        }
+      ],
+      [
+        {
+          "id": "zd",
+          "error": "scenarios.0.acquire.scopes.0.list.data: Invalid string: must match pattern /^data\\/(?:[a-z0-9_-]+\\/)*[a-z0-9_-]+\\.json$/"
+        }
+      ]
+    ],
+    "cannot be used together with the region master's bbox": [
+      {
+        "id": "zd",
+        "error": "scenario \"zd.p\": scope \"tile\": bbox needs values (and cannot be used with list)"
+      }
+    ],
+    "how world-wide layers are read (names not in the core list)": "not in the core list",
+    "GET /scenarios/:id/scopes/:scope (Microsoft tiles)": {
+      "status": 200,
+      "count": 30344,
+      "sample": {
+        "value": "131221223.0",
+        "label": "Japan 131221223",
+        "labels": {
+          "en_US": "Japan 131221223"
+        },
+        "bbox": [
+          [
+            141.32813,
+            45.08904,
+            142.03125,
+            45.58329
+          ]
+        ],
+        "approxBytes": 1100000
+      },
+      "anyParts": false
+    },
+    "GET /scenarios/:id/scopes/:scope (geoBoundaries ADM1 for Japan)": {
+      "status": 200,
+      "count": 199,
+      "sample": {
+        "value": "JPN",
+        "label": "Japan",
+        "labels": {
+          "en_US": "Japan"
+        },
+        "license": {
+          "licenseClass": "share_alike",
+          "license": "Open Data Commons Open Database License 1.0",
+          "attribution": "OpenStreetMap, Wambacher, 2017",
+          "url": "https://www.openstreetmap.org/copyright"
+        },
+        "approxBytes": 45855447
+      }
+    },
+    "GET /scenarios does not include the values of lists": [
+      "global.gb.adm0:country=data/geoboundaries_adm0.json/none",
+      "global.gb.adm1:country=data/geoboundaries_adm1.json/none",
+      "global.gb.adm2:country=data/geoboundaries_adm2.json/none",
+      "global.gb.adm3:country=data/geoboundaries_adm3.json/none",
+      "global.gb.adm4:country=data/geoboundaries_adm4.json/none",
+      "global.cod.adm0:country=data/codab_adm0.json/none",
+      "global.cod.adm1:country=data/codab_adm1.json/none",
+      "global.cod.adm2:country=data/codab_adm2.json/none",
+      "global.cod.adm3:country=data/codab_adm3.json/none",
+      "global.cod.adm4:country=data/codab_adm4.json/none",
+      "global.microsoft.buildings:tile=data/buildings_microsoft.json/none",
+      "global.google.buildings:tile=data/buildings_google.json/none,license=-/2"
+    ]
+  }
+}

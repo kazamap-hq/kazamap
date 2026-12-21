@@ -1,0 +1,1149 @@
+{
+  "01 how keys are chosen": {
+    "items (PK)": {
+      "status": 200,
+      "key_kind": "primary",
+      "columns": [
+        "id",
+        "name",
+        "score",
+        "ts",
+        "geom",
+        "payload",
+        "attrs"
+      ],
+      "rows": 100,
+      "head": [
+        [
+          1,
+          "item 1",
+          17,
+          "2026-01-01 00:00:01.000001+00",
+          {
+            "type": "POINT",
+            "points": 1,
+            "srid": 4326
+          },
+          null,
+          {
+            "g": 1
+          }
+        ],
+        [
+          2,
+          "item 2",
+          14,
+          "2026-01-01 00:00:02.000002+00",
+          {
+            "type": "POINT",
+            "points": 1,
+            "srid": 4326
+          },
+          null,
+          {
+            "g": 2
+          }
+        ],
+        [
+          3,
+          "item 3",
+          11,
+          "2026-01-01 00:00:03.000003+00",
+          {
+            "type": "POINT",
+            "points": 1,
+            "srid": 4326
+          },
+          null,
+          {
+            "g": 3
+          }
+        ]
+      ],
+      "first_key": [
+        "1"
+      ],
+      "last_key": [
+        "100"
+      ],
+      "total": 250,
+      "total_estimated": false,
+      "generation": null
+    },
+    "comp (composite PK)": {
+      "status": 200,
+      "key_kind": "primary",
+      "columns": [
+        "a",
+        "b",
+        "v"
+      ],
+      "rows": 100,
+      "head": [
+        [
+          0,
+          "k003",
+          3
+        ],
+        [
+          0,
+          "k006",
+          6
+        ],
+        [
+          0,
+          "k009",
+          9
+        ]
+      ],
+      "first_key": [
+        "0",
+        "k003"
+      ],
+      "last_key": [
+        "2",
+        "k059"
+      ],
+      "generation": null
+    },
+    "uq (NOT NULL UNIQUE)": {
+      "status": 200,
+      "key_kind": "primary",
+      "columns": [
+        "code",
+        "v"
+      ],
+      "rows": 5,
+      "head": [
+        [
+          "c1",
+          1
+        ],
+        [
+          "c2",
+          2
+        ],
+        [
+          "c3",
+          3
+        ]
+      ],
+      "first_key": [
+        "c1"
+      ],
+      "last_key": [
+        "c5"
+      ],
+      "generation": null
+    },
+    "nopk (ctid)": {
+      "status": 200,
+      "key_kind": "ctid",
+      "columns": [
+        "v",
+        "w"
+      ],
+      "rows": 100,
+      "head": [
+        [
+          1,
+          "w1"
+        ],
+        [
+          2,
+          "w2"
+        ],
+        [
+          3,
+          "w3"
+        ]
+      ],
+      "first_key": [
+        "(0,1)"
+      ],
+      "last_key": [
+        "(0,100)"
+      ],
+      "generation": null
+    },
+    "part (partitioned table without a PK -> tableoid, ctid)": {
+      "status": 200,
+      "key_kind": "ctid",
+      "columns": [
+        "d",
+        "v"
+      ],
+      "rows": 100,
+      "head": [
+        [
+          "2025-06-04",
+          1
+        ],
+        [
+          "2025-06-07",
+          2
+        ],
+        [
+          "2025-06-10",
+          3
+        ]
+      ],
+      "first_key": [
+        "<tableoid>",
+        "(0,1)"
+      ],
+      "last_key": [
+        "<tableoid>",
+        "(0,12)"
+      ],
+      "generation": null
+    },
+    "v_items (key_columns = [id])": {
+      "status": 200,
+      "key_kind": "primary",
+      "columns": [
+        "id",
+        "name",
+        "score"
+      ],
+      "rows": 100,
+      "head": [
+        [
+          1,
+          "item 1",
+          17
+        ],
+        [
+          2,
+          "item 2",
+          14
+        ],
+        [
+          3,
+          "item 3",
+          11
+        ]
+      ],
+      "first_key": [
+        "1"
+      ],
+      "last_key": [
+        "100"
+      ],
+      "generation": null
+    },
+    "v_badkey (column not in key_columns -> OFFSET)": {
+      "status": 200,
+      "key_kind": "offset",
+      "columns": [
+        "id",
+        "name"
+      ],
+      "rows": 100,
+      "head": [
+        [
+          1,
+          "item 1"
+        ],
+        [
+          2,
+          "item 2"
+        ],
+        [
+          3,
+          "item 3"
+        ]
+      ],
+      "first_key": null,
+      "last_key": null,
+      "generation": null
+    },
+    "mv (MVIEW; no NOT NULL so ctid, with a generation)": {
+      "status": 200,
+      "key_kind": "ctid",
+      "columns": [
+        "id",
+        "name"
+      ],
+      "rows": 30,
+      "head": [
+        [
+          1,
+          "item 1"
+        ],
+        [
+          2,
+          "item 2"
+        ],
+        [
+          3,
+          "item 3"
+        ]
+      ],
+      "first_key": [
+        "(0,1)"
+      ],
+      "last_key": [
+        "(0,30)"
+      ],
+      "generation": "<relfilenode>"
+    },
+    "mv_empty (not REFRESHed)": {
+      "status": 409,
+      "reason": "not_populated"
+    }
+  },
+  "02 traversal (keyset / OFFSET)": {
+    "items unsorted": {
+      "total": 250,
+      "key_kind": "primary",
+      "forward": true,
+      "backward": true,
+      "offset": true
+    },
+    "items score asc (NULL last)": {
+      "total": 250,
+      "key_kind": "primary",
+      "forward": true,
+      "backward": true,
+      "offset": true
+    },
+    "items score desc (NULL first)": {
+      "total": 250,
+      "key_kind": "primary",
+      "forward": true,
+      "backward": true,
+      "offset": true
+    },
+    "items ts desc (down to microseconds)": {
+      "total": 250,
+      "key_kind": "primary",
+      "forward": true,
+      "backward": true,
+      "offset": true
+    },
+    "items name asc (with filter score >= 5)": {
+      "total": 159,
+      "key_kind": "primary",
+      "forward": true,
+      "backward": true,
+      "offset": true
+    },
+    "comp (composite PK) v desc": {
+      "total": 120,
+      "key_kind": "primary",
+      "forward": true,
+      "backward": true,
+      "offset": true
+    },
+    "nopk (ctid) v asc": {
+      "total": 150,
+      "key_kind": "ctid",
+      "forward": true,
+      "backward": true,
+      "offset": true
+    },
+    "part (tableoid, ctid)": {
+      "total": 150,
+      "key_kind": "ctid",
+      "forward": true,
+      "backward": true,
+      "offset": true
+    },
+    "v_items (key_columns) score desc": {
+      "total": 250,
+      "key_kind": "primary",
+      "forward": true,
+      "backward": true,
+      "offset": true
+    }
+  },
+  "03 filters": {
+    "eq name": {
+      "total": 1,
+      "matches_direct_sql": true
+    },
+    "ne score (NULL not included)": {
+      "total": 204,
+      "matches_direct_sql": true
+    },
+    "lt score": {
+      "total": 108,
+      "matches_direct_sql": true
+    },
+    "le score": {
+      "total": 119,
+      "matches_direct_sql": true
+    },
+    "gt score": {
+      "total": 96,
+      "matches_direct_sql": true
+    },
+    "ge score": {
+      "total": 107,
+      "matches_direct_sql": true
+    },
+    "eq ts (text with microseconds parsed as the column type)": {
+      "total": 1,
+      "matches_direct_sql": true
+    },
+    "contains '50%_' (% and _ are literal characters)": {
+      "total": 5,
+      "matches_direct_sql": true
+    },
+    "contains '5_' (_ is not a wildcard)": {
+      "total": 0,
+      "matches_direct_sql": true
+    },
+    "contains 'ITEM 1' (case-insensitive)": {
+      "total": 111,
+      "matches_direct_sql": true
+    },
+    "contains on jsonb (compared as text)": {
+      "total": 1,
+      "matches_direct_sql": true
+    },
+    "starts_with 'item 1'": {
+      "total": 111,
+      "matches_direct_sql": true
+    },
+    "is_null score": {
+      "total": 35,
+      "matches_direct_sql": true
+    },
+    "not_null geom": {
+      "total": 200,
+      "matches_direct_sql": true
+    },
+    "AND (score >= 10 and name contains '1')": {
+      "total": 55,
+      "matches_direct_sql": true
+    },
+    "SQL in a value is treated as a value": {
+      "total": 0,
+      "matches_direct_sql": true
+    },
+    "items still exists": true
+  },
+  "04 rejection of invalid parameters": {
+    "sort with a nonexistent column": {
+      "status": 400,
+      "reason": "invalid_column"
+    },
+    "sort with a string that breaks the identifier": {
+      "status": 400,
+      "reason": "invalid_column"
+    },
+    "sort on geometry": {
+      "status": 400,
+      "reason": "invalid_sort"
+    },
+    "sort on jsonb": {
+      "status": 400,
+      "reason": "invalid_sort"
+    },
+    "sort on bytea": {
+      "status": 400,
+      "reason": "invalid_sort"
+    },
+    "dir other than asc / desc": {
+      "status": 400,
+      "reason": "invalid_sort"
+    },
+    "filter is not JSON": {
+      "status": 400,
+      "reason": "invalid_filter"
+    },
+    "filter is not an array": {
+      "status": 400,
+      "reason": "invalid_filter"
+    },
+    "filter operator not in the enumeration": {
+      "status": 400,
+      "reason": "invalid_filter"
+    },
+    "filter column does not exist": {
+      "status": 400,
+      "reason": "invalid_column"
+    },
+    "filter value missing": {
+      "status": 400,
+      "reason": "invalid_filter"
+    },
+    "filter value is not a string": {
+      "status": 400,
+      "reason": "invalid_filter"
+    },
+    "filter comparison on geometry": {
+      "status": 400,
+      "reason": "invalid_filter"
+    },
+    "filter string comparison on geometry": {
+      "status": 400,
+      "reason": "invalid_filter"
+    },
+    "filter comparison on jsonb": {
+      "status": 400,
+      "reason": "invalid_filter"
+    },
+    "filter value too long": {
+      "status": 400,
+      "reason": "invalid_filter"
+    },
+    "filter value cannot be parsed as the column type (PG 22P02 -> 400)": {
+      "status": 400,
+      "reason": "invalid_filter"
+    },
+    "after length does not match the key": {
+      "status": 400,
+      "reason": "invalid_cursor"
+    },
+    "after is not an array": {
+      "status": 400,
+      "reason": "invalid_cursor"
+    },
+    "NULL in the after key": {
+      "status": 400,
+      "reason": "invalid_cursor"
+    },
+    "after on a table without a key": {
+      "status": 400,
+      "reason": "invalid_cursor"
+    },
+    "block is negative": {
+      "status": 400,
+      "reason": "invalid_cursor"
+    },
+    "block is not a number": {
+      "status": 400,
+      "reason": "invalid_cursor"
+    }
+  },
+  "05 identifier escaping": {
+    "\"we\"\"ird tab\" (a quote, a space, upper case and a reserved word)": {
+      "status": 200,
+      "key_kind": "primary",
+      "columns": [
+        "col \"x\"",
+        "Upper",
+        "select"
+      ],
+      "rows": 3,
+      "head": [
+        [
+          1,
+          "b",
+          "x"
+        ],
+        [
+          2,
+          "a",
+          "y"
+        ],
+        [
+          3,
+          "c",
+          "x"
+        ]
+      ],
+      "first_key": [
+        "1"
+      ],
+      "last_key": [
+        "3"
+      ],
+      "total": 3,
+      "total_estimated": false,
+      "generation": null
+    },
+    "sort by \"Upper\" desc, filter by \"select\"": {
+      "status": 200,
+      "key_kind": "primary",
+      "columns": [
+        "col \"x\"",
+        "Upper",
+        "select"
+      ],
+      "rows": 2,
+      "head": [
+        [
+          3,
+          "c",
+          "x"
+        ],
+        [
+          1,
+          "b",
+          "x"
+        ]
+      ],
+      "first_key": [
+        "c",
+        "3"
+      ],
+      "last_key": [
+        "b",
+        "1"
+      ],
+      "generation": null
+    },
+    "after with \"col \"\"x\"\"\" as the key": {
+      "status": 200,
+      "key_kind": "primary",
+      "columns": [
+        "col \"x\"",
+        "Upper",
+        "select"
+      ],
+      "rows": 2,
+      "head": [
+        [
+          2,
+          "a",
+          "y"
+        ],
+        [
+          3,
+          "c",
+          "x"
+        ]
+      ],
+      "first_key": [
+        "2"
+      ],
+      "last_key": [
+        "3"
+      ],
+      "generation": null
+    },
+    "name containing $T{ (readable without rewriting)": {
+      "status": 200,
+      "block": 0,
+      "columns": [
+        "id"
+      ],
+      "data": [],
+      "keys": [],
+      "key_kind": "primary",
+      "first_key": null,
+      "last_key": null,
+      "generation": null
+    }
+  },
+  "06 privileges": {
+    "items as golden_reader": {
+      "status": 200,
+      "key_kind": "primary",
+      "columns": [
+        "id",
+        "name",
+        "score",
+        "ts",
+        "geom",
+        "payload",
+        "attrs"
+      ],
+      "rows": 100,
+      "head": [
+        [
+          1,
+          "item 1",
+          17,
+          "2026-01-01 00:00:01.000001+00",
+          {
+            "type": "POINT",
+            "points": 1,
+            "srid": 4326
+          },
+          null,
+          {
+            "g": 1
+          }
+        ]
+      ],
+      "first_key": [
+        "1"
+      ],
+      "last_key": [
+        "100"
+      ],
+      "total": 250,
+      "total_estimated": false,
+      "generation": null
+    },
+    "items as golden_blind (not in read_roles -> 404)": {
+      "status": 404,
+      "reason": null
+    },
+    "items as golden_writer (not in read_roles -> 404)": {
+      "status": 404,
+      "reason": null
+    },
+    "rls as golden_reader (own rows only; total also respects RLS)": {
+      "status": 200,
+      "key_kind": "primary",
+      "columns": [
+        "id",
+        "owner_role"
+      ],
+      "rows": 2,
+      "head": [
+        [
+          1,
+          "golden_reader"
+        ],
+        [
+          3,
+          "golden_reader"
+        ]
+      ],
+      "first_key": [
+        "1"
+      ],
+      "last_key": [
+        "3"
+      ],
+      "total": 2,
+      "total_estimated": false,
+      "generation": null
+    },
+    "rls as golden_writer": {
+      "status": 200,
+      "key_kind": "primary",
+      "columns": [
+        "id",
+        "owner_role"
+      ],
+      "rows": 1,
+      "head": [
+        [
+          2,
+          "golden_writer"
+        ]
+      ],
+      "first_key": [
+        "2"
+      ],
+      "last_key": [
+        "2"
+      ],
+      "total": 1,
+      "total_estimated": false,
+      "generation": null
+    },
+    "rls as kazamap_app (no row matches the policy)": {
+      "status": 200,
+      "key_kind": "primary",
+      "columns": [
+        "id",
+        "owner_role"
+      ],
+      "rows": 0,
+      "head": [],
+      "first_key": null,
+      "last_key": null,
+      "total": 0,
+      "total_estimated": false,
+      "generation": null
+    },
+    "revoked as golden_reader (REVOKEd after the scan -> unreadable in the current catalog, so invisible -> 404)": {
+      "status": 404,
+      "reason": null
+    },
+    "colgrant as golden_reader (changed to column-level GRANT after the scan -> only readable columns; the PK can be used as the key)": {
+      "status": 200,
+      "key_kind": "primary",
+      "columns": [
+        "id",
+        "pub"
+      ],
+      "rows": 2,
+      "head": [
+        [
+          1,
+          "p1"
+        ],
+        [
+          2,
+          "p2"
+        ]
+      ],
+      "first_key": [
+        "1"
+      ],
+      "last_key": [
+        "2"
+      ],
+      "total": 2,
+      "total_estimated": false,
+      "generation": null
+    },
+    "sort by secret of colgrant (unreadable column -> invalid_column)": {
+      "status": 400,
+      "reason": "invalid_column"
+    },
+    "colgrant_nopk as golden_reader (ctid needs table-level SELECT -> OFFSET)": {
+      "status": 200,
+      "key_kind": "offset",
+      "columns": [
+        "pub"
+      ],
+      "rows": 1,
+      "head": [
+        [
+          "p1"
+        ]
+      ],
+      "first_key": null,
+      "last_key": null,
+      "generation": null
+    },
+    "renamed (renamed after the scan -> 409)": {
+      "status": 409,
+      "reason": "rescan_required"
+    }
+  },
+  "07 transaction settings": {
+    "as golden_reader": {
+      "who": "golden_reader",
+      "app": "kazamap:rows:GOLD-TEST-USER-0001",
+      "read_only": "on",
+      "statement_timeout": "2s",
+      "lock_timeout": "1s",
+      "idle_timeout": "15s"
+    },
+    "as kazamap_app": {
+      "who": "kazamap_app",
+      "app": "kazamap:rows:GOLD-TEST-USER-0001",
+      "read_only": "on",
+      "statement_timeout": "2s",
+      "lock_timeout": "1s",
+      "idle_timeout": "15s"
+    },
+    "connection after being returned": {
+      "who": "kazamap_app",
+      "app": "",
+      "read_only": "off"
+    }
+  },
+  "08 total": {
+    "items (exact count)": {
+      "status": 200,
+      "key_kind": "primary",
+      "columns": [
+        "id",
+        "name",
+        "score",
+        "ts",
+        "geom",
+        "payload",
+        "attrs"
+      ],
+      "rows": 100,
+      "head": [],
+      "first_key": [
+        "1"
+      ],
+      "last_key": [
+        "100"
+      ],
+      "total": 250,
+      "total_estimated": false,
+      "generation": null
+    },
+    "v_slow_count (VIEW; no estimate either -> null)": {
+      "status": 200,
+      "key_kind": "offset",
+      "columns": [
+        "id",
+        "z"
+      ],
+      "rows": 100,
+      "head": [],
+      "first_key": null,
+      "last_key": null,
+      "total": null,
+      "total_estimated": true,
+      "generation": null
+    },
+    "slow_rls as golden_reader (estimate from reltuples)": {
+      "status": 200,
+      "key_kind": "primary",
+      "columns": [
+        "id"
+      ],
+      "rows": 100,
+      "head": [],
+      "first_key": [
+        "1"
+      ],
+      "last_key": [
+        "100"
+      ],
+      "total": 300,
+      "total_estimated": true,
+      "generation": null
+    },
+    "no count unless total is specified (no total in the response)": true
+  },
+  "09 statement_timeout": {
+    "status": 504,
+    "reason": "statement_timeout"
+  },
+  "11 long values": {
+    "one block (long text / json: head only)": {
+      "columns": [
+        "id",
+        "t",
+        "j",
+        "c",
+        "arr",
+        "gg"
+      ],
+      "data": [
+        [
+          1,
+          {
+            "__kazamap_truncated": "<10000 chars: xxx…>",
+            "length": 12000
+          },
+          {
+            "length": 1,
+            "truncated": "y"
+          },
+          "ab   ",
+          [
+            1,
+            2
+          ],
+          {
+            "type": "POINT",
+            "points": 1,
+            "srid": 4326
+          }
+        ],
+        [
+          2,
+          "short",
+          {
+            "__kazamap_truncated": "<10000 chars: {\"k…>",
+            "length": 12009
+          },
+          null,
+          null,
+          null
+        ]
+      ]
+    },
+    "single-row fetch (full text)": [
+      [
+        1,
+        "<12000 chars: xxx…>",
+        {
+          "length": 1,
+          "truncated": "y"
+        },
+        "ab   ",
+        [
+          1,
+          2
+        ],
+        {
+          "type": "POINT",
+          "points": 1,
+          "srid": 4326
+        }
+      ],
+      [
+        2,
+        "short",
+        {
+          "k": "<12000 chars: yyy…>"
+        },
+        null,
+        null,
+        null
+      ]
+    ]
+  },
+  "12 sample": {
+    "items (5 rows only)": {
+      "rows": 5,
+      "columns": 7
+    },
+    "v_slow_count (3ms per row; 5 rows finish in time)": {
+      "rows": 5,
+      "columns": 2
+    },
+    "v_timeout (50ms per row; 5 rows exceed 100ms -> 504)": {
+      "status": 504,
+      "reason": "statement_timeout"
+    },
+    "100 rows without sample": 100
+  },
+  "13 selecting from a list of values (in / distinct)": {
+    "in score (compared as text)": {
+      "total": 22,
+      "matches_direct_sql": true
+    },
+    "in score and blank (null)": {
+      "total": 46,
+      "matches_direct_sql": true
+    },
+    "in blank only": {
+      "total": 35,
+      "matches_direct_sql": true
+    },
+    "in with nothing selected (no rows remain)": {
+      "total": 0,
+      "matches_direct_sql": true
+    },
+    "in name (% and _ are literal characters)": {
+      "total": 2,
+      "matches_direct_sql": true
+    },
+    "AND of in and ge": {
+      "total": 21,
+      "matches_direct_sql": true
+    },
+    "not_in score (NULL remains)": {
+      "total": 228,
+      "matches_direct_sql": true
+    },
+    "not_in score and blank (NULL excluded too)": {
+      "total": 204,
+      "matches_direct_sql": true
+    },
+    "not_in blank only": {
+      "total": 215,
+      "matches_direct_sql": true
+    },
+    "not_in empty (no narrowing)": {
+      "total": 250,
+      "matches_direct_sql": true
+    },
+    "AND of not_in name and ge": {
+      "total": 106,
+      "matches_direct_sql": true
+    },
+    "SQL in an in value is treated as a value": {
+      "total": 0,
+      "matches_direct_sql": true
+    },
+    "in value is not an array": {
+      "status": 400,
+      "reason": "invalid_filter"
+    },
+    "in value is a number": {
+      "status": 400,
+      "reason": "invalid_filter"
+    },
+    "too many in values": {
+      "status": 400,
+      "reason": "invalid_filter"
+    },
+    "not_in value is not an array": {
+      "status": 400,
+      "reason": "invalid_filter"
+    },
+    "in on geometry": {
+      "status": 400,
+      "reason": "invalid_filter"
+    },
+    "distinct score (most frequent first; blank is null)": {
+      "head": [
+        {
+          "value": null,
+          "count": 35
+        },
+        {
+          "value": "2",
+          "count": 12
+        },
+        {
+          "value": "0",
+          "count": 11
+        }
+      ],
+      "truncated": false,
+      "matches_direct_sql": true
+    },
+    "distinct score (reflects filters on other columns)": {
+      "values": [
+        {
+          "value": "18",
+          "count": 4
+        },
+        {
+          "value": "19",
+          "count": 4
+        }
+      ],
+      "truncated": false
+    },
+    "distinct name (search is a case-insensitive partial match)": {
+      "values": [
+        {
+          "value": "item 100 50%_off",
+          "count": 1
+        },
+        {
+          "value": "item 150 50%_off",
+          "count": 1
+        },
+        {
+          "value": "item 200 50%_off",
+          "count": 1
+        },
+        {
+          "value": "item 250 50%_off",
+          "count": 1
+        },
+        {
+          "value": "item 50 50%_off",
+          "count": 1
+        }
+      ],
+      "truncated": false
+    },
+    "distinct name (250 items, not truncated)": {
+      "count": 250,
+      "truncated": false
+    },
+    "distinct column does not exist": {
+      "status": 400,
+      "reason": "invalid_column"
+    },
+    "distinct column omitted": {
+      "status": 400,
+      "reason": "invalid_column"
+    },
+    "distinct on geometry": {
+      "status": 400,
+      "reason": "invalid_filter"
+    },
+    "distinct on an unreadable column (secret of colgrant)": {
+      "status": 400,
+      "reason": "invalid_column"
+    },
+    "distinct as golden_blind (not in read_roles -> 404)": {
+      "status": 404,
+      "reason": null
+    }
+  },
+  "14 datetime ranges": {
+    "timestamptz by an Asia/Tokyo day (Jan 1 9:00-9:01:59 JST)": {
+      "total": 119,
+      "matches_direct_sql": true
+    },
+    "timestamptz by a UTC day": {
+      "total": 0,
+      "matches_direct_sql": true
+    }
+  },
+  "10 MVIEW generation": {
+    "has a generation": true,
+    "changes on REFRESH": true,
+    "null for a table": null
+  }
+}

@@ -1,0 +1,440 @@
+{
+  "01 simple mode does not check": {
+    "opens everything even for a party with no role or a role without privileges": [
+      {
+        "q_closed": "ok",
+        "q_rls": "ok",
+        "q_syntax_error": "ok",
+        "t_closed_t": "ok"
+      },
+      {
+        "q_closed": "ok",
+        "t_closed_t": "ok"
+      }
+    ]
+  },
+  "02 role that can read everything (golden_sh_full)": {
+    "q_open": "ok",
+    "q_open_path": "ok",
+    "q_col_all": "ok",
+    "q_col_ok": "ok",
+    "q_closed": "ok",
+    "q_view": "ok",
+    "q_rls": "403 blocked_for_role:rls",
+    "q_rls_view": "403 blocked_for_role:rls",
+    "q_rls_part": "403 blocked_for_role:rls",
+    "q_join": "403 blocked_for_role:rls",
+    "q_syntax_error": "403 blocked_for_role:check_failed",
+    "q_no_table": "403 blocked_for_role:check_failed",
+    "q_delete": "403 blocked_for_role:check_failed",
+    "t_open_t": "ok",
+    "t_col_t": "ok",
+    "t_closed_t": "ok",
+    "t_rls_t": "403 blocked_for_role:rls"
+  },
+  "03 role with partial column GRANT (golden_sh_part)": {
+    "q_open": "ok",
+    "q_open_path": "ok",
+    "q_col_all": "403 blocked_for_role:no_privilege",
+    "q_col_ok": "ok",
+    "q_closed": "403 blocked_for_role:no_privilege",
+    "q_view": "403 blocked_for_role:no_privilege",
+    "q_rls": "403 blocked_for_role:rls",
+    "q_rls_view": "403 blocked_for_role:no_privilege",
+    "q_rls_part": "403 blocked_for_role:no_privilege",
+    "q_join": "403 blocked_for_role:rls",
+    "q_syntax_error": "403 blocked_for_role:check_failed",
+    "q_no_table": "403 blocked_for_role:check_failed",
+    "q_delete": "403 blocked_for_role:check_failed",
+    "t_open_t": "ok",
+    "t_col_t": "403 blocked_for_role:no_privilege",
+    "t_closed_t": "403 blocked_for_role:no_privilege",
+    "t_rls_t": "403 blocked_for_role:rls"
+  },
+  "04 role that can read nothing (golden_sh_none)": {
+    "q_open": "403 blocked_for_role:no_privilege",
+    "q_open_path": "403 blocked_for_role:check_failed",
+    "q_col_all": "403 blocked_for_role:no_privilege",
+    "q_col_ok": "403 blocked_for_role:no_privilege",
+    "q_closed": "403 blocked_for_role:no_privilege",
+    "q_view": "403 blocked_for_role:no_privilege",
+    "q_rls": "403 blocked_for_role:no_privilege",
+    "q_rls_view": "403 blocked_for_role:no_privilege",
+    "q_rls_part": "403 blocked_for_role:no_privilege",
+    "q_join": "403 blocked_for_role:no_privilege",
+    "q_syntax_error": "403 blocked_for_role:check_failed",
+    "q_no_table": "403 blocked_for_role:no_privilege",
+    "q_delete": "403 blocked_for_role:check_failed",
+    "t_open_t": "403 blocked_for_role:no_privilege",
+    "t_col_t": "403 blocked_for_role:no_privilege",
+    "t_closed_t": "403 blocked_for_role:no_privilege",
+    "t_rls_t": "403 blocked_for_role:no_privilege"
+  },
+  "05 party without a role (strict mode)": {
+    "q_open": "403 blocked_for_role:role_required",
+    "t_open_t": "403 blocked_for_role:role_required"
+  },
+  "06 owner and admin": {
+    "owner (opens even if the own role cannot read)": {
+      "q_open": "ok",
+      "q_rls": "ok",
+      "q_syntax_error": "ok",
+      "t_closed_t": "ok"
+    },
+    "admin (no role)": {
+      "q_open": "ok",
+      "q_rls": "ok",
+      "q_syntax_error": "ok",
+      "t_closed_t": "ok"
+    }
+  },
+  "07 changing the role and privileges": {
+    "the same person switches full -> part -> none": [
+      "ok",
+      "403 blocked_for_role:no_privilege",
+      "403 blocked_for_role:no_privilege"
+    ],
+    "before revoking SELECT from part": "ok",
+    "after revoking": "403 blocked_for_role:no_privilege",
+    "after granting again": "ok"
+  },
+  "08 GET /layers list": {
+    "full": [
+      "q_closed",
+      "q_col_all",
+      "q_col_ok",
+      "q_open",
+      "q_open_path",
+      "q_view",
+      "t_closed_t",
+      "t_col_t",
+      "t_open_t"
+    ],
+    "part": [
+      "q_col_ok",
+      "q_open",
+      "q_open_path",
+      "t_open_t"
+    ],
+    "none": [],
+    "owner (all)": 17
+  },
+  "09 map response": {
+    "share": {
+      "status": 200
+    },
+    "owner": [
+      {
+        "layer_uid": "q_open",
+        "missing": false
+      },
+      {
+        "layer_uid": "t_col_t",
+        "missing": false
+      },
+      {
+        "layer_uid": "q_closed",
+        "missing": false
+      },
+      {
+        "layer_uid": "q_rls",
+        "missing": false
+      },
+      {
+        "layer_uid": "q_col_ok",
+        "missing": false
+      }
+    ],
+    "full (only RLS is marked)": [
+      {
+        "layer_uid": "q_open",
+        "missing": false
+      },
+      {
+        "layer_uid": "t_col_t",
+        "missing": false
+      },
+      {
+        "layer_uid": "q_closed",
+        "missing": false
+      },
+      {
+        "layer_uid": "~3",
+        "missing": true,
+        "blocked": "rls",
+        "name": "q_rls"
+      },
+      {
+        "layer_uid": "q_col_ok",
+        "missing": false
+      }
+    ],
+    "part": [
+      {
+        "layer_uid": "q_open",
+        "missing": false
+      },
+      {
+        "layer_uid": "~1",
+        "missing": true,
+        "blocked": "no_privilege"
+      },
+      {
+        "layer_uid": "~2",
+        "missing": true,
+        "blocked": "no_privilege"
+      },
+      {
+        "layer_uid": "~3",
+        "missing": true,
+        "blocked": "rls",
+        "name": "q_rls"
+      },
+      {
+        "layer_uid": "q_col_ok",
+        "missing": false
+      }
+    ],
+    "none (all marked)": [
+      {
+        "layer_uid": "~0",
+        "missing": true,
+        "blocked": "no_privilege"
+      },
+      {
+        "layer_uid": "~1",
+        "missing": true,
+        "blocked": "no_privilege"
+      },
+      {
+        "layer_uid": "~2",
+        "missing": true,
+        "blocked": "no_privilege"
+      },
+      {
+        "layer_uid": "~3",
+        "missing": true,
+        "blocked": "no_privilege"
+      },
+      {
+        "layer_uid": "~4",
+        "missing": true,
+        "blocked": "no_privilege"
+      }
+    ],
+    "party without a role (all marked)": [
+      {
+        "layer_uid": "~0",
+        "missing": true,
+        "blocked": "role_required",
+        "name": "q_open"
+      },
+      {
+        "layer_uid": "~1",
+        "missing": true,
+        "blocked": "role_required",
+        "name": "t_col_t"
+      },
+      {
+        "layer_uid": "~2",
+        "missing": true,
+        "blocked": "role_required",
+        "name": "q_closed"
+      },
+      {
+        "layer_uid": "~3",
+        "missing": true,
+        "blocked": "role_required",
+        "name": "q_rls"
+      },
+      {
+        "layer_uid": "~4",
+        "missing": true,
+        "blocked": "role_required",
+        "name": "q_col_ok"
+      }
+    ],
+    "whether the part response contains the uids of layers not handed over (q_closed, t_col_t, q_rls)": [
+      false,
+      false,
+      false
+    ]
+  },
+  "10 editor save": {
+    "part editor saves in reverse order (marker rows are returned as markers)": {
+      "status": 200,
+      "layers": [
+        {
+          "layer_uid": "q_col_ok",
+          "missing": false
+        },
+        {
+          "layer_uid": "~1",
+          "missing": true,
+          "blocked": "rls",
+          "name": "q_rls"
+        },
+        {
+          "layer_uid": "~2",
+          "missing": true,
+          "blocked": "no_privilege"
+        },
+        {
+          "layer_uid": "~3",
+          "missing": true,
+          "blocked": "no_privilege"
+        },
+        {
+          "layer_uid": "q_open",
+          "missing": false
+        }
+      ]
+    },
+    "seen from the owner all rows remain and only the order changes": [
+      {
+        "layer_uid": "q_col_ok",
+        "missing": false
+      },
+      {
+        "layer_uid": "q_rls",
+        "missing": false
+      },
+      {
+        "layer_uid": "q_closed",
+        "missing": false
+      },
+      {
+        "layer_uid": "t_col_t",
+        "missing": false
+      },
+      {
+        "layer_uid": "q_open",
+        "missing": false
+      }
+    ],
+    "save with the markers dropped": {
+      "status": 200,
+      "layers": [
+        {
+          "layer_uid": "q_col_ok",
+          "missing": false
+        },
+        {
+          "layer_uid": "q_open",
+          "missing": false
+        }
+      ]
+    },
+    "seen from the owner they are removed": [
+      {
+        "layer_uid": "q_col_ok",
+        "missing": false
+      },
+      {
+        "layer_uid": "q_open",
+        "missing": false
+      }
+    ]
+  },
+  "11 handling of layers that cannot be handed over": {
+    "newly adding a layer that cannot be handed over (q_view) -> 400": {
+      "status": 400,
+      "reason": "invalid_layers",
+      "detail": [
+        "q_view"
+      ]
+    },
+    "marker without a position -> 400": {
+      "status": 400,
+      "reason": "invalid_layers"
+    },
+    "putting the uid of a layer that cannot be handed over directly -> 400": {
+      "status": 400,
+      "reason": "invalid_layers",
+      "detail": [
+        "q_closed"
+      ]
+    },
+    "duplicate does not copy layers that cannot be handed over (part)": {
+      "status": 200,
+      "layers": [
+        "q_open",
+        "q_col_ok"
+      ]
+    },
+    "restore": 200
+  },
+  "12 individual layers": {
+    "share (edit)": {
+      "status": 200
+    },
+    "part editor opens -> 403 blocked_for_role": {
+      "status": 403,
+      "reason": "blocked_for_role",
+      "detail": "no_privilege"
+    },
+    "part editor renames -> 403 blocked_for_role": {
+      "status": 403,
+      "reason": "blocked_for_role",
+      "detail": "no_privilege"
+    },
+    "full editor can edit": 200,
+    "endpoints that read data are 404 for shared users": 404
+  },
+  "13 notice when sharing": {
+    "strict mode": {
+      "q_open (readable by both part and full)": {
+        "blocked": 0,
+        "role_required": 0,
+        "no_role": 1
+      },
+      "q_closed (part cannot read)": {
+        "blocked": 1,
+        "role_required": 0,
+        "no_role": 1
+      },
+      "q_rls (RLS cannot be handed over to either)": {
+        "blocked": 2,
+        "role_required": 0,
+        "no_role": 1
+      },
+      "map (q_open and q_closed)": {
+        "blocked": 1,
+        "role_required": 0,
+        "no_role": 1
+      },
+      "map (q_open only)": {
+        "blocked": 0,
+        "role_required": 0,
+        "no_role": 1
+      },
+      "admin can open (even if not the owner)": {
+        "blocked": 1,
+        "role_required": 0,
+        "no_role": 1
+      },
+      "a shared user gets 403 not_owner": [
+        "403 not_owner",
+        "403 not_owner"
+      ],
+      "a nonexistent layer is 404": "404"
+    },
+    "simple mode is 0": {
+      "blocked": 0,
+      "role_required": 0,
+      "no_role": 0
+    },
+    "simple mode: party with 2 roles, no default, not chosen yet": {
+      "table layer (visible from kazamap_app)": {
+        "blocked": 0,
+        "role_required": 1,
+        "no_role": 0
+      },
+      "query layers are not counted": {
+        "blocked": 0,
+        "role_required": 0,
+        "no_role": 0
+      }
+    }
+  }
+}

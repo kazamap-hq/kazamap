@@ -1,0 +1,152 @@
+{
+  "startup of a split configuration (without --su-user)": {
+    "cli": {
+      "exit": 0,
+      "output": [
+        "[Migrate] the admin user and the regular user are separate (system_role: golden_mu_owner), so migrate does not run at startup. An administrator upgrades with node migrate.js --su-user <admin user>",
+        "[Migrate] version: DB <previous> / migrate/ <latest> (outdated)"
+      ]
+    },
+    "db_version": "outdated",
+    "owner_mode_role": "golden_mu_owner"
+  },
+  "upgrade on a split configuration": {
+    "cli": {
+      "exit": 0,
+      "output": [
+        "[Migrate] running as <su> with SET ROLE golden_mu_owner (schema golden_mu_kz)",
+        "[Migrate] Done",
+        "[Migrate] version: <previous> → <latest> (ok)"
+      ]
+    },
+    "db_version": "ok",
+    "owners": [
+      "golden_mu_owner"
+    ],
+    "live_owners": [
+      "golden_mu_owner"
+    ],
+    "app_check": "ok"
+  },
+  "run again": {
+    "exit": 0,
+    "output": [
+      "[Migrate] running as <su> with SET ROLE golden_mu_owner (schema golden_mu_kz)",
+      "[Migrate] No migrations to apply",
+      "[Migrate] version: <latest> → <latest> (ok)"
+    ]
+  },
+  "pass with --su-password": {
+    "exit": 0,
+    "output": [
+      "[Migrate] running as <su> with SET ROLE golden_mu_owner (schema golden_mu_kz)",
+      "[Migrate] No migrations to apply",
+      "[Migrate] version: <latest> → <latest> (ok)"
+    ]
+  },
+  "pass with PGPASSWORD": {
+    "exit": 0,
+    "output": [
+      "[Migrate] running as <su> with SET ROLE golden_mu_owner (schema golden_mu_kz)",
+      "[Migrate] No migrations to apply",
+      "[Migrate] version: <latest> → <latest> (ok)"
+    ]
+  },
+  "wrong --su-password": {
+    "exit": 1,
+    "output": [
+      "[Migrate] Failed {\"position\":\"DB_HELPER\",\"reason\":\"connect_failed\",\"message\":\"password authentication failed for user \\\"<su>\\\"\"}",
+      "[Migrate] guide: existing-db#5.1 (docs/guide/existing-db.md §5.1; translations: guides/<locale>/existing-db.md in the language packs)"
+    ]
+  },
+  "no line in .pgpass, not a terminal": {
+    "exit": 1,
+    "output": [
+      "[Migrate] Failed {\"position\":\"DB_HELPER\",\"reason\":\"connect_failed\",\"message\":\"SU_PASSWORD_NOT_FOUND: no password in --su-password, PGPASSWORD or .pgpass (<tmp>/pgpass_empty) for <su>@<db>, and no terminal to ask on\"}",
+      "[Migrate] guide: existing-db#5.1 (docs/guide/existing-db.md §5.1; translations: guides/<locale>/existing-db.md in the language packs)"
+    ]
+  },
+  "system_role differs from the schema owner": {
+    "exit": 1,
+    "output": [
+      "[Migrate] Failed db_schema_owner_mismatch: schema golden_mu_kz is not owned by system_role in db.yaml (golden_mu_other)",
+      "[Migrate] guide: existing-db#5.1 (docs/guide/existing-db.md §5.1; translations: guides/<locale>/existing-db.md in the language packs)"
+    ]
+  },
+  "admin user that cannot SET ROLE": {
+    "exit": 1,
+    "output": [
+      "[Migrate] Failed db_owner_role_cannot_set: golden_mu_admin cannot SET ROLE golden_mu_owner. Ask an administrator to run GRANT golden_mu_owner TO golden_mu_admin (with WITH SET TRUE on PostgreSQL 16 or later)",
+      "[Migrate] guide: existing-db#5.1 (docs/guide/existing-db.md §5.1; translations: guides/<locale>/existing-db.md in the language packs)"
+    ]
+  },
+  "unknown argument": {
+    "exit": 1,
+    "output": [
+      "[Migrate] Unknown option '--password'",
+      "usage: node migrate.js [--su-user <admin user> [--su-password <password>]] (in development: npx tsx src/migrate.ts …)"
+    ]
+  },
+  "--su-password only": {
+    "exit": 1,
+    "output": [
+      "[Migrate] --su-password must be used with --su-user"
+    ]
+  },
+  "app user as --su-user": {
+    "exit": 1,
+    "output": [
+      "[Migrate] Failed SU_USER_IS_APP_USER: golden_mu_app is the regular user in db.yaml. Give the admin user (a setup without separate users is upgraded automatically at startup)",
+      "[Migrate] guide: existing-db#5.1 (docs/guide/existing-db.md §5.1; translations: guides/<locale>/existing-db.md in the language packs)"
+    ]
+  },
+  "version after stopping": "outdated",
+  "--su-user on a non-split configuration": {
+    "cli": {
+      "exit": 0,
+      "output": [
+        "[Migrate] db.yaml has no system_role (the admin user and the regular user are not separate), so running as <su> (objects will be owned by <su>)",
+        "[Migrate] Done",
+        "[Migrate] version: none → <latest> (ok)"
+      ]
+    },
+    "db_version": "ok",
+    "owners": [
+      "<su>"
+    ]
+  },
+  "tile-server": {
+    "create with --su-user": {
+      "cli": {
+        "exit": 0,
+        "output": [
+          "[Migrate] running as <su> with SET ROLE golden_mu_tile_owner (schema golden_mu_tile)",
+          "[Migrate] done",
+          "[Migrate] version: none → <latest> (ok)"
+        ]
+      },
+      "db_version": "<latest>"
+    },
+    "at startup (without --su-user), old version": {
+      "cli": {
+        "exit": 0,
+        "output": [
+          "[Migrate] admin and regular users are separated (system_role: golden_mu_tile_owner), so the startup migrate is skipped. An administrator upgrades the version with node migrate.js --su-user <admin user>",
+          "[Migrate] version: DB <previous> / migrate/ <latest> (outdated)"
+        ]
+      },
+      "db_version": "<previous>"
+    },
+    "again with --su-user": {
+      "exit": 0,
+      "output": [
+        "[Migrate] running as <su> with SET ROLE golden_mu_tile_owner (schema golden_mu_tile)",
+        "[Migrate] no migrations to apply",
+        "[Migrate] version: <latest> → <latest> (ok)"
+      ]
+    },
+    "owners": [
+      "golden_mu_tile_owner"
+    ]
+  }
+}

@@ -1,0 +1,217 @@
+{
+  "02 argument errors": {
+    "--drop-old with --no-reload": {
+      "code": 1,
+      "error": [
+        "[kazamap-tile] --drop-old removes the old target only after reload succeeds; it cannot be used with --no-reload"
+      ]
+    },
+    "--old-su-user alone": {
+      "code": 1,
+      "error": [
+        "[kazamap-tile] --old-su-user and --old-su-password are for --drop-old"
+      ]
+    },
+    "--drop-old without an admin user": {
+      "code": 1,
+      "error": [
+        "[kazamap-tile] --drop-old needs an admin user of the old server (--old-su-user, or --su-user for the same name)"
+      ]
+    },
+    "--drop-old not on a terminal": {
+      "code": 1,
+      "error": [
+        "[kazamap-tile] --drop-old asks you to type the tenant name before removing anything; run it in a terminal (this is not a TTY)"
+      ]
+    }
+  },
+  "03 copy with --copy-system": {
+    "code": 0,
+    "output": [
+      "[tenant move] city-m: <host>:<port>/golden_tmo_a → <host>:<port>/golden_tmo_b (schema golden_tmo_tile)",
+      "[tenant move] system_role: golden_tmo_owner → golden_tmo_owner2",
+      "[tenant move] <host>:<port> does not accept SSL; connecting without TLS as before",
+      "--copy-system: then copy 2 layer definitions and 1 map styles from <host>:<port>/golden_tmo_a (only if <host>:<port>/golden_tmo_b has none)",
+      "[tenant move] --copy-system: copied 2 layer definitions and 1 map styles from <host>:<port>/golden_tmo_a to <host>:<port>/golden_tmo_b",
+      "[tenant move] done servers.yaml now points city-m to <host>:<port>/golden_tmo_b (previous file saved as servers.yaml.bak)",
+      "[tenant move] the old target <host>:<port>/golden_tmo_a was left as it is (its tile-server schema and roles). Remove them by hand when they are no longer needed"
+    ],
+    "servers.yaml points to b": true,
+    "map_configs": [
+      {
+        "layer_id": "golden-layer-1",
+        "sql_text": "SELECT id, geom FROM golden_tmo_data.pts",
+        "failed": false
+      },
+      {
+        "layer_id": "golden-layer-2",
+        "sql_text": "SELECT id, geom FROM golden_tmo_data.pts WHERE id > 0",
+        "failed": false
+      }
+    ],
+    "epoch is renewed": true,
+    "map_styles": [
+      {
+        "map_uid": "golden-map-1",
+        "public_id": "golden-public-1",
+        "style": {
+          "layers": [],
+          "version": 8
+        }
+      }
+    ],
+    "old DB's registry unchanged": true
+  },
+  "04 --copy-system when the destination is not empty": {
+    "code": 1,
+    "error": [
+      "--copy-system: then copy 2 layer definitions and 1 map styles from <host>:<port>/golden_tmo_b (only if <host>:<port>/golden_tmo_a has none)",
+      "[tenant move] --copy-system: the tile-server schema in <host>:<port>/golden_tmo_a already has map_configs (2 rows), map_styles (1 rows); not copied (restored with the data?). Run again without --copy-system; servers.yaml not changed"
+    ],
+    "servers.yaml unchanged": true,
+    "a's registry unchanged": true
+  },
+  "05 --drop-old with the same database": {
+    "code": 1,
+    "error": [
+      "--drop-old: after reload succeeds, list what to remove in <host>:<port>/golden_tmo_b and ask you to type city-m",
+      "[tenant move] --drop-old: <host>:<port>/golden_tmo_b and localhost:<port>/golden_tmo_b are the same database (golden_tmo_b on the same server); removing the old target would remove the new one. Run again without --drop-old; servers.yaml not changed"
+    ],
+    "servers.yaml unchanged": true,
+    "b's schemas remain": [
+      "golden_tmo_data",
+      "golden_tmo_tile",
+      "golden_tmo_tile_cache"
+    ]
+  },
+  "06 --drop-old with a wrong typed name": {
+    "code": 1,
+    "output": [
+      "[tenant move] city-m: <host>:<port>/golden_tmo_b → <host>:<port>/golden_tmo_a (schema golden_tmo_tile)",
+      "[tenant move] system_role: golden_tmo_owner2 → golden_tmo_owner",
+      "[tenant move] <host>:<port> does not accept SSL; connecting without TLS as before",
+      "[tenant move] done servers.yaml now points city-m to <host>:<port>/golden_tmo_a (previous file saved as servers.yaml.bak)",
+      "  OK <task> …",
+      "[tenant move] --drop-old: in <host>:<port>/golden_tmo_b (the move is done; user tables and schemas are not touched):",
+      "  remove schema golden_tmo_tile (DROP SCHEMA … CASCADE)",
+      "  remove schema golden_tmo_tile_cache (DROP SCHEMA … CASCADE)",
+      "  revoke CONNECT on database golden_tmo_b from golden_tmo_app (the new target uses it on the same server)",
+      "  keep role golden_tmo_render (used by city-n)",
+      "  remove role golden_tmo_owner2 (DROP OWNED BY in golden_tmo_b, then DROP ROLE)",
+      "  note: PUBLIC also has CONNECT on database golden_tmo_b, so the revoked roles can still connect through PUBLIC",
+      "This cannot be undone. Type the tenant name (city-m) to remove them: city-x",
+      "[tenant move] --drop-old: the typed name did not match; nothing was removed (the move is done)"
+    ],
+    "servers.yaml points to a": true,
+    "b's schemas remain": [
+      "golden_tmo_data",
+      "golden_tmo_tile",
+      "golden_tmo_tile_cache"
+    ],
+    "owner2 remains": true
+  },
+  "07 --drop-old with an outside view depending on it": {
+    "code": 1,
+    "output": [
+      "[tenant move] city-m: <host>:<port>/golden_tmo_a → <host>:<port>/golden_tmo_b (schema golden_tmo_tile)",
+      "[tenant move] system_role: golden_tmo_owner → golden_tmo_owner2",
+      "[tenant move] <host>:<port> does not accept SSL; connecting without TLS as before",
+      "[tenant move] done servers.yaml now points city-m to <host>:<port>/golden_tmo_b (previous file saved as servers.yaml.bak)",
+      "  OK <task> …",
+      "[tenant move] --drop-old: in <host>:<port>/golden_tmo_a (the move is done; user tables and schemas are not touched):",
+      "  remove schema golden_tmo_tile (DROP SCHEMA … CASCADE)",
+      "  remove schema golden_tmo_tile_cache (DROP SCHEMA … CASCADE)",
+      "  revoke CONNECT on database golden_tmo_a from golden_tmo_app (the new target uses it on the same server)",
+      "  keep role golden_tmo_render (used by city-n)",
+      "  remove role golden_tmo_owner (DROP OWNED BY in golden_tmo_a, then DROP ROLE)",
+      "  note: PUBLIC also has CONNECT on database golden_tmo_a, so the revoked roles can still connect through PUBLIC",
+      "[tenant move] --drop-old: rule _RETURN on view golden_tmo_data.layer_names (outside the schemas) depends on them",
+      "[tenant move] --drop-old: nothing was removed (the move is done). Resolve the above, then remove the old target in <host>:<port>/golden_tmo_a by hand"
+    ],
+    "servers.yaml points to b": true,
+    "a's schemas remain": [
+      "golden_tmo_data",
+      "golden_tmo_n",
+      "golden_tmo_n_cache",
+      "golden_tmo_tile",
+      "golden_tmo_tile_cache"
+    ],
+    "owner remains": true
+  },
+  "08 delete with --drop-old": {
+    "code": 0,
+    "output": [
+      "[tenant move] city-m: <host>:<port>/golden_tmo_b → <host>:<port>/golden_tmo_a (schema golden_tmo_tile)",
+      "[tenant move] system_role: golden_tmo_owner2 → golden_tmo_owner",
+      "[tenant move] <host>:<port> does not accept SSL; connecting without TLS as before",
+      "[CLI_AUDIT] {\"cli\":\"kazamap-tile\",\"command\":\"tenant move\",\"tenant\":\"city-m\",\"from\":\"…\",\"to\":\"<host>:<port>/golden_tmo_a\",\"tls\":\"no TLS\",\"ca_sha256\":null}",
+      "[tenant move] done servers.yaml now points city-m to <host>:<port>/golden_tmo_a (previous file saved as servers.yaml.bak)",
+      "  OK <task> …",
+      "[tenant move] --drop-old: in <host>:<port>/golden_tmo_b (the move is done; user tables and schemas are not touched):",
+      "  remove schema golden_tmo_tile (DROP SCHEMA … CASCADE)",
+      "  remove schema golden_tmo_tile_cache (DROP SCHEMA … CASCADE)",
+      "  revoke CONNECT on database golden_tmo_b from golden_tmo_app (the new target uses it on the same server)",
+      "    connected now as golden_tmo_app: …",
+      "  keep role golden_tmo_render (used by city-n)",
+      "  remove role golden_tmo_owner2 (DROP OWNED BY in golden_tmo_b, then DROP ROLE)",
+      "  note: PUBLIC also has CONNECT on database golden_tmo_b, so the revoked roles can still connect through PUBLIC",
+      "This cannot be undone. Type the tenant name (city-m) to remove them: city-m",
+      "[CLI_AUDIT] {\"cli\":\"kazamap-tile\",\"command\":\"tenant move --drop-old\",\"tenant\":\"city-m\",\"from\":\"…\",\"removed\":true,\"dropped_schemas\":[\"golden_tmo_tile\",\"golden_tmo_tile_cache\"],\"dropped_roles\":[\"golden_tmo_owner2\"],\"revoked_connect\":[\"golden_tmo_app\"],\"failed\":0}",
+      "[tenant move] removed schema golden_tmo_tile",
+      "[tenant move] removed schema golden_tmo_tile_cache",
+      "[tenant move] removed role golden_tmo_owner2",
+      "[tenant move] revoked CONNECT on database golden_tmo_b from golden_tmo_app"
+    ],
+    "servers.yaml points to a": true,
+    "b's schemas (only the user's golden_tmo_data remains)": [
+      "golden_tmo_data"
+    ],
+    "b's user table remains": 1,
+    "roles": {
+      "owner2": false,
+      "app": true,
+      "render": true
+    },
+    "app is not in b's datacl": true,
+    "tenant list": [
+      "OK city-m (/v1/city-m/)",
+      "   target <host>:<port>/golden_tmo_a (schema golden_tmo_tile), auth=none, role_mode=switch",
+      "   version ok",
+      "   render user ok",
+      "OK city-n (/v1/city-n/)",
+      "   target <host>:<port>/golden_tmo_a (schema golden_tmo_n), auth=none, role_mode=switch",
+      "   version ok",
+      "   render user ok"
+    ]
+  },
+  "09 --drop-old when the new registry is empty": {
+    "code": 1,
+    "output": [
+      "[tenant move] city-m: <host>:<port>/golden_tmo_a → <host>:<port>/golden_tmo_b (schema golden_tmo_tile)",
+      "[tenant move] system_role: golden_tmo_owner → golden_tmo_owner2",
+      "[tenant move] <host>:<port> does not accept SSL; connecting without TLS as before",
+      "[tenant move] done servers.yaml now points city-m to <host>:<port>/golden_tmo_b (previous file saved as servers.yaml.bak)",
+      "[tenant move] --drop-old: in <host>:<port>/golden_tmo_a (the move is done; user tables and schemas are not touched):",
+      "  remove schema golden_tmo_tile (DROP SCHEMA … CASCADE)",
+      "  remove schema golden_tmo_tile_cache (DROP SCHEMA … CASCADE)",
+      "  revoke CONNECT on database golden_tmo_a from golden_tmo_app (the new target uses it on the same server)",
+      "    connected now as golden_tmo_app: …",
+      "  keep role golden_tmo_render (used by city-n)",
+      "  remove role golden_tmo_owner (DROP OWNED BY in golden_tmo_a, then DROP ROLE)",
+      "  note: PUBLIC also has CONNECT on database golden_tmo_a, so the revoked roles can still connect through PUBLIC",
+      "[tenant move] --drop-old: <host>:<port>/golden_tmo_b has no layer definitions or map styles while <host>:<port>/golden_tmo_a has 3 rows; removing <host>:<port>/golden_tmo_a would lose them (copy them to <host>:<port>/golden_tmo_b first)",
+      "[tenant move] --drop-old: nothing was removed (the move is done). Resolve the above, then remove the old target in <host>:<port>/golden_tmo_a by hand"
+    ],
+    "servers.yaml points to b": true,
+    "a's schemas remain": [
+      "golden_tmo_data",
+      "golden_tmo_n",
+      "golden_tmo_n_cache",
+      "golden_tmo_tile",
+      "golden_tmo_tile_cache"
+    ],
+    "a's registry unchanged": 2,
+    "owner remains": true
+  },
+  "10 no password printed": 0
+}

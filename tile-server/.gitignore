@@ -1,0 +1,9 @@
+# Local settings (copy .env.example to use)
+.env
+
+# Local disk tile cache (generated at runtime; local_cache.ts writes it under cwd/cache)
+cache/
+
+destinations.yaml
+# Multi-DB registry (holds DB passwords; see servers.yaml.example for an example)
+servers.yaml

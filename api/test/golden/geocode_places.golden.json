@@ -1,0 +1,333 @@
+{
+  "bad_declaration": [
+    "geocoder \"zp.g\": searchPlaces: each item needs a scenario (string) and place (function)"
+  ],
+  "declarations": [
+    {
+      "geocoder": "zp.g",
+      "scenario": "zp.town"
+    }
+  ],
+  "statuses_before": [
+    {
+      "geocoder": "zp.g",
+      "scenario": "zp.town",
+      "state": "missing",
+      "row_count": null
+    }
+  ],
+  "estimates_before": [
+    {
+      "scenario": "zp.town",
+      "seconds": 2,
+      "basis": "size"
+    }
+  ],
+  "job_states": {
+    "places": [
+      {
+        "scenario": "zp.town",
+        "geocoder": "zp.g",
+        "title": {
+          "en_US": "towns"
+        },
+        "approx_bytes": 1000000,
+        "state": "missing",
+        "row_count": null,
+        "estimate_seconds": true
+      }
+    ],
+    "build": null
+  },
+  "job_files": [
+    {
+      "scenario": "zp.town",
+      "title": {
+        "en_US": "towns"
+      },
+      "approx_bytes": 1000000,
+      "files": [
+        {
+          "name": "zp_town.csv",
+          "url": "https://example.com/zp/zp_town.csv"
+        }
+      ]
+    }
+  ],
+  "job_build_state": null,
+  "job_start_no_queue": "queue_unavailable 503",
+  "load_first": {
+    "loaded": [
+      {
+        "scenario": "zp.town",
+        "scenario_version": "2026",
+        "row_count": 5
+      }
+    ],
+    "unchanged": [],
+    "removed": [],
+    "stages": [
+      "zp.town 1/1 reading",
+      "zp.town 1/1 writing"
+    ]
+  },
+  "rows_first": [
+    {
+      "source": "zp.town",
+      "level": "zp.detail",
+      "code": "01100-0002",
+      "parent_code": "01100",
+      "name": "北海道札幌市南一条二丁目",
+      "name_local": "南一条二丁目",
+      "key": "北海道札幌市南一条二丁目",
+      "own_key": "南一条二丁目",
+      "kana_key": "",
+      "own_kana_key": "",
+      "lng": 141.36,
+      "lat": 43.05
+    },
+    {
+      "source": "zp.town",
+      "level": "zp.detail",
+      "code": "13104-0001",
+      "parent_code": "13104",
+      "name": "東京都新宿区ＡＢＣ　西新宿一丁目",
+      "name_local": "ＡＢＣ　西新宿一丁目",
+      "key": "東京都新宿区abc西新宿一丁目",
+      "own_key": "abc西新宿一丁目",
+      "kana_key": "",
+      "own_kana_key": "",
+      "lng": 139.69,
+      "lat": 35.69
+    },
+    {
+      "source": "zp.town",
+      "level": "zp.detail",
+      "code": "13104-0003",
+      "parent_code": "13104",
+      "name": "東京都新宿区欠け町三丁目",
+      "name_local": "欠け町三丁目",
+      "key": "東京都新宿区欠け町三丁目",
+      "own_key": "欠け町三丁目",
+      "kana_key": "",
+      "own_kana_key": "",
+      "lng": 139.71,
+      "lat": 35.71
+    },
+    {
+      "source": "zp.town",
+      "level": "zp.town",
+      "code": "01100-0001",
+      "parent_code": "01100",
+      "name": "北海道札幌市北一条",
+      "name_local": "北一条",
+      "key": "北海道札幌市北一条",
+      "own_key": "北一条",
+      "kana_key": "",
+      "own_kana_key": "",
+      "lng": 141.35,
+      "lat": 43.06
+    },
+    {
+      "source": "zp.town",
+      "level": "zp.town",
+      "code": "13104-0002",
+      "parent_code": "13104",
+      "name": "東京都新宿区カンマ,タブ\t改行\n名",
+      "name_local": "カンマ,タブ\t改行\n名",
+      "key": "東京都新宿区カンマ,タブ改行名",
+      "own_key": "カンマ,タブ改行名",
+      "kana_key": "",
+      "own_kana_key": "",
+      "lng": 139.7,
+      "lat": 35.7
+    }
+  ],
+  "versions_first": [
+    {
+      "source": "zp.town",
+      "scenario_version": "2026",
+      "row_count": 5,
+      "timed": true
+    }
+  ],
+  "statuses_after": [
+    {
+      "geocoder": "zp.g",
+      "scenario": "zp.town",
+      "state": "current",
+      "row_count": 5
+    }
+  ],
+  "estimates_after": [
+    {
+      "scenario": "zp.town",
+      "seconds": true,
+      "basis": "previous"
+    }
+  ],
+  "load_again": {
+    "loaded": [],
+    "unchanged": [
+      "zp.town"
+    ],
+    "removed": [],
+    "stages": []
+  },
+  "statuses_stale": [
+    {
+      "geocoder": "zp.g",
+      "scenario": "zp.town",
+      "state": "stale",
+      "row_count": 5
+    }
+  ],
+  "load_stale": {
+    "loaded": [
+      {
+        "scenario": "zp.town",
+        "scenario_version": "2027",
+        "row_count": 5
+      }
+    ],
+    "unchanged": [],
+    "removed": [],
+    "stages": [
+      "zp.town 1/1 reading",
+      "zp.town 1/1 writing"
+    ]
+  },
+  "versions_stale": [
+    {
+      "source": "zp.town",
+      "scenario_version": "2027",
+      "row_count": 5,
+      "timed": true
+    }
+  ],
+  "load_force": {
+    "loaded": [
+      {
+        "scenario": "zp.town",
+        "scenario_version": "2027",
+        "row_count": 5
+      }
+    ],
+    "unchanged": [],
+    "removed": [],
+    "stages": [
+      "zp.town 1/1 reading",
+      "zp.town 1/1 writing"
+    ]
+  },
+  "built_search": {
+    "prefix of the full name": [
+      "zp.g:zp.town:北海道札幌市北一条",
+      "zp.g:zp.detail:北海道札幌市南一条二丁目"
+    ],
+    "own name": [
+      "zp.g:zp.town:北海道札幌市北一条"
+    ],
+    "1 character matches by prefix only": [
+      "zp.g:zp.town:北海道札幌市北一条",
+      "zp.g:zp.detail:北海道札幌市南一条二丁目"
+    ],
+    "1 character (in the middle) does not match": [],
+    "substring match (3 or more characters)": [
+      "zp.g:zp.detail:東京都新宿区ＡＢＣ　西新宿一丁目"
+    ],
+    "full-width characters, spaces, upper case": [
+      "zp.g:zp.detail:東京都新宿区ＡＢＣ　西新宿一丁目"
+    ],
+    "special characters of LIKE": [],
+    "no match": [],
+    "count": [
+      "zp.g:zp.town:北海道札幌市北一条"
+    ],
+    "empty": []
+  },
+  "built_search_kana": {
+    "katakana (reading of the full name)": [],
+    "hiragana": [],
+    "half-width katakana": [],
+    "small kana in the input become large kana": [],
+    "small kana (tsu) match as large kana": [],
+    "input in progress": [],
+    "own reading": [],
+    "1 character does not appear": [],
+    "mixed kanji matches names only": [],
+    "row with a missing reading": [],
+    "no match": []
+  },
+  "search_places": [
+    {
+      "kind": "place",
+      "level": "zp.detail",
+      "level_label": "detail",
+      "rank": "sublocality",
+      "label": "東京都新宿区ＡＢＣ　西新宿一丁目",
+      "bbox": null
+    }
+  ],
+  "built_children": {
+    "under Sapporo-shi (in town id order)": {
+      "more": false,
+      "rows": [
+        "zp.town:01100-0001:北一条",
+        "zp.detail:01100-0002:南一条二丁目"
+      ]
+    },
+    "code with the same beginning (short code)": {
+      "more": false,
+      "rows": [
+        "zp.town:01100-0001:北一条",
+        "zp.detail:01100-0002:南一条二丁目"
+      ]
+    },
+    "filter by name": {
+      "more": false,
+      "rows": [
+        "zp.detail:01100-0002:南一条二丁目"
+      ]
+    },
+    "filter by reading (hiragana)": {
+      "more": false,
+      "rows": []
+    },
+    "no match": {
+      "more": false,
+      "rows": []
+    },
+    "code without towns": {
+      "more": false,
+      "rows": []
+    },
+    "cut by count": {
+      "more": true,
+      "rows": [
+        "zp.town:01100-0001:北一条"
+      ]
+    }
+  },
+  "built_under": {
+    "札幌市": true,
+    "新宿区": true,
+    "none": false
+  },
+  "load_missing_file": {
+    "error": "missing_file: zp_town.csv",
+    "stages": []
+  },
+  "load_removed": {
+    "loaded": [],
+    "unchanged": [],
+    "removed": [
+      "zp.town"
+    ],
+    "stages": []
+  },
+  "rows_removed": [],
+  "built_search_removed": [],
+  "versions_removed": [],
+  "failures": []
+}

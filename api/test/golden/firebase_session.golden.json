@@ -1,0 +1,614 @@
+{
+  "01 GET /auth/provider": {
+    "providers omitted (google only), same projectId": [
+      {
+        "provider": "firebase",
+        "password_reset": false,
+        "firebase": {
+          "providers": [
+            "google"
+          ],
+          "allow_signup": false,
+          "project_id_match": true
+        }
+      }
+    ],
+    "different projectId": [
+      {
+        "provider": "firebase",
+        "password_reset": false,
+        "firebase": {
+          "providers": [
+            "google"
+          ],
+          "allow_signup": false,
+          "project_id_match": false
+        }
+      }
+    ],
+    "projectId not sent": [
+      {
+        "provider": "firebase",
+        "password_reset": false,
+        "firebase": {
+          "providers": [
+            "google"
+          ],
+          "allow_signup": false,
+          "project_id_match": false
+        }
+      }
+    ],
+    "projectId is an array": [
+      {
+        "provider": "firebase",
+        "password_reset": false,
+        "firebase": {
+          "providers": [
+            "google"
+          ],
+          "allow_signup": false,
+          "project_id_match": false
+        }
+      }
+    ],
+    "unknown names and duplicates dropped, allow_signup": [
+      {
+        "provider": "firebase",
+        "password_reset": false,
+        "firebase": {
+          "providers": [
+            "password",
+            "google"
+          ],
+          "allow_signup": true,
+          "project_id_match": true
+        }
+      }
+    ],
+    "allow_signup is false without password": [
+      {
+        "provider": "firebase",
+        "password_reset": false,
+        "firebase": {
+          "providers": [
+            "google",
+            "github"
+          ],
+          "allow_signup": false,
+          "project_id_match": true
+        }
+      }
+    ],
+    "password (does not return firebase)": [
+      {
+        "provider": "password",
+        "password_reset": false
+      }
+    ]
+  },
+  "02 not firebase": {
+    "POST /auth/firebase/session": {
+      "status": 400,
+      "reason": "auth_type_not_firebase",
+      "cookie": false
+    }
+  },
+  "03 wrong way of sending": {
+    "no body": {
+      "status": 400,
+      "reason": "missing_token",
+      "cookie": false
+    },
+    "id_token is empty": {
+      "status": 400,
+      "reason": "missing_token",
+      "cookie": false
+    },
+    "id_token is not a string": {
+      "status": 400,
+      "reason": "missing_token",
+      "cookie": false
+    },
+    "wrong path (404)": 404
+  },
+  "04 tokens that pass": {
+    "first time (created as user; passes even if email_verified is false)": {
+      "status": 200,
+      "row": [
+        {
+          "next": "signed_in"
+        }
+      ],
+      "session": {
+        "role": "user",
+        "uid": true,
+        "provider_is_issuer": true,
+        "id_token_kept": false
+      }
+    },
+    "second time (the previous session is deleted)": {
+      "status": 200,
+      "row": [
+        {
+          "next": "signed_in"
+        }
+      ],
+      "session": {
+        "role": "user",
+        "uid": true,
+        "provider_is_issuer": true,
+        "id_token_kept": false
+      },
+      "old_session_left": false
+    },
+    "same uid": true,
+    "email and password (password in providers)": {
+      "status": 200,
+      "row": [
+        {
+          "next": "signed_in"
+        }
+      ],
+      "session": {
+        "role": "user",
+        "uid": true,
+        "provider_is_issuer": true,
+        "id_token_kept": false
+      }
+    },
+    "a method not in providers (github) passes too": {
+      "status": 200,
+      "row": [
+        {
+          "next": "signed_in"
+        }
+      ],
+      "session": {
+        "role": "user",
+        "uid": true,
+        "provider_is_issuer": true,
+        "id_token_kept": false
+      }
+    },
+    "phone": {
+      "status": 200,
+      "row": [
+        {
+          "next": "signed_in"
+        }
+      ],
+      "session": {
+        "role": "user",
+        "uid": true,
+        "provider_is_issuer": true,
+        "id_token_kept": false
+      }
+    },
+    "read the Firebase JWKS": true
+  },
+  "05 tokens that fail (401, no session created)": {
+    "another project (audience)": {
+      "status": 401,
+      "reason": "invalid_token",
+      "cookie": false
+    },
+    "another issuer": {
+      "status": 401,
+      "reason": "invalid_token",
+      "cookie": false
+    },
+    "expired": {
+      "status": 401,
+      "reason": "invalid_token",
+      "cookie": false
+    },
+    "another key": {
+      "status": 401,
+      "reason": "invalid_token",
+      "cookie": false
+    },
+    "anonymous": {
+      "status": 401,
+      "reason": "invalid_token",
+      "cookie": false
+    },
+    "no firebase claim": {
+      "status": 401,
+      "reason": "invalid_token",
+      "cookie": false
+    },
+    "no sub": {
+      "status": 401,
+      "reason": "invalid_token",
+      "cookie": false
+    },
+    "a string that is not a JWT": {
+      "status": 401,
+      "reason": "invalid_token",
+      "cookie": false
+    },
+    "if it fails, the previous session is kept": {
+      "status": 401,
+      "reason": "invalid_token",
+      "cookie": false
+    },
+    "still there": true
+  },
+  "06 Bearer JWT does not use anonymous either": {
+    "google": {
+      "status": 200,
+      "role": "user",
+      "uid": true
+    },
+    "anonymous (guest)": {
+      "status": 200,
+      "role": "guest",
+      "uid": false
+    }
+  },
+  "07 GET /auth/login is 400 for firebase": {
+    "status": 400
+  },
+  "08 while waiting for the first admin": {
+    "new person (not created; held, gets first_admin)": {
+      "status": 200,
+      "row": [
+        {
+          "next": "first_admin"
+        }
+      ],
+      "session": {
+        "role": "guest",
+        "uid": false,
+        "provider_is_issuer": false,
+        "id_token_kept": false,
+        "pending": {
+          "iss": "<issuer>",
+          "sub": "gold-fb-fa-new",
+          "email": "fa-new@example.jp",
+          "name": "fa-new"
+        }
+      }
+    },
+    "existing person with no intent (signed_in as is)": {
+      "status": 200,
+      "row": [
+        {
+          "next": "signed_in"
+        }
+      ],
+      "session": {
+        "role": "user",
+        "uid": true,
+        "provider_is_issuer": true,
+        "id_token_kept": false
+      }
+    },
+    "existing person with intent (first_admin)": {
+      "status": 200,
+      "row": [
+        {
+          "next": "first_admin"
+        }
+      ],
+      "session": {
+        "role": "guest",
+        "uid": false,
+        "provider_is_issuer": false,
+        "id_token_kept": false,
+        "pending": {
+          "iss": "<issuer>",
+          "sub": "gold-fb-google",
+          "email": "google@example.jp",
+          "name": "google"
+        }
+      }
+    },
+    "first_admin as the string true (not counted as intent)": {
+      "status": 200,
+      "row": [
+        {
+          "next": "signed_in"
+        }
+      ],
+      "session": {
+        "role": "user",
+        "uid": true,
+        "provider_is_issuer": true,
+        "id_token_kept": false
+      }
+    },
+    "no ticket with a wrong setup right": "setup_mismatch"
+  },
+  "09 claim with the hold": {
+    "hold": {
+      "status": 200,
+      "row": [
+        {
+          "next": "first_admin"
+        }
+      ],
+      "session": {
+        "role": "guest",
+        "uid": false,
+        "provider_is_issuer": false,
+        "id_token_kept": false,
+        "pending": {
+          "iss": "<issuer>",
+          "sub": "gold-fb-fa-admin",
+          "email": "fa-admin@example.jp",
+          "name": "fa-admin"
+        }
+      }
+    },
+    "claim": {
+      "status": 200,
+      "role": "admin",
+      "new_session_role": "admin",
+      "control_session_left": false
+    },
+    "not waiting afterwards (a new person is created as user)": {
+      "status": 200,
+      "row": [
+        {
+          "next": "signed_in"
+        }
+      ],
+      "session": {
+        "role": "user",
+        "uid": true,
+        "provider_is_issuer": true,
+        "id_token_kept": false
+      }
+    }
+  },
+  "10 registered users": [
+    {
+      "subject": "gold-fb-after",
+      "provider_is_issuer": true,
+      "email": "after@example.jp",
+      "display_name": "after",
+      "role": "user",
+      "versions": 1
+    },
+    {
+      "subject": "gold-fb-fa-admin",
+      "provider_is_issuer": true,
+      "email": "fa-admin@example.jp",
+      "display_name": "fa-admin",
+      "role": "admin",
+      "versions": 1
+    },
+    {
+      "subject": "gold-fb-github",
+      "provider_is_issuer": true,
+      "email": "github@example.jp",
+      "display_name": "github",
+      "role": "user",
+      "versions": 1
+    },
+    {
+      "subject": "gold-fb-google",
+      "provider_is_issuer": true,
+      "email": "google@example.jp",
+      "display_name": "google",
+      "role": "user",
+      "versions": 1
+    },
+    {
+      "subject": "gold-fb-password",
+      "provider_is_issuer": true,
+      "email": "password@example.jp",
+      "display_name": "password",
+      "role": "user",
+      "versions": 1
+    },
+    {
+      "subject": "gold-fb-phone",
+      "provider_is_issuer": true,
+      "email": "phone@example.jp",
+      "display_name": "phone",
+      "role": "user",
+      "versions": 1
+    }
+  ],
+  "11 new_user": {
+    "created as admin with 2 roles": {
+      "status": 200,
+      "row": [
+        {
+          "next": "signed_in"
+        }
+      ],
+      "session": {
+        "role": "admin",
+        "uid": true,
+        "provider_is_issuer": true,
+        "id_token_kept": false
+      }
+    },
+    "existing person is not changed": {
+      "status": 200,
+      "row": [
+        {
+          "next": "signed_in"
+        }
+      ],
+      "session": {
+        "role": "user",
+        "uid": true,
+        "provider_is_issuer": true,
+        "id_token_kept": false
+      }
+    },
+    "Bearer JWT is the same": {
+      "status": 200,
+      "role": "admin",
+      "uid": true
+    },
+    "new_user of GET /users/pg_roles": {
+      "invalid": false,
+      "role": "admin",
+      "pg_roles": [
+        "golden_fb_missing",
+        "golden_fb_other"
+      ],
+      "pg_role": "golden_fb_missing",
+      "unusable": [
+        "golden_fb_missing",
+        "golden_fb_other"
+      ]
+    },
+    "POST /setup/valid_new_user": {
+      "status": true,
+      "unusable": [
+        "golden_fb_missing"
+      ],
+      "candidates_is_array": true
+    },
+    "wrong shape (role: system) is not created": {
+      "status": 503,
+      "reason": "provisioning_failed",
+      "cookie": false
+    },
+    "existing person can sign in even with the wrong shape": {
+      "status": 200,
+      "row": [
+        {
+          "next": "signed_in"
+        }
+      ],
+      "session": {
+        "role": "user",
+        "uid": true,
+        "provider_is_issuer": true,
+        "id_token_kept": false
+      }
+    },
+    "GET /users/pg_roles with the wrong shape": {
+      "invalid": true,
+      "role": "user",
+      "pg_roles": [],
+      "pg_role": null,
+      "unusable": []
+    },
+    "pg_roles only (no default role)": {
+      "status": 200,
+      "row": [
+        {
+          "next": "signed_in"
+        }
+      ],
+      "session": {
+        "role": "user",
+        "uid": true,
+        "provider_is_issuer": true,
+        "id_token_kept": false
+      }
+    },
+    "CheckAuthConfig": {
+      "role: system": "INVALID_NEW_USER",
+      "pg_role is not in the set": "INVALID_NEW_USER",
+      "pg_roles is a string": "INVALID_NEW_USER",
+      "unusable roles pass": true
+    },
+    "created rows": [
+      {
+        "subject": "gold-fb-google",
+        "role": "user",
+        "pg_role": null,
+        "pg_roles": []
+      },
+      {
+        "subject": "gold-fb-nu-bearer",
+        "role": "admin",
+        "pg_role": "golden_fb_missing",
+        "pg_roles": [
+          "golden_fb_missing",
+          "golden_fb_other"
+        ]
+      },
+      {
+        "subject": "gold-fb-nu-new",
+        "role": "admin",
+        "pg_role": "golden_fb_missing",
+        "pg_roles": [
+          "golden_fb_missing",
+          "golden_fb_other"
+        ]
+      },
+      {
+        "subject": "gold-fb-nu-set-only",
+        "role": "user",
+        "pg_role": null,
+        "pg_roles": [
+          "golden_fb_a"
+        ]
+      }
+    ]
+  },
+  "12 a Firebase password change deletes the AI key": {
+    "created": 200,
+    "a change before the key keeps it": true,
+    "unreadable (500) keeps it": true,
+    "a login without a password keeps it": true,
+    "not read if apiKey is not sent": true,
+    "not read if apiKey has the wrong shape": true,
+    "a change after the key deletes it": false,
+    "lookup calls": [
+      {
+        "key": true,
+        "token_sent": true
+      },
+      {
+        "key": true,
+        "token_sent": true
+      },
+      {
+        "key": true,
+        "token_sent": true
+      },
+      {
+        "key": true,
+        "token_sent": true
+      }
+    ]
+  },
+  "13 a disabled person": {
+    "disable": true,
+    "sessions from before disabling are gone": true,
+    "exchange endpoint": {
+      "status": 403,
+      "reason": "user_disabled",
+      "cookie": false
+    },
+    "exchange endpoint with intent": {
+      "status": 403,
+      "reason": "user_disabled",
+      "cookie": false
+    },
+    "Bearer JWT": 403,
+    "not recreated (same number of versions)": true,
+    "re-enable": true,
+    "exchange endpoint after re-enabling": {
+      "status": 200,
+      "row": [
+        {
+          "next": "signed_in"
+        }
+      ],
+      "session": {
+        "role": "user",
+        "uid": true,
+        "provider_is_issuer": true,
+        "id_token_kept": false
+      }
+    },
+    "Bearer after re-enabling": {
+      "status": 200,
+      "role": "user",
+      "uid": true
+    }
+  }
+}

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>kazamap-webui</title>
+    <!--
+      Boot skeleton. While the JS and the pack language load, a box where the logo goes and a bar pulse faintly, without text
+      (the language is not decided yet). The shape matches the waiting screen of views/startup.tsx; the colors are background.default and divider of
+      manager/theme.ts (light or dark from the user's choice set by /boot_theme.js, else the OS).
+      Not shown for the first 400ms (it usually passes in a moment, so no flicker). React draws the same boxes in BootSkeleton of locales/index.tsx and keeps the timing
+    -->
+    <script src="/boot_theme.js"></script>
+    <style>
+      body { margin: 0; background: #f3f3f8; }
+      .kz-boot { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px;
+        opacity: 0; animation: kz-boot-in 300ms ease-in var(--kz-boot-in, 400ms) forwards; }
+      .kz-boot > div { background: #dfe1e9; animation: kz-boot-pulse 1600ms ease-in-out var(--kz-boot-phase, 0ms) infinite; }
+      .kz-boot-logo { width: 168px; height: 40px; border-radius: 8px; }
+      .kz-boot-bar { width: 160px; height: 4px; border-radius: 2px; }
+      .kz-boot-line { width: 120px; height: 12px; border-radius: 6px; }
+      @keyframes kz-boot-in { to { opacity: 1; } }
+      @keyframes kz-boot-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+      html[data-kz-boot="dark"] body { background: #111318; }
+      html[data-kz-boot="dark"] .kz-boot > div { background: #3a3d44; }
+      @media (prefers-color-scheme: dark) {
+        html:not([data-kz-boot="light"]) body { background: #111318; }
+        html:not([data-kz-boot="light"]) .kz-boot > div { background: #3a3d44; }
+      }
+      @media (prefers-reduced-motion: reduce) { .kz-boot > div { animation: none; } }
+    </style>
+  </head>
+  <body>
+    <div id="root"><div class="kz-boot" aria-busy="true"><div class="kz-boot-logo"></div><div class="kz-boot-bar"></div><div class="kz-boot-line"></div></div></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

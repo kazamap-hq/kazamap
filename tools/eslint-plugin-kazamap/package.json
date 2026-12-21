@@ -1,0 +1,14 @@
+{
+  "name": "eslint-plugin-kazamap",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "description": "Local ESLint rules for kazamap (comments must be in English).",
+  "exports": {
+    ".": "./index.mjs"
+  },
+  "peerDependencies": {
+    "@typescript-eslint/parser": ">=8",
+    "eslint": ">=9"
+  }
+}

@@ -1,0 +1,226 @@
+{
+  "db": [
+    {
+      "input": "postgres://kazamap:kazamap_init@db:5432/kazamap",
+      "result": {
+        "host": "db",
+        "port": 5432,
+        "user": "kazamap",
+        "password": "kazamap_init",
+        "database": "kazamap"
+      }
+    },
+    {
+      "input": "postgresql://u%40x:p%3Ass@mydb.abc.ap-northeast-1.rds.amazonaws.com:6543/my%20db?sslmode=require",
+      "result": {
+        "host": "mydb.abc.ap-northeast-1.rds.amazonaws.com",
+        "port": 6543,
+        "user": "u@x",
+        "password": "p:ss",
+        "database": "my db",
+        "ssl": {
+          "rejectUnauthorized": false
+        }
+      }
+    },
+    {
+      "input": "postgres://u:p@h/d?sslmode=disable&application_name=a",
+      "result": {
+        "host": "h",
+        "port": 5432,
+        "user": "u",
+        "password": "p",
+        "database": "d",
+        "ssl": false
+      }
+    },
+    {
+      "input": "postgres://u:p@h/d?sslmode=prefer",
+      "result": {
+        "host": "h",
+        "port": 5432,
+        "user": "u",
+        "password": "p",
+        "database": "d"
+      }
+    },
+    {
+      "input": "postgres://u:p@h/d?sslmode=verify-full",
+      "result": {
+        "host": "h",
+        "port": 5432,
+        "user": "u",
+        "password": "p",
+        "database": "d",
+        "ssl": true
+      }
+    },
+    {
+      "input": "postgres://u:p@h/d?sslmode=no-verify",
+      "result": {
+        "host": "h",
+        "port": 5432,
+        "user": "u",
+        "password": "p",
+        "database": "d",
+        "ssl": {
+          "rejectUnauthorized": false
+        }
+      }
+    },
+    {
+      "input": "postgres://u:p@h/d?sslrootcert=/etc/passwd&sslkey=/etc/shadow&sslmode=verify-ca",
+      "result": {
+        "host": "h",
+        "port": 5432,
+        "user": "u",
+        "password": "p",
+        "database": "d",
+        "ssl": true
+      }
+    },
+    {
+      "input": "postgres://u:p@h/d?ssl%63ert=/etc/passwd&ssl%72ootcert=/etc/passwd&%73slkey=/etc/shadow",
+      "result": {
+        "host": "h",
+        "port": 5432,
+        "user": "u",
+        "password": "p",
+        "database": "d"
+      }
+    },
+    {
+      "input": "postgres://u:p@h/d?a=1&ssl%63ert=/etc/passwd#x",
+      "result": {
+        "host": "h",
+        "port": 5432,
+        "user": "u",
+        "password": "p",
+        "database": "d"
+      }
+    },
+    {
+      "input": "postgres://u:p@h/d?ssl%6dode=verify-full",
+      "result": {
+        "host": "h",
+        "port": 5432,
+        "user": "u",
+        "password": "p",
+        "database": "d",
+        "ssl": true
+      }
+    },
+    {
+      "input": "postgres://u:p@h:5432/d?ssl=true",
+      "result": {
+        "host": "h",
+        "port": 5432,
+        "user": "u",
+        "password": "p",
+        "database": "d",
+        "ssl": true
+      }
+    },
+    {
+      "input": "postgres://u:p@h:99999/d",
+      "result": null
+    },
+    {
+      "input": "  postgres://h/d  ",
+      "result": {
+        "host": "h",
+        "port": 5432,
+        "database": "d"
+      }
+    },
+    {
+      "input": "postgres://u@h",
+      "result": null
+    },
+    {
+      "input": "mysql://u:p@h/d",
+      "result": null
+    },
+    {
+      "input": "/var/run/postgresql kazamap",
+      "result": null
+    },
+    {
+      "input": "not a url",
+      "result": null
+    },
+    {
+      "input": "",
+      "result": null
+    }
+  ],
+  "redis": [
+    {
+      "input": "redis://redis-app:6379",
+      "result": {
+        "host": "redis-app",
+        "port": 6379,
+        "database": 0
+      }
+    },
+    {
+      "input": "redis://:p%40w@r:6380/3",
+      "result": {
+        "host": "r",
+        "port": 6380,
+        "password": "p@w",
+        "database": 3
+      }
+    },
+    {
+      "input": "redis://user:pass@r/x",
+      "result": {
+        "host": "r",
+        "port": 6379,
+        "user": "user",
+        "password": "pass",
+        "database": 0
+      }
+    },
+    {
+      "input": "rediss://r:6380",
+      "result": null
+    },
+    {
+      "input": "http://r",
+      "result": null
+    }
+  ],
+  "rds": [
+    {
+      "host": "mydb.abc.ap-northeast-1.rds.amazonaws.com",
+      "rds": true
+    },
+    {
+      "host": "cluster.cluster-abc.us-east-1.rds.amazonaws.com",
+      "rds": true
+    },
+    {
+      "host": "db",
+      "rds": false
+    },
+    {
+      "host": "rds.amazonaws.com.example.jp",
+      "rds": false
+    }
+  ],
+  "password": [
+    {
+      "length": 24,
+      "alnum": true
+    },
+    {
+      "length": 8,
+      "alnum": true
+    },
+    {
+      "length": 64,
+      "alnum": true
+    }
+  ]
+}

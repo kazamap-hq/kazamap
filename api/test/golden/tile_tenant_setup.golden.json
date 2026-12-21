@@ -1,0 +1,425 @@
+{
+  "01 expansion of $T_v1{}": {
+    "$T{a}": "\"s\".\"p_a\"",
+    "$T_v0{a}": "\"s\".\"p_a\"",
+    "$T_v1{a}": "\"s\".\"p_a_v1\"",
+    "$T_v12{a}": "\"s\".\"p_a_v12\"",
+    "$T_v1{ is also recognized as a template (HasSchemaTemplate; used by code that builds SQL with embedded identifiers)": true
+  },
+  "02 migrate at every startup (no db.yaml, tenants only)": {
+    "exit code": 0,
+    "log": [
+      "[Migrate] tenant city-x (servers.yaml)",
+      "[Migrate] admin and regular users are separated (system_role: golden_ts_a_owner), so the startup migrate is skipped. The tile-server schema does not exist yet; an administrator sets it up with kazamap-tile tenant setup city-x --su-user <admin user>",
+      "[Migrate] version: DB none / migrate/ <latest> (uninitialized)",
+      "[Migrate] tenant city-y (servers.yaml)",
+      "[Migrate] done",
+      "[Migrate] tenant city-z (servers.yaml)",
+      "[Migrate] admin and regular users are separated (system_role: golden_ts_z_owner), so the startup migrate is skipped. The tile-server schema does not exist yet; an administrator sets it up with kazamap-tile tenant setup city-z --su-user <admin user>",
+      "[Migrate] version: DB none / migrate/ <latest> (uninitialized)"
+    ],
+    "db_versions of city-y (not split)": {
+      "system column": true,
+      "systems": [
+        "v0"
+      ],
+      "all finished": true
+    },
+    "schema owner of city-y": "golden_ts_b_app",
+    "schema of city-x (split setup)": null
+  },
+  "03 config check (city-x not yet set up, city-z outdated)": {
+    "code": 1,
+    "stdout": [
+      "[SERVERS] tenant \"city-x\": <host>:<port>/golden_ts_a (schema golden_ts_tile), auth=none, role_mode=switch",
+      "[SERVERS] tenant \"city-y\": <host>:<port>/golden_ts_b (schema golden_ts_tile), auth=none, role_mode=switch",
+      "[SERVERS] tenant \"city-z\": <host>:<port>/golden_ts_b (schema golden_ts_old), auth=none, role_mode=switch",
+      "NG city-x (/v1/city-x/)",
+      "   target <host>:<port>/golden_ts_a (schema golden_ts_tile), auth=none, role_mode=switch",
+      "   version uninitialized (system v0, DB none, tile-server <latest>)",
+      "   to run: kazamap-tile tenant setup city-x [--su-user <admin user>]",
+      "   render user none (user SQL runs as the connection user / pg_role)",
+      "OK city-y (/v1/city-y/)",
+      "   target <host>:<port>/golden_ts_b (schema golden_ts_tile), auth=none, role_mode=switch",
+      "   version ok",
+      "   render user none (user SQL runs as the connection user / pg_role)",
+      "NG city-z (/v1/city-z/)",
+      "   target <host>:<port>/golden_ts_b (schema golden_ts_old), auth=none, role_mode=switch",
+      "   version outdated (system v0, DB 0.0.0, tile-server <latest>)",
+      "   to run: kazamap-tile migrate --tenant city-z --su-user <admin user>",
+      "   render user none (user SQL runs as the connection user / pg_role)",
+      "-- Redis no redis.yaml (tile-server creates it from REDIS_URL at startup)"
+    ],
+    "stderr": [
+      "[SECURITY] tenant \"city-x\": auth: none — anyone who can reach tile-server can run SQL on this tenant's DB (/v1/city-x/layers). Keep it on an internal network or restrict it in front. No render user: the SQL runs as the owner of the tile-server schema and can rewrite other layers. Set db.render.",
+      "[SECURITY] tenant \"city-y\": auth: none — anyone who can reach tile-server can run SQL on this tenant's DB (/v1/city-y/layers). Keep it on an internal network or restrict it in front. No render user: the SQL runs as the owner of the tile-server schema and can rewrite other layers. Set db.render.",
+      "[SECURITY] tenant \"city-z\": auth: none — anyone who can reach tile-server can run SQL on this tenant's DB (/v1/city-z/layers). Keep it on an internal network or restrict it in front. No render user: the SQL runs as the owner of the tile-server schema and can rewrite other layers. Set db.render."
+    ]
+  },
+  "04 before the server's migrate (only city-x gives 503)": {
+    "create on city-x": {
+      "status": 503,
+      "reason": "db_version_uninitialized",
+      "message": {
+        "db": null,
+        "api": "<latest>",
+        "system": "v0",
+        "tenant_setup": true
+      }
+    },
+    "create on city-z (v0 is outdated)": {
+      "status": 503,
+      "reason": "db_version_outdated",
+      "message": {
+        "db": "<older>",
+        "api": "<latest>",
+        "system": "v0",
+        "su_user_upgrade": true
+      }
+    },
+    "create on city-y": {
+      "status": 200
+    },
+    "city-y tile": {
+      "status": 200,
+      "who": [
+        "ts[golden_ts_b/golden_ts_b_app]"
+      ]
+    }
+  },
+  "05 tenant setup errors": {
+    "no admin user (with system_role)": {
+      "code": 1,
+      "stdout": [],
+      "stderr": [
+        "[Setup] failed city-x: SU_USER_REQUIRED: city-x in servers.yaml has system_role (golden_ts_a_owner), so an admin user (--su-user) is required"
+      ]
+    },
+    "admin user differs without system_role": {
+      "code": 1,
+      "stdout": [],
+      "stderr": [
+        "[Setup] failed city-y: SYSTEM_ROLE_REQUIRED: to separate the admin user (<su>) from the connection user (golden_ts_b_app), set system_role (the owner role, e.g. golden_ts_tile) in the db section of city-y in servers.yaml. Otherwise remove --su-user"
+      ]
+    },
+    "default": {
+      "code": 1,
+      "stdout": [],
+      "stderr": [
+        "[kazamap-tile] default (db.yaml) is set up via the webui setup (POST /setup) or node migrate.js --su-user",
+        "Usage:",
+        "  kazamap-tile config check [--file <servers.yaml>]",
+        "  kazamap-tile config rekey [--resume] [--yes]",
+        "  kazamap-tile tenant list",
+        "  kazamap-tile tenant add <name> --host <host> --database <db> --user <user> (--password <password> | --password-env <KZ_ENV_…>)",
+        "                   --system-schema <schema> [--port <port>] [--system-role <owner role>] [--auth key|none] [--role-mode switch|ignore] [--yes]",
+        "  kazamap-tile tenant setup <name> [--su-user <admin user>] [--su-password <password>]",
+        "  kazamap-tile tenant grant <name> --su-user <admin user> [--su-password <password>]",
+        "  kazamap-tile tenant move <name> [--host <host>] [--port <port>] [--database <db>] [--system-role <owner role>] [--ca <PEM file> | --ca-fingerprint <sha256>] [--servername <name>]",
+        "                   [--su-user <admin user>] [--su-password <password>] [--allow-missing-select] [--copy-system]",
+        "                   [--drop-old [--old-su-user <admin user of the old server>] [--old-su-password <password>]] [--no-reload] [--yes]",
+        "  kazamap-tile migrate [--tenant <name> | --all] [--server] [--su-user <admin user>] [--su-password <password>]",
+        "  kazamap-tile status [--json]",
+        "  kazamap-tile queue list [<queue> [--tenant <name>] [--state <state>] [--limit <n>]]",
+        "  kazamap-tile queue retry <queue> [<job id>] [--tenant <name>] [--yes]",
+        "  kazamap-tile queue clean <queue> (--failed | --completed | --waiting | --all | --active) [--tenant <name>] [--yes]",
+        "  kazamap-tile reload [--at <time>] [--timeout <seconds>] [--force]",
+        "  kazamap-tile reload --cancel",
+        "  kazamap-tile restart [--at <time>] [--timeout <seconds>] [--force]",
+        "  kazamap-tile restart --cancel",
+        "  kazamap-tile servers pull",
+        "Guide: https://docs.kazamap.com/tile-server-multi-db/ (add a tenant: §5, move a tenant to another database: §7.6)"
+      ]
+    },
+    "unknown tenant": {
+      "code": 1,
+      "stdout": [],
+      "stderr": [
+        "[kazamap-tile] tenant nope not found in servers.yaml",
+        "Usage:",
+        "  kazamap-tile config check [--file <servers.yaml>]",
+        "  kazamap-tile config rekey [--resume] [--yes]",
+        "  kazamap-tile tenant list",
+        "  kazamap-tile tenant add <name> --host <host> --database <db> --user <user> (--password <password> | --password-env <KZ_ENV_…>)",
+        "                   --system-schema <schema> [--port <port>] [--system-role <owner role>] [--auth key|none] [--role-mode switch|ignore] [--yes]",
+        "  kazamap-tile tenant setup <name> [--su-user <admin user>] [--su-password <password>]",
+        "  kazamap-tile tenant grant <name> --su-user <admin user> [--su-password <password>]",
+        "  kazamap-tile tenant move <name> [--host <host>] [--port <port>] [--database <db>] [--system-role <owner role>] [--ca <PEM file> | --ca-fingerprint <sha256>] [--servername <name>]",
+        "                   [--su-user <admin user>] [--su-password <password>] [--allow-missing-select] [--copy-system]",
+        "                   [--drop-old [--old-su-user <admin user of the old server>] [--old-su-password <password>]] [--no-reload] [--yes]",
+        "  kazamap-tile migrate [--tenant <name> | --all] [--server] [--su-user <admin user>] [--su-password <password>]",
+        "  kazamap-tile status [--json]",
+        "  kazamap-tile queue list [<queue> [--tenant <name>] [--state <state>] [--limit <n>]]",
+        "  kazamap-tile queue retry <queue> [<job id>] [--tenant <name>] [--yes]",
+        "  kazamap-tile queue clean <queue> (--failed | --completed | --waiting | --all | --active) [--tenant <name>] [--yes]",
+        "  kazamap-tile reload [--at <time>] [--timeout <seconds>] [--force]",
+        "  kazamap-tile reload --cancel",
+        "  kazamap-tile restart [--at <time>] [--timeout <seconds>] [--force]",
+        "  kazamap-tile restart --cancel",
+        "  kazamap-tile servers pull",
+        "Guide: https://docs.kazamap.com/tile-server-multi-db/ (add a tenant: §5, move a tenant to another database: §7.6)"
+      ]
+    },
+    "migrate --server without an admin user": {
+      "code": 1,
+      "stdout": [
+        "[Migrate] tenant city-y (servers.yaml)"
+      ],
+      "stderr": [
+        "[Migrate] failed city-y: SU_USER_REQUIRED: --server requires --su-user <admin user>"
+      ]
+    },
+    "migrate --tenant with --all": {
+      "code": 1,
+      "stdout": [],
+      "stderr": [
+        "[kazamap-tile] --tenant and --all cannot be used together",
+        "Usage:",
+        "  kazamap-tile config check [--file <servers.yaml>]",
+        "  kazamap-tile config rekey [--resume] [--yes]",
+        "  kazamap-tile tenant list",
+        "  kazamap-tile tenant add <name> --host <host> --database <db> --user <user> (--password <password> | --password-env <KZ_ENV_…>)",
+        "                   --system-schema <schema> [--port <port>] [--system-role <owner role>] [--auth key|none] [--role-mode switch|ignore] [--yes]",
+        "  kazamap-tile tenant setup <name> [--su-user <admin user>] [--su-password <password>]",
+        "  kazamap-tile tenant grant <name> --su-user <admin user> [--su-password <password>]",
+        "  kazamap-tile tenant move <name> [--host <host>] [--port <port>] [--database <db>] [--system-role <owner role>] [--ca <PEM file> | --ca-fingerprint <sha256>] [--servername <name>]",
+        "                   [--su-user <admin user>] [--su-password <password>] [--allow-missing-select] [--copy-system]",
+        "                   [--drop-old [--old-su-user <admin user of the old server>] [--old-su-password <password>]] [--no-reload] [--yes]",
+        "  kazamap-tile migrate [--tenant <name> | --all] [--server] [--su-user <admin user>] [--su-password <password>]",
+        "  kazamap-tile status [--json]",
+        "  kazamap-tile queue list [<queue> [--tenant <name>] [--state <state>] [--limit <n>]]",
+        "  kazamap-tile queue retry <queue> [<job id>] [--tenant <name>] [--yes]",
+        "  kazamap-tile queue clean <queue> (--failed | --completed | --waiting | --all | --active) [--tenant <name>] [--yes]",
+        "  kazamap-tile reload [--at <time>] [--timeout <seconds>] [--force]",
+        "  kazamap-tile reload --cancel",
+        "  kazamap-tile restart [--at <time>] [--timeout <seconds>] [--force]",
+        "  kazamap-tile restart --cancel",
+        "  kazamap-tile servers pull",
+        "Guide: https://docs.kazamap.com/tile-server-multi-db/ (add a tenant: §5, move a tenant to another database: §7.6)"
+      ]
+    }
+  },
+  "06 served after tenant setup city-x": {
+    "tenant setup": {
+      "code": 0,
+      "stdout": [
+        "[Setup] as <su>, prepared schemas golden_ts_tile and golden_ts_tile_cache owned by golden_ts_a_owner, and made golden_ts_a_app (login and password reset) a member",
+        "[Migrate] done",
+        "[Migrate] no migrations to apply for the server system (migrate/server/)",
+        "[Setup] version: <latest> (ok)",
+        "[Setup] done tenant city-x is ready to serve (running tile-servers recheck the version within 10 s)"
+      ],
+      "stderr": []
+    },
+    "schema owner": "golden_ts_a_owner",
+    "cache schema owner": "golden_ts_a_owner",
+    "db_versions": {
+      "system column": true,
+      "systems": [
+        "v0"
+      ],
+      "all finished": true
+    },
+    "create": {
+      "status": 200
+    },
+    "tile (city-x's DB, connection user)": {
+      "status": 200,
+      "who": [
+        "ts[golden_ts_a/golden_ts_a_app]"
+      ]
+    }
+  },
+  "07 an outdated v0 is brought up (city-z)": {
+    "migrate without an admin user (a split setup is not run)": {
+      "code": 0,
+      "stdout": [
+        "[Migrate] tenant city-z (servers.yaml)",
+        "[Migrate] admin and regular users are separated (system_role: golden_ts_z_owner), so the startup migrate is skipped. An administrator upgrades the version with kazamap-tile migrate --tenant city-z --su-user <admin user>",
+        "[Migrate] version: DB 0.0.0 / migrate/ <latest> (outdated)"
+      ],
+      "stderr": []
+    },
+    "migrate --tenant city-z --su-user": {
+      "code": 0,
+      "stdout": [
+        "[Migrate] tenant city-z (servers.yaml)",
+        "[Migrate] running as <su> with SET ROLE golden_ts_z_owner (schema golden_ts_old)",
+        "[Migrate] done",
+        "[Migrate] version: 0.0.0 → <latest> (ok)"
+      ],
+      "stderr": []
+    },
+    "db_versions": {
+      "system column": true,
+      "systems": [
+        "v0"
+      ],
+      "all finished": true
+    },
+    "create": {
+      "status": 200
+    }
+  },
+  "08 tenant list": {
+    "code": 0,
+    "stdout": [
+      "OK city-x (/v1/city-x/)",
+      "   target <host>:<port>/golden_ts_a (schema golden_ts_tile), auth=none, role_mode=switch",
+      "   version ok",
+      "   render user none (user SQL runs as the connection user / pg_role)",
+      "OK city-y (/v1/city-y/)",
+      "   target <host>:<port>/golden_ts_b (schema golden_ts_tile), auth=none, role_mode=switch",
+      "   version ok",
+      "   render user none (user SQL runs as the connection user / pg_role)",
+      "OK city-z (/v1/city-z/)",
+      "   target <host>:<port>/golden_ts_b (schema golden_ts_old), auth=none, role_mode=switch",
+      "   version ok",
+      "   render user none (user SQL runs as the connection user / pg_role)"
+    ],
+    "stderr": []
+  },
+  "09 startup log": [
+    "[DB_VERSION] tenant \"city-x\": uninitialized (system v0, db=-, tile-server=<latest>); its requests return 503 until resolved. Run: kazamap-tile tenant setup city-x [--su-user <admin user>]",
+    "[DB_VERSION] tenant \"city-z\": outdated (system v0, db=0.0.0, tile-server=<latest>); its requests return 503 until resolved. Run: kazamap-tile migrate --tenant city-z --su-user <admin user>"
+  ],
+  "10 no password printed": [],
+  "11 tenant setup covers roles and the render user's privileges": {
+    "render_select without db.render": [
+      "   error in servers.yaml (render_select needs db.render (the render user to grant SELECT to))"
+    ],
+    "render_select name format": [
+      "   error in servers.yaml (render_select must be a list of <schema>.<name> (no quotes, dots or spaces in the names))"
+    ],
+    "missing table (nothing is created)": {
+      "code": 1,
+      "stderr": [
+        "[Setup] failed city-w: db_render_select_not_found: render_select in city-w in servers.yaml has relations that do not exist: golden_ts_data.nope"
+      ],
+      "roles created": 0
+    },
+    "tenant setup": {
+      "code": 0,
+      "stdout": [
+        "[Setup] as <su>, prepared schemas golden_ts_w and golden_ts_w_cache owned by golden_ts_w_owner, and made golden_ts_w_app (created) a member",
+        "[Setup] render user golden_ts_w_render (created): SELECT on 2 relation(s), cache tables in golden_ts_w_cache",
+        "[Setup] done tenant city-w is ready to serve (running tile-servers recheck the version within 10 s)"
+      ],
+      "stderr": [
+        "[Setup] security_invoker views (the render user also needs SELECT on the tables they read): golden_ts_data.v_secret"
+      ]
+    },
+    "after setup": {
+      "app_scram": true,
+      "render_scram": true,
+      "render_strong": false,
+      "app_connect": true,
+      "render_connect": true,
+      "render_cache_create": true,
+      "render_secret": true,
+      "render_view": true,
+      "app_can_set_render": true,
+      "app_inherits_render": false
+    },
+    "login": {
+      "app": "ok",
+      "render": "ok"
+    },
+    "after recreation (SELECT is gone)": {
+      "render_secret": false,
+      "render_view": false
+    },
+    "tenant grant without an admin user": {
+      "code": 1,
+      "stderr": [
+        "[kazamap-tile] --su-user <admin user> is required"
+      ]
+    },
+    "tenant grant": {
+      "code": 0,
+      "stdout": [
+        "[Grant] render user golden_ts_w_render: SELECT on 2 relation(s), cache tables in golden_ts_w_cache",
+        "[Grant] done tenant city-w"
+      ],
+      "stderr": [
+        "[Grant] security_invoker views (the render user also needs SELECT on the tables they read): golden_ts_data.v_secret"
+      ]
+    },
+    "after grant": {
+      "render_secret": true,
+      "render_view": true,
+      "render_cache_create": true,
+      "app_can_set_render": true,
+      "app_inherits_render": false
+    },
+    "login after NOLOGIN": {
+      "app": "role \"golden_ts_w_app\" is not permitted to log in",
+      "render": "role \"golden_ts_w_render\" is not permitted to log in"
+    },
+    "second setup (LOGIN and password are set again)": {
+      "code": 0,
+      "stdout": [
+        "[Setup] as <su>, prepared schemas golden_ts_w and golden_ts_w_cache owned by golden_ts_w_owner, and made golden_ts_w_app (login and password reset) a member",
+        "[Setup] render user golden_ts_w_render (login and password reset): SELECT on 1 relation(s), cache tables in golden_ts_w_cache"
+      ],
+      "stderr": [],
+      "login": {
+        "connection user (new password)": "ok",
+        "connection user (previous password)": "password authentication failed for user \"golden_ts_w_app\"",
+        "render user (new password)": "ok",
+        "render user (previous password)": "password authentication failed for user \"golden_ts_w_render\""
+      }
+    },
+    "connection user is a strong role": {
+      "code": 1,
+      "stderr": [
+        "[Setup] failed city-w: db_user_not_allowed: the connection user golden_ts_w_app in city-w in servers.yaml is a privileged role (superuser, CREATEROLE, BYPASSRLS or REPLICATION) or the admin user itself; not changing its login or password. Remove those attributes by hand or use another user"
+      ],
+      "password not changed (logs in with the previous setup's password)": "ok"
+    },
+    "another tenant uses the same connection user with a different password": {
+      "config check": [
+        "!! city-w: golden_ts_w_app is also used by city-v with a different password (tenant setup stops; use a different user per tenant)",
+        "!! city-v: golden_ts_w_app is also used by city-w with a different password (tenant setup stops; use a different user per tenant)"
+      ],
+      "code": 1,
+      "stderr": [
+        "[Setup] failed city-w: db_login_password_conflict: golden_ts_w_app is also used by city-v with a different password in city-w in servers.yaml. tenant setup sets the password in servers.yaml on existing users, so the other tenants would stop connecting. Use a different user per tenant, or write the same password"
+      ],
+      "password not changed": "ok"
+    },
+    "render user is a strong role": {
+      "code": 1,
+      "stopped": true,
+      "not passed to the connection user": true
+    },
+    "no password printed": []
+  },
+  "12 PEM written directly in ssl.ca": {
+    "correct CA and servername": {
+      "connected over TLS": true,
+      "output": [
+        "OK city-x (/v1/city-x/)",
+        "   target <relay>/golden_ts_a (schema golden_ts_tile), auth=none, role_mode=switch",
+        "   version ok",
+        "   render user none (user SQL runs as the connection user / pg_role)"
+      ]
+    },
+    "no servername (connecting by IP does not match the CN)": {
+      "connected over TLS": false,
+      "output": [
+        "NG city-x (/v1/city-x/)",
+        "   target <relay>/golden_ts_a (schema golden_ts_tile), auth=none, role_mode=switch",
+        "   cannot connect to the DB or read the version (Hostname/IP does not match certificate's altnames: Host: localhost. is not cert's CN: golden-pg.local)"
+      ]
+    },
+    "another CA": {
+      "connected over TLS": false,
+      "output": [
+        "NG city-x (/v1/city-x/)",
+        "   target <relay>/golden_ts_a (schema golden_ts_tile), auth=none, role_mode=switch",
+        "   cannot connect to the DB or read the version (self-signed certificate)"
+      ]
+    }
+  }
+}

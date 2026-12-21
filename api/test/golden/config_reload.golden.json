@@ -1,0 +1,312 @@
+{
+  "1 first": {
+    "child": {
+      "import": {
+        "concurrency": 1
+      }
+    },
+    "same_object_while_unchanged": true
+  },
+  "1 after Put": {
+    "writer": {
+      "import": {
+        "concurrency": 2
+      }
+    },
+    "child_within_interval": {
+      "import": {
+        "concurrency": 1
+      }
+    },
+    "child_after_interval": {
+      "import": {
+        "concurrency": 2
+      }
+    },
+    "child_reloaded_object": true
+  },
+  "2 edited by hand": {
+    "child": {
+      "import": {
+        "concurrency": 3
+      }
+    },
+    "self": {
+      "import": {
+        "concurrency": 3
+      }
+    }
+  },
+  "3 half-written, wrong, removed": {
+    "empty": {
+      "child": {
+        "import": {
+          "concurrency": 3
+        }
+      }
+    },
+    "comment only": {
+      "child": {
+        "import": {
+          "concurrency": 3
+        }
+      }
+    },
+    "syntax error": {
+      "child": {
+        "import": {
+          "concurrency": 3
+        }
+      }
+    },
+    "removed": {
+      "child": {
+        "import": {
+          "concurrency": 3
+        }
+      }
+    },
+    "fixed": {
+      "child": {
+        "import": {
+          "concurrency": 4
+        }
+      }
+    }
+  },
+  "4 db and redis": {
+    "db": [
+      {
+        "host": "db-a",
+        "port": 5432
+      },
+      {
+        "host": "db-a",
+        "port": 5432
+      }
+    ],
+    "redis": [
+      {
+        "host": "redis-a",
+        "port": 6379
+      },
+      {
+        "host": "redis-a",
+        "port": 6379
+      }
+    ]
+  },
+  "5 auth": {
+    "before": {
+      "auth": {
+        "type": "firebase",
+        "project_id": "proj-a"
+      },
+      "oidc": {
+        "client_id": "proj-a",
+        "issuer": "https://securetoken.google.com/proj-a"
+      }
+    },
+    "within_interval": {
+      "type": "firebase",
+      "project_id": "proj-a"
+    },
+    "after": {
+      "auth": {
+        "type": "firebase",
+        "project_id": "proj-b"
+      },
+      "oidc": {
+        "client_id": "proj-b",
+        "issuer": "https://securetoken.google.com/proj-b"
+      }
+    }
+  },
+  "6 cors": {
+    "before": {
+      "allow_origin": "https://a.example",
+      "passed": true
+    },
+    "after": {
+      "allow_origin": "https://b.example",
+      "passed": true
+    }
+  },
+  "7 public_url": {
+    "none (environment variable)": {
+      "draft": {
+        "redirectUri": "http://env.example:8080/api/auth/callback",
+        "postLogout": "http://env.example:8080/"
+      },
+      "oidc_redirect_uri": "http://env.example:8080/api/auth/callback",
+      "post_logout_redirect_uri": "http://env.example:8080/",
+      "app_top": "http://env.example:8080/",
+      "password_set": "http://env.example:8080/password/set#token=tok",
+      "first_admin": "http://env.example:8080/first-admin/setup#setup=s",
+      "origin": "http://env.example:8080"
+    },
+    "https://map.example.jp/": {
+      "draft": {
+        "redirectUri": "https://map.example.jp/api/auth/callback",
+        "postLogout": "https://map.example.jp/"
+      },
+      "oidc_redirect_uri": "https://map.example.jp/api/auth/callback",
+      "post_logout_redirect_uri": "https://map.example.jp/",
+      "app_top": "https://map.example.jp/",
+      "password_set": "https://map.example.jp/password/set#token=tok",
+      "first_admin": "https://map.example.jp/first-admin/setup#setup=s",
+      "origin": "https://map.example.jp"
+    },
+    "${KZ_ENV_PUBLIC_URL}": {
+      "draft": {
+        "redirectUri": "https://from-env.example.jp/api/auth/callback",
+        "postLogout": "https://from-env.example.jp/"
+      },
+      "oidc_redirect_uri": "https://from-env.example.jp/api/auth/callback",
+      "post_logout_redirect_uri": "https://from-env.example.jp/",
+      "app_top": "https://from-env.example.jp/",
+      "password_set": "https://from-env.example.jp/password/set#token=tok",
+      "first_admin": "https://from-env.example.jp/first-admin/setup#setup=s",
+      "origin": "https://from-env.example.jp"
+    },
+    "${KZ_ENV_PUBLIC_URL} (with a path)": {
+      "draft": {
+        "redirectUri": "http://env.example:8080/api/auth/callback",
+        "postLogout": "http://env.example:8080/"
+      },
+      "oidc_redirect_uri": "http://env.example:8080/api/auth/callback",
+      "post_logout_redirect_uri": "http://env.example:8080/",
+      "app_top": "http://env.example:8080/",
+      "password_set": "http://env.example:8080/password/set#token=tok",
+      "first_admin": "http://env.example:8080/first-admin/setup#setup=s",
+      "origin": "http://env.example:8080"
+    },
+    "${KZ_ENV_GOLDEN_OTHER}": {
+      "draft": {
+        "redirectUri": "http://env.example:8080/api/auth/callback",
+        "postLogout": "http://env.example:8080/"
+      },
+      "oidc_redirect_uri": "http://env.example:8080/api/auth/callback",
+      "post_logout_redirect_uri": "http://env.example:8080/",
+      "app_top": "http://env.example:8080/",
+      "password_set": "http://env.example:8080/password/set#token=tok",
+      "first_admin": "http://env.example:8080/first-admin/setup#setup=s",
+      "origin": "http://env.example:8080"
+    },
+    "with a path": {
+      "draft": {
+        "redirectUri": "http://env.example:8080/api/auth/callback",
+        "postLogout": "http://env.example:8080/"
+      },
+      "oidc_redirect_uri": "http://env.example:8080/api/auth/callback",
+      "post_logout_redirect_uri": "http://env.example:8080/",
+      "app_top": "http://env.example:8080/",
+      "password_set": "http://env.example:8080/password/set#token=tok",
+      "first_admin": "http://env.example:8080/first-admin/setup#setup=s",
+      "origin": "http://env.example:8080"
+    },
+    "removed": {
+      "draft": {
+        "redirectUri": "http://env.example:8080/api/auth/callback",
+        "postLogout": "http://env.example:8080/"
+      },
+      "oidc_redirect_uri": "http://env.example:8080/api/auth/callback",
+      "post_logout_redirect_uri": "http://env.example:8080/",
+      "app_top": "http://env.example:8080/",
+      "password_set": "http://env.example:8080/password/set#token=tok",
+      "first_admin": "http://env.example:8080/first-admin/setup#setup=s",
+      "origin": "http://env.example:8080"
+    },
+    "neither": {
+      "draft": {
+        "redirectUri": "http://localhost:3000/auth/callback",
+        "postLogout": "http://localhost:3000/"
+      },
+      "oidc_redirect_uri": "http://localhost:3000/auth/callback",
+      "post_logout_redirect_uri": "http://localhost:3000/",
+      "app_top": "http://localhost:3000/",
+      "password_set": "http://localhost:3000/password/set#token=tok",
+      "first_admin": "/first-admin/setup#setup=s",
+      "origin": null
+    }
+  },
+  "7 Cognito logout_url": {
+    "built": "https://ex.auth.ap-northeast-1.amazoncognito.com/logout?client_id=abc&logout_uri=http%3A%2F%2Flocalhost%3A5174%2F",
+    "rebuilt": "https://ex.auth.ap-northeast-1.amazoncognito.com/logout?client_id=abc&logout_uri=https%3A%2F%2Fmap.example.jp%2F",
+    "hand_edited": null,
+    "explicit_post_logout": null,
+    "auth0": null
+  },
+  "7 saving public_url": [
+    {
+      "value": "https://map.example.jp",
+      "error": null,
+      "check": true
+    },
+    {
+      "value": "http://localhost:5174/",
+      "error": null,
+      "check": true
+    },
+    {
+      "value": "${KZ_ENV_PUBLIC_URL}",
+      "error": null,
+      "check": true
+    },
+    {
+      "value": "",
+      "error": null,
+      "check": true
+    },
+    {
+      "value": null,
+      "error": null,
+      "check": true
+    },
+    {
+      "value": "${KZ_ENV_GOLDEN_OTHER}",
+      "error": "env_name",
+      "check": "invalid_parameter"
+    },
+    {
+      "value": "https://${KZ_ENV_PUBLIC_URL}",
+      "error": "env_name",
+      "check": "invalid_parameter"
+    },
+    {
+      "value": "https://map.example.jp/kazamap",
+      "error": "invalid",
+      "check": "invalid_parameter"
+    },
+    {
+      "value": "https://map.example.jp?x=1",
+      "error": "invalid",
+      "check": "invalid_parameter"
+    },
+    {
+      "value": "https://map.example.jp/#",
+      "error": "invalid",
+      "check": "invalid_parameter"
+    },
+    {
+      "value": "https://user:pw@map.example.jp",
+      "error": "invalid",
+      "check": "invalid_parameter"
+    },
+    {
+      "value": "ftp://map.example.jp",
+      "error": "invalid",
+      "check": "invalid_parameter"
+    },
+    {
+      "value": "map.example.jp",
+      "error": "invalid",
+      "check": "invalid_parameter"
+    },
+    {
+      "value": 1,
+      "error": "invalid",
+      "check": "invalid_parameter"
+    }
+  ]
+}

@@ -1,0 +1,548 @@
+{
+  "00 initialize": {
+    "server": "kazamap",
+    "capabilities": [
+      "resources",
+      "tools"
+    ],
+    "has instructions": true
+  },
+  "01 tool list": [
+    {
+      "name": "list_tables",
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "describe_table",
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_rows",
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "run_query",
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_layers",
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_layer",
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_maps",
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_map",
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_rasters",
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_import_targets",
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_imports",
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_import",
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_guide",
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_current_role",
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "edit_rows",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "update_table_meta",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "rename_layer",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "cancel_import",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "refresh_table",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "scan_tables",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "save_query_layer",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "create_layer",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "update_layer_tags",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "duplicate_layer",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "delete_layer",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "create_map",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "update_map",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "delete_map",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_import_plan_schema",
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "try_date_format",
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "inspect_source",
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "draft_import",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "draft_create_table",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "draft_schedule_import",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "draft_sql",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "draft_style",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "draft_share",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    }
+  ],
+  "02 same as the tool definitions (name, description, schema)": true,
+  "03 resource list": [
+    "kazamap://tables application/json",
+    "kazamap://layers application/json",
+    "kazamap://rasters application/json",
+    "kazamap://import/targets application/json",
+    "kazamap://import/plan-schema application/json",
+    "kazamap://guides application/json"
+  ],
+  "04 resource templates": [
+    "kazamap://tables/{uid} application/json",
+    "kazamap://tables/{uid}/sample application/json",
+    "kazamap://guides/{guide} text/markdown"
+  ],
+  "10 list_tables": {
+    "isError": false,
+    "shops": "golden_mcp.shops",
+    "role (the key's role)": "golden_mcp_r"
+  },
+  "11 describe_table": {
+    "isError": false,
+    "columns": [
+      "id",
+      "name",
+      "geom"
+    ],
+    "open_url": "https://kazamap.example.jp/table/<uid>"
+  },
+  "12 get_rows": {
+    "isError": false,
+    "rows_sent": 30,
+    "next_offset": 30
+  },
+  "13 run_query": {
+    "isError": false,
+    "rows": [
+      [
+        "40"
+      ]
+    ],
+    "rows_sent": 1
+  },
+  "14 a write statement is rejected": "400 not_a_query",
+  "15 unknown tool": {
+    "isError": true,
+    "body": {
+      "error": {
+        "status": 404,
+        "reason": "unknown_tool",
+        "message": "No tool named no_such_tool."
+      }
+    }
+  },
+  "16 invalid input": "400 invalid_input",
+  "17 empty uid": "400 invalid_input",
+  "18 get_current_role (only the key's role; api_key)": {
+    "role": "golden_mcp_r",
+    "value": {
+      "readable": true,
+      "strict": false,
+      "active": "golden_mcp_r",
+      "default": "golden_mcp_r",
+      "roles": [
+        "golden_mcp_r"
+      ],
+      "api_key": true,
+      "fixed": true
+    }
+  },
+  "19 get_guide (reads the guide body)": {
+    "isError": false,
+    "guide": "existing-db#7",
+    "has body text": true
+  },
+  "20 dry run": {
+    "isError": false,
+    "dry_run": true,
+    "has preview_token": true,
+    "next": "Nothing was changed. Show this to the user; if they agree, call again with the same input, this preview_token and confirm: true."
+  },
+  "21 the dry run changes nothing": "s1",
+  "22 confirm without a token": "409 preview_mismatch",
+  "23 input different from the dry run": "409 preview_mismatch",
+  "24 still unchanged": "s1",
+  "25 changes on the second call": {
+    "isError": false,
+    "name": "renamed"
+  },
+  "30 draft_sql": {
+    "isError": false,
+    "open_url": "https://kazamap.example.jp/draft/<uid>",
+    "role": "golden_mcp_r",
+    "kind": "sql",
+    "not executed yet": "s2"
+  },
+  "31 the owner's session can read the draft": {
+    "status": 200,
+    "kind": "sql",
+    "sql": "UPDATE golden_mcp.shops SET name = 'x' WHERE id = 2"
+  },
+  "40 kazamap://tables": [
+    "shops"
+  ],
+  "41 kazamap://tables/{uid}": [
+    "id",
+    "name",
+    "geom"
+  ],
+  "42 kazamap://tables/{uid}/sample": {
+    "rows_sent": 30
+  },
+  "43 kazamap://layers, rasters, import/targets": [
+    "kazamap://layers ok",
+    "kazamap://rasters ok",
+    "kazamap://import/targets ok"
+  ],
+  "44 kazamap://import/plan-schema": {
+    "has a schema": true
+  },
+  "45 kazamap://guides": {
+    "guides": [
+      "getting-started",
+      "screen-tour",
+      "import",
+      "tables",
+      "date-formats",
+      "table-display-names",
+      "maps",
+      "layers",
+      "map-search",
+      "sharing",
+      "print-export",
+      "sql",
+      "ai-chat",
+      "personal-settings",
+      "first-setup",
+      "system-settings",
+      "users",
+      "public-url",
+      "existing-db",
+      "auth-recovery",
+      "server-cli",
+      "config-secrets",
+      "mcp",
+      "api-reference",
+      "import-scenarios",
+      "data",
+      "raster-tiles",
+      "fonts",
+      "private-tiles",
+      "front-waf",
+      "tile-server-multi-db",
+      "network",
+      "config-reference"
+    ],
+    "DB_CONNECT_ERROR": "existing-db#7"
+  },
+  "46 kazamap://guides/existing-db": {
+    "mimeType": "text/markdown",
+    "starts with a heading": true
+  },
+  "47 missing items": {
+    "guide": {
+      "error": -32602,
+      "message": "No guide named nope."
+    },
+    "table": {
+      "error": -32602,
+      "message": "not_found: Not found, or not visible with the current role."
+    },
+    "unknown URI": {
+      "error": -32602,
+      "message": "Unknown resource: kazamap://nothing"
+    }
+  },
+  "50 wrong key (the bridge does not connect)": "kazamap did not accept the API key (401) at <api>/mcp. Check KAZAMAP_API_KEY: it may be revoked, expired, or for another kazamap.",
+  "51 the key value does not appear on stderr": true,
+  "52 malformed key": {
+    "status": 1,
+    "leaked": false,
+    "message": "[kazamap-mcp] KAZAMAP_API_KEY is not a kazamap API key (it starts with kz_; check for stray characters or line breaks)."
+  },
+  "53 does not follow redirects": {
+    "does not connect": true,
+    "hint about KAZAMAP_API_URL": true,
+    "reached the redirect target": [],
+    "the key value does not appear on stderr": true
+  },
+  "54 bridge with a 2025-era initialize": {
+    "initialize version": "2025-06-18",
+    "server": "kazamap",
+    "tool count (same as directly to /mcp)": true,
+    "role of get_current_role": "golden_mcp_r",
+    "requests that reached /mcp (method and version header)": [
+      "initialize -",
+      "notifications/initialized 2025-06-18",
+      "tools/call 2025-06-18",
+      "tools/list 2025-06-18"
+    ],
+    "the key value does not appear on stderr": true
+  },
+  "60 strict-mode key that is not allowed to write": {
+    "read_only of get_current_role": true,
+    "two_step in the list": [],
+    "list size (all minus two_step)": true,
+    "calling the api directly with the same key is also blocked": "403 api_key_write_not_allowed",
+    "drafts can be saved": "ok"
+  },
+  "61 strict-mode key that is allowed to write": {
+    "read_only of get_current_role": null,
+    "two_step in the list (all of them)": true,
+    "calling the api directly with the same key passes": "passes"
+  },
+  "70 directly to /mcp gives the same as the bridge (differing items and HTTP values)": [],
+  "71 no key": {
+    "status": 401,
+    "WWW-Authenticate": "Bearer realm=\"kazamap\", resource_metadata=\"https://kazamap.example.jp/.well-known/oauth-protected-resource/api/mcp\"",
+    "reason": "api_key_required"
+  },
+  "72 cookie session (not a key)": {
+    "status": 401,
+    "WWW-Authenticate": "Bearer realm=\"kazamap\", resource_metadata=\"https://kazamap.example.jp/.well-known/oauth-protected-resource/api/mcp\"",
+    "reason": "api_key_required"
+  },
+  "73 wrong key": {
+    "status": 401,
+    "WWW-Authenticate": "Bearer realm=\"kazamap\", resource_metadata=\"https://kazamap.example.jp/.well-known/oauth-protected-resource/api/mcp\"",
+    "reason": null
+  },
+  "74 a client with a wrong key does not connect": "SdkHttpError",
+  "75 GET (the 2025-era session endpoint)": 405,
+  "76 plain 2025-era POST (tools/list without initialize)": {
+    "status": 200,
+    "content-type": "text/event-stream",
+    "tools": 37,
+    "error": null
+  }
+}

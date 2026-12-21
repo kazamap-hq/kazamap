@@ -1,0 +1,40 @@
+# Who reads each guide, and in what order (the docs site's sidebar). An id is docs/guide/<id>.md.
+# Not frontmatter: the in-app viewer (marked) would show it as text, and the order lives in one place.
+# A guide is listed here once its English version exists (a translation without it is a draft and is not published).
+# Checked by api/test/golden/guide_refs.ts (every id exists, every docs/guide/*.md is listed exactly once).
+user:
+  - getting-started
+  - screen-tour
+  - import
+  - tables
+  - date-formats
+  - table-display-names
+  - maps
+  - layers
+  - map-search
+  - sharing
+  - print-export
+  - sql
+  - ai-chat
+  - personal-settings
+admin:
+  - first-setup
+  - system-settings
+  - users
+  - public-url
+  - existing-db
+  - auth-recovery
+  - server-cli
+  - config-secrets
+reference:
+  - mcp
+  - api-reference
+  - import-scenarios
+  - data
+  - raster-tiles
+  - fonts
+  - private-tiles
+  - front-waf
+  - tile-server-multi-db
+  - network
+  - config-reference

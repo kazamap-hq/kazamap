@@ -1,0 +1,114 @@
+{
+  "0 no packs": {
+    "reading_key": "",
+    "is_reading": false,
+    "coordinate_pack_syntax": null,
+    "coordinate_core": {
+      "lng": 139.25,
+      "lat": 35.5
+    },
+    "hyphen": "1~2~3"
+  },
+  "1 loading failures": [],
+  "2 reading": {
+    "key": "shinjuku",
+    "key_empty": "",
+    "key_not_string": "",
+    "is_reading": true,
+    "is_reading_not": false
+  },
+  "3 coordinates": {
+    "pack": {
+      "lng": 139.7671,
+      "lat": 35.681234568
+    },
+    "out_of_range_lat": null,
+    "out_of_range_lng": null,
+    "not_finite": null,
+    "infinite": null,
+    "next_pack": {
+      "lng": 2,
+      "lat": 1
+    },
+    "core": {
+      "lng": 139.25,
+      "lat": 35.5
+    }
+  },
+  "4 long-sound mark between digits": {
+    "1~2~3": {
+      "js": "1-2-3",
+      "duckdb": "1-2-3"
+    },
+    "1]2": {
+      "js": "1-2",
+      "duckdb": "1-2"
+    },
+    "1^2": {
+      "js": "1-2",
+      "duckdb": "1-2"
+    },
+    "1\\2": {
+      "js": "1-2",
+      "duckdb": "1-2"
+    },
+    "a~b": {
+      "js": "a~b",
+      "duckdb": "a~b"
+    },
+    "1~a": {
+      "js": "1~a",
+      "duckdb": "1~a"
+    },
+    "１~２": {
+      "js": "１-２",
+      "duckdb": "１-２"
+    },
+    "~1~": {
+      "js": "~1~",
+      "duckdb": "~1~"
+    }
+  },
+  "5 address variants": {
+    "same": true,
+    "upper": false,
+    "other": false
+  },
+  "6 when a region is disabled": {
+    "reading_key": "shinjuku",
+    "coordinate": {
+      "lng": 2,
+      "lat": 1
+    },
+    "hyphen": "1-2",
+    "address": true,
+    "encodings": []
+  },
+  "7 api translations": {
+    "xlsx": {
+      "zz_ZZ": {
+        "xml": "<numFmt formatCode=\"yyyy/mm/dd\" numFmtId=\"165\"/><numFmt formatCode=\"yyyy-mm-dd\\ hh:mm:ss\" numFmtId=\"166\"/><numFmt formatCode=\"yyyy/mm/dd hh:mm:ss.000\" numFmtId=\"167\"/>",
+        "replaced": 3
+      },
+      "zz_YY": {
+        "xml": "<numFmt formatCode=\"yyyy/mm/dd\" numFmtId=\"165\"/><numFmt formatCode=\"yyyy-mm-dd\\ hh:mm:ss\" numFmtId=\"166\"/><numFmt formatCode=\"yyyy/mm/dd hh:mm:ss.000\" numFmtId=\"167\"/>",
+        "replaced": 3
+      },
+      "en_US": {
+        "xml": "<numFmt formatCode=\"yyyy-mm-dd\" numFmtId=\"165\"/><numFmt formatCode=\"yyyy-mm-dd\\ hh:mm:ss\" numFmtId=\"166\"/><numFmt formatCode=\"yyyy-mm-dd\\ hh:mm:ss.000\" numFmtId=\"167\"/>",
+        "replaced": 3
+      },
+      "en_ZZ": {
+        "xml": "<numFmt formatCode=\"dd.mm.yyyy\" numFmtId=\"165\"/><numFmt formatCode=\"yyyy-mm-dd\\ hh:mm:ss\" numFmtId=\"166\"/><numFmt formatCode=\"yyyy-mm-dd\\ hh:mm:ss.000\" numFmtId=\"167\"/>",
+        "replaced": 3
+      }
+    },
+    "has_text_locale": {
+      "zz_ZZ": true,
+      "zz_YY": true,
+      "en_US": true,
+      "en_GB": true,
+      "fr_FR": false
+    }
+  }
+}

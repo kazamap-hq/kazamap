@@ -1,0 +1,323 @@
+{
+  "00 key": {
+    "POST without a key is 401": 401
+  },
+  "01 body validation": {
+    "unknown key": {
+      "status": 422,
+      "reason": "invalid_parameter"
+    },
+    "layer id format": {
+      "status": 422,
+      "reason": "invalid_parameter"
+    },
+    "unknown kind": {
+      "status": 422,
+      "reason": "invalid_parameter"
+    },
+    "original boundaries on a point layer": {
+      "status": 422,
+      "reason": "invalid_parameter"
+    },
+    "zoom above 14": {
+      "status": 422,
+      "reason": "invalid_parameter"
+    },
+    "minzoom of the original boundaries is out of range": {
+      "status": 422,
+      "reason": "invalid_parameter"
+    },
+    "duplicate layer id": {
+      "status": 422,
+      "reason": "invalid_parameter"
+    },
+    "schema format": {
+      "status": 422,
+      "reason": "invalid_parameter"
+    },
+    "no layers": {
+      "status": 422,
+      "reason": "invalid_parameter"
+    },
+    "basemap id format": {
+      "status": 404,
+      "reason": "not_found"
+    },
+    "destination not registered": {
+      "status": 400,
+      "reason": "destination_not_found"
+    }
+  },
+  "02 unreadable": {
+    "missing schema": {
+      "status": 409,
+      "reason": "basemap_source_unreadable"
+    },
+    "table without SELECT granted": {
+      "status": 409,
+      "reason": "basemap_source_unreadable"
+    },
+    "different prefix (no table)": {
+      "status": 409,
+      "reason": "basemap_source_unreadable"
+    }
+  },
+  "03 build": {
+    "status": 200,
+    "row": {
+      "status": "active",
+      "error_message": null,
+      "tile_url": "/basemaps/zz_blank/latest.pmtiles",
+      "min_zoom": 0,
+      "max_zoom": 14,
+      "tiles_total": 79,
+      "tiles_done": 79,
+      "tile_count": 79,
+      "tile_contents": 55,
+      "contents_fewer_than_tiles": true,
+      "has_bytes": true
+    },
+    "files": 1
+  },
+  "04 fetchable without a key": {
+    "status": 200,
+    "length_matches_row": true
+  },
+  "05 PMTiles header and metadata": {
+    "magic": "PMTiles",
+    "version": 3,
+    "addressed": 79,
+    "entries": 64,
+    "contents": 55,
+    "clustered": 0,
+    "internalCompression": 2,
+    "tileCompression": 2,
+    "tileType": 1,
+    "minZoom": 0,
+    "maxZoom": 14,
+    "bounds": [
+      139.7,
+      35.6,
+      139.8,
+      35.7
+    ],
+    "centerZoom": 11,
+    "metadata": {
+      "name": "zz_blank",
+      "format": "pbf",
+      "vector_layers": [
+        {
+          "id": "state",
+          "minzoom": 0,
+          "maxzoom": 10,
+          "fields": {
+            "code": "String",
+            "level": "String",
+            "name": "String"
+          }
+        },
+        {
+          "id": "county",
+          "minzoom": 4,
+          "maxzoom": 14,
+          "fields": {
+            "code": "String",
+            "level": "String",
+            "name": "String"
+          }
+        },
+        {
+          "id": "county_label",
+          "minzoom": 8,
+          "maxzoom": 14,
+          "fields": {
+            "code": "String",
+            "level": "String",
+            "name": "String"
+          }
+        }
+      ]
+    }
+  },
+  "06 tiles": {
+    "z2 (state only)": {
+      "tile": "2/3/1",
+      "layers": {
+        "state": [
+          "polygon {\"code\":\"S1\",\"level\":\"state\",\"name\":\"State One\",\"name_en_US\":\"State One\",\"name_ja_JP\":\"州一\"}"
+        ]
+      }
+    },
+    "z5 (state and county; master geometry)": {
+      "tile": "5/28/12",
+      "layers": {
+        "state": [
+          "polygon {\"code\":\"S1\",\"level\":\"state\",\"name\":\"State One\",\"name_en_US\":\"State One\",\"name_ja_JP\":\"州一\"}"
+        ],
+        "county": [
+          "polygon {\"code\":\"C1\",\"level\":\"county\",\"name\":\"County One\",\"name_en_US\":\"County One\",\"name_ja_JP\":\"郡一\"}",
+          "polygon {\"code\":\"C2\",\"level\":\"county\",\"name\":\"郡二\",\"name_ja_JP\":\"郡二\"}"
+        ]
+      }
+    },
+    "z9 (county_label too)": {
+      "tile": "9/454/201",
+      "layers": {
+        "state": [
+          "polygon {\"code\":\"S1\",\"level\":\"state\",\"name\":\"State One\",\"name_en_US\":\"State One\",\"name_ja_JP\":\"州一\"}"
+        ],
+        "county": [
+          "polygon {\"code\":\"C1\",\"level\":\"county\",\"name\":\"County One\",\"name_en_US\":\"County One\",\"name_ja_JP\":\"郡一\"}",
+          "polygon {\"code\":\"C2\",\"level\":\"county\",\"name\":\"郡二\",\"name_ja_JP\":\"郡二\"}"
+        ],
+        "county_label": [
+          "point {\"code\":\"C1\",\"level\":\"county\",\"name\":\"County One\",\"name_en_US\":\"County One\",\"name_ja_JP\":\"郡一\"}",
+          "point {\"code\":\"C2\",\"level\":\"county\",\"name\":\"郡二\",\"name_ja_JP\":\"郡二\"}"
+        ]
+      }
+    },
+    "z12 (county uses the original boundaries)": {
+      "tile": "12/3638/1613",
+      "layers": {
+        "county": [
+          "polygon {\"code\":\"C1\",\"level\":\"county\",\"name\":\"County One\",\"name_en_US\":\"County One\",\"name_ja_JP\":\"郡一\"}",
+          "polygon {\"code\":\"C2\",\"level\":\"county\",\"name\":\"郡二\",\"name_ja_JP\":\"郡二\"}"
+        ],
+        "county_label": [
+          "point {\"code\":\"C2\",\"level\":\"county\",\"name\":\"郡二\",\"name_ja_JP\":\"郡二\"}"
+        ]
+      }
+    },
+    "corner of C3 at z10 (master geometry, so no C3)": {
+      "tile": "10/909/403",
+      "layers": {
+        "state": [
+          "polygon {\"code\":\"S1\",\"level\":\"state\",\"name\":\"State One\",\"name_en_US\":\"State One\",\"name_ja_JP\":\"州一\"}"
+        ],
+        "county": [
+          "polygon {\"code\":\"C1\",\"level\":\"county\",\"name\":\"County One\",\"name_en_US\":\"County One\",\"name_ja_JP\":\"郡一\"}",
+          "polygon {\"code\":\"C2\",\"level\":\"county\",\"name\":\"郡二\",\"name_ja_JP\":\"郡二\"}"
+        ],
+        "county_label": [
+          "point {\"code\":\"C1\",\"level\":\"county\",\"name\":\"County One\",\"name_en_US\":\"County One\",\"name_ja_JP\":\"郡一\"}",
+          "point {\"code\":\"C2\",\"level\":\"county\",\"name\":\"郡二\",\"name_ja_JP\":\"郡二\"}"
+        ]
+      }
+    },
+    "corner of C3 at z14 (original boundaries, so C3 appears)": {
+      "tile": "14/14554/6450",
+      "layers": {
+        "county": [
+          "polygon {\"code\":\"C2\",\"level\":\"county\",\"name\":\"郡二\",\"name_ja_JP\":\"郡二\"}",
+          "polygon {\"code\":\"C3\",\"level\":\"county\",\"name\":\"Detail Only\",\"name_en_US\":\"Detail Only\"}"
+        ]
+      }
+    },
+    "inside C1 at z14 (the contents merge into one)": {
+      "tile": "14/14550/6455",
+      "layers": {
+        "county": [
+          "polygon {\"code\":\"C1\",\"level\":\"county\",\"name\":\"County One\",\"name_en_US\":\"County One\",\"name_ja_JP\":\"郡一\"}"
+        ]
+      }
+    },
+    "original boundary of C0 at z14 (a code with no row valid at that date does not appear)": {
+      "tile": "14/14550/6450",
+      "layers": {
+        "county": [
+          "polygon {\"code\":\"C1\",\"level\":\"county\",\"name\":\"County One\",\"name_en_US\":\"County One\",\"name_ja_JP\":\"郡一\"}"
+        ]
+      }
+    },
+    "outside the range (none)": {
+      "tile": "10/911/400",
+      "layers": null
+    }
+  },
+  "06b boundary line layers": {
+    "status": 200,
+    "z10 (master geometry; everything fits in one tile)": {
+      "tile": "10/909/403",
+      "layers": {
+        "county_boundary": [
+          "line {\"level\":\"county\"}"
+        ]
+      },
+      "lines": {
+        "features": 1,
+        "types": [
+          "line"
+        ],
+        "length_per_perimeter": 1.28
+      }
+    },
+    "west tile at z11 (original boundaries; lines cut at the tile edge do not appear)": {
+      "tile": "11/1818/806",
+      "layers": {
+        "county_boundary": [
+          "line {\"level\":\"county\"}"
+        ]
+      },
+      "lines": {
+        "features": 1,
+        "types": [
+          "line"
+        ],
+        "length_per_perimeter": 1
+      }
+    },
+    "inside C1 at z14 (no lines)": {
+      "tile": "14/14550/6455",
+      "layers": null,
+      "lines": null
+    }
+  },
+  "07 job": {
+    "with key": {
+      "status": 200,
+      "row": {
+        "status": "active",
+        "error_message": null,
+        "tile_url": "/basemaps/zz_blank/latest.pmtiles",
+        "min_zoom": 0,
+        "max_zoom": 14,
+        "tiles_total": 79,
+        "tiles_done": 79,
+        "tile_count": 79,
+        "tile_contents": 55,
+        "contents_fewer_than_tiles": true,
+        "has_bytes": true
+      }
+    },
+    "without key is 401": 401,
+    "missing job_uid is 404": 404
+  },
+  "08 rebuild (the previous row and file are removed)": {
+    "status": 200,
+    "rows": 1,
+    "files": 1,
+    "previous job_uid is 404": 404
+  },
+  "08b a build that stopped midway": {
+    "error from GET jobs": {
+      "status": 200,
+      "row_status": "error",
+      "error_message": "lost: the build stopped without finishing"
+    },
+    "files before the rebuild": 2,
+    "rebuild": {
+      "status": 200,
+      "files": 1,
+      "the half-built file was removed": true
+    }
+  },
+  "09 latest.pmtiles format": {
+    "unknown basemap": 404,
+    "a name other than latest": 404
+  },
+  "10 a file_path outside the storage location is not served": 404,
+  "11 TILE_SERVER_AUTH=none": {
+    "POST without a key is 401 (requireApiKey)": 401,
+    "job without a key is also 401": 401
+  }
+}

@@ -1,0 +1,39 @@
+# Multi-DB registry. Placed at CONFIG_DIR/servers.yaml (gitignored).
+# A top-level key is a tenant ID, a public value that appears in the URL /v1/<tenant>/... (^[a-z0-9][a-z0-9_-]{0,39}$; "default" is the one from db.yaml).
+# Read at startup and by `kazamap-tile reload` (it is not watched; run reload or restart after changing it). A mistake in one tenant makes only that tenant return 503 (the reason is in the startup log).
+#
+# - db has the same shape as db.yaml. Do not write su_user or su_password (su is passed on the spot by the CLI or setup)
+# - Secrets come from environment variables as ${KZ_ENV_...} (only names starting with KZ_ENV_ are expanded; a tenant that references a missing variable does not start).
+#   Ciphertexts in db.yaml (enc:v1:...) are not copied (they are bound to the file, path and tenant name, so they cannot be decrypted elsewhere)
+# - If two tenants (or a tenant and db.yaml) point at the same (host, port, database, system_schema), none of them start (they would share tile-server's tables)
+# - auth: key (default) requires the tenant's api_key or the admin key (TILE_SERVER_API_KEY) for management endpoints (/v1/<tenant>/layers etc.).
+#   api_key_sha256 is the hex SHA-256 of the key (never write the plaintext): printf '%s' '<key>' | sha256sum
+# - auth: none accepts management endpoints without a key (anyone who can reach it can run SQL on that tenant's DB). Place it on an internal network and set db.render
+# - role_mode: ignore does not use the layer's pg_role and runs as render (or the db user if there is none) (same as the old tile server; do not combine it with strict mode)
+# - Tiles (/v1/<tenant>/tiles/..., pmtiles, cogs) need no authentication either way
+
+city-a-prod:
+  db:
+    host: db-a.internal
+    port: 5432
+    user: kazamap_tile
+    password: "${KZ_ENV_CITY_A_DB_PASSWORD}"
+    database: gis
+    ssl: true
+    system_schema: kazamap_tile
+    pool_options: { max_connection: 10, connection_timeout_sec: 10 }
+    render: { user: kazamap_render, password: "${KZ_ENV_CITY_A_RENDER_PASSWORD}" }
+  auth: none
+  role_mode: ignore
+  # What to grant SELECT to the render user (when system_role is set, tenant setup / tenant grant by the admin user GRANT it. Startup and reload do not read it)
+  # render_select: [gis.parks, gis.trees_live]
+
+city-b-dev:
+  db:
+    host: db-b.internal
+    user: kazamap_tile
+    password: "${KZ_ENV_CITY_B_DB_PASSWORD}"
+    database: gis
+    system_schema: kazamap_tile
+  auth: key
+  api_key_sha256: "0000000000000000000000000000000000000000000000000000000000000000"

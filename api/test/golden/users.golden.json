@@ -1,0 +1,932 @@
+{
+  "00 list (before creating)": {
+    "password_auth": true,
+    "mail": true,
+    "users": [
+      {
+        "uid": "GOLD-US-USER-000001",
+        "kind": "password",
+        "email": "golden-users-pw@example.jp",
+        "display_name": "pw",
+        "role": "user",
+        "pg_role": null,
+        "pg_roles": [],
+        "pg_role_missing": false,
+        "export_granted": false,
+        "data_export_granted": false,
+        "sql_write": false,
+        "created_at": "<ISO>",
+        "state": "active",
+        "disabled_at": null
+      },
+      {
+        "uid": "GOLD-US-LOCALADMIN1",
+        "kind": "local-admin",
+        "email": null,
+        "display_name": "admin",
+        "role": "admin",
+        "pg_role": null,
+        "pg_roles": [],
+        "pg_role_missing": false,
+        "export_granted": false,
+        "data_export_granted": false,
+        "sql_write": true,
+        "created_at": "<ISO>",
+        "state": "active",
+        "disabled_at": null
+      },
+      {
+        "uid": "GOLD-US-OIDC-USER01",
+        "kind": "external",
+        "email": "golden-users-oidc@example.jp",
+        "display_name": "oidc",
+        "role": "user",
+        "pg_role": null,
+        "pg_roles": [],
+        "pg_role_missing": false,
+        "export_granted": false,
+        "data_export_granted": false,
+        "sql_write": false,
+        "created_at": "<ISO>",
+        "state": "active",
+        "disabled_at": null
+      }
+    ]
+  },
+  "01 pg_role candidates (only the golden's roles)": {
+    "sql_mode": "simple",
+    "roles": [
+      {
+        "name": "golden_users_member",
+        "connection": false
+      }
+    ]
+  },
+  "02 create: input checks": {
+    "no address": {
+      "result": false,
+      "reason": "invalid_email"
+    },
+    "wrong address shape": {
+      "result": false,
+      "reason": "invalid_email"
+    },
+    "wrong role (system)": {
+      "result": false,
+      "reason": "invalid_role"
+    },
+    "display name too long": {
+      "result": false,
+      "reason": "invalid_display_name"
+    },
+    "pg_role: not a member": {
+      "result": false,
+      "reason": "pg_role_not_usable"
+    },
+    "pg_role: starts with pg_": {
+      "result": false,
+      "reason": "pg_role_not_usable"
+    },
+    "pg_role: does not exist": {
+      "result": false,
+      "reason": "pg_role_not_usable"
+    },
+    "pg_role: owner of the tile schema (cannot be chosen even as a member)": {
+      "result": false,
+      "reason": "pg_role_not_usable"
+    },
+    "pg_roles: the default is not in the set": {
+      "result": false,
+      "reason": "pg_role_default_not_in_set"
+    },
+    "pg_roles: contains a non-member": {
+      "result": false,
+      "reason": "pg_role_not_usable"
+    },
+    "pg_roles: wrong shape": {
+      "result": false,
+      "reason": "invalid_pg_roles"
+    },
+    "same address (case-insensitive)": {
+      "result": false,
+      "reason": "email_taken"
+    },
+    "nothing created": "0"
+  },
+  "03a address typed in uppercase": {
+    "subject": "golden-users-mixed@example.jp",
+    "email": "golden-users-Mixed@Example.jp",
+    "display_name": "golden-users-Mixed@Example.jp"
+  },
+  "03 invite (return the link)": {
+    "response": {
+      "result": true,
+      "uid": "<UID>",
+      "sent": false,
+      "url": "https://kazamap.example.jp/password/set#token=<TOKEN>",
+      "expires_at": "<ISO>"
+    },
+    "nothing sent": 0,
+    "users row (no password; created by the admin)": {
+      "provider": "password",
+      "subject": "golden-users-copy@example.jp",
+      "email": "golden-users-copy@example.jp",
+      "password_hash": null,
+      "display_name": "Copy",
+      "role": "user",
+      "pg_role": "golden_users_member",
+      "properties": null,
+      "created_user_uid": "GOLD-US-CALLER-0001"
+    },
+    "link state": {
+      "result": true,
+      "status": "valid",
+      "purpose": "invite",
+      "expires_at": "<ISO>",
+      "policy": {
+        "min_length": 12,
+        "upper_case_required": false,
+        "number_required": false,
+        "symbol_required": false
+      }
+    },
+    "expires in 7 days": 168,
+    "no login while invited (even with an empty password)": [
+      {
+        "result": false,
+        "reason": "invalid_credentials"
+      },
+      {
+        "result": false,
+        "reason": "missing_credentials"
+      }
+    ]
+  },
+  "03b invite (set of usable roles)": {
+    "pass a set (surrounding spaces and duplicates are merged)": {
+      "pg_role": null,
+      "pg_roles": [
+        "golden_users_member"
+      ]
+    },
+    "omitted gives only the default role": {
+      "pg_role": "golden_users_member",
+      "pg_roles": [
+        "golden_users_member"
+      ]
+    }
+  },
+  "04 invite (send by mail)": {
+    "response": {
+      "result": true,
+      "uid": "<UID>",
+      "sent": true,
+      "expires_at": "<ISO>"
+    },
+    "sent mail": [
+      {
+        "to": [
+          "golden-users-mail@example.jp"
+        ],
+        "subject": "[kazamap] You are invited",
+        "text": [
+          "You have been invited to kazamap.",
+          "Open the link below and set your password to start using it.",
+          "",
+          "https://kazamap.example.jp/password/set#token=<TOKEN>",
+          "",
+          "The link expires in 7 days and can be used only once.",
+          "If you were not expecting this invitation, you can ignore this mail."
+        ]
+      }
+    ],
+    "omitting the display name gives the address": {
+      "display_name": "golden-users-mail@example.jp",
+      "pg_role": null
+    }
+  },
+  "05 list (invited)": {
+    "password_auth": true,
+    "mail": true,
+    "users": [
+      {
+        "uid": "GOLD-US-USER-000001",
+        "kind": "password",
+        "email": "golden-users-pw@example.jp",
+        "display_name": "pw",
+        "role": "user",
+        "pg_role": null,
+        "pg_roles": [],
+        "pg_role_missing": false,
+        "export_granted": false,
+        "data_export_granted": false,
+        "sql_write": false,
+        "created_at": "<ISO>",
+        "state": "active",
+        "disabled_at": null
+      },
+      {
+        "uid": "GOLD-US-LOCALADMIN1",
+        "kind": "local-admin",
+        "email": null,
+        "display_name": "admin",
+        "role": "admin",
+        "pg_role": null,
+        "pg_roles": [],
+        "pg_role_missing": false,
+        "export_granted": false,
+        "data_export_granted": false,
+        "sql_write": true,
+        "created_at": "<ISO>",
+        "state": "active",
+        "disabled_at": null
+      },
+      {
+        "uid": "GOLD-US-OIDC-USER01",
+        "kind": "external",
+        "email": "golden-users-oidc@example.jp",
+        "display_name": "oidc",
+        "role": "user",
+        "pg_role": null,
+        "pg_roles": [],
+        "pg_role_missing": false,
+        "export_granted": false,
+        "data_export_granted": false,
+        "sql_write": false,
+        "created_at": "<ISO>",
+        "state": "active",
+        "disabled_at": null
+      },
+      {
+        "uid": "<UID>",
+        "kind": "password",
+        "email": "golden-users-copy@example.jp",
+        "display_name": "Copy",
+        "role": "user",
+        "pg_role": "golden_users_member",
+        "pg_roles": [
+          "golden_users_member"
+        ],
+        "pg_role_missing": false,
+        "export_granted": false,
+        "data_export_granted": false,
+        "sql_write": false,
+        "created_at": "<ISO>",
+        "state": "invited",
+        "disabled_at": null,
+        "invite_expires_at": "<ISO>"
+      },
+      {
+        "uid": "<UID>",
+        "kind": "password",
+        "email": "golden-users-Mixed@Example.jp",
+        "display_name": "golden-users-Mixed@Example.jp",
+        "role": "user",
+        "pg_role": null,
+        "pg_roles": [],
+        "pg_role_missing": false,
+        "export_granted": false,
+        "data_export_granted": false,
+        "sql_write": false,
+        "created_at": "<ISO>",
+        "state": "invited",
+        "disabled_at": null,
+        "invite_expires_at": "<ISO>"
+      },
+      {
+        "uid": "<UID>",
+        "kind": "password",
+        "email": "golden-users-set@example.jp",
+        "display_name": "golden-users-set@example.jp",
+        "role": "user",
+        "pg_role": null,
+        "pg_roles": [
+          "golden_users_member"
+        ],
+        "pg_role_missing": false,
+        "export_granted": false,
+        "data_export_granted": false,
+        "sql_write": false,
+        "created_at": "<ISO>",
+        "state": "invited",
+        "disabled_at": null,
+        "invite_expires_at": "<ISO>"
+      },
+      {
+        "uid": "<UID>",
+        "kind": "password",
+        "email": "golden-users-mail@example.jp",
+        "display_name": "golden-users-mail@example.jp",
+        "role": "admin",
+        "pg_role": null,
+        "pg_roles": [],
+        "pg_role_missing": false,
+        "export_granted": false,
+        "data_export_granted": false,
+        "sql_write": true,
+        "created_at": "<ISO>",
+        "state": "invited",
+        "disabled_at": null,
+        "invite_expires_at": "<ISO>"
+      }
+    ]
+  },
+  "06 re-issuing an invite": {
+    "return the link": {
+      "result": true,
+      "sent": false,
+      "url": "https://kazamap.example.jp/password/set#token=<TOKEN>",
+      "expires_at": "<ISO>"
+    },
+    "the previous link is invalid": "invalid",
+    "the new link is an invite": {
+      "result": true,
+      "status": "valid",
+      "purpose": "invite",
+      "expires_at": "<ISO>",
+      "policy": {
+        "min_length": 12,
+        "upper_case_required": false,
+        "number_required": false,
+        "symbol_required": false
+      }
+    },
+    "send": {
+      "result": true,
+      "sent": true,
+      "expires_at": "<ISO>"
+    },
+    "the mail sent uses the invite wording": [
+      "[kazamap] You are invited"
+    ]
+  },
+  "07 invite expired": {
+    "state in the list": "invite_expired",
+    "re-issuing returns it to invited": "invited"
+  },
+  "08 set the password from an invite": {
+    "set": {
+      "result": true
+    },
+    "can sign in": {
+      "result": true,
+      "role": "user"
+    },
+    "can sign in even when typed in uppercase": {
+      "result": true,
+      "role": "user"
+    },
+    "active in the list": "active",
+    "links after this are resets": "reset"
+  },
+  "09 revoking an invite": {
+    "a user who set a password cannot be deleted": {
+      "result": false,
+      "reason": "not_invited"
+    },
+    "local-admin": {
+      "result": false,
+      "reason": "not_invited"
+    },
+    "OIDC user": {
+      "result": false,
+      "reason": "not_invited"
+    },
+    "nobody": {
+      "result": false,
+      "reason": "not_invited"
+    },
+    "invited": {
+      "result": true
+    },
+    "again": {
+      "result": false,
+      "reason": "not_invited"
+    },
+    "the link is invalid": "invalid",
+    "cannot be used to set a password": {
+      "result": false,
+      "reason": "token_invalid"
+    },
+    "deletion version (created by the admin)": {
+      "deleted": true,
+      "created_user_uid": "GOLD-US-CALLER-0001"
+    },
+    "disappears from the list": false,
+    "the same address can be invited again": true
+  },
+  "09b temporary password (generated automatically)": {
+    "generated shape (length max(16, min_length), character kinds, no look-alike characters)": [
+      {
+        "length": 16,
+        "upper": true,
+        "lower": true,
+        "number": true,
+        "symbol": true,
+        "ambiguous": false
+      },
+      {
+        "length": 24,
+        "upper": true,
+        "lower": true,
+        "number": true,
+        "symbol": true,
+        "ambiguous": false
+      }
+    ],
+    "differs each time": 5,
+    "hand over by copy: returned in the response": {
+      "result": true,
+      "uid": "<UID>",
+      "initial": "password",
+      "sent": false,
+      "password": {
+        "length": 16,
+        "upper": true,
+        "lower": true,
+        "number": true,
+        "symbol": true,
+        "ambiguous": false
+      }
+    },
+    "users row (the flag is set regardless of settings)": {
+      "has_password": true,
+      "properties": {
+        "password_change_required": true
+      },
+      "created_user_uid": "GOLD-US-CALLER-0001"
+    },
+    "can sign in with the returned password": {
+      "result": true,
+      "passwordChangeRequired": true
+    },
+    "awaiting change in the list": "password_change_required",
+    "send by mail: not returned in the response": {
+      "result": true,
+      "uid": "<UID>",
+      "initial": "password",
+      "sent": true
+    },
+    "sent mail": [
+      {
+        "to": [
+          "golden-users-temp-mail@example.jp"
+        ],
+        "subject": "[kazamap] Your account has been created",
+        "text": [
+          "A kazamap account has been created for you.",
+          "Log in with the temporary password below.",
+          "",
+          "https://kazamap.example.jp/",
+          "Email:              golden-users-temp-mail@example.jp",
+          "Temporary password: <PASSWORD>",
+          "",
+          "You will be asked to change the password when you log in for the first time.",
+          "Delete this mail after you log in.",
+          "If you were not expecting this, you can ignore this mail."
+        ]
+      }
+    ],
+    "can sign in with the password sent": true
+  },
+  "09c temporary password (chosen by an admin)": {
+    "does not meet the rules": {
+      "result": false,
+      "reason": "password_too_short"
+    },
+    "no number": {
+      "result": false,
+      "reason": "password_needs_number"
+    },
+    "wrong way of handing over": {
+      "result": false,
+      "reason": "invalid_initial"
+    },
+    "nothing created": "0",
+    "chosen, copy: the password is not returned": {
+      "result": true,
+      "uid": "<UID>",
+      "initial": "password",
+      "sent": false
+    },
+    "users row (the flag is set)": {
+      "has_password": true,
+      "properties": {
+        "password_change_required": true
+      },
+      "created_user_uid": "GOLD-US-CALLER-0001"
+    },
+    "a change is forced at sign-in": {
+      "result": true,
+      "passwordChangeRequired": true
+    },
+    "awaiting change in the list": "password_change_required",
+    "chosen, mail": {
+      "result": true,
+      "uid": "<UID>",
+      "initial": "password",
+      "sent": true
+    },
+    "mail wording": [
+      [
+        "Log in with the temporary password below.",
+        "Temporary password: chosen-password-2",
+        "You will be asked to change the password when you log in for the first time."
+      ]
+    ],
+    "cannot send: the generated one is returned": {
+      "result": true,
+      "uid": "<UID>",
+      "initial": "password",
+      "sent": false,
+      "mail_failed": true,
+      "password": {
+        "length": 16,
+        "upper": true,
+        "lower": true,
+        "number": true,
+        "symbol": true,
+        "ambiguous": false
+      }
+    },
+    "cannot send: the chosen one is not returned": {
+      "result": true,
+      "uid": "<UID>",
+      "initial": "password",
+      "sent": false,
+      "mail_failed": true
+    },
+    "the user is created even if sending fails": true
+  },
+  "10 no mail": {
+    "mail in the list": false,
+    "a temporary password cannot be sent either": {
+      "result": false,
+      "reason": "mail_not_configured"
+    },
+    "send": {
+      "result": false,
+      "reason": "mail_not_configured"
+    },
+    "the link can be returned": true
+  },
+  "12 permission to write in the query tab": {
+    "rows of earlier versions are false": {
+      "GOLD-US-LOCALADMIN1": false,
+      "GOLD-US-OIDC-USER01": false,
+      "GOLD-US-USER-000001": false
+    },
+    "wrong shape": {
+      "result": false,
+      "reason": "invalid_body"
+    },
+    "an admin row cannot be changed": {
+      "result": false,
+      "reason": "admin_always_writes"
+    },
+    "user who does not exist": {
+      "status": 404
+    },
+    "grant": {
+      "result": true
+    },
+    "list (admin is always true)": [
+      {
+        "uid": "GOLD-US-USER-000001",
+        "sql_write": true
+      },
+      {
+        "uid": "GOLD-US-LOCALADMIN1",
+        "sql_write": true
+      },
+      {
+        "uid": "GOLD-US-OIDC-USER01",
+        "sql_write": false
+      }
+    ],
+    "the same value adds no version": 0,
+    "kept when pg_roles changes": true,
+    "kept when export_grant changes": true,
+    "kept in a password version too": true,
+    "revoke": {
+      "result": true
+    },
+    "after revoking": {
+      "GOLD-US-LOCALADMIN1": false,
+      "GOLD-US-OIDC-USER01": false,
+      "GOLD-US-USER-000001": false
+    }
+  },
+  "12b change role": {
+    "before": {
+      "GOLD-US-LOCALADMIN1": {
+        "role": "admin",
+        "sql_write": false,
+        "pg_roles": []
+      },
+      "GOLD-US-OIDC-USER01": {
+        "role": "user",
+        "sql_write": false,
+        "pg_roles": []
+      },
+      "GOLD-US-USER-000001": {
+        "role": "user",
+        "sql_write": false,
+        "pg_roles": [
+          "golden_users_member"
+        ]
+      }
+    },
+    "wrong shape": {
+      "result": false,
+      "reason": "invalid_role"
+    },
+    "no body": {
+      "result": false,
+      "reason": "invalid_role"
+    },
+    "a local-admin row cannot be changed": {
+      "result": false,
+      "reason": "local_admin_role_fixed"
+    },
+    "user who does not exist": {
+      "status": 404
+    },
+    "OIDC user to admin": {
+      "result": true
+    },
+    "list": [
+      {
+        "uid": "GOLD-US-USER-000001",
+        "role": "user",
+        "sql_write": false
+      },
+      {
+        "uid": "GOLD-US-LOCALADMIN1",
+        "role": "admin",
+        "sql_write": true
+      },
+      {
+        "uid": "GOLD-US-OIDC-USER01",
+        "role": "admin",
+        "sql_write": true
+      }
+    ],
+    "the same value adds no version": 0,
+    "a password user can be changed too": {
+      "result": true
+    },
+    "after making admin": {
+      "GOLD-US-LOCALADMIN1": {
+        "role": "admin",
+        "sql_write": false,
+        "pg_roles": []
+      },
+      "GOLD-US-OIDC-USER01": {
+        "role": "admin",
+        "sql_write": false,
+        "pg_roles": []
+      },
+      "GOLD-US-USER-000001": {
+        "role": "admin",
+        "sql_write": false,
+        "pg_roles": [
+          "golden_users_member"
+        ]
+      }
+    },
+    "back to user": [
+      {
+        "result": true
+      },
+      {
+        "result": true
+      }
+    ],
+    "after reverting (other columns unchanged)": {
+      "GOLD-US-LOCALADMIN1": {
+        "role": "admin",
+        "sql_write": false,
+        "pg_roles": []
+      },
+      "GOLD-US-OIDC-USER01": {
+        "role": "user",
+        "sql_write": false,
+        "pg_roles": []
+      },
+      "GOLD-US-USER-000001": {
+        "role": "user",
+        "sql_write": false,
+        "pg_roles": [
+          "golden_users_member"
+        ]
+      }
+    }
+  },
+  "11 type is not password": {
+    "password_auth in the list": false,
+    "create": {
+      "result": false,
+      "reason": "auth_type_not_password"
+    },
+    "not created even with a temporary password": {
+      "result": false,
+      "reason": "auth_type_not_password"
+    }
+  },
+  "13 operation records (invites and changes to usable roles)": [
+    {
+      "tag": "[USERS_AUDIT]",
+      "kind": "invite",
+      "user_uid": "GOLD-US-CALLER-0001",
+      "api_key_uid": null,
+      "pg_role": null,
+      "target_uid": "<UID>",
+      "role": "user",
+      "pg_roles": [
+        "golden_users_member"
+      ],
+      "default_pg_role": "golden_users_member"
+    },
+    {
+      "tag": "[USERS_AUDIT]",
+      "kind": "invite",
+      "user_uid": "GOLD-US-CALLER-0001",
+      "api_key_uid": null,
+      "pg_role": null,
+      "target_uid": "<UID>",
+      "role": "user",
+      "pg_roles": [],
+      "default_pg_role": null
+    },
+    {
+      "tag": "[USERS_AUDIT]",
+      "kind": "invite",
+      "user_uid": "GOLD-US-CALLER-0001",
+      "api_key_uid": null,
+      "pg_role": null,
+      "target_uid": "<UID>",
+      "role": "user",
+      "pg_roles": [
+        "golden_users_member"
+      ],
+      "default_pg_role": null
+    },
+    {
+      "tag": "[USERS_AUDIT]",
+      "kind": "invite",
+      "user_uid": "GOLD-US-CALLER-0001",
+      "api_key_uid": null,
+      "pg_role": null,
+      "target_uid": "<UID>",
+      "role": "admin",
+      "pg_roles": [],
+      "default_pg_role": null
+    },
+    {
+      "tag": "[USERS_AUDIT]",
+      "kind": "invite",
+      "user_uid": "GOLD-US-CALLER-0001",
+      "api_key_uid": null,
+      "pg_role": null,
+      "target_uid": "<UID>",
+      "role": "user",
+      "pg_roles": [],
+      "default_pg_role": null
+    },
+    {
+      "tag": "[USERS_AUDIT]",
+      "kind": "invite",
+      "user_uid": "GOLD-US-CALLER-0001",
+      "api_key_uid": null,
+      "pg_role": null,
+      "target_uid": "<UID>",
+      "role": "user",
+      "pg_roles": [],
+      "default_pg_role": null
+    },
+    {
+      "tag": "[USERS_AUDIT]",
+      "kind": "invite",
+      "user_uid": "GOLD-US-CALLER-0001",
+      "api_key_uid": null,
+      "pg_role": null,
+      "target_uid": "<UID>",
+      "role": "user",
+      "pg_roles": [],
+      "default_pg_role": null
+    },
+    {
+      "tag": "[USERS_AUDIT]",
+      "kind": "invite",
+      "user_uid": "GOLD-US-CALLER-0001",
+      "api_key_uid": null,
+      "pg_role": null,
+      "target_uid": "<UID>",
+      "role": "user",
+      "pg_roles": [],
+      "default_pg_role": null
+    },
+    {
+      "tag": "[USERS_AUDIT]",
+      "kind": "invite",
+      "user_uid": "GOLD-US-CALLER-0001",
+      "api_key_uid": null,
+      "pg_role": null,
+      "target_uid": "<UID>",
+      "role": "user",
+      "pg_roles": [],
+      "default_pg_role": null
+    },
+    {
+      "tag": "[USERS_AUDIT]",
+      "kind": "invite",
+      "user_uid": "GOLD-US-CALLER-0001",
+      "api_key_uid": null,
+      "pg_role": null,
+      "target_uid": "<UID>",
+      "role": "user",
+      "pg_roles": [],
+      "default_pg_role": null
+    },
+    {
+      "tag": "[USERS_AUDIT]",
+      "kind": "invite",
+      "user_uid": "GOLD-US-CALLER-0001",
+      "api_key_uid": null,
+      "pg_role": null,
+      "target_uid": "<UID>",
+      "role": "user",
+      "pg_roles": [],
+      "default_pg_role": null
+    },
+    {
+      "tag": "[USERS_AUDIT]",
+      "kind": "invite",
+      "user_uid": "GOLD-US-CALLER-0001",
+      "api_key_uid": null,
+      "pg_role": null,
+      "target_uid": "<UID>",
+      "role": "user",
+      "pg_roles": [],
+      "default_pg_role": null
+    },
+    {
+      "tag": "[USERS_AUDIT]",
+      "kind": "pg_roles",
+      "user_uid": "GOLD-US-CALLER-0001",
+      "api_key_uid": null,
+      "pg_role": null,
+      "target_uid": "<UID>",
+      "pg_roles": [
+        "golden_users_member"
+      ],
+      "default_pg_role": "golden_users_member"
+    },
+    {
+      "tag": "[USERS_AUDIT]",
+      "kind": "role",
+      "user_uid": "GOLD-US-CALLER-0001",
+      "api_key_uid": null,
+      "pg_role": null,
+      "target_uid": "<UID>",
+      "role": "admin"
+    },
+    {
+      "tag": "[USERS_AUDIT]",
+      "kind": "role",
+      "user_uid": "GOLD-US-CALLER-0001",
+      "api_key_uid": null,
+      "pg_role": null,
+      "target_uid": "<UID>",
+      "role": "admin"
+    },
+    {
+      "tag": "[USERS_AUDIT]",
+      "kind": "role",
+      "user_uid": "GOLD-US-CALLER-0001",
+      "api_key_uid": null,
+      "pg_role": null,
+      "target_uid": "<UID>",
+      "role": "admin"
+    },
+    {
+      "tag": "[USERS_AUDIT]",
+      "kind": "role",
+      "user_uid": "GOLD-US-CALLER-0001",
+      "api_key_uid": null,
+      "pg_role": null,
+      "target_uid": "<UID>",
+      "role": "user"
+    },
+    {
+      "tag": "[USERS_AUDIT]",
+      "kind": "role",
+      "user_uid": "GOLD-US-CALLER-0001",
+      "api_key_uid": null,
+      "pg_role": null,
+      "target_uid": "<UID>",
+      "role": "user"
+    }
+  ]
+}

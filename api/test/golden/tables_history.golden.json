@@ -1,0 +1,1189 @@
+{
+  "01 versions of one entity": {
+    "all of A (newest first, changed columns, null for the first version, json compared as text, author name)": {
+      "status": 200,
+      "columns": [
+        "v",
+        "n",
+        "j",
+        "geom"
+      ],
+      "versions": [
+        {
+          "kz_id": "VA03-0000-0000-0001",
+          "kz_uid": "ENTA-0000-0000-0001",
+          "kz_created_at": "2026-10-03 00:00:00+00",
+          "kz_deleted_at": null,
+          "created_user_uid": "GOLD-HIST-USER-0001",
+          "created_user_name": "history author",
+          "reverted_from_kz_id": null,
+          "values": [
+            "a2",
+            1,
+            {
+              "k": 2
+            },
+            {
+              "type": "POINT",
+              "points": 1,
+              "srid": 4326
+            }
+          ],
+          "changed": [
+            "j",
+            "geom"
+          ]
+        },
+        {
+          "kz_id": "VA02-0000-0000-0001",
+          "kz_uid": "ENTA-0000-0000-0001",
+          "kz_created_at": "2026-10-02 00:00:00+00",
+          "kz_deleted_at": null,
+          "created_user_uid": "GOLD-HIST-USER-0001",
+          "created_user_name": "history author",
+          "reverted_from_kz_id": null,
+          "values": [
+            "a2",
+            1,
+            {
+              "k": 1
+            },
+            {
+              "type": "POINT",
+              "points": 1,
+              "srid": 4326
+            }
+          ],
+          "changed": [
+            "v"
+          ]
+        },
+        {
+          "kz_id": "VA01-0000-0000-0001",
+          "kz_uid": "ENTA-0000-0000-0001",
+          "kz_created_at": "2026-10-01 00:00:00+00",
+          "kz_deleted_at": null,
+          "created_user_uid": "GOLD-HIST-USER-0001",
+          "created_user_name": "history author",
+          "reverted_from_kz_id": null,
+          "values": [
+            "a1",
+            1,
+            {
+              "k": 1
+            },
+            {
+              "type": "POINT",
+              "points": 1,
+              "srid": 4326
+            }
+          ],
+          "changed": null
+        }
+      ],
+      "latest_kz_id": "VA03-0000-0000-0001",
+      "next": null
+    },
+    "A, 2 at a time": {
+      "status": 200,
+      "columns": [
+        "v",
+        "n",
+        "j",
+        "geom"
+      ],
+      "versions": [
+        {
+          "kz_id": "VA03-0000-0000-0001",
+          "kz_uid": "ENTA-0000-0000-0001",
+          "kz_created_at": "2026-10-03 00:00:00+00",
+          "kz_deleted_at": null,
+          "created_user_uid": "GOLD-HIST-USER-0001",
+          "created_user_name": "history author",
+          "reverted_from_kz_id": null,
+          "values": [
+            "a2",
+            1,
+            {
+              "k": 2
+            },
+            {
+              "type": "POINT",
+              "points": 1,
+              "srid": 4326
+            }
+          ],
+          "changed": [
+            "j",
+            "geom"
+          ]
+        },
+        {
+          "kz_id": "VA02-0000-0000-0001",
+          "kz_uid": "ENTA-0000-0000-0001",
+          "kz_created_at": "2026-10-02 00:00:00+00",
+          "kz_deleted_at": null,
+          "created_user_uid": "GOLD-HIST-USER-0001",
+          "created_user_name": "history author",
+          "reverted_from_kz_id": null,
+          "values": [
+            "a2",
+            1,
+            {
+              "k": 1
+            },
+            {
+              "type": "POINT",
+              "points": 1,
+              "srid": 4326
+            }
+          ],
+          "changed": [
+            "v"
+          ]
+        }
+      ],
+      "latest_kz_id": "VA03-0000-0000-0001",
+      "next": "[\"2026-10-02 00:00:00+00\",\"VA02-0000-0000-0001\"]"
+    },
+    "continuation (before)": {
+      "status": 200,
+      "columns": [
+        "v",
+        "n",
+        "j",
+        "geom"
+      ],
+      "versions": [
+        {
+          "kz_id": "VA01-0000-0000-0001",
+          "kz_uid": "ENTA-0000-0000-0001",
+          "kz_created_at": "2026-10-01 00:00:00+00",
+          "kz_deleted_at": null,
+          "created_user_uid": "GOLD-HIST-USER-0001",
+          "created_user_name": "history author",
+          "reverted_from_kz_id": null,
+          "values": [
+            "a1",
+            1,
+            {
+              "k": 1
+            },
+            {
+              "type": "POINT",
+              "points": 1,
+              "srid": 4326
+            }
+          ],
+          "changed": null
+        }
+      ],
+      "latest_kz_id": "VA03-0000-0000-0001",
+      "next": null
+    },
+    "vanished entity B (not in _live; latest is the deletion version)": {
+      "status": 200,
+      "columns": [
+        "v",
+        "n",
+        "j",
+        "geom"
+      ],
+      "versions": [
+        {
+          "kz_id": "VB02-0000-0000-0001",
+          "kz_uid": "ENTB-0000-0000-0001",
+          "kz_created_at": "2026-10-04 00:00:00+00",
+          "kz_deleted_at": "2026-10-04 00:00:00+00",
+          "created_user_uid": null,
+          "created_user_name": null,
+          "reverted_from_kz_id": null,
+          "values": [
+            "b1",
+            2,
+            null,
+            null
+          ],
+          "changed": []
+        },
+        {
+          "kz_id": "VB01-0000-0000-0001",
+          "kz_uid": "ENTB-0000-0000-0001",
+          "kz_created_at": "2026-10-01 12:00:00+00",
+          "kz_deleted_at": null,
+          "created_user_uid": "GOLD-HIST-USER-0001",
+          "created_user_name": "history author",
+          "reverted_from_kz_id": null,
+          "values": [
+            "b1",
+            2,
+            null,
+            null
+          ],
+          "changed": null
+        }
+      ],
+      "latest_kz_id": "VB02-0000-0000-0001",
+      "next": null
+    },
+    "entity C that vanished and came back": {
+      "status": 200,
+      "columns": [
+        "v",
+        "n",
+        "j",
+        "geom"
+      ],
+      "versions": [
+        {
+          "kz_id": "VC03-0000-0000-0001",
+          "kz_uid": "ENTC-0000-0000-0001",
+          "kz_created_at": "2026-10-05 00:00:00+00",
+          "kz_deleted_at": null,
+          "created_user_uid": "GOLD-HIST-USER-0001",
+          "created_user_name": "history author",
+          "reverted_from_kz_id": null,
+          "values": [
+            "c1",
+            3,
+            null,
+            null
+          ],
+          "changed": []
+        },
+        {
+          "kz_id": "VC02-0000-0000-0001",
+          "kz_uid": "ENTC-0000-0000-0001",
+          "kz_created_at": "2026-10-02 12:00:00+00",
+          "kz_deleted_at": "2026-10-02 12:00:00+00",
+          "created_user_uid": "GOLD-HIST-USER-0001",
+          "created_user_name": "history author",
+          "reverted_from_kz_id": null,
+          "values": [
+            "c1",
+            3,
+            null,
+            null
+          ],
+          "changed": []
+        },
+        {
+          "kz_id": "VC01-0000-0000-0001",
+          "kz_uid": "ENTC-0000-0000-0001",
+          "kz_created_at": "2026-09-20 00:00:00+00",
+          "kz_deleted_at": null,
+          "created_user_uid": "GOLD-HIST-USER-0001",
+          "created_user_name": "history author",
+          "reverted_from_kz_id": null,
+          "values": [
+            "c1",
+            3,
+            null,
+            null
+          ],
+          "changed": null
+        }
+      ],
+      "latest_kz_id": "VC03-0000-0000-0001",
+      "next": null
+    },
+    "a shape difference smaller than the GeoJSON precision does not appear in changed columns (D; VD02 is 1 ulp, VD03 is within 7 digits)": {
+      "status": 200,
+      "columns": [
+        "v",
+        "n",
+        "j",
+        "geom"
+      ],
+      "versions": [
+        {
+          "kz_id": "VD03-0000-0000-0001",
+          "kz_uid": "ENTD-0000-0000-0001",
+          "kz_created_at": "2026-08-03 00:00:00+00",
+          "kz_deleted_at": null,
+          "created_user_uid": "GOLD-HIST-USER-0001",
+          "created_user_name": "history author",
+          "reverted_from_kz_id": null,
+          "values": [
+            "d1",
+            4,
+            null,
+            {
+              "type": "POINT",
+              "points": 1,
+              "srid": 4326
+            }
+          ],
+          "changed": [
+            "geom"
+          ]
+        },
+        {
+          "kz_id": "VD02-0000-0000-0001",
+          "kz_uid": "ENTD-0000-0000-0001",
+          "kz_created_at": "2026-08-02 00:00:00+00",
+          "kz_deleted_at": null,
+          "created_user_uid": "GOLD-HIST-USER-0001",
+          "created_user_name": "history author",
+          "reverted_from_kz_id": null,
+          "values": [
+            "d1",
+            4,
+            null,
+            {
+              "type": "POINT",
+              "points": 1,
+              "srid": 4326
+            }
+          ],
+          "changed": []
+        },
+        {
+          "kz_id": "VD01-0000-0000-0001",
+          "kz_uid": "ENTD-0000-0000-0001",
+          "kz_created_at": "2026-08-01 00:00:00+00",
+          "kz_deleted_at": null,
+          "created_user_uid": "GOLD-HIST-USER-0001",
+          "created_user_name": "history author",
+          "reverted_from_kz_id": null,
+          "values": [
+            "d1",
+            4,
+            null,
+            {
+              "type": "POINT",
+              "points": 1,
+              "srid": 4326
+            }
+          ],
+          "changed": null
+        }
+      ],
+      "latest_kz_id": "VD03-0000-0000-0001",
+      "next": null
+    },
+    "versions with non-finite coordinates are compared by EWKB (E; geom appears in changed columns for both VE02 and VE03)": {
+      "status": 200,
+      "columns": [
+        "v",
+        "n",
+        "j",
+        "geom"
+      ],
+      "versions": [
+        {
+          "kz_id": "VE03-0000-0000-0001",
+          "kz_uid": "ENTE-0000-0000-0001",
+          "kz_created_at": "2026-07-03 00:00:00+00",
+          "kz_deleted_at": null,
+          "created_user_uid": "GOLD-HIST-USER-0001",
+          "created_user_name": "history author",
+          "reverted_from_kz_id": null,
+          "values": [
+            "e1",
+            5,
+            null,
+            {
+              "type": "POINT",
+              "points": 1,
+              "srid": 4326
+            }
+          ],
+          "changed": [
+            "geom"
+          ]
+        },
+        {
+          "kz_id": "VE02-0000-0000-0001",
+          "kz_uid": "ENTE-0000-0000-0001",
+          "kz_created_at": "2026-07-02 00:00:00+00",
+          "kz_deleted_at": null,
+          "created_user_uid": "GOLD-HIST-USER-0001",
+          "created_user_name": "history author",
+          "reverted_from_kz_id": null,
+          "values": [
+            "e1",
+            5,
+            null,
+            {
+              "type": "POINT",
+              "points": 1,
+              "srid": 4326
+            }
+          ],
+          "changed": [
+            "geom"
+          ]
+        },
+        {
+          "kz_id": "VE01-0000-0000-0001",
+          "kz_uid": "ENTE-0000-0000-0001",
+          "kz_created_at": "2026-07-01 00:00:00+00",
+          "kz_deleted_at": null,
+          "created_user_uid": "GOLD-HIST-USER-0001",
+          "created_user_name": "history author",
+          "reverted_from_kz_id": null,
+          "values": [
+            "e1",
+            5,
+            null,
+            {
+              "type": "POINT",
+              "points": 1,
+              "srid": 4326
+            }
+          ],
+          "changed": null
+        }
+      ],
+      "latest_kz_id": "VE03-0000-0000-0001",
+      "next": null
+    },
+    "no such entity -> 404": {
+      "status": 404,
+      "reason": null
+    },
+    "malformed key -> invalid_key": {
+      "status": 400,
+      "reason": "invalid_key"
+    },
+    "limit over the maximum -> invalid_limit": {
+      "status": 400,
+      "reason": "invalid_limit"
+    },
+    "limit is 0 -> invalid_limit": {
+      "status": 400,
+      "reason": "invalid_limit"
+    },
+    "malformed before -> invalid_cursor": {
+      "status": 400,
+      "reason": "invalid_cursor"
+    },
+    "unreadable time in before -> invalid_cursor": {
+      "status": 400,
+      "reason": "invalid_cursor"
+    }
+  },
+  "02 one version": {
+    "3rd version of A (geometry as GeoJSON, json as it is)": {
+      "status": 200,
+      "kz_id": "VA03-0000-0000-0001",
+      "kz_uid": "ENTA-0000-0000-0001",
+      "kz_created_at": "2026-10-03 00:00:00+00",
+      "kz_deleted_at": null,
+      "created_user_uid": "GOLD-HIST-USER-0001",
+      "created_user_name": "history author",
+      "reverted_from_kz_id": null,
+      "key": "[\"ENTA-0000-0000-0001\"]",
+      "columns": [
+        "v",
+        "n",
+        "j",
+        "geom"
+      ],
+      "values": [
+        "a2",
+        1,
+        {
+          "k": 2
+        },
+        {
+          "type": "POINT",
+          "points": 1,
+          "srid": 4326,
+          "geojson": {
+            "type": "Point",
+            "coordinates": [
+              139.5,
+              35.5
+            ]
+          }
+        }
+      ]
+    },
+    "deletion version of B": {
+      "status": 200,
+      "kz_id": "VB02-0000-0000-0001",
+      "kz_uid": "ENTB-0000-0000-0001",
+      "kz_created_at": "2026-10-04 00:00:00+00",
+      "kz_deleted_at": "2026-10-04 00:00:00+00",
+      "created_user_uid": null,
+      "created_user_name": null,
+      "reverted_from_kz_id": null,
+      "key": "[\"ENTB-0000-0000-0001\"]",
+      "columns": [
+        "v",
+        "n",
+        "j",
+        "geom"
+      ],
+      "values": [
+        "b1",
+        2,
+        null,
+        null
+      ]
+    },
+    "version with non-finite coordinates (VE02 of E; geojson is null)": {
+      "status": 200,
+      "kz_id": "VE02-0000-0000-0001",
+      "kz_uid": "ENTE-0000-0000-0001",
+      "kz_created_at": "2026-07-02 00:00:00+00",
+      "kz_deleted_at": null,
+      "created_user_uid": "GOLD-HIST-USER-0001",
+      "created_user_name": "history author",
+      "reverted_from_kz_id": null,
+      "key": "[\"ENTE-0000-0000-0001\"]",
+      "columns": [
+        "v",
+        "n",
+        "j",
+        "geom"
+      ],
+      "values": [
+        "e1",
+        5,
+        null,
+        {
+          "type": "POINT",
+          "points": 1,
+          "srid": 4326,
+          "geojson": null
+        }
+      ]
+    },
+    "no such kz_id -> 404": {
+      "status": 404,
+      "reason": null
+    }
+  },
+  "03 list of changes": {
+    "everything in the period (insert / update / delete / restore)": {
+      "status": 200,
+      "since": "2026-09-28T00:00:00.000Z",
+      "until": "2026-10-06T00:00:00.000Z",
+      "changes": [
+        {
+          "kz_id": "VC03-0000-0000-0001",
+          "kz_uid": "ENTC-0000-0000-0001",
+          "kz_created_at": "2026-10-05 00:00:00+00",
+          "kz_deleted_at": null,
+          "created_user_uid": "GOLD-HIST-USER-0001",
+          "created_user_name": "history author",
+          "reverted_from_kz_id": null,
+          "key": "[\"ENTC-0000-0000-0001\"]",
+          "kind": "restore",
+          "changed": []
+        },
+        {
+          "kz_id": "VB02-0000-0000-0001",
+          "kz_uid": "ENTB-0000-0000-0001",
+          "kz_created_at": "2026-10-04 00:00:00+00",
+          "kz_deleted_at": "2026-10-04 00:00:00+00",
+          "created_user_uid": null,
+          "created_user_name": null,
+          "reverted_from_kz_id": null,
+          "key": "[\"ENTB-0000-0000-0001\"]",
+          "kind": "delete",
+          "changed": []
+        },
+        {
+          "kz_id": "VA03-0000-0000-0001",
+          "kz_uid": "ENTA-0000-0000-0001",
+          "kz_created_at": "2026-10-03 00:00:00+00",
+          "kz_deleted_at": null,
+          "created_user_uid": "GOLD-HIST-USER-0001",
+          "created_user_name": "history author",
+          "reverted_from_kz_id": null,
+          "key": "[\"ENTA-0000-0000-0001\"]",
+          "kind": "update",
+          "changed": [
+            "j",
+            "geom"
+          ]
+        },
+        {
+          "kz_id": "VC02-0000-0000-0001",
+          "kz_uid": "ENTC-0000-0000-0001",
+          "kz_created_at": "2026-10-02 12:00:00+00",
+          "kz_deleted_at": "2026-10-02 12:00:00+00",
+          "created_user_uid": "GOLD-HIST-USER-0001",
+          "created_user_name": "history author",
+          "reverted_from_kz_id": null,
+          "key": "[\"ENTC-0000-0000-0001\"]",
+          "kind": "delete",
+          "changed": []
+        },
+        {
+          "kz_id": "VA02-0000-0000-0001",
+          "kz_uid": "ENTA-0000-0000-0001",
+          "kz_created_at": "2026-10-02 00:00:00+00",
+          "kz_deleted_at": null,
+          "created_user_uid": "GOLD-HIST-USER-0001",
+          "created_user_name": "history author",
+          "reverted_from_kz_id": null,
+          "key": "[\"ENTA-0000-0000-0001\"]",
+          "kind": "update",
+          "changed": [
+            "v"
+          ]
+        },
+        {
+          "kz_id": "VB01-0000-0000-0001",
+          "kz_uid": "ENTB-0000-0000-0001",
+          "kz_created_at": "2026-10-01 12:00:00+00",
+          "kz_deleted_at": null,
+          "created_user_uid": "GOLD-HIST-USER-0001",
+          "created_user_name": "history author",
+          "reverted_from_kz_id": null,
+          "key": "[\"ENTB-0000-0000-0001\"]",
+          "kind": "insert",
+          "changed": null
+        },
+        {
+          "kz_id": "VA01-0000-0000-0001",
+          "kz_uid": "ENTA-0000-0000-0001",
+          "kz_created_at": "2026-10-01 00:00:00+00",
+          "kz_deleted_at": null,
+          "created_user_uid": "GOLD-HIST-USER-0001",
+          "created_user_name": "history author",
+          "reverted_from_kz_id": null,
+          "key": "[\"ENTA-0000-0000-0001\"]",
+          "kind": "insert",
+          "changed": null
+        }
+      ],
+      "next": null
+    },
+    "3 at a time": {
+      "status": 200,
+      "since": "2026-09-28T00:00:00.000Z",
+      "until": "2026-10-06T00:00:00.000Z",
+      "changes": [
+        {
+          "kz_id": "VC03-0000-0000-0001",
+          "kz_uid": "ENTC-0000-0000-0001",
+          "kz_created_at": "2026-10-05 00:00:00+00",
+          "kz_deleted_at": null,
+          "created_user_uid": "GOLD-HIST-USER-0001",
+          "created_user_name": "history author",
+          "reverted_from_kz_id": null,
+          "key": "[\"ENTC-0000-0000-0001\"]",
+          "kind": "restore",
+          "changed": []
+        },
+        {
+          "kz_id": "VB02-0000-0000-0001",
+          "kz_uid": "ENTB-0000-0000-0001",
+          "kz_created_at": "2026-10-04 00:00:00+00",
+          "kz_deleted_at": "2026-10-04 00:00:00+00",
+          "created_user_uid": null,
+          "created_user_name": null,
+          "reverted_from_kz_id": null,
+          "key": "[\"ENTB-0000-0000-0001\"]",
+          "kind": "delete",
+          "changed": []
+        },
+        {
+          "kz_id": "VA03-0000-0000-0001",
+          "kz_uid": "ENTA-0000-0000-0001",
+          "kz_created_at": "2026-10-03 00:00:00+00",
+          "kz_deleted_at": null,
+          "created_user_uid": "GOLD-HIST-USER-0001",
+          "created_user_name": "history author",
+          "reverted_from_kz_id": null,
+          "key": "[\"ENTA-0000-0000-0001\"]",
+          "kind": "update",
+          "changed": [
+            "j",
+            "geom"
+          ]
+        }
+      ],
+      "next": "[\"2026-10-03 00:00:00+00\",\"VA03-0000-0000-0001\"]"
+    },
+    "continuation": {
+      "status": 200,
+      "since": "2026-09-28T00:00:00.000Z",
+      "until": "2026-10-06T00:00:00.000Z",
+      "changes": [
+        {
+          "kz_id": "VC02-0000-0000-0001",
+          "kz_uid": "ENTC-0000-0000-0001",
+          "kz_created_at": "2026-10-02 12:00:00+00",
+          "kz_deleted_at": "2026-10-02 12:00:00+00",
+          "created_user_uid": "GOLD-HIST-USER-0001",
+          "created_user_name": "history author",
+          "reverted_from_kz_id": null,
+          "key": "[\"ENTC-0000-0000-0001\"]",
+          "kind": "delete",
+          "changed": []
+        },
+        {
+          "kz_id": "VA02-0000-0000-0001",
+          "kz_uid": "ENTA-0000-0000-0001",
+          "kz_created_at": "2026-10-02 00:00:00+00",
+          "kz_deleted_at": null,
+          "created_user_uid": "GOLD-HIST-USER-0001",
+          "created_user_name": "history author",
+          "reverted_from_kz_id": null,
+          "key": "[\"ENTA-0000-0000-0001\"]",
+          "kind": "update",
+          "changed": [
+            "v"
+          ]
+        },
+        {
+          "kz_id": "VB01-0000-0000-0001",
+          "kz_uid": "ENTB-0000-0000-0001",
+          "kz_created_at": "2026-10-01 12:00:00+00",
+          "kz_deleted_at": null,
+          "created_user_uid": "GOLD-HIST-USER-0001",
+          "created_user_name": "history author",
+          "reverted_from_kz_id": null,
+          "key": "[\"ENTB-0000-0000-0001\"]",
+          "kind": "insert",
+          "changed": null
+        }
+      ],
+      "next": "[\"2026-10-01 12:00:00+00\",\"VB01-0000-0000-0001\"]"
+    },
+    "vanished rows only": {
+      "status": 200,
+      "since": "2026-09-28T00:00:00.000Z",
+      "until": "2026-10-06T00:00:00.000Z",
+      "changes": [
+        {
+          "kz_id": "VB02-0000-0000-0001",
+          "kz_uid": "ENTB-0000-0000-0001",
+          "kz_created_at": "2026-10-04 00:00:00+00",
+          "kz_deleted_at": "2026-10-04 00:00:00+00",
+          "created_user_uid": null,
+          "created_user_name": null,
+          "reverted_from_kz_id": null,
+          "key": "[\"ENTB-0000-0000-0001\"]",
+          "kind": "delete",
+          "changed": []
+        },
+        {
+          "kz_id": "VC02-0000-0000-0001",
+          "kz_uid": "ENTC-0000-0000-0001",
+          "kz_created_at": "2026-10-02 12:00:00+00",
+          "kz_deleted_at": "2026-10-02 12:00:00+00",
+          "created_user_uid": "GOLD-HIST-USER-0001",
+          "created_user_name": "history author",
+          "reverted_from_kz_id": null,
+          "key": "[\"ENTC-0000-0000-0001\"]",
+          "kind": "delete",
+          "changed": []
+        }
+      ],
+      "next": null
+    },
+    "filter by author (the deletion of B has no author)": {
+      "status": 200,
+      "since": "2026-09-28T00:00:00.000Z",
+      "until": "2026-10-06T00:00:00.000Z",
+      "changes": [
+        {
+          "kz_id": "VC03-0000-0000-0001",
+          "kz_uid": "ENTC-0000-0000-0001",
+          "kz_created_at": "2026-10-05 00:00:00+00",
+          "kz_deleted_at": null,
+          "created_user_uid": "GOLD-HIST-USER-0001",
+          "created_user_name": "history author",
+          "reverted_from_kz_id": null,
+          "key": "[\"ENTC-0000-0000-0001\"]",
+          "kind": "restore",
+          "changed": []
+        },
+        {
+          "kz_id": "VA03-0000-0000-0001",
+          "kz_uid": "ENTA-0000-0000-0001",
+          "kz_created_at": "2026-10-03 00:00:00+00",
+          "kz_deleted_at": null,
+          "created_user_uid": "GOLD-HIST-USER-0001",
+          "created_user_name": "history author",
+          "reverted_from_kz_id": null,
+          "key": "[\"ENTA-0000-0000-0001\"]",
+          "kind": "update",
+          "changed": [
+            "j",
+            "geom"
+          ]
+        },
+        {
+          "kz_id": "VC02-0000-0000-0001",
+          "kz_uid": "ENTC-0000-0000-0001",
+          "kz_created_at": "2026-10-02 12:00:00+00",
+          "kz_deleted_at": "2026-10-02 12:00:00+00",
+          "created_user_uid": "GOLD-HIST-USER-0001",
+          "created_user_name": "history author",
+          "reverted_from_kz_id": null,
+          "key": "[\"ENTC-0000-0000-0001\"]",
+          "kind": "delete",
+          "changed": []
+        },
+        {
+          "kz_id": "VA02-0000-0000-0001",
+          "kz_uid": "ENTA-0000-0000-0001",
+          "kz_created_at": "2026-10-02 00:00:00+00",
+          "kz_deleted_at": null,
+          "created_user_uid": "GOLD-HIST-USER-0001",
+          "created_user_name": "history author",
+          "reverted_from_kz_id": null,
+          "key": "[\"ENTA-0000-0000-0001\"]",
+          "kind": "update",
+          "changed": [
+            "v"
+          ]
+        },
+        {
+          "kz_id": "VB01-0000-0000-0001",
+          "kz_uid": "ENTB-0000-0000-0001",
+          "kz_created_at": "2026-10-01 12:00:00+00",
+          "kz_deleted_at": null,
+          "created_user_uid": "GOLD-HIST-USER-0001",
+          "created_user_name": "history author",
+          "reverted_from_kz_id": null,
+          "key": "[\"ENTB-0000-0000-0001\"]",
+          "kind": "insert",
+          "changed": null
+        },
+        {
+          "kz_id": "VA01-0000-0000-0001",
+          "kz_uid": "ENTA-0000-0000-0001",
+          "kz_created_at": "2026-10-01 00:00:00+00",
+          "kz_deleted_at": null,
+          "created_user_uid": "GOLD-HIST-USER-0001",
+          "created_user_name": "history author",
+          "reverted_from_kz_id": null,
+          "key": "[\"ENTA-0000-0000-0001\"]",
+          "kind": "insert",
+          "changed": null
+        }
+      ],
+      "next": null
+    },
+    "outside the period (C is created on 9-20)": {
+      "status": 200,
+      "since": "2026-09-01T00:00:00.000Z",
+      "until": "2026-09-25T00:00:00.000Z",
+      "changes": [
+        {
+          "kz_id": "VC01-0000-0000-0001",
+          "kz_uid": "ENTC-0000-0000-0001",
+          "kz_created_at": "2026-09-20 00:00:00+00",
+          "kz_deleted_at": null,
+          "created_user_uid": "GOLD-HIST-USER-0001",
+          "created_user_name": "history author",
+          "reverted_from_kz_id": null,
+          "key": "[\"ENTC-0000-0000-0001\"]",
+          "kind": "insert",
+          "changed": null
+        }
+      ],
+      "next": null
+    },
+    "a version whose shape difference is below the GeoJSON precision (VD02 of D) has empty changed columns": {
+      "status": 200,
+      "since": "2026-08-01T00:00:00.000Z",
+      "until": "2026-08-10T00:00:00.000Z",
+      "changes": [
+        {
+          "kz_id": "VD03-0000-0000-0001",
+          "kz_uid": "ENTD-0000-0000-0001",
+          "kz_created_at": "2026-08-03 00:00:00+00",
+          "kz_deleted_at": null,
+          "created_user_uid": "GOLD-HIST-USER-0001",
+          "created_user_name": "history author",
+          "reverted_from_kz_id": null,
+          "key": "[\"ENTD-0000-0000-0001\"]",
+          "kind": "update",
+          "changed": [
+            "geom"
+          ]
+        },
+        {
+          "kz_id": "VD02-0000-0000-0001",
+          "kz_uid": "ENTD-0000-0000-0001",
+          "kz_created_at": "2026-08-02 00:00:00+00",
+          "kz_deleted_at": null,
+          "created_user_uid": "GOLD-HIST-USER-0001",
+          "created_user_name": "history author",
+          "reverted_from_kz_id": null,
+          "key": "[\"ENTD-0000-0000-0001\"]",
+          "kind": "update",
+          "changed": []
+        },
+        {
+          "kz_id": "VD01-0000-0000-0001",
+          "kz_uid": "ENTD-0000-0000-0001",
+          "kz_created_at": "2026-08-01 00:00:00+00",
+          "kz_deleted_at": null,
+          "created_user_uid": "GOLD-HIST-USER-0001",
+          "created_user_name": "history author",
+          "reverted_from_kz_id": null,
+          "key": "[\"ENTD-0000-0000-0001\"]",
+          "kind": "insert",
+          "changed": null
+        }
+      ],
+      "next": null
+    },
+    "period over 31 days -> invalid_period": {
+      "status": 400,
+      "reason": "invalid_period"
+    },
+    "since after until -> invalid_period": {
+      "status": 400,
+      "reason": "invalid_period"
+    },
+    "unreadable date-time -> invalid_period": {
+      "status": 400,
+      "reason": "invalid_period"
+    },
+    "period omitted (last 7 days)": {
+      "status": 200,
+      "days": 7
+    }
+  },
+  "04 privileges and targets": {
+    "role that can read only _live -> versions 403": {
+      "status": 403,
+      "reason": "permission_denied"
+    },
+    "role that can read only _live -> list 403 too": {
+      "status": 403,
+      "reason": "permission_denied"
+    },
+    "append_history for a role that can read only _live": {
+      "base_is_logs": true,
+      "select": false,
+      "created_at_index": false
+    },
+    "role that cannot read n of the base -> columns without n": {
+      "status": 200,
+      "columns": [
+        "v",
+        "j",
+        "geom"
+      ],
+      "versions": [
+        {
+          "kz_id": "VA03-0000-0000-0001",
+          "kz_uid": "ENTA-0000-0000-0001",
+          "kz_created_at": "2026-10-03 00:00:00+00",
+          "kz_deleted_at": null,
+          "created_user_uid": "GOLD-HIST-USER-0001",
+          "created_user_name": "history author",
+          "reverted_from_kz_id": null,
+          "values": [
+            "a2",
+            {
+              "k": 2
+            },
+            {
+              "type": "POINT",
+              "points": 1,
+              "srid": 4326
+            }
+          ],
+          "changed": [
+            "j",
+            "geom"
+          ]
+        }
+      ],
+      "latest_kz_id": "VA03-0000-0000-0001",
+      "next": "[\"2026-10-03 00:00:00+00\",\"VA03-0000-0000-0001\"]"
+    },
+    "non-append table -> 404": {
+      "status": 404,
+      "reason": "not_append"
+    },
+    "base uid given -> 404 (open with the _live uid)": {
+      "status": 404,
+      "reason": "not_append"
+    }
+  },
+  "05 append_history": {
+    "no index": {
+      "base_is_logs": true,
+      "select": true,
+      "created_at_index": false
+    },
+    "partial index only": {
+      "base_is_logs": true,
+      "select": true,
+      "created_at_index": false
+    },
+    "with index": {
+      "base_is_logs": true,
+      "select": true,
+      "created_at_index": true
+    }
+  },
+  "06 after a direct edit": {
+    "save": {
+      "status": 200,
+      "inserted": 0,
+      "updated": 1,
+      "deleted": 0,
+      "inserted_keys": []
+    },
+    "latest version (author is the test user, changed column is v)": {
+      "changed": [
+        "v"
+      ],
+      "created_user_uid": "GOLD-TEST-USER-0001",
+      "latest_is_first": true
+    }
+  },
+  "07 revert to an earlier version": {
+    "revert A to VA02": {
+      "status": 200,
+      "kz_uid": "ENTA-0000-0000-0001",
+      "reverted_from_kz_id": "VA02-0000-0000-0001",
+      "is_latest": true
+    },
+    "reverted version (changed columns, author, revert source)": {
+      "values": [
+        "a2",
+        1,
+        {
+          "k": 1
+        },
+        {
+          "type": "POINT",
+          "points": 1,
+          "srid": 4326
+        }
+      ],
+      "changed": [
+        "v",
+        "j",
+        "geom"
+      ],
+      "created_user_uid": "GOLD-TEST-USER-0001",
+      "reverted_from_kz_id": "VA02-0000-0000-0001"
+    },
+    "_live shows the reverted values": {
+      "v": "a2",
+      "n": 1,
+      "j": "{\"k\": 1}",
+      "geom": "POINT(139 35)"
+    },
+    "the revert source also appears in the list of changes": [
+      {
+        "kind": "update",
+        "changed": [
+          "v",
+          "j",
+          "geom"
+        ],
+        "reverted_from_kz_id": "VA02-0000-0000-0001"
+      }
+    ],
+    "row_reverts record": [
+      {
+        "kz_uid": "ENTA-0000-0000-0001",
+        "reverted_from_kz_id": "VA02-0000-0000-0001",
+        "created_user_uid": "GOLD-TEST-USER-0001",
+        "same_kz_id": true
+      }
+    ],
+    "with a stale base -> 409 conflict (returns the current latest version)": {
+      "status": 409,
+      "reason": "conflict",
+      "latest_is_current": true
+    },
+    "restore vanished entity B": {
+      "status": 200,
+      "live": {
+        "v": "b1",
+        "n": 2,
+        "j": null,
+        "geom": null
+      },
+      "kind": "restore"
+    }
+  },
+  "08 cannot revert": {
+    "no revert source -> invalid_revert not_found": {
+      "status": 400,
+      "reason": "invalid_revert",
+      "detail": {
+        "code": "not_found"
+      }
+    },
+    "version of another entity -> other_entity": {
+      "status": 400,
+      "reason": "invalid_revert",
+      "detail": {
+        "code": "other_entity"
+      }
+    },
+    "deletion version -> deleted_version": {
+      "status": 400,
+      "reason": "invalid_revert",
+      "detail": {
+        "code": "deleted_version"
+      }
+    },
+    "the current latest version itself -> latest": {
+      "status": 400,
+      "reason": "invalid_revert",
+      "detail": {
+        "code": "latest"
+      }
+    },
+    "no base in the body -> invalid_body": {
+      "status": 400,
+      "reason": "invalid_body"
+    },
+    "unknown key in the body -> invalid_body": {
+      "status": 400,
+      "reason": "invalid_body"
+    },
+    "malformed key -> invalid_key": {
+      "status": 400,
+      "reason": "invalid_key"
+    },
+    "role that can read only _live -> 403": {
+      "status": 403,
+      "reason": "permission_denied"
+    },
+    "role that cannot read or write n of the base -> 403": {
+      "status": 403,
+      "reason": "permission_denied",
+      "detail": {
+        "op": "insert",
+        "index": 0,
+        "code": "42501",
+        "constraint": null,
+        "column": null
+      }
+    },
+    "can write but does not own _live (cannot REFRESH) -> 403, no version is added": {
+      "status": 403,
+      "reason": "permission_denied"
+    },
+    "the number of versions does not change": true
+  },
+  "09 concurrency": {
+    "two reverts with the same base (statuses sorted)": [
+      200,
+      409
+    ],
+    "the value of the one that passed is in _live": true,
+    "an edit and a revert overlap (statuses sorted)": [
+      200,
+      409
+    ],
+    "reason for the later one": [
+      "conflict"
+    ],
+    "_live has the value of the one that passed": true
+  }
+}

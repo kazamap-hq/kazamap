@@ -1,0 +1,238 @@
+{
+  "01 no settings": {
+    "parameters sent to the IdP": {
+      "acr_values": null,
+      "max_age": null
+    },
+    "passes without amr, acr, auth_time": {
+      "redirect": "/",
+      "new_sid": true,
+      "role": "user",
+      "uid": true
+    }
+  },
+  "02 require_mfa": {
+    "parameters sent to the IdP (nothing added)": {
+      "acr_values": null,
+      "max_age": null
+    },
+    "no amr": {
+      "redirect": "/?sso_error=mfa_required",
+      "cookie": false,
+      "guest_session_left": false
+    },
+    "amr is only pwd": {
+      "redirect": "/?sso_error=mfa_required",
+      "cookie": false,
+      "guest_session_left": false
+    },
+    "amr has otp": {
+      "redirect": "/",
+      "new_sid": true,
+      "role": "user",
+      "uid": true
+    }
+  },
+  "03 require_acr": {
+    "parameters sent to the IdP": {
+      "acr_values": "urn:golden:acr:2",
+      "max_age": null
+    },
+    "different acr": {
+      "redirect": "/?sso_error=acr_mismatch",
+      "cookie": false,
+      "guest_session_left": false
+    },
+    "same acr": {
+      "redirect": "/",
+      "new_sid": true,
+      "role": "user",
+      "uid": true
+    },
+    "the reason is added even if the return URL has a query or #": {
+      "redirect": "/table/abc?tab=history&sso_error=acr_mismatch#x",
+      "cookie": false,
+      "guest_session_left": false
+    }
+  },
+  "03b require_acr with multiple values": {
+    "parameters sent to the IdP (surrounding spaces removed, otherwise unchanged)": {
+      "acr_values": "urn:golden:acr:1 urn:golden:acr:2",
+      "max_age": null
+    },
+    "none of them": {
+      "redirect": "/?sso_error=acr_mismatch",
+      "cookie": false,
+      "guest_session_left": false
+    },
+    "first": {
+      "redirect": "/",
+      "new_sid": true,
+      "role": "user",
+      "uid": true
+    },
+    "second": {
+      "redirect": "/",
+      "new_sid": true,
+      "role": "user",
+      "uid": true
+    },
+    "no acr": {
+      "redirect": "/?sso_error=acr_mismatch",
+      "cookie": false,
+      "guest_session_left": false
+    }
+  },
+  "04 max_age_seconds": {
+    "parameters sent to the IdP": {
+      "acr_values": null,
+      "max_age": "600"
+    },
+    "no auth_time": {
+      "redirect": "/?sso_error=auth_too_old",
+      "cookie": false,
+      "guest_session_left": false
+    },
+    "auth_time is old": {
+      "redirect": "/?sso_error=auth_too_old",
+      "cookie": false,
+      "guest_session_left": false
+    },
+    "auth_time is within range": {
+      "redirect": "/",
+      "new_sid": true,
+      "role": "user",
+      "uid": true
+    }
+  },
+  "05 all three": {
+    "parameters sent to the IdP": {
+      "acr_values": "urn:golden:acr:2",
+      "max_age": "600"
+    },
+    "only amr is satisfied": {
+      "redirect": "/?sso_error=acr_mismatch",
+      "cookie": false,
+      "guest_session_left": false
+    },
+    "all satisfied": {
+      "redirect": "/",
+      "new_sid": true,
+      "role": "user",
+      "uid": true
+    }
+  },
+  "05b disabled user": {
+    "disable": true,
+    "disabled user": {
+      "redirect": "/table/abc?sso_error=user_disabled",
+      "cookie": false,
+      "guest_session_left": false
+    },
+    "re-enable": true,
+    "re-enabled user": {
+      "redirect": "/",
+      "new_sid": true,
+      "role": "user",
+      "uid": true
+    }
+  },
+  "05c IdP unreachable": {
+    "login": {
+      "redirect": "/?sso_error=idp_unavailable",
+      "cookie": false
+    },
+    "login (with return URL)": {
+      "redirect": "/table/abc?tab=history&sso_error=idp_unavailable#x",
+      "cookie": false
+    },
+    "login (a return URL on another site becomes /)": {
+      "redirect": "/?sso_error=idp_unavailable",
+      "cookie": false
+    },
+    "callback (became unreachable after login)": {
+      "redirect": "/table/abc?tab=history&sso_error=idp_unavailable",
+      "cookie": false,
+      "guest_session_left": false
+    }
+  },
+  "05d not completed at the IdP": {
+    "error=access_denied (cancelled)": {
+      "redirect": "/table/abc?tab=history&sso_error=idp_error",
+      "cookie": false,
+      "guest_session_left": false
+    },
+    "state does not match": {
+      "redirect": "/table/abc?tab=history&sso_error=idp_error",
+      "cookie": false,
+      "guest_session_left": false
+    }
+  },
+  "07 screen URLs": {
+    "from public_url": {
+      "login": "https://map-a.example.jp/api/auth/callback",
+      "token": "https://map-a.example.jp/api/auth/callback",
+      "signed_in": true
+    },
+    "public_url changed while at the IdP": {
+      "login": "https://map-a.example.jp/api/auth/callback",
+      "token": "https://map-a.example.jp/api/auth/callback",
+      "signed_in": true
+    },
+    "login after the change": {
+      "login": "https://map-b.example.jp/api/auth/callback",
+      "token": "https://map-b.example.jp/api/auth/callback",
+      "signed_in": true
+    }
+  },
+  "06 registered users (only those who passed)": [
+    {
+      "subject": "gold-oidc-acr-ok",
+      "role": "user"
+    },
+    {
+      "subject": "gold-oidc-acrs-1",
+      "role": "user"
+    },
+    {
+      "subject": "gold-oidc-acrs-2",
+      "role": "user"
+    },
+    {
+      "subject": "gold-oidc-age-ok",
+      "role": "user"
+    },
+    {
+      "subject": "gold-oidc-all-ok",
+      "role": "user"
+    },
+    {
+      "subject": "gold-oidc-mfa-ok",
+      "role": "user"
+    },
+    {
+      "subject": "gold-oidc-plain",
+      "role": "user"
+    },
+    {
+      "subject": "gold-oidc-plain",
+      "role": "user"
+    },
+    {
+      "subject": "gold-oidc-plain",
+      "role": "user"
+    },
+    {
+      "subject": "gold-oidc-url-a",
+      "role": "user"
+    },
+    {
+      "subject": "gold-oidc-url-b",
+      "role": "user"
+    },
+    {
+      "subject": "gold-oidc-url-c",
+      "role": "user"
+    }
+  ]
+}

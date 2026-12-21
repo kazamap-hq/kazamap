@@ -1,0 +1,334 @@
+{
+  "01 jobs of a tenant whose version does not match": {
+    "while the version does not match": {
+      "preparation": {
+        "layer of city-v": {
+          "status": 200
+        },
+        "layer of city-b (for the export)": {
+          "status": 200
+        },
+        "queue a rebuild of city-v (the queue is paused)": {
+          "status": 200
+        }
+      },
+      "request to city-v": {
+        "status": 503,
+        "reason": "db_version_outdated"
+      },
+      "request to another tenant": {
+        "status": 422,
+        "reason": "invalid_parameter"
+      },
+      "failed job": [
+        {
+          "reason": "db_version_mismatch"
+        }
+      ],
+      "jobs.failed_for_version of /status": null,
+      "generations (the rebuild has not run)": [
+        {
+          "generation": 1,
+          "status": "active"
+        },
+        {
+          "generation": 2,
+          "status": "building"
+        }
+      ]
+    },
+    "after the version is restored": {
+      "[DB_VERSION]": [
+        "[DB_VERSION] tenant \"city-v\": outdated (<versions>); its requests return 503 until resolved. Run: kazamap-tile migrate --tenant city-v --su-user <admin user>",
+        "[DB_VERSION] tenant \"city-v\": DB version matches; starting its background work"
+      ],
+      "queue retry": {
+        "code": 0,
+        "retried 1 jobs": true
+      },
+      "generation that ran": "active",
+      "generations": [
+        {
+          "generation": 1,
+          "status": "stale"
+        },
+        {
+          "generation": 2,
+          "status": "active"
+        }
+      ]
+    }
+  },
+  "02 a malformed reservation": {
+    "[CONTROL]": [
+      "[CONTROL] ignored a malformed reload request (timeout_sec); put it again with kazamap-tile reload",
+      "[CONTROL] ignored a malformed reload request (at); put it again with kazamap-tile reload",
+      "[CONTROL] ignored a malformed reload request (force); put it again with kazamap-tile reload",
+      "[CONTROL] ignored a malformed reload request (servers_sha256); put it again with kazamap-tile reload"
+    ],
+    "no result is stored": null,
+    "city-c is not added": 404
+  },
+  "03 servers.yaml is rewritten after the confirmation": {
+    "reload --at": {
+      "code": 0,
+      "scheduled": true,
+      "the CLI finished before the scheduled time": true
+    },
+    "task result": {
+      "result": "check_failed",
+      "detail": "servers.yaml differs from the one kazamap-tile reload checked (it was changed after the check); run it again"
+    },
+    "city-c is not added": 404,
+    "city-c2 is not added": 404
+  },
+  "04 repeatable jobs of the periodic task": {
+    "at startup": {
+      "registered (job scheduler keys)": [
+        "@city-a|gc-idle-auto-layers",
+        "@city-a|gc-stale-cache-tables",
+        "@city-a|ttl-refresh-scan",
+        "@city-b|gc-idle-auto-layers",
+        "@city-b|gc-stale-cache-tables",
+        "@city-b|ttl-refresh-scan",
+        "@city-v|gc-idle-auto-layers",
+        "@city-v|gc-stale-cache-tables",
+        "@city-v|ttl-refresh-scan",
+        "gc-idle-auto-layers",
+        "gc-stale-cache-tables",
+        "ttl-refresh-scan"
+      ],
+      "jobs of the next run (tenant|name)": [
+        "city-a|gc-idle-auto-layers",
+        "city-a|gc-stale-cache-tables",
+        "city-a|ttl-refresh-scan",
+        "city-b|gc-idle-auto-layers",
+        "city-b|gc-stale-cache-tables",
+        "city-b|ttl-refresh-scan",
+        "city-v|gc-idle-auto-layers",
+        "city-v|gc-stale-cache-tables",
+        "city-v|ttl-refresh-scan",
+        "default|gc-idle-auto-layers",
+        "default|gc-stale-cache-tables",
+        "default|ttl-refresh-scan"
+      ]
+    },
+    "reload that adds city-c": {
+      "code": 0,
+      "results": [
+        "OK golden-tcj-1 reload <id> applied <at> (add city-c)"
+      ],
+      "after adding": {
+        "registered (job scheduler keys)": [
+          "@city-a|gc-idle-auto-layers",
+          "@city-a|gc-stale-cache-tables",
+          "@city-a|ttl-refresh-scan",
+          "@city-b|gc-idle-auto-layers",
+          "@city-b|gc-stale-cache-tables",
+          "@city-b|ttl-refresh-scan",
+          "@city-c|gc-idle-auto-layers",
+          "@city-c|gc-stale-cache-tables",
+          "@city-c|ttl-refresh-scan",
+          "@city-v|gc-idle-auto-layers",
+          "@city-v|gc-stale-cache-tables",
+          "@city-v|ttl-refresh-scan",
+          "gc-idle-auto-layers",
+          "gc-stale-cache-tables",
+          "ttl-refresh-scan"
+        ],
+        "jobs of the next run (tenant|name)": [
+          "city-a|gc-idle-auto-layers",
+          "city-a|gc-stale-cache-tables",
+          "city-a|ttl-refresh-scan",
+          "city-b|gc-idle-auto-layers",
+          "city-b|gc-stale-cache-tables",
+          "city-b|ttl-refresh-scan",
+          "city-c|gc-idle-auto-layers",
+          "city-c|gc-stale-cache-tables",
+          "city-c|ttl-refresh-scan",
+          "city-v|gc-idle-auto-layers",
+          "city-v|gc-stale-cache-tables",
+          "city-v|ttl-refresh-scan",
+          "default|gc-idle-auto-layers",
+          "default|gc-stale-cache-tables",
+          "default|ttl-refresh-scan"
+        ]
+      }
+    },
+    "reload that removes city-c": {
+      "code": 0,
+      "results": [
+        "OK golden-tcj-1 reload <id> applied <at> (remove city-c)"
+      ],
+      "after removing": {
+        "registered (job scheduler keys)": [
+          "@city-a|gc-idle-auto-layers",
+          "@city-a|gc-stale-cache-tables",
+          "@city-a|ttl-refresh-scan",
+          "@city-b|gc-idle-auto-layers",
+          "@city-b|gc-stale-cache-tables",
+          "@city-b|ttl-refresh-scan",
+          "@city-v|gc-idle-auto-layers",
+          "@city-v|gc-stale-cache-tables",
+          "@city-v|ttl-refresh-scan",
+          "gc-idle-auto-layers",
+          "gc-stale-cache-tables",
+          "ttl-refresh-scan"
+        ],
+        "jobs of the next run (tenant|name)": [
+          "city-a|gc-idle-auto-layers",
+          "city-a|gc-stale-cache-tables",
+          "city-a|ttl-refresh-scan",
+          "city-b|gc-idle-auto-layers",
+          "city-b|gc-stale-cache-tables",
+          "city-b|ttl-refresh-scan",
+          "city-v|gc-idle-auto-layers",
+          "city-v|gc-stale-cache-tables",
+          "city-v|ttl-refresh-scan",
+          "default|gc-idle-auto-layers",
+          "default|gc-stale-cache-tables",
+          "default|ttl-refresh-scan"
+        ]
+      }
+    }
+  },
+  "05 while a tenant that changes its connection drains": {
+    "slow rebuild of city-a": {
+      "create": {
+        "status": 200
+      },
+      "was running": true
+    },
+    "entered draining": true,
+    "PMTiles export of city-b": {
+      "status": 200,
+      "result": "active",
+      "finished while draining": true
+    },
+    "reload": {
+      "code": 0,
+      "results": [
+        "OK golden-tcj-1 reload <id> applied <at> (retarget city-a)"
+      ]
+    },
+    "the slow rebuild of city-a finished on the previous DB": [
+      {
+        "generation": 1,
+        "status": "active"
+      }
+    ]
+  },
+  "06 task that returned its job on SIGTERM": {
+    "without pg_role (GetClient connection)": {
+      "create": {
+        "status": 200
+      },
+      "the task that was running was identified": true,
+      "exit code": 0,
+      "[SHUTDOWN] and [CONTROL]": [
+        "[SHUTDOWN] running jobs did not finish in 1s; moved 1 back to the queue",
+        "[CONTROL] cancelled 1 running statement(s) before stopping"
+      ],
+      "connection that ran the statement": [
+        {
+          "start": "before the stop",
+          "end": "within 3 seconds after the stop",
+          "ran until the view was fully read (15 seconds or more)": false,
+          "there was a lock wait": false
+        },
+        {
+          "start": "after the stop",
+          "end": "later than 3 seconds",
+          "ran until the view was fully read (15 seconds or more)": true,
+          "there was a lock wait": false
+        }
+      ],
+      "another task finished it": "active",
+      "generations": [
+        {
+          "generation": 1,
+          "status": "active"
+        }
+      ]
+    },
+    "with pg_role (render user pool)": {
+      "create": {
+        "status": 200
+      },
+      "the task that was running was identified": true,
+      "exit code": 0,
+      "[SHUTDOWN] and [CONTROL]": [
+        "[SHUTDOWN] running jobs did not finish in 1s; moved 1 back to the queue",
+        "[CONTROL] cancelled 2 running statement(s) before stopping"
+      ],
+      "connection that ran the statement": [
+        {
+          "start": "before the stop",
+          "end": "within 3 seconds after the stop",
+          "ran until the view was fully read (15 seconds or more)": false,
+          "there was a lock wait": false
+        },
+        {
+          "start": "after the stop",
+          "end": "later than 3 seconds",
+          "ran until the view was fully read (15 seconds or more)": true,
+          "there was a lock wait": false
+        }
+      ],
+      "another task finished it": "active",
+      "generations": [
+        {
+          "generation": 1,
+          "status": "active"
+        }
+      ]
+    }
+  },
+  "07 task that returned its job on restart --force": {
+    "refresh": {
+      "status": 200
+    },
+    "the task that was running was identified": true,
+    "exit code": 0,
+    "restart": {
+      "code": 0,
+      "results": [
+        "OK <running task> restart <id> restarting <at>, released jobs 1"
+      ]
+    },
+    "task result": {
+      "result": "restarting",
+      "released_jobs": 1
+    },
+    "[CONTROL]": [
+      "[CONTROL] cancelled 2 running statement(s) before stopping"
+    ],
+    "connection that ran the statement": [
+      {
+        "start": "before the stop",
+        "end": "within 3 seconds after the stop",
+        "ran until the view was fully read (15 seconds or more)": false,
+        "there was a lock wait": false
+      },
+      {
+        "start": "after the stop",
+        "end": "later than 3 seconds",
+        "ran until the view was fully read (15 seconds or more)": true,
+        "there was a lock wait": false
+      }
+    ],
+    "the restarted task finished it": "active",
+    "generations": [
+      {
+        "generation": 1,
+        "status": "stale"
+      },
+      {
+        "generation": 2,
+        "status": "active"
+      }
+    ],
+    "the restart lock was released": true
+  },
+  "08 passwords and keys do not appear": []
+}

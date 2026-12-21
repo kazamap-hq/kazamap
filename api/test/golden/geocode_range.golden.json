@@ -1,0 +1,610 @@
+{
+  "loading": {
+    "packs": [
+      "zr",
+      "zm",
+      "zt",
+      "zp",
+      "z0",
+      "zg",
+      "zn",
+      "zs",
+      "zsg",
+      "zsx"
+    ],
+    "failures": [
+      {
+        "id": "zbc",
+        "error": "geocoder \"zbc.geo\": steps[1]: invalid address part {\"column\":\"nope\"}"
+      },
+      {
+        "id": "zbm",
+        "error": "geocoder \"zbm.geo\": steps[2]: invalid address part {\"column\":\"code\"}"
+      }
+    ]
+  },
+  "matching (15 m)": {
+    "105 MAIN ST|10001": {
+      "level": "zr.address",
+      "address": "105 MAIN ST 10001",
+      "point": [
+        -76.9999592,
+        38.9001351
+      ]
+    },
+    "104 MAIN ST|10001": {
+      "level": "zr.address",
+      "address": "104 MAIN ST 10001",
+      "point": [
+        -76.9999592,
+        38.8998649
+      ]
+    },
+    "101 MAIN ST|10001": {
+      "level": "zr.address",
+      "address": "101 MAIN ST 10001",
+      "point": [
+        -77,
+        38.9001351
+      ]
+    },
+    "199 MAIN ST|10001": {
+      "level": "zr.address",
+      "address": "199 MAIN ST 10001",
+      "point": [
+        -76.999,
+        38.9001351
+      ]
+    },
+    "301 MAIN ST|10001": {
+      "level": "zr.zip",
+      "address": "10001",
+      "point": [
+        -77.01,
+        38.89
+      ]
+    },
+    "12A MAIN ST|10001": {
+      "level": "zr.zip",
+      "address": "10001",
+      "point": [
+        -77.01,
+        38.89
+      ]
+    },
+    "33-05 MAIN ST|10001": {
+      "level": "zr.address",
+      "address": "33-05 MAIN ST 10001",
+      "point": [
+        -76.9999167,
+        38.9021351
+      ]
+    },
+    "5 MAIN ST|10001": {
+      "level": "zr.zip",
+      "address": "10001",
+      "point": [
+        -77.01,
+        38.89
+      ]
+    },
+    "33-150 MAIN ST|10001": {
+      "level": "zr.zip",
+      "address": "10001",
+      "point": [
+        -77.01,
+        38.89
+      ]
+    },
+    "33-105 MAIN ST|10001": {
+      "level": "zr.zip",
+      "address": "10001",
+      "point": [
+        -77.01,
+        38.89
+      ]
+    },
+    "105 OAK ST|10001": {
+      "level": "zr.address",
+      "address": "105 OAK ST 10001",
+      "point": [
+        -76.9990408,
+        38.9041351
+      ]
+    },
+    "50 ELM ST|10001": {
+      "level": "zr.address",
+      "address": "50 ELM ST 10001",
+      "point": [
+        -76.9995,
+        38.9058649
+      ]
+    },
+    "12 PINE ST|10001": {
+      "level": "zr.address",
+      "address": "12 PINE ST 10001",
+      "point": [
+        -76.9998,
+        38.9098649
+      ]
+    },
+    "13 PINE ST|10001": {
+      "level": "zr.address",
+      "address": "13 PINE ST 10001",
+      "point": [
+        -76.9998854,
+        38.9078649
+      ]
+    },
+    "50 BIRCH ST|10001": {
+      "level": "zr.address",
+      "address": "50 BIRCH ST 10001",
+      "point": [
+        -76.9995,
+        38.9121351
+      ]
+    },
+    "51 CEDAR ST|10001": {
+      "level": "zr.address",
+      "address": "51 CEDAR ST 10001",
+      "point": [
+        -76.9994898,
+        38.914
+      ]
+    },
+    "51 DOT ST|10001": {
+      "level": "zr.zip",
+      "address": "10001",
+      "point": [
+        -77.01,
+        38.89
+      ]
+    },
+    "51 ASH ST|10001": {
+      "level": "zr.address",
+      "address": "51 ASH ST 10001",
+      "point": [
+        -76.9994898,
+        38.9181351
+      ]
+    },
+    "52 ASH ST|10001": {
+      "level": "zr.zip",
+      "address": "10001",
+      "point": [
+        -77.01,
+        38.89
+      ]
+    },
+    "105 MAIN ST|99999": {
+      "level": "unknown",
+      "address": null,
+      "point": null
+    }
+  },
+  "matching (0 m)": {
+    "105 MAIN ST|10001": {
+      "level": "z0.address",
+      "address": "105 MAIN ST 10001",
+      "point": [
+        -76.9999592,
+        38.9
+      ]
+    },
+    "104 MAIN ST|10001": {
+      "level": "z0.address",
+      "address": "104 MAIN ST 10001",
+      "point": [
+        -76.9999592,
+        38.9
+      ]
+    },
+    "101 MAIN ST|10001": {
+      "level": "z0.address",
+      "address": "101 MAIN ST 10001",
+      "point": [
+        -77,
+        38.9
+      ]
+    },
+    "199 MAIN ST|10001": {
+      "level": "z0.address",
+      "address": "199 MAIN ST 10001",
+      "point": [
+        -76.999,
+        38.9
+      ]
+    },
+    "301 MAIN ST|10001": {
+      "level": "z0.zip",
+      "address": "10001",
+      "point": [
+        -77.01,
+        38.89
+      ]
+    },
+    "12A MAIN ST|10001": {
+      "level": "z0.zip",
+      "address": "10001",
+      "point": [
+        -77.01,
+        38.89
+      ]
+    },
+    "33-05 MAIN ST|10001": {
+      "level": "z0.address",
+      "address": "33-05 MAIN ST 10001",
+      "point": [
+        -76.9999167,
+        38.902
+      ]
+    },
+    "5 MAIN ST|10001": {
+      "level": "z0.zip",
+      "address": "10001",
+      "point": [
+        -77.01,
+        38.89
+      ]
+    },
+    "33-150 MAIN ST|10001": {
+      "level": "z0.zip",
+      "address": "10001",
+      "point": [
+        -77.01,
+        38.89
+      ]
+    },
+    "33-105 MAIN ST|10001": {
+      "level": "z0.zip",
+      "address": "10001",
+      "point": [
+        -77.01,
+        38.89
+      ]
+    },
+    "105 OAK ST|10001": {
+      "level": "z0.address",
+      "address": "105 OAK ST 10001",
+      "point": [
+        -76.9990408,
+        38.904
+      ]
+    },
+    "50 ELM ST|10001": {
+      "level": "z0.address",
+      "address": "50 ELM ST 10001",
+      "point": [
+        -76.9995,
+        38.906
+      ]
+    },
+    "12 PINE ST|10001": {
+      "level": "z0.address",
+      "address": "12 PINE ST 10001",
+      "point": [
+        -76.9998,
+        38.91
+      ]
+    },
+    "13 PINE ST|10001": {
+      "level": "z0.address",
+      "address": "13 PINE ST 10001",
+      "point": [
+        -76.9998854,
+        38.908
+      ]
+    },
+    "50 BIRCH ST|10001": {
+      "level": "z0.address",
+      "address": "50 BIRCH ST 10001",
+      "point": [
+        -76.9995,
+        38.912
+      ]
+    },
+    "51 CEDAR ST|10001": {
+      "level": "z0.address",
+      "address": "51 CEDAR ST 10001",
+      "point": [
+        -76.9994898,
+        38.914
+      ]
+    },
+    "51 DOT ST|10001": {
+      "level": "z0.zip",
+      "address": "10001",
+      "point": [
+        -77.01,
+        38.89
+      ]
+    },
+    "51 ASH ST|10001": {
+      "level": "z0.address",
+      "address": "51 ASH ST 10001",
+      "point": [
+        -76.9994898,
+        38.918
+      ]
+    },
+    "52 ASH ST|10001": {
+      "level": "z0.zip",
+      "address": "10001",
+      "point": [
+        -77.01,
+        38.89
+      ]
+    },
+    "105 MAIN ST|99999": {
+      "level": "unknown",
+      "address": null,
+      "point": null
+    }
+  },
+  "matching (column with the original name)": {
+    "105 MAIN ST|10001": {
+      "level": "zn.address",
+      "address": "105 Main St 10001",
+      "point": [
+        -76.9999592,
+        38.9001351
+      ]
+    },
+    "104 MAIN ST|10001": {
+      "level": "zn.address",
+      "address": "104 Main St 10001",
+      "point": [
+        -76.9999592,
+        38.8998649
+      ]
+    },
+    "101 MAIN ST|10001": {
+      "level": "zn.address",
+      "address": "101 Main St 10001",
+      "point": [
+        -77,
+        38.9001351
+      ]
+    },
+    "199 MAIN ST|10001": {
+      "level": "zn.address",
+      "address": "199 Main St 10001",
+      "point": [
+        -76.999,
+        38.9001351
+      ]
+    },
+    "301 MAIN ST|10001": {
+      "level": "zn.street",
+      "address": "Main St 10001",
+      "point": [
+        -76.9995,
+        38.9006667
+      ]
+    },
+    "12A MAIN ST|10001": {
+      "level": "zn.street",
+      "address": "Main St 10001",
+      "point": [
+        -76.9995,
+        38.9006667
+      ]
+    },
+    "33-05 MAIN ST|10001": {
+      "level": "zn.address",
+      "address": "33-05 Main St 10001",
+      "point": [
+        -76.9999167,
+        38.9021351
+      ]
+    },
+    "5 MAIN ST|10001": {
+      "level": "zn.street",
+      "address": "Main St 10001",
+      "point": [
+        -76.9995,
+        38.9006667
+      ]
+    },
+    "33-150 MAIN ST|10001": {
+      "level": "zn.street",
+      "address": "Main St 10001",
+      "point": [
+        -76.9995,
+        38.9006667
+      ]
+    },
+    "33-105 MAIN ST|10001": {
+      "level": "zn.street",
+      "address": "Main St 10001",
+      "point": [
+        -76.9995,
+        38.9006667
+      ]
+    },
+    "105 OAK ST|10001": {
+      "level": "zn.address",
+      "address": "105 Oak St 10001",
+      "point": [
+        -76.9990408,
+        38.9041351
+      ]
+    },
+    "50 ELM ST|10001": {
+      "level": "zn.address",
+      "address": "50 Elm St 10001",
+      "point": [
+        -76.9995,
+        38.9058649
+      ]
+    },
+    "12 PINE ST|10001": {
+      "level": "zn.address",
+      "address": "12 Pine St 10001",
+      "point": [
+        -76.9998,
+        38.9098649
+      ]
+    },
+    "13 PINE ST|10001": {
+      "level": "zn.address",
+      "address": "13 Pine St 10001",
+      "point": [
+        -76.9998854,
+        38.9078649
+      ]
+    },
+    "50 BIRCH ST|10001": {
+      "level": "zn.address",
+      "address": "50 Birch St 10001",
+      "point": [
+        -76.9995,
+        38.9121351
+      ]
+    },
+    "51 CEDAR ST|10001": {
+      "level": "zn.address",
+      "address": "51  10001",
+      "point": [
+        -76.9994898,
+        38.914
+      ]
+    },
+    "51 DOT ST|10001": {
+      "level": "zn.street",
+      "address": "Dot St 10001",
+      "point": [
+        -77,
+        38.916
+      ]
+    },
+    "51 ASH ST|10001": {
+      "level": "zn.address",
+      "address": "51 Ash St 10001",
+      "point": [
+        -76.9994898,
+        38.9181351
+      ]
+    },
+    "52 ASH ST|10001": {
+      "level": "zn.street",
+      "address": "Ash St 10001",
+      "point": [
+        -76.9995,
+        38.918
+      ]
+    },
+    "105 MAIN ST|99999": {
+      "level": "unknown",
+      "address": null,
+      "point": null
+    }
+  },
+  "fields left empty by decomposition": [
+    {
+      "level": "unknown",
+      "address": null,
+      "point": null,
+      "missing": [
+        "zip"
+      ]
+    }
+  ],
+  "offset distance (m)": {
+    "105 MAIN ST|10001": 15,
+    "104 MAIN ST|10001": 15,
+    "101 MAIN ST|10001": 15,
+    "199 MAIN ST|10001": 15,
+    "33-05 MAIN ST|10001": 15,
+    "105 OAK ST|10001": 15,
+    "50 ELM ST|10001": 15,
+    "12 PINE ST|10001": 15,
+    "13 PINE ST|10001": 15,
+    "50 BIRCH ST|10001": 15,
+    "51 CEDAR ST|10001": 0,
+    "51 ASH ST|10001": 15
+  },
+  "max difference from 3857 (degrees)": "< 1e-6",
+  "lon/lat detection": {
+    "zr": true,
+    "zg": true,
+    "zm": false
+  },
+  "max difference from 4269 (degrees)": "< 1e-6",
+  "shape of the reference data": {
+    "range_text": "reference_invalid: golden_gr.range_text.hn_from must be smallint, integer, bigint",
+    "range_poly": "reference_invalid: golden_gr.range_poly.geom must be lines"
+  },
+  "reading masters": {
+    "zs.area": {
+      "rows": [
+        {
+          "code": "11",
+          "extra": {
+            "usps": "DC"
+          },
+          "x": -77.02,
+          "y": 38.91
+        }
+      ],
+      "extraKeys": [
+        "usps"
+      ]
+    }
+  },
+  "points inside areas (master)": {
+    "105 MAIN ST|10001|DC": {
+      "level": "zs.address",
+      "address": "105 MAIN ST 10001",
+      "point": [
+        -76.9999592,
+        38.9001351
+      ]
+    },
+    "999 MAIN ST|10001|DC": {
+      "level": "zs.zip",
+      "address": "Uptown 10001",
+      "point": [
+        -77.0095,
+        38.892
+      ]
+    },
+    "105 MAIN ST|99999|DC": {
+      "level": "zs.state",
+      "address": "DC",
+      "point": [
+        -77.02,
+        38.91
+      ]
+    },
+    "105 MAIN ST|99999|VA": {
+      "level": "unknown",
+      "address": null,
+      "point": null
+    },
+    "105 MAIN ST|99999|MD": {
+      "level": "unknown",
+      "address": null,
+      "point": null
+    }
+  },
+  "points inside areas": {
+    "inside": true,
+    "centroid_inside": false
+  },
+  "4269 reference data and master": {
+    "srid": 4269,
+    "diff": "< 1e-6"
+  },
+  "master only": {
+    "srid": 4326,
+    "levels": {
+      "105 MAIN ST|10001|DC": "zsx.state",
+      "999 MAIN ST|10001|DC": "zsx.state",
+      "105 MAIN ST|99999|DC": "zsx.state",
+      "105 MAIN ST|99999|VA": "unknown",
+      "105 MAIN ST|99999|MD": "unknown"
+    }
+  },
+  "required masters not copied": "reference_not_found: zs.area"
+}

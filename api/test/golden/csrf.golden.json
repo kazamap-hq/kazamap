@@ -1,0 +1,290 @@
+{
+  "csrf": [
+    {
+      "label": "GET is not checked (even from another site)",
+      "method": "GET",
+      "cookie": false,
+      "verdict": {
+        "ok": true
+      }
+    },
+    {
+      "label": "HEAD is not checked (tus resume offset)",
+      "method": "HEAD",
+      "cookie": false,
+      "verdict": {
+        "ok": true
+      }
+    },
+    {
+      "label": "OPTIONS is not checked (preflight)",
+      "method": "OPTIONS",
+      "cookie": false,
+      "verdict": {
+        "ok": true
+      }
+    },
+    {
+      "label": "POST from the same origin",
+      "method": "POST",
+      "cookie": false,
+      "verdict": {
+        "ok": true
+      }
+    },
+    {
+      "label": "POST started by the user themselves (none)",
+      "method": "POST",
+      "cookie": false,
+      "verdict": {
+        "ok": true
+      }
+    },
+    {
+      "label": "PUT from another subdomain (same-site)",
+      "method": "PUT",
+      "cookie": false,
+      "verdict": {
+        "ok": false,
+        "reason": "cross_origin"
+      }
+    },
+    {
+      "label": "form POST from another site",
+      "method": "POST",
+      "cookie": false,
+      "verdict": {
+        "ok": false,
+        "reason": "cross_origin"
+      }
+    },
+    {
+      "label": "DELETE from another site",
+      "method": "DELETE",
+      "cookie": false,
+      "verdict": {
+        "ok": false,
+        "reason": "cross_origin"
+      }
+    },
+    {
+      "label": "PATCH from another site (tus)",
+      "method": "PATCH",
+      "cookie": false,
+      "verdict": {
+        "ok": false,
+        "reason": "cross_origin"
+      }
+    },
+    {
+      "label": "lowercase method",
+      "method": "post",
+      "cookie": false,
+      "verdict": {
+        "ok": false,
+        "reason": "cross_origin"
+      }
+    },
+    {
+      "label": "Sec-Fetch-Site takes precedence over Origin",
+      "method": "POST",
+      "cookie": false,
+      "verdict": {
+        "ok": false,
+        "reason": "cross_origin"
+      }
+    },
+    {
+      "label": "Bearer is not checked (even from another site; it went through the CORS preflight)",
+      "method": "POST",
+      "cookie": false,
+      "verdict": {
+        "ok": true
+      }
+    },
+    {
+      "label": "API key (Bearer kz_...) is not checked either (even from another site; an attacker can only send their own key)",
+      "method": "POST",
+      "cookie": false,
+      "verdict": {
+        "ok": true
+      }
+    },
+    {
+      "label": "API key is not checked even with a cookie (AuthGateway uses the key first)",
+      "method": "POST",
+      "cookie": true,
+      "verdict": {
+        "ok": true
+      }
+    },
+    {
+      "label": "POST from another site with Bearer (not kz_) and a cookie is rejected",
+      "method": "POST",
+      "cookie": true,
+      "verdict": {
+        "ok": false,
+        "reason": "cross_origin"
+      }
+    },
+    {
+      "label": "non-Bearer Authorization with a cookie is rejected too",
+      "method": "POST",
+      "cookie": true,
+      "verdict": {
+        "ok": false,
+        "reason": "cross_origin"
+      }
+    },
+    {
+      "label": "Bearer (JWT) with a cookie passes if same-origin (webui)",
+      "method": "POST",
+      "cookie": true,
+      "verdict": {
+        "ok": true
+      }
+    },
+    {
+      "label": "old browser: Origin and Host (with port) are the same",
+      "method": "POST",
+      "cookie": false,
+      "verdict": {
+        "ok": true
+      }
+    },
+    {
+      "label": "old browser: Host has no port (nginx $host)",
+      "method": "POST",
+      "cookie": false,
+      "verdict": {
+        "ok": true
+      }
+    },
+    {
+      "label": "old browser: Host port differs",
+      "method": "POST",
+      "cookie": false,
+      "verdict": {
+        "ok": false,
+        "reason": "origin_mismatch"
+      }
+    },
+    {
+      "label": "old browser: different host",
+      "method": "POST",
+      "cookie": false,
+      "verdict": {
+        "ok": false,
+        "reason": "origin_mismatch"
+      }
+    },
+    {
+      "label": "old browser: another subdomain",
+      "method": "POST",
+      "cookie": false,
+      "verdict": {
+        "ok": false,
+        "reason": "origin_mismatch"
+      }
+    },
+    {
+      "label": "old browser: IPv6 (with port)",
+      "method": "POST",
+      "cookie": false,
+      "verdict": {
+        "ok": true
+      }
+    },
+    {
+      "label": "old browser: IPv6 (without port)",
+      "method": "POST",
+      "cookie": false,
+      "verdict": {
+        "ok": true
+      }
+    },
+    {
+      "label": "Origin is null (sandboxed iframe etc.)",
+      "method": "POST",
+      "cookie": false,
+      "verdict": {
+        "ok": false,
+        "reason": "origin_mismatch"
+      }
+    },
+    {
+      "label": "Origin present but no Host",
+      "method": "POST",
+      "cookie": false,
+      "verdict": {
+        "ok": false,
+        "reason": "origin_mismatch"
+      }
+    },
+    {
+      "label": "neither present (not a browser)",
+      "method": "POST",
+      "cookie": false,
+      "verdict": {
+        "ok": true
+      }
+    }
+  ],
+  "return_to": [
+    {
+      "value": null,
+      "result": "/"
+    },
+    {
+      "value": "",
+      "result": "/"
+    },
+    {
+      "value": "/",
+      "result": "/"
+    },
+    {
+      "value": "/main?tab=tables",
+      "result": "/main?tab=tables"
+    },
+    {
+      "value": "/main#map",
+      "result": "/main#map"
+    },
+    {
+      "value": "//evil.example",
+      "result": "/"
+    },
+    {
+      "value": "/\\evil.example",
+      "result": "/"
+    },
+    {
+      "value": "https://evil.example",
+      "result": "/"
+    },
+    {
+      "value": "javascript:alert(1)",
+      "result": "/"
+    },
+    {
+      "value": "main",
+      "result": "/"
+    },
+    {
+      "value": "/\t/evil.example",
+      "result": "/"
+    },
+    {
+      "value": "/\n/evil.example",
+      "result": "/"
+    },
+    {
+      "value": [
+        "/a",
+        "/b"
+      ],
+      "result": "/"
+    }
+  ]
+}

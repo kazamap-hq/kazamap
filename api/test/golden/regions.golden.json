@@ -1,0 +1,274 @@
+{
+  "1 loading": {
+    "packs": [
+      "aa",
+      "bb"
+    ],
+    "failures": [],
+    "bboxes": [
+      [
+        [
+          144,
+          -15,
+          180,
+          72
+        ],
+        [
+          -180,
+          -15,
+          -64,
+          72
+        ]
+      ],
+      [
+        [
+          122,
+          20,
+          154,
+          46
+        ]
+      ]
+    ]
+  },
+  "1 bbox with south and north reversed": [
+    {
+      "id": "aa",
+      "error": "bbox: invalid bbox (1 box, or 1-2 boxes split at the antimeridian; south must be less than north)"
+    }
+  ],
+  "2 hints": {
+    "PROJCS[\"NAD_1983_StatePlane_California_III_FIPS_0403_Feet\",GEOGCS[\"GCS_North_American_1983\"]]": {
+      "srids": [
+        2227
+      ],
+      "zones": [
+        403
+      ],
+      "datum": "aa_nad83",
+      "subdivisions": [
+        "California"
+      ]
+    },
+    "arkansas_roads.csv": {
+      "srids": [],
+      "zones": [],
+      "datum": null,
+      "subdivisions": [
+        "Arkansas"
+      ]
+    },
+    "west_virginia_wells.csv": {
+      "srids": [],
+      "zones": [],
+      "datum": null,
+      "subdivisions": [
+        "West Virginia"
+      ]
+    },
+    "Kansas-and-Virginia.csv": {
+      "srids": [],
+      "zones": [],
+      "datum": null,
+      "subdivisions": [
+        "Kansas",
+        "Virginia"
+      ]
+    },
+    "CALIFORNIA parcels": {
+      "srids": [],
+      "zones": [],
+      "datum": null,
+      "subdivisions": [
+        "California"
+      ]
+    },
+    "Californian.csv": {
+      "srids": [],
+      "zones": [],
+      "datum": null,
+      "subdivisions": []
+    }
+  },
+  "3 scoring CA3 ftUS (no hint)": {
+    "ambiguous": true,
+    "ranked": [
+      {
+        "key": "2227",
+        "score": 1,
+        "inRegion": 1,
+        "variantOf": null
+      }
+    ]
+  },
+  "3 scoring CA3 ftUS (.prj)": {
+    "ambiguous": false,
+    "ranked": [
+      {
+        "key": "2227",
+        "score": 7.2,
+        "inRegion": 1,
+        "variantOf": null
+      }
+    ]
+  },
+  "3 scoring LA lon/lat": {
+    "ambiguous": false,
+    "ranked": [
+      {
+        "key": "4326",
+        "score": 1,
+        "inRegion": 1,
+        "variantOf": null
+      },
+      {
+        "key": "4269",
+        "score": 0.99,
+        "inRegion": 1,
+        "variantOf": "4326"
+      }
+    ]
+  },
+  "3 scoring Tokyo zone 9": {
+    "ambiguous": true,
+    "ranked": [
+      {
+        "key": "6677",
+        "score": 1,
+        "inRegion": 1,
+        "variantOf": null
+      },
+      {
+        "key": "6677:swap",
+        "score": 1,
+        "inRegion": 1,
+        "variantOf": null
+      }
+    ]
+  },
+  "3 scoring Aleutian lon/lat": {
+    "ambiguous": false,
+    "ranked": [
+      {
+        "key": "4326",
+        "score": 1,
+        "inRegion": 1,
+        "variantOf": null,
+        "bbox": [
+          [
+            178.5,
+            51.7,
+            180,
+            51.9
+          ],
+          [
+            -180,
+            51.7,
+            -176.6,
+            51.9
+          ]
+        ],
+        "reasons": [
+          "in_region"
+        ]
+      },
+      {
+        "key": "4269",
+        "score": 0.99,
+        "inRegion": 1,
+        "variantOf": "4326",
+        "bbox": [
+          [
+            178.5,
+            51.7,
+            180,
+            51.9
+          ],
+          [
+            -180,
+            51.7,
+            -176.6,
+            51.9
+          ]
+        ],
+        "reasons": [
+          "in_region"
+        ]
+      }
+    ]
+  },
+  "3 scoring Aleutian east side only (another file is across the antimeridian)": {
+    "ambiguous": false,
+    "ranked": [
+      {
+        "key": "4326",
+        "score": 2,
+        "inRegion": 1,
+        "variantOf": null,
+        "bbox": [
+          [
+            179.5,
+            51.7,
+            179.9,
+            51.9
+          ]
+        ],
+        "reasons": [
+          "in_region",
+          "near_others"
+        ]
+      },
+      {
+        "key": "4269",
+        "score": 1.98,
+        "inRegion": 1,
+        "variantOf": "4326",
+        "bbox": [
+          [
+            179.5,
+            51.7,
+            179.9,
+            51.9
+          ]
+        ],
+        "reasons": [
+          "in_region",
+          "near_others"
+        ]
+      }
+    ]
+  },
+  "4 guess (antimeridian)": {
+    "type": "xy",
+    "x": "a",
+    "y": "b",
+    "by": "range",
+    "lonlat": true
+  },
+  "5 initial view": {
+    "aa": {
+      "bbox": [
+        -125,
+        24,
+        -66.9,
+        49.5
+      ]
+    },
+    "bb": {
+      "bbox": [
+        122,
+        20,
+        154,
+        46
+      ]
+    },
+    "aa_bb": null,
+    "aa_no_view": {
+      "bbox": [
+        144,
+        -15,
+        296,
+        72
+      ]
+    }
+  }
+}

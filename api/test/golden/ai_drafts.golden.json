@@ -1,0 +1,933 @@
+{
+  "00 endpoint settings": {
+    "PUT /ai/drafts/:uid": {
+      "role": "user",
+      "readOnly": true,
+      "enableSubPath": true
+    },
+    "GET /ai/drafts/:uid": {
+      "role": "user",
+      "enableSubPath": true
+    },
+    "POST /ai/drafts/:uid/executed": {
+      "role": "user",
+      "enableSubPath": true
+    },
+    "default settings": {
+      "ttlDays": 7,
+      "maxBodyBytes": 1048576
+    }
+  },
+  "01 storing": {
+    "session (current role)": {
+      "status": 200,
+      "row": {
+        "uid": "GOLD-AIDR-DRFT-0001",
+        "kind": "import",
+        "body_version": 1,
+        "pg_role": "golden_aidr_r1",
+        "ttl_hours": 168,
+        "executed": false
+      }
+    },
+    "API key (use_role)": {
+      "status": 200,
+      "row": {
+        "uid": "GOLD-AIDR-DRFT-0002",
+        "kind": "sql",
+        "body_version": 2,
+        "pg_role": "golden_aidr_r2",
+        "ttl_hours": 168,
+        "executed": false
+      }
+    },
+    "user without a role": {
+      "status": 200,
+      "row": {
+        "uid": "GOLD-AIDR-DRFT-0003",
+        "kind": "style",
+        "body_version": 1,
+        "pg_role": null,
+        "ttl_hours": 168,
+        "executed": false
+      }
+    },
+    "not shaped like a uid": {
+      "status": 404
+    },
+    "no uid": {
+      "status": 404
+    },
+    "has a lower path level": {
+      "status": 404
+    },
+    "call without a uid": {
+      "status": 404
+    },
+    "DB rows": [
+      {
+        "uid": "GOLD-AIDR-DRFT-0001",
+        "user_uid": "GOLD-AIDR-USER-0001",
+        "kind": "import",
+        "body_version": 1,
+        "pg_role": "golden_aidr_r1",
+        "executed": false
+      },
+      {
+        "uid": "GOLD-AIDR-DRFT-0002",
+        "user_uid": "GOLD-AIDR-USER-0001",
+        "kind": "sql",
+        "body_version": 2,
+        "pg_role": "golden_aidr_r2",
+        "executed": false
+      },
+      {
+        "uid": "GOLD-AIDR-DRFT-0003",
+        "user_uid": "GOLD-AIDR-USER-0002",
+        "kind": "style",
+        "body_version": 1,
+        "pg_role": null,
+        "executed": false
+      }
+    ],
+    "audit log": [
+      {
+        "tag": "[AI_AUDIT]",
+        "kind": "draft_put",
+        "user_uid": "GOLD-AIDR-USER-0001",
+        "api_key_uid": null,
+        "pg_role": "golden_aidr_r1",
+        "draft_uid": "<UID>",
+        "draft_kind": "import",
+        "draft_pg_role": "golden_aidr_r1"
+      },
+      {
+        "tag": "[AI_AUDIT]",
+        "kind": "draft_put",
+        "user_uid": "GOLD-AIDR-USER-0001",
+        "api_key_uid": "<UID>",
+        "pg_role": "golden_aidr_r2",
+        "draft_uid": "<UID>",
+        "draft_kind": "sql",
+        "draft_pg_role": "golden_aidr_r2"
+      },
+      {
+        "tag": "[AI_AUDIT]",
+        "kind": "draft_put",
+        "user_uid": "GOLD-AIDR-USER-0002",
+        "api_key_uid": null,
+        "pg_role": null,
+        "draft_uid": "<UID>",
+        "draft_kind": "style",
+        "draft_pg_role": null
+      }
+    ]
+  },
+  "02 body shape": {
+    "unknown kind": {
+      "status": 400,
+      "reason": "invalid_request",
+      "detail": [
+        {
+          "path": [
+            "kind"
+          ],
+          "code": "invalid_value",
+          "message": "Invalid option: expected one of \"import\"|\"sql\"|\"style\"|\"rows\"|\"share\""
+        }
+      ]
+    },
+    "not a style shape": {
+      "status": 400,
+      "reason": "invalid_request",
+      "detail": null
+    },
+    "style sublayer error": {
+      "status": 400,
+      "reason": "invalid_style",
+      "detail": [
+        {
+          "layer": 0,
+          "path": [
+            "type"
+          ],
+          "code": "unknown_type",
+          "message": "unknown layer type \"nope\""
+        }
+      ]
+    },
+    "style map_uid": {
+      "status": 200,
+      "row": {
+        "uid": "GOLD-AIDR-DRFT-0004",
+        "kind": "style",
+        "body_version": 1,
+        "pg_role": "golden_aidr_r1",
+        "ttl_hours": 168,
+        "executed": false
+      }
+    },
+    "style map_uid is not a uid": {
+      "status": 400,
+      "reason": "invalid_request",
+      "detail": null
+    },
+    "share": {
+      "status": 200,
+      "row": {
+        "uid": "GOLD-AIDR-DRFT-0004",
+        "kind": "share",
+        "body_version": 1,
+        "pg_role": "golden_aidr_r1",
+        "ttl_hours": 168,
+        "executed": false
+      }
+    },
+    "not a share shape": {
+      "status": 400,
+      "reason": "invalid_request",
+      "detail": [
+        {
+          "path": [],
+          "message": "target / uid"
+        }
+      ]
+    },
+    "share with nothing to change": {
+      "status": 400,
+      "reason": "invalid_request",
+      "detail": [
+        {
+          "path": [],
+          "message": "nothing to change"
+        }
+      ]
+    },
+    "share with everyone plus adding a recipient": {
+      "status": 400,
+      "reason": "invalid_request",
+      "detail": [
+        {
+          "path": [],
+          "message": "all and add_users"
+        }
+      ]
+    },
+    "share with hide_sql on a map": {
+      "status": 400,
+      "reason": "invalid_request",
+      "detail": [
+        {
+          "path": [],
+          "message": "all_hide_sql"
+        }
+      ]
+    },
+    "share with an unknown field": {
+      "status": 400,
+      "reason": "invalid_request",
+      "detail": [
+        {
+          "path": [],
+          "message": "unknown key"
+        }
+      ]
+    },
+    "body is an array": {
+      "status": 400,
+      "reason": "invalid_request",
+      "detail": [
+        {
+          "path": [
+            "body"
+          ],
+          "code": "invalid_type",
+          "message": "Invalid input: expected record, received array"
+        }
+      ]
+    },
+    "body is a string": {
+      "status": 400,
+      "reason": "invalid_request",
+      "detail": [
+        {
+          "path": [
+            "body"
+          ],
+          "code": "invalid_type",
+          "message": "Invalid input: expected record, received string"
+        }
+      ]
+    },
+    "no body": {
+      "status": 400,
+      "reason": "invalid_request",
+      "detail": [
+        {
+          "path": [
+            "body"
+          ],
+          "code": "invalid_type",
+          "message": "Invalid input: expected record, received undefined"
+        }
+      ]
+    },
+    "body_version is 0": {
+      "status": 400,
+      "reason": "invalid_request",
+      "detail": [
+        {
+          "path": [
+            "body_version"
+          ],
+          "code": "too_small",
+          "message": "Too small: expected number to be >=1"
+        }
+      ]
+    },
+    "body_version is fractional": {
+      "status": 400,
+      "reason": "invalid_request",
+      "detail": [
+        {
+          "path": [
+            "body_version"
+          ],
+          "code": "invalid_type",
+          "message": "Invalid input: expected int, received number"
+        }
+      ]
+    },
+    "extra field": {
+      "status": 400,
+      "reason": "invalid_request",
+      "detail": [
+        {
+          "path": [],
+          "code": "unrecognized_keys",
+          "message": "Unrecognized key: \"user_uid\""
+        }
+      ]
+    },
+    "NUL in a body string (cannot go into jsonb)": {
+      "status": 400,
+      "reason": "invalid_request",
+      "detail": [
+        {
+          "path": [
+            "body"
+          ],
+          "code": "custom",
+          "message": "NUL (\\u0000) is not allowed"
+        }
+      ]
+    },
+    "NUL in a body key": {
+      "status": 400,
+      "reason": "invalid_request",
+      "detail": [
+        {
+          "path": [
+            "body"
+          ],
+          "code": "custom",
+          "message": "NUL (\\u0000) is not allowed"
+        }
+      ]
+    },
+    "the import plan is validated": {
+      "status": 400,
+      "reason": "invalid_plan",
+      "detail": [
+        {
+          "path": [
+            "kind"
+          ],
+          "code": "invalid_union",
+          "message": "Invalid discriminator value. Expected 'table' | 'raster' | 'split' | 'create'"
+        }
+      ]
+    },
+    "the import schedule is validated too": {
+      "status": 400,
+      "reason": "invalid_schedule",
+      "detail": [
+        {
+          "path": [
+            "pattern"
+          ],
+          "code": "custom",
+          "reason": "invalid_schedule",
+          "message": "a 5-field cron pattern (one number for the minute)"
+        }
+      ]
+    },
+    "the contents of an sql body are not inspected (unknown fields, nesting)": {
+      "status": 200,
+      "row": {
+        "uid": "GOLD-AIDR-DRFT-0004",
+        "kind": "sql",
+        "body_version": 99,
+        "pg_role": "golden_aidr_r1",
+        "ttl_hours": 168,
+        "executed": false
+      }
+    },
+    "not stored (only the last one for D4)": [
+      {
+        "uid": "GOLD-AIDR-DRFT-0001",
+        "user_uid": "GOLD-AIDR-USER-0001",
+        "kind": "import",
+        "body_version": 1,
+        "pg_role": "golden_aidr_r1",
+        "executed": false
+      },
+      {
+        "uid": "GOLD-AIDR-DRFT-0002",
+        "user_uid": "GOLD-AIDR-USER-0001",
+        "kind": "sql",
+        "body_version": 2,
+        "pg_role": "golden_aidr_r2",
+        "executed": false
+      },
+      {
+        "uid": "GOLD-AIDR-DRFT-0003",
+        "user_uid": "GOLD-AIDR-USER-0002",
+        "kind": "style",
+        "body_version": 1,
+        "pg_role": null,
+        "executed": false
+      },
+      {
+        "uid": "GOLD-AIDR-DRFT-0004",
+        "user_uid": "GOLD-AIDR-USER-0001",
+        "kind": "sql",
+        "body_version": 99,
+        "pg_role": "golden_aidr_r1",
+        "executed": false
+      }
+    ]
+  },
+  "03 reading": {
+    "owner (session)": {
+      "status": 200,
+      "cache_control": "no-store",
+      "row": {
+        "uid": "GOLD-AIDR-DRFT-0001",
+        "kind": "import",
+        "body_version": 1,
+        "pg_role": "golden_aidr_r1",
+        "body": {
+          "plan": {
+            "kind": "table",
+            "format": "csv",
+            "source": {
+              "url": "https://example.jp/a.csv",
+              "type": "url"
+            },
+            "target": {
+              "table": "a",
+              "schema": "public"
+            },
+            "version": 1,
+            "geometry": {
+              "x": "lon",
+              "y": "lat",
+              "srid": 4326,
+              "type": "xy"
+            }
+          }
+        },
+        "result": null,
+        "ttl_hours": 168,
+        "executed": false
+      }
+    },
+    "owner (API key)": {
+      "status": 200,
+      "cache_control": "no-store",
+      "row": {
+        "uid": "GOLD-AIDR-DRFT-0002",
+        "kind": "sql",
+        "body_version": 2,
+        "pg_role": "golden_aidr_r2",
+        "body": {
+          "sql": "CREATE TABLE x (id int)"
+        },
+        "result": null,
+        "ttl_hours": 168,
+        "executed": false
+      }
+    },
+    "another user gets 404": {
+      "status": 404
+    },
+    "admin gets 404 too": {
+      "status": 404
+    },
+    "call without a uid is 404": {
+      "status": 404
+    },
+    "unknown uid is 404": {
+      "status": 404
+    },
+    "not shaped like a uid": {
+      "status": 404
+    },
+    "no uid (no list is provided)": {
+      "status": 404
+    },
+    "has a lower path level": {
+      "status": 404
+    },
+    "B can read their own": {
+      "status": 200,
+      "cache_control": "no-store",
+      "row": {
+        "uid": "GOLD-AIDR-DRFT-0003",
+        "kind": "style",
+        "body_version": 1,
+        "pg_role": null,
+        "body": {
+          "style": {
+            "type": "kazamap",
+            "style": {
+              "layers": [
+                {
+                  "id": "a",
+                  "type": "circle",
+                  "color": "#123456"
+                }
+              ],
+              "version": 1
+            }
+          },
+          "layer_uid": "GOLD-AIDR-LAYR-0001",
+          "base_updated_at": "2026-11-23T00:00:00Z"
+        },
+        "result": null,
+        "ttl_hours": 168,
+        "executed": false
+      }
+    }
+  },
+  "04 storing again": {
+    "cannot store under another user's uid (404)": {
+      "status": 404
+    },
+    "A's draft is untouched": {
+      "status": 200,
+      "cache_control": "no-store",
+      "row": {
+        "uid": "GOLD-AIDR-DRFT-0001",
+        "kind": "import",
+        "body_version": 1,
+        "pg_role": "golden_aidr_r1",
+        "body": {
+          "plan": {
+            "kind": "table",
+            "format": "csv",
+            "source": {
+              "url": "https://example.jp/a.csv",
+              "type": "url"
+            },
+            "target": {
+              "table": "a",
+              "schema": "public"
+            },
+            "version": 1,
+            "geometry": {
+              "x": "lon",
+              "y": "lat",
+              "srid": 4326,
+              "type": "xy"
+            }
+          }
+        },
+        "result": null,
+        "ttl_hours": 168,
+        "executed": false
+      }
+    },
+    "the owner can store again (the role changes too)": {
+      "status": 200,
+      "row": {
+        "uid": "GOLD-AIDR-DRFT-0001",
+        "kind": "import",
+        "body_version": 1,
+        "pg_role": "golden_aidr_r2",
+        "ttl_hours": 168,
+        "executed": false
+      }
+    },
+    "after storing again": {
+      "status": 200,
+      "cache_control": "no-store",
+      "row": {
+        "uid": "GOLD-AIDR-DRFT-0001",
+        "kind": "import",
+        "body_version": 1,
+        "pg_role": "golden_aidr_r2",
+        "body": {
+          "plan": {
+            "kind": "table",
+            "format": "csv",
+            "source": {
+              "url": "https://example.jp/a.csv",
+              "type": "url"
+            },
+            "target": {
+              "table": "b",
+              "schema": "public"
+            },
+            "version": 1,
+            "geometry": {
+              "x": "lon",
+              "y": "lat",
+              "srid": 4326,
+              "type": "xy"
+            }
+          }
+        },
+        "result": null,
+        "ttl_hours": 168,
+        "executed": false
+      }
+    },
+    "audit log (another user's store-again is draft_put_conflict)": [
+      {
+        "tag": "[AI_AUDIT]",
+        "kind": "draft_put_conflict",
+        "user_uid": "GOLD-AIDR-USER-0002",
+        "api_key_uid": null,
+        "pg_role": null,
+        "draft_uid": "<UID>"
+      },
+      {
+        "tag": "[AI_AUDIT]",
+        "kind": "draft_put",
+        "user_uid": "GOLD-AIDR-USER-0001",
+        "api_key_uid": "<UID>",
+        "pg_role": "golden_aidr_r2",
+        "draft_uid": "<UID>",
+        "draft_kind": "import",
+        "draft_pg_role": "golden_aidr_r2"
+      }
+    ]
+  },
+  "05 executed marker": {
+    "owner": {
+      "status": 200,
+      "row": {
+        "uid": "GOLD-AIDR-DRFT-0001",
+        "kind": "import",
+        "body_version": 1,
+        "pg_role": "golden_aidr_r2",
+        "ttl_hours": 168,
+        "executed": true
+      }
+    },
+    "readable until expiry even after the marker": {
+      "status": 200,
+      "cache_control": "no-store",
+      "row": {
+        "uid": "GOLD-AIDR-DRFT-0001",
+        "kind": "import",
+        "body_version": 1,
+        "pg_role": "golden_aidr_r2",
+        "body": {
+          "plan": {
+            "kind": "table",
+            "format": "csv",
+            "source": {
+              "url": "https://example.jp/a.csv",
+              "type": "url"
+            },
+            "target": {
+              "table": "b",
+              "schema": "public"
+            },
+            "version": 1,
+            "geometry": {
+              "x": "lon",
+              "y": "lat",
+              "srid": 4326,
+              "type": "xy"
+            }
+          }
+        },
+        "result": {
+          "import_id": "GOLD-AIDR-IMPT-0001"
+        },
+        "ttl_hours": 168,
+        "executed": true
+      }
+    },
+    "a null result can be attached too": {
+      "status": 200,
+      "row": {
+        "uid": "GOLD-AIDR-DRFT-0002",
+        "kind": "sql",
+        "body_version": 2,
+        "pg_role": "golden_aidr_r2",
+        "ttl_hours": 168,
+        "executed": true
+      }
+    },
+    "another user gets 404": {
+      "status": 404
+    },
+    "admin gets 404 too": {
+      "status": 404
+    },
+    "unknown operation is 404": {
+      "status": 404
+    },
+    "no operation is 404": {
+      "status": 404
+    },
+    "too many lower levels is 404": {
+      "status": 404
+    },
+    "no result": {
+      "status": 400,
+      "reason": "invalid_request",
+      "detail": [
+        {
+          "path": [
+            "result"
+          ],
+          "code": "invalid_type",
+          "message": "Invalid input: expected record, received undefined"
+        }
+      ]
+    },
+    "result is an array": {
+      "status": 400,
+      "reason": "invalid_request",
+      "detail": [
+        {
+          "path": [
+            "result"
+          ],
+          "code": "invalid_type",
+          "message": "Invalid input: expected record, received array"
+        }
+      ]
+    },
+    "NUL in result": {
+      "status": 400,
+      "reason": "invalid_request",
+      "detail": [
+        {
+          "path": [
+            "result"
+          ],
+          "code": "custom",
+          "message": "NUL (\\u0000) is not allowed"
+        }
+      ]
+    },
+    "unknown uid is 404": {
+      "status": 404
+    },
+    "storing again clears the marker": {
+      "status": 200,
+      "row": {
+        "uid": "GOLD-AIDR-DRFT-0002",
+        "kind": "sql",
+        "body_version": 1,
+        "pg_role": "golden_aidr_r1",
+        "ttl_hours": 168,
+        "executed": false
+      }
+    },
+    "D2 after storing again": {
+      "status": 200,
+      "cache_control": "no-store",
+      "row": {
+        "uid": "GOLD-AIDR-DRFT-0002",
+        "kind": "sql",
+        "body_version": 1,
+        "pg_role": "golden_aidr_r1",
+        "body": {
+          "sql": "SELECT 1"
+        },
+        "result": null,
+        "ttl_hours": 168,
+        "executed": false
+      }
+    },
+    "DB rows": [
+      {
+        "uid": "GOLD-AIDR-DRFT-0001",
+        "user_uid": "GOLD-AIDR-USER-0001",
+        "kind": "import",
+        "body_version": 1,
+        "pg_role": "golden_aidr_r2",
+        "executed": true
+      },
+      {
+        "uid": "GOLD-AIDR-DRFT-0002",
+        "user_uid": "GOLD-AIDR-USER-0001",
+        "kind": "sql",
+        "body_version": 1,
+        "pg_role": "golden_aidr_r1",
+        "executed": false
+      },
+      {
+        "uid": "GOLD-AIDR-DRFT-0003",
+        "user_uid": "GOLD-AIDR-USER-0002",
+        "kind": "style",
+        "body_version": 1,
+        "pg_role": null,
+        "executed": false
+      },
+      {
+        "uid": "GOLD-AIDR-DRFT-0004",
+        "user_uid": "GOLD-AIDR-USER-0001",
+        "kind": "sql",
+        "body_version": 99,
+        "pg_role": "golden_aidr_r1",
+        "executed": false
+      }
+    ],
+    "audit log": [
+      {
+        "tag": "[AI_AUDIT]",
+        "kind": "draft_executed",
+        "user_uid": "GOLD-AIDR-USER-0001",
+        "api_key_uid": null,
+        "pg_role": "golden_aidr_r1",
+        "draft_uid": "<UID>",
+        "draft_kind": "import"
+      },
+      {
+        "tag": "[AI_AUDIT]",
+        "kind": "draft_executed",
+        "user_uid": "GOLD-AIDR-USER-0001",
+        "api_key_uid": "<UID>",
+        "pg_role": "golden_aidr_r2",
+        "draft_uid": "<UID>",
+        "draft_kind": "sql"
+      },
+      {
+        "tag": "[AI_AUDIT]",
+        "kind": "draft_put",
+        "user_uid": "GOLD-AIDR-USER-0001",
+        "api_key_uid": null,
+        "pg_role": "golden_aidr_r1",
+        "draft_uid": "<UID>",
+        "draft_kind": "sql",
+        "draft_pg_role": "golden_aidr_r1"
+      }
+    ]
+  },
+  "06 expiry": {
+    "expired ones cannot be read (404)": {
+      "status": 404
+    },
+    "expired ones cannot be marked (404)": {
+      "status": 404
+    },
+    "even expired, another user cannot store (404)": {
+      "status": 404
+    },
+    "the owner can store over an expired one (expiry renewed)": {
+      "status": 200,
+      "row": {
+        "uid": "GOLD-AIDR-DRFT-0004",
+        "kind": "sql",
+        "body_version": 1,
+        "pg_role": "golden_aidr_r1",
+        "ttl_hours": 168,
+        "executed": false
+      }
+    },
+    "rows before gc": [
+      "GOLD-AIDR-DRFT-0001",
+      "GOLD-AIDR-DRFT-0002",
+      "GOLD-AIDR-DRFT-0003",
+      "GOLD-AIDR-DRFT-0004",
+      "GOLD-AIDR-DRFT-0005"
+    ],
+    "number removed by gc (D3, D5)": 2,
+    "rows after gc": [
+      "GOLD-AIDR-DRFT-0001",
+      "GOLD-AIDR-DRFT-0002",
+      "GOLD-AIDR-DRFT-0004"
+    ],
+    "gc once more": 0
+  },
+  "07 ai.draft settings": {
+    "ttl_days: 2": {
+      "status": 200,
+      "row": {
+        "uid": "GOLD-AIDR-DRFT-0003",
+        "kind": "sql",
+        "body_version": 1,
+        "pg_role": "golden_aidr_r1",
+        "ttl_hours": 48,
+        "executed": false
+      }
+    },
+    "ttl_days: 0.5": {
+      "status": 200,
+      "row": {
+        "uid": "GOLD-AIDR-DRFT-0005",
+        "kind": "sql",
+        "body_version": 1,
+        "pg_role": "golden_aidr_r1",
+        "ttl_hours": 12,
+        "executed": false
+      }
+    },
+    "reads max_body_bytes: 2048": {
+      "ttlDays": 2,
+      "maxBodyBytes": 2048
+    },
+    "ill-shaped values fall back to the default": {
+      "ttlDays": 7,
+      "maxBodyBytes": 1048576
+    },
+    "D2 from 3 days ago (with 7 days)": {
+      "status": 200,
+      "cache_control": "no-store",
+      "row": {
+        "uid": "GOLD-AIDR-DRFT-0002",
+        "kind": "sql",
+        "body_version": 1,
+        "pg_role": "golden_aidr_r1",
+        "body": {
+          "sql": "SELECT 1"
+        },
+        "result": null,
+        "ttl_hours": 168,
+        "executed": false
+      }
+    },
+    "with ttl_days: 2, the stored D1 expires in 2 days too": 48,
+    "with ttl_days: 2, D2 from 3 days ago cannot be read": {
+      "status": 404
+    },
+    "cannot be marked either": {
+      "status": 404
+    },
+    "number removed by gc with ttl_days: 2 (D2)": 1,
+    "rows after gc": [
+      "GOLD-AIDR-DRFT-0001",
+      "GOLD-AIDR-DRFT-0003",
+      "GOLD-AIDR-DRFT-0004"
+    ],
+    "D1 after returning to the default": 168,
+    "CheckAiConfig": {
+      "ttl_days: 3": true,
+      "max_body_bytes: 4096": true,
+      "ttl_days: 0": "invalid_parameter",
+      "ttl_days: \"7\"": "invalid_parameter",
+      "max_body_bytes: 1.5": "invalid_parameter",
+      "max_body_bytes: 0": "invalid_parameter",
+      "draft is an array": "invalid_parameter"
+    }
+  }
+}
