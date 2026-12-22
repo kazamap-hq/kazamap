@@ -91,6 +91,7 @@ Services started: **api / webui / db (bundled PostGIS) / redis-app / tile / redi
   losing the key means re-entering every secret entered in the screens (DB and Redis passwords, OIDC, mail, AI keys, etc.).
   If they are kept together, a leaked configuration backup leaks the key with it.
   `docker compose down -v` deletes the key volumes too.
+  Steps to back up and restore every volume: [Backup and restore](../docs/guide/backup.md).
 
   **Rotating the keys**:
   - api: "Rotate the key" under "Config secrets" in System settings. It rewrites the configuration files and `.bak` with the new key and deletes old key files that are no longer used (`config.key.<key id>`).

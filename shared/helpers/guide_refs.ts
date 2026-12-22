@@ -13,7 +13,7 @@ export const GUIDE_IDS = [
     "getting-started", "screen-tour", "import", "tables", "date-formats", "table-display-names", "maps", "layers", "map-search", "sharing",
     "print-export", "sql", "ai-chat", "personal-settings",
     // admin
-    "first-setup", "system-settings", "users", "public-url", "existing-db", "auth-recovery", "server-cli", "config-secrets",
+    "first-setup", "system-settings", "users", "public-url", "existing-db", "auth-recovery", "server-cli", "backup", "config-secrets",
     // reference
     "mcp", "api-reference", "import-scenarios", "data", "raster-tiles", "fonts", "private-tiles", "front-waf", "tile-server-multi-db", "network",
     "config-reference",

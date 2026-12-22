@@ -450,6 +450,7 @@
       "existing-db",
       "auth-recovery",
       "server-cli",
+      "backup",
       "config-secrets",
       "mcp",
       "api-reference",
