@@ -8,6 +8,7 @@ body:
         Thank you for the idea. 日本語で書いてもかまいません。
 
         **This issue is public.** Do not include real user data or personal information.
+        [The design on one page](https://github.com/kazamap-hq/kazamap/blob/main/docs/design-overview.md) shows what kazamap is built around.
   - type: textarea
     id: goal
     attributes:

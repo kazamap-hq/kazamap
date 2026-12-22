@@ -105,7 +105,8 @@ start from [docs/plugins/README.md](docs/plugins/README.md).
 ## Contributing
 
 kazamap is open source, not open contribution: pull requests from outside are closed, but issues (bugs, requests,
-opinions on the design) are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) and [GOVERNANCE.md](GOVERNANCE.md).
+opinions on the design) are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md), [GOVERNANCE.md](GOVERNANCE.md) and
+[the design on one page](docs/design-overview.md).
 Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
 If you use kazamap, you are welcome to be listed in [ADOPTERS.md](ADOPTERS.md).
 
