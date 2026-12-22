@@ -129,7 +129,7 @@ createdb -h <host> -U <admin user> <database>
 pg_restore -h <host> -U <admin user> -d <database> --exit-on-error kazamap.dump
 ```
 
-`pg_dump` also works on the bundled database, without stopping kazamap. Use it to move the data to another version of PostgreSQL: the files in `db_store` only work with the same major version.
+`pg_dump` also works on the bundled database, without stopping kazamap. Use it to move the data to another version of PostgreSQL: the files in `db_store` only work with the same major version. To move from the bundled database to your own, follow [Moving to another database or Redis](moving.md) §2.
 
 ```bash
 docker compose exec -T db pg_dump -U kazamap -Fc kazamap > kazamap.dump

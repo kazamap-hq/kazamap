@@ -47,7 +47,7 @@ The "Customize" step of the setup screen has the same sections and forms. Only t
 
 You can see the database (PostgreSQL / PostGIS) kazamap is connected to. Here you can only look; nothing can be changed.
 
-To change the password or move to another database, click "Change connection". You change it step by step, checking the new connection as you go.
+To change the password or move to another database, click "Change connection". You change it step by step, checking the new connection as you go. Data is not copied to the new database. To move to another server with your data, see [Moving to another database or Redis](moving.md).
 
 In simple mode, "Switch to strict mode" is also shown (§2.1).
 
@@ -82,7 +82,7 @@ Things to know:
 
 You can change the connection to the server used for the job queue and for keeping sign-in sessions (Valkey is bundled). The connection is checked before saving.
 
-**After saving, nothing changes until the api is restarted.**
+**After saving, nothing changes until the api is restarted.** The tile-server has its own connection, and TLS cannot be set here yet: see [Moving to another database or Redis](moving.md) §3.
 
 ## 4. Authentication
 

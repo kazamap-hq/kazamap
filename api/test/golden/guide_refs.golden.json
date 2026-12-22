@@ -26,6 +26,7 @@
       "auth-recovery",
       "server-cli",
       "backup",
+      "moving",
       "config-secrets"
     ],
     "reference": [
@@ -483,6 +484,26 @@
         "3",
         "3.1",
         "4"
+      ],
+      "table_codes": [],
+      "table_codes_missing": []
+    },
+    {
+      "id": "moving",
+      "sections": [
+        "1",
+        "2",
+        "2.1",
+        "2.2",
+        "2.3",
+        "2.4",
+        "2.5",
+        "2.6",
+        "2.7",
+        "3",
+        "3.1",
+        "3.2",
+        "3.3"
       ],
       "table_codes": [],
       "table_codes_missing": []

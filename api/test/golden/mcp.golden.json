@@ -451,6 +451,7 @@
       "auth-recovery",
       "server-cli",
       "backup",
+      "moving",
       "config-secrets",
       "mcp",
       "api-reference",
