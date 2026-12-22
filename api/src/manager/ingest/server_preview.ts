@@ -5,7 +5,7 @@ import { ImportServerInspection, ImportTableFormat } from "kazamap-shared/types/
 import { GdalReadArgs } from "kazamap-shared/ingest/duckdb_types"
 import { TableReaderOf } from "kazamap-shared/plugin/registry"
 import type { TableReaderDef } from "kazamap-shared/plugin/types"
-import { WithIngestDuckDB } from "./duckdb"
+import { OpenIngestDuckDB } from "./duckdb"
 import { IngestError } from "./error"
 import { CheckGdalLayer, GdalLayers } from "./read"
 import { PrepareReaderTable, PrepareServerPreviewSource, ReaderArchiveClasses, ServerPreviewEntries, UnzipLimit } from "./source"
@@ -90,16 +90,20 @@ const previewReader = async (reader: TableReaderDef, input: ChildPreviewInput, e
     const layer = input.layer ?? classes[0]
     if (!layer || !classes.includes(layer)) { throw new IngestError("layer_not_found", classes.map(c => reader.classLabel(c, "")).join(", ") || undefined) }
     const file = await prepare({ ...input, layer }, entry)
-    return WithIngestDuckDB({
+    const { instance, connection } = await OpenIngestDuckDB({
         tempDir: path.join(input.workDir, "duckdb_tmp"),
         allowedDirectories: [input.workDir],
         memoryLimit: input.memoryLimit,
-    }, async connection => {
+    })
+    try {
         const read = `ST_Read(${[literal(file), GdalReadArgs(input.format)].join(", ")})`
         await connection.run(`COPY (SELECT * FROM ${read} LIMIT ${Math.max(1, Math.floor(input.rowLimit))}) TO ${literal(input.outFile)} (FORMAT parquet)`)
         const counted = (await connection.runAndReadAll(`SELECT count(*)::INTEGER AS n FROM read_parquet(${literal(input.outFile)})`)).getRowObjectsJS()
         return { inspection, rows: Number(counted[0]?.n ?? 0) }
-    })
+    } finally {
+        connection.closeSync()
+        instance.closeSync()
+    }
 }
 
 export const RunServerPreview = async (input: ChildPreviewInput): Promise<ChildPreviewResult> => {
@@ -112,11 +116,12 @@ export const RunServerPreview = async (input: ChildPreviewInput): Promise<ChildP
     const reader = TableReaderOf(input.format)
     if (reader) { return previewReader(reader, input, entry) }
     const file = await prepare(input, entry)
-    return WithIngestDuckDB({
+    const { instance, connection } = await OpenIngestDuckDB({
         tempDir: path.join(input.workDir, "duckdb_tmp"),
         allowedDirectories: [input.workDir],
         memoryLimit: input.memoryLimit,
-    }, async connection => {
+    })
+    try {
         const layers = await GdalLayers(connection, file, input.format)
         const inspection: ImportServerInspection = { entries, entry, layers }
         if (input.action === "inspect") {
@@ -132,5 +137,8 @@ export const RunServerPreview = async (input: ChildPreviewInput): Promise<ChildP
         await connection.run(`COPY (SELECT * FROM ${read} LIMIT ${Math.max(1, Math.floor(input.rowLimit))}) TO ${literal(input.outFile)} (FORMAT parquet)`)
         const counted = (await connection.runAndReadAll(`SELECT count(*)::INTEGER AS n FROM read_parquet(${literal(input.outFile)})`)).getRowObjectsJS()
         return { inspection, rows: Number(counted[0]?.n ?? 0) }
-    })
+    } finally {
+        connection.closeSync()
+        instance.closeSync()
+    }
 }

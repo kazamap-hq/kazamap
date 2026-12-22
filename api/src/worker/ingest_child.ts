@@ -2,7 +2,7 @@ import path from "node:path"
 import { ImportProgress } from "kazamap-shared/types/import"
 import type { ChildEnvelope, ChildMessage, ChildReadInput, ChildReadResult } from "@src/manager/ingest/child"
 import { UseActiveRegions } from "kazamap-shared/plugin/registry"
-import { WithIngestDuckDB } from "@src/manager/ingest/duckdb"
+import { OpenIngestDuckDB } from "@src/manager/ingest/duckdb"
 import { IngestError } from "@src/manager/ingest/error"
 import { ReadSource, ToReadError, WriteCopyFile } from "@src/manager/ingest/read"
 import { PrepareSource, PreparedSource, UploadSourceInputs } from "@src/manager/ingest/source"
@@ -44,12 +44,13 @@ const run = async (input: ChildReadInput): Promise<ChildReadResult> => {
 
     progress({ stage: "reading", processed_rows: null, total_rows: null })
     // DuckDB can read and write only inside the temp directory of this import (the sandbox in duckdb.ts)
-    return WithIngestDuckDB({
+    const { instance, connection } = await OpenIngestDuckDB({
         tempDir: path.join(workDir, "duckdb_tmp"),
         allowedDirectories: [workDir],
         // Memory limit (import.memory_limit in app.yaml; the excess is written to tempDir)
         memoryLimit: input.memoryLimit,
-    }, async connection => {
+    })
+    try {
         // When one import source is several files (the per-mesh GML of Basic Map Information), line up the parts together
         const files = prepared.flatMap((p, i) => (p.paths ?? [p.path]).map(f => ({ path: f, part: input.sources[i].part, layer: input.sources[i].layer, label: input.sources[i].label })))
         const read = await ReadSource(connection, plan, files.map(f => f.path), workDir, files.map(f => f.part), input.columnTypes, files.map(f => ({ layer: f.layer, label: f.label })), { externalTarget: input.externalTarget, keepMultiColumns: input.keepMultiColumns })
@@ -72,7 +73,10 @@ const run = async (input: ChildReadInput): Promise<ChildReadResult> => {
             transcodedFrom: prepared.find(p => p.transcodedFrom)?.transcodedFrom ?? null,
             truncatedValues: prepared.reduce((sum, p) => sum + p.truncatedValues, 0),
         }
-    })
+    } finally {
+        connection.closeSync()
+        instance.closeSync()
+    }
 }
 
 process.once("message", (input: ChildEnvelope) => {

@@ -48,7 +48,7 @@ export const DuckDBExtensionDirectory = () =>
 const literal = (s: string) => `'${s.replaceAll("'", "''")}'`
 
 /**
- * Opens an in-memory DuckDB for one import and returns a connection with the extensions loaded. Use WithIngestDuckDB, which also decides when to close it.
+ * Opens an in-memory DuckDB for one import and returns a connection with the extensions loaded. The caller must closeSync it when done.
  * Temp files (big sorts etc.) go to tempDir (pass a directory inside the import's temp directory).
  *
  * SECURITY (DuckDB sandbox): with allowedDirectories, after loading the extensions, allowed_directories is set to only those directories,
@@ -94,17 +94,4 @@ export const OpenIngestDuckDB = async (options: { tempDir?: string, memoryLimit?
         throw e
     }
     return { instance, connection }
-}
-
-/**
- * Opens a DuckDB (OpenIngestDuckDB), runs fn and closes it. Only for the child process (worker/ingest_child.ts).
- * After a failure it is not closed: DuckDB 1.5.6 can crash (SIGSEGV) or never let the process exit when it is closed right after a failed
- * read_csv. The child process exits soon after an error, which frees it.
- */
-export const WithIngestDuckDB = async <T>(options: Parameters<typeof OpenIngestDuckDB>[0], fn: (connection: DuckDBConnection) => Promise<T>): Promise<T> => {
-    const { instance, connection } = await OpenIngestDuckDB(options)
-    const result = await fn(connection)
-    connection.closeSync()
-    instance.closeSync()
-    return result
 }
