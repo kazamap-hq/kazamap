@@ -33,7 +33,8 @@ const HERE = path.dirname(fileURLToPath(import.meta.url))
 const GOLDEN_PATH = packGoldenPath(path.join(HERE, "fonts.golden.json"))
 const WORK = mkdtempSync(path.join(tmpdir(), "kazamap-golden-fonts-zip-"))
 
-const MTIME = new Date(Date.UTC(1980, 0, 1, 0, 0, 0))
+// The zip holds local time, and the id is a hash of the zip: a local date keeps the id the same in every time zone
+const MTIME = new Date(1980, 0, 1, 9, 0, 0)
 const pbf = (n: number) => new Uint8Array(n).fill(7)
 const zipOf = (files: Record<string, Uint8Array | string>): Uint8Array =>
     zipSync(Object.fromEntries(Object.entries(files).map(([name, data]) =>

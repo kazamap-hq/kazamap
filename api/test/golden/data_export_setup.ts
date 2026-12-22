@@ -34,6 +34,9 @@ import * as yaml from "js-yaml"
 import pg from "pg"
 import { SUPERUSER_URL, SYSTEM_SCHEMA, TEST_USER_UID, captureAuditLogs, resetSql, RunService, setupConfig } from "./common"
 
+// Timestamps with a time zone are written and read back in the zone of the process, so fix the one the golden was made in
+process.env.TZ = "Asia/Tokyo"
+
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const LOGIN_PASSWORD = "golden_x_login_pw"
 

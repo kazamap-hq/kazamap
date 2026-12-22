@@ -98,7 +98,16 @@ jobs:
         run: |
           node bin/install_duckdb_extensions.mjs duckdb_extensions
           npm run golden:bootstrap
-          npm run test:golden
+          node ../plugin-api/gen.mjs --none
+          # Same tests as golden:common, but goes on after a failure so that one run shows every failing test
+          failed=()
+          for t in $(node -p 'require("./package.json").scripts["golden:common"].match(/test\/golden\/\w+\.ts/g).join(" ")'); do
+            echo "::group::$t"
+            npx tsx "$t" || failed+=("$t")
+            echo "::endgroup::"
+          done
+          node ../plugin-api/gen.mjs
+          if [ ${#failed[@]} -gt 0 ]; then printf '::error::golden test failed: %s\n' "${failed[@]}"; exit 1; fi
 
       - name: Golden test diffs
         if: failure()
