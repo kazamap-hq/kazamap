@@ -124,6 +124,7 @@ new maplibregl.Map({ container: "map", style: "https://map.example.com/api/publi
 
 - No sign-in and no API key are needed, and pages on any site can read it. It shows what the link shows
 - The basemap of the map is included. A layer's link has no basemap
+- If the basemap's style is on a server in your own network that kazamap may read (`import.url.allow_private_cidrs` in the [Configuration reference](config-reference.md)), the contents of that style can be read by anyone with the link. Do not use such a basemap on the map if the style must stay inside
 - When you regenerate or stop the link, the old URL stops working. Pages that already loaded it keep the layers' tile URLs
 - The administrator needs to have set the screen address ([The address of the kazamap screen](public-url.md))
 - `style.json5` in place of `style.json` gives the same style in kazamap format ([API reference](api-reference.md) §6.1)

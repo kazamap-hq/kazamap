@@ -96,7 +96,7 @@ Keys that decide who can use something take these values.
 | `import.url.access` | `user` | Who can import from a URL (§1.2) |
 | `import.url.allow_hosts` | No limit | Hosts that may be fetched. `example.com` (that host only), `*.example.com` (hosts under it and example.com itself) |
 | `import.url.deny_hosts` | None | Hosts that are never fetched (takes priority over `allow_hosts`) |
-| `import.url.allow_private_cidrs` | None | Private addresses that may be fetched (`10.1.2.0/24` and so on). Write them only when fetching from servers on your own network. Link-local addresses (`169.254.0.0/16` and so on) stay closed even if written. An opened range is reachable on any port, so write only the hosts you need, as `/32` |
+| `import.url.allow_private_cidrs` | None | Private addresses that may be fetched (`10.1.2.0/24` and so on). Write them only when fetching from servers on your own network. Link-local addresses (`169.254.0.0/16` and so on) stay closed even if written. An opened range is reachable on any port, so write only the hosts you need, as `/32`. Basemap styles on these addresses are read too, and their contents are in the `style.json` of public links ([Sharing](sharing.md) §5.3) |
 | `import.url.allow_http` | `true` | Whether unencrypted `http://` is allowed |
 | `import.url.max_bytes` | `import.max_upload_bytes` | The total limit fetched for one import (bytes) |
 | `import.url.timeout_sec` | `1800` | The time limit for one fetch (seconds) |
