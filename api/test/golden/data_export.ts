@@ -197,22 +197,23 @@ await WithDataExport(async ({ audits }) => {
         const posted = await post(USER, { source: table("slow"), format: "csv" }) as { uid: string }
         return cancelRunning(USER, posted.uid)
     })()
+    // Pauses the queue, not the worker: worker.pause(true) still takes the first job added while the worker is blocked waiting for one
+    const pauseQueue = () => GetDataExportQueue().pause()
+    const resumeQueue = () => GetDataExportQueue().resume()
     result["10 cancel a queued export"] = await (async () => {
-        // A job queued while nothing is running is picked up immediately, so stop the worker before queueing
-        const { PauseDataExportWorker, ResumeDataExportWorker } = await import("@src/manager/data_export/queue")
-        await PauseDataExportWorker()
+        // A job queued while nothing is running is picked up immediately, so stop the queue before queueing
+        await pauseQueue()
         const posted = await post(USER, minimal) as { uid: string }
         const del = await run("delete_index", USER, [posted.uid])
-        ResumeDataExportWorker()
+        await resumeQueue()
         return { status: del.status, record: recordOf(del.body.rows[0]) }
     })()
     result["10b export permission removed after intake -> fails in the worker"] = await (async () => {
-        const { PauseDataExportWorker, ResumeDataExportWorker } = await import("@src/manager/data_export/queue")
-        await PauseDataExportWorker()
+        await pauseQueue()
         const posted = await post(USER, minimal) as { uid: string }
         const saved = appConfig.data_export
         appConfig.data_export = { access: "admin" }
-        ResumeDataExportWorker()
+        await resumeQueue()
         const row = await waitFinished(posted.uid)
         if (saved === undefined) { delete appConfig.data_export } else { appConfig.data_export = saved }
         return { status: row.status, error: row.error }
@@ -232,12 +233,11 @@ await WithDataExport(async ({ audits }) => {
         "pg_role without connection info -> 403": await post({ ...USER, pgRole: "golden_x_blind" }, minimal),
         "user without a role -> 403 role_required": await post({ ...USER, pgRole: null }, minimal),
         "role connection info removed after intake -> fails in the worker": await (async () => {
-            const { PauseDataExportWorker, ResumeDataExportWorker } = await import("@src/manager/data_export/queue")
-            await PauseDataExportWorker()
+            await pauseQueue()
             const posted = await post(USER, minimal) as { uid: string }
             const roles = dbConfig.roles
             dbConfig.roles = {}
-            ResumeDataExportWorker()
+            await resumeQueue()
             const row = await waitFinished(posted.uid)
             dbConfig.roles = roles
             return { status: row.status, error: row.error }

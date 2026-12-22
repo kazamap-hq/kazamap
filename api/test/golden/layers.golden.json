@@ -2929,6 +2929,10 @@
             "kazamap:map_layer",
             "kazamap:map_layer_overview"
           ]
+        },
+        {
+          "method": "PATCH",
+          "path": "/layers/<layer27>"
         }
       ],
       "overview": {

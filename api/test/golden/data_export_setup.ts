@@ -427,7 +427,11 @@ const cancelRunning = async (actor: Actor, uid: string) => {
     const started = Date.now()
     const del = await run("delete_index", actor, [uid])
     const row = await waitFinished(uid, 20_000)
-    return { delete: del.status, status: row.status, error: row.error, stopped_within_10s: Date.now() - started < 10_000, temp_dir_removed: !existsSync(ExportTempDir(uid)) }
+    const stopped = Date.now() - started
+    // The row is marked first and the worker removes the folder afterwards, so give it a moment
+    const removeBy = Date.now() + 10_000
+    while (existsSync(ExportTempDir(uid)) && Date.now() < removeBy) { await new Promise(res => setTimeout(res, 100)) }
+    return { delete: del.status, status: row.status, error: row.error, stopped_within_10s: stopped < 10_000, temp_dir_removed: !existsSync(ExportTempDir(uid)) }
 }
 
 /** Writes and waits, and reads the file back on success (the shape used for query results, layers and ranges) */
