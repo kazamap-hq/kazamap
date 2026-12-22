@@ -21,10 +21,12 @@ export interface RedisUrlParts {
     user?: string
     password?: string
     database: number
+    /** true for rediss://. Absent for redis:// */
+    tls?: true
 }
 
 const DB_PROTOCOLS = ["postgres:", "postgresql:"]
-const REDIS_PROTOCOLS = ["redis:"]   // rediss: (TLS) is not supported
+const REDIS_PROTOCOLS = ["redis:", "rediss:"]
 
 /**
  * SECURITY (local file read): parameters that make the server read files (pg-connection-string reads the sslcert, sslkey and
@@ -123,10 +125,11 @@ export const ParseDbUrl = (raw: string | undefined | null): DbUrlParts | undefin
     }
 }
 
-/** Splits a Redis connection string (redis://user:pass@host:6379/0). Returns undefined if unreadable */
+/** Splits a Redis connection string (redis://user:pass@host:6379/0, or rediss:// for TLS). Returns undefined if unreadable */
 export const ParseRedisUrl = (raw: string | undefined | null): RedisUrlParts | undefined => {
     const text = raw?.trim()
-    if (!text || !REDIS_PROTOCOLS.includes(protocolOf(text) ?? "")) { return undefined }
+    const protocol = text ? protocolOf(text) : undefined
+    if (!text || !protocol || !REDIS_PROTOCOLS.includes(protocol)) { return undefined }
     let url: URL
     try {
         url = new URL(text)
@@ -141,6 +144,7 @@ export const ParseRedisUrl = (raw: string | undefined | null): RedisUrlParts | u
         user: decodeURIComponent(url.username) || undefined,
         password: decodeURIComponent(url.password) || undefined,
         database: Number.isInteger(database) && database >= 0 ? database : 0,
+        ...(protocol === "rediss:" ? { tls: true } : {}),
     }
 }
 

@@ -193,7 +193,7 @@ docker compose restart api tile
 ```
 
 - `tls: true` is for servers that use TLS (encryption in transit on ElastiCache; an AUTH token requires it). The certificate is verified, and ElastiCache's passes as it is. Take out `tls: true` if the server does not use TLS, and the `password` line if it has no password
-- "Redis-compatible" in System settings cannot set TLS yet. Without TLS, you can change the api's connection there instead
+- You can also change the api's connection in System settings → "Redis-compatible" (turn on "Connect with TLS" for TLS), and restart the api. The tile-server's connection can only be changed in its `redis.yaml`
 
 ### 3.3 Check, then stop the bundled Valkey
 

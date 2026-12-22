@@ -253,7 +253,7 @@ const SETUP_EN_US = {
             db_owner_role_error: "Failed to prepare the owner role (role, schema, extensions, privileges). Check the admin user's privileges",
             grant_error: "Failed to set privileges",
             sql_permission_error: "Not enough privileges to initialize the DB (check the admin user's privileges)",
-            REDIS_CONNECT_ERROR: "Could not connect to Redis (check the host, user and password)",
+            REDIS_CONNECT_ERROR: "Could not connect to Redis (check the host, user, password and TLS)",
             SECRET_REENTER_REQUIRED: "A hidden secret (password, etc.) cannot be kept as is. If you changed where it is sent (host, issuer_url, etc.) or the AI provider or base_url, enter the secret again",
             CONFIG_CHANGED: "The settings were changed after they were loaded (saved from another screen or by another admin). Reload them and save again",
             TILE_SERVER_CONNECTING: "Connecting to the tile server database…",
@@ -687,9 +687,8 @@ const SETUP_EN_US = {
             url: {
                 label: "Connection string (paste)",
                 placeholder: "redis://user:pass@host:6379/0",
-                hint: "Pasting fills in the fields below. The string itself is not saved.",
-                invalid: "Could not read the connection string (it should start with redis://)",
-                tls: "TLS (rediss://) is not supported yet",
+                hint: "Pasting fills in the fields below (rediss:// turns TLS on). The string itself is not saved.",
+                invalid: "Could not read the connection string (it should start with redis:// or rediss://)",
                 applied: "Filled in the fields from the connection string",
             },
             fields: {
@@ -699,6 +698,8 @@ const SETUP_EN_US = {
                 user: "User (ACL)",
                 user_hint: "Leave empty if you do not use ACL",
                 password: "Password",
+                tls: "Connect with TLS",
+                tls_hint: "Turn this on when the server requires TLS (encryption in transit on ElastiCache). The certificate is verified, so a self-signed one is not accepted.",
             },
             test: {
                 button: "Test connection",

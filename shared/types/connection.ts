@@ -10,4 +10,4 @@ export interface ConnectionResult {
 }
 
 export type DBConfig = ConnectionResult & { database: string }
-export type RedisConfig = ConnectionResult & { database: number }
+export type RedisConfig = ConnectionResult & { database: number, tls?: boolean }
