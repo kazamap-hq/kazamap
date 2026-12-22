@@ -36,12 +36,21 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
-      BUCKET: ${{ vars.SITE_DOCS_BUCKET }}
-      DISTRIBUTION: ${{ vars.SITE_DOCS_DISTRIBUTION }}
+      # Secrets, not variables, so that the logs mask them (the names contain the AWS account ID)
+      BUCKET: ${{ secrets.SITE_DOCS_BUCKET }}
+      DISTRIBUTION: ${{ secrets.SITE_DOCS_DISTRIBUTION }}
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0  # to find the newest tag
+
+      - name: Check the deploy settings are present
+        env:
+          ROLE: ${{ secrets.SITE_DEPLOY_ROLE_ARN }}
+        run: |
+          [ -n "$ROLE" ] || { echo "Secret missing: SITE_DEPLOY_ROLE_ARN" >&2; exit 1; }
+          [ -n "$BUCKET" ] || { echo "Secret missing: SITE_DOCS_BUCKET" >&2; exit 1; }
+          [ -n "$DISTRIBUTION" ] || { echo "Secret missing: SITE_DOCS_DISTRIBUTION" >&2; exit 1; }
 
       - name: Choose the destination
         id: target
@@ -109,8 +118,9 @@ jobs:
 
       - uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: ${{ vars.SITE_DEPLOY_ROLE_ARN }}
+          role-to-assume: ${{ secrets.SITE_DEPLOY_ROLE_ARN }}
           aws-region: ap-northeast-1
+          mask-aws-account-id: true
 
       # Hashed assets (_astro/) are cached for a year, everything else (HTML, images) for 5 minutes. Invalidated at the end.
       # _astro/ is never deleted (old HTML left in caches points to the previous assets; the names differ, so nothing is overwritten either)
