@@ -14,6 +14,7 @@
 import { execFileSync } from "node:child_process"
 import fs from "node:fs"
 import net from "node:net"
+import { tmpdir } from "node:os"
 import path from "node:path"
 import tls from "node:tls"
 import { fileURLToPath } from "node:url"
@@ -93,12 +94,11 @@ const redisReplies = (socket: net.Socket) => {
 
 /** TestRedisConnection against a TLS server (self-signed certificate for localhost only) and a plain server */
 const checkRedisTls = async () => {
-    // The key and the certificate both come out on stdout, so no file is left behind
-    const pem = execFileSync("openssl", ["req", "-x509", "-newkey", "rsa:2048", "-nodes", "-days", "2", "-subj", "/CN=localhost",
-        "-addext", "subjectAltName=DNS:localhost", "-keyout", "/dev/stdout", "-out", "/dev/stdout"], { encoding: "utf-8", stdio: ["ignore", "pipe", "ignore"] })
-    const block = (name: RegExp) => pem.match(new RegExp(`-----BEGIN ${name.source}-----[\\s\\S]+?-----END ${name.source}-----`))![0]
-    const cert = block(/CERTIFICATE/)
-    const secure = tls.createServer({ cert, key: block(/(?:RSA )?PRIVATE KEY/) }, redisReplies)
+    const certDir = fs.mkdtempSync(path.join(tmpdir(), "kz-golden-setup-connection-"))
+    execFileSync("openssl", ["req", "-x509", "-newkey", "rsa:2048", "-nodes", "-days", "2", "-subj", "/CN=localhost", "-addext", "subjectAltName=DNS:localhost",
+        "-keyout", path.join(certDir, "key.pem"), "-out", path.join(certDir, "cert.pem")], { stdio: "ignore" })
+    const cert = fs.readFileSync(path.join(certDir, "cert.pem"), "utf-8")
+    const secure = tls.createServer({ cert, key: fs.readFileSync(path.join(certDir, "key.pem")) }, redisReplies)
     secure.on("tlsClientError", () => {})
     const plain = net.createServer(redisReplies)
     const listen = (server: net.Server) => new Promise<number>(resolve => server.listen(0, () => resolve((server.address() as net.AddressInfo).port)))
