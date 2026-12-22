@@ -7,6 +7,7 @@ The official logo, commissioned from a designer. We use the **S** variant (squar
 | `kazamap-logo.svg` | Wordmark. The designer's S/RGB export, trimmed to the artwork bounds (aspect ratio ≈ 4.63 : 1). Copied to `webui/src/assets/` and the website's `assets/` |
 | `kazamap-icon.svg` | Icon / favicon (the "m"). Copied to `webui/public/favicon.svg` and the website's `assets/favicon.svg` |
 | `kazamap-icon-512.png` | Icon as PNG (512 px) |
+| `powered-by-kazamap.svg`, `powered-by-kazamap-dark.svg` | "Powered by kazamap" badges for light and dark backgrounds (see `TRADEMARKS.md`). The wordmark is unchanged, on a light plate in both; "Powered by" is set in Outfit Medium and converted to outlines |
 | `source/` | The designer's original delivery (AI, SVG in RGB/CMYK, PNG favicons, colour sheet PDF) for both R and S |
 | `provisional-2026-10/` | An earlier provisional logo (AI-generated and traced). Not in use |
 
