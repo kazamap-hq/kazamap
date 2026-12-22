@@ -2,7 +2,7 @@
 //   style.json equals the MapLibre output of the web UI's export (same inputs as the export dialog), except metadata
 //   style.json5 read back and converted equals style.json, and a name cannot break out of a comment
 //   who can read: the same people as GET /layers/:uid and /maps/:uid; without sign-in only by the token of a public link (never by uid), with CORS open
-//   basemap: the map's one is fetched once (cache), failures are remembered, private addresses are blocked, a pack's style is read from the pack
+//   basemap: the map's one is fetched once (cache), failures are remembered, a broken style does not stop the map from opening, private addresses are blocked, a pack's style is read from the pack
 //
 // Uses the verification DB (kazamap_golden). Nothing is fetched from the outside: the transport is replaced.
 // The result is compared with style_json.golden.json.
@@ -31,6 +31,8 @@ setupConfig({
         basemaps: [
             { id: "outside", label: { en_US: "Outside" }, type: "style", url: "https://basemap.example.com/style.json?key=secret" },
             { id: "broken", label: { en_US: "Broken" }, type: "style", url: "https://basemap.example.com/broken.json" },
+            { id: "nulls", label: { en_US: "Nulls" }, type: "style", url: "https://basemap.example.com/nulls.json" },
+            { id: "sky", label: { en_US: "Sky" }, type: "style", url: "https://basemap.example.com/sky.json" },
             { id: "inside", label: { en_US: "Inside" }, type: "style", url: "http://169.254.169.254/style.json" },
             { id: "photo", label: { en_US: "Photo" }, type: "raster", tiles: ["https://photo.example.com/{z}/{x}/{y}.jpg"], attribution: "Photo <script>x</script>" },
             { id: "packed", label: { en_US: "Packed" }, type: "style", url: "/basemaps/zd/plain.json" },
@@ -96,10 +98,18 @@ const OUTSIDE = {
     sources: { base: { type: "vector", tiles: ["https://basemap.example.com/{z}/{x}/{y}.pbf"] } },
     layers: [{ id: "land", type: "fill", source: "base", "source-layer": "land", paint: { "fill-color": "#eee" } }],
 }
+const STYLES: Record<string, unknown> = {
+    "/style.json": OUTSIDE,
+    // Has sources and layers, but they cannot be used
+    "/nulls.json": { version: 8, sources: { base: null }, layers: [null] },
+    // A layer type that kazamap format does not have
+    "/sky.json": { ...OUTSIDE, layers: [...OUTSIDE.layers, { id: "sky\n}, evil: 1, //", type: "sky" }] },
+}
 const fetched: string[] = []
 SetFetchTransport(async url => {
     fetched.push(url.pathname)
-    return url.pathname === "/style.json" ? new Response(JSON.stringify(OUTSIDE)) : new Response("no", { status: 500 })
+    const style = STYLES[url.pathname]
+    return style ? new Response(JSON.stringify(style)) : new Response("no", { status: 500 })
 })
 
 type Who = { uid: string, role: string, pgRole: string | null } | null
@@ -277,6 +287,23 @@ try {
         "no basemap on the map -> the default (raster, attribution cleaned)": await issuesOf(null),
         "a pack's style is read from the pack": await (async () => { const r = await issuesOf("packed"); return { sources: r.sources, issues: r.issues, requests: fetched.length } })(),
         "a path out of the pack's directory is not read": { ...await issuesOf("escape"), requests: fetched.length },
+        "a broken style -> background only with a warning, also by a public link": await (async () => {
+            const map = await newMap("Nulls", "nulls", [item(LOPEN)])
+            const token = await link("maps", map, "enable")
+            const res = await Promise.all(["style.json", "style.json5"].map(f => get(null, "public", token, f)))
+            const back = readBack(textOf(res[1]))
+            return { ...await issuesOf("nulls"), public: res.map(r => r.statusCode ?? 200), "json5 layers": back.layers.map((l: any) => l.id) }
+        })(),
+        "a layer kazamap format does not have -> left out of style.json5 only, with a warning": await (async () => {
+            const map = await newMap("Sky", "sky", [item(LOPEN)])
+            const json = styleOf(await get(ME, "maps", map, "style.json"))
+            const text = textOf(await get(ME, "maps", map, "style.json5"))
+            const back = readBack(text)
+            return {
+                "style.json": json.layers.map((l: any) => l.type), "style.json5": back.layers.map((l: any) => l.type),
+                issues: back.metadata["kazamap:export"].issues.filter((i: any) => i.code === "layer_invalid"), keys: Object.keys(back),
+            }
+        })(),
         "simultaneous first reads fetch once": await (async () => {
             ClearBasemapStyleCache()
             const n = fetched.length

@@ -306,13 +306,19 @@ const AiService = () => {
 
     /**
      * GET /ai/drafts/:uid - the user's own unexpired draft (AiDraft). Someone else's, admin and expired are 404. Not cacheable.
-     * GET /ai/drafts - the user's own unexpired drafts not run yet (AiDraftListItem[], without body), so that the screens can tell that a draft is waiting
+     * GET /ai/drafts - the user's own unexpired drafts not run yet (AiDraftListItem[], without body), so that the screens can tell that a draft is waiting.
+     * SECURITY (API keys): the list does not accept API keys or MCP tokens. A key narrowed to a role would otherwise find the uids of drafts
+     * made with the owner's other roles, and read their bodies with GET /ai/drafts/:uid. When changing: keep the list to signed-in sessions
      */
     const get_drafts: ServiceDef = [
         async (params: RequestParams, event: RequestEvent) => {
             const [uid, ...rest] = params.path ?? []
             const userUid = event.userInfo?.user?.uid
             if (uid === undefined && userUid) {
+                // Not denyApiKey: that would also close GET /ai/drafts/:uid
+                if (event.userInfo?.user?.isApi) {
+                    return { ...ResponseApiError({ position: "API_KEY_GATEWAY", reason: "api_key_not_allowed" }), statusCode: 403 }
+                }
                 const list = ResponseJson(await ListAiDrafts(userUid))
                 return { ...list, headers: { ...list.headers, "Cache-Control": "no-store" } }
             }
