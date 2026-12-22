@@ -286,6 +286,14 @@
       "result": null
     },
     {
+      "input": "redis://:50%off@r",
+      "result": null
+    },
+    {
+      "input": "redis://50%off:p@r",
+      "result": null
+    },
+    {
       "input": "http://r",
       "result": null
     }

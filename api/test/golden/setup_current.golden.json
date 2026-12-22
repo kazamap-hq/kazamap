@@ -248,6 +248,10 @@
       "builtin_redis": null,
       "leaked": []
     },
+    "unreadable env var (a % that is not percent-encoded)": {
+      "builtin_redis": null,
+      "leaked": []
+    },
     "without a password": {
       "builtin_redis": {
         "host": "redis-app",
