@@ -487,7 +487,9 @@ const run = async () => {
         }
 
         const plain = plainOf(allOutput)
+        // The connections of the status check (every second here) are counted too when it runs at the moment of the stop
         out["10 [CONTROL] log"] = plain.split("\n").filter(l => l.includes("[CONTROL]")).map(l => l.slice(l.indexOf("[CONTROL]"))
+            .replace(/cancelled [1-9]\d* running/, "cancelled 1 or more running")
             .replace(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/g, "<id>").replace(/lock of \S+ \(/, "lock of <task> (").replace(/\d{4}-\d\d-\d\dT[\d:.]+Z/, "<at>"))
         out["11 no password or key printed"] = secrets.filter(v => allOutput.includes(v))
         await buildQueue.close()

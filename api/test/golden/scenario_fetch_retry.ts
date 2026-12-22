@@ -8,9 +8,10 @@
 //
 //   cd api && npx tsx test/golden/scenario_fetch_retry.ts
 //
-import { mkdtempSync, readFileSync } from "node:fs"
+import { mkdtempSync, readdirSync, readFileSync, statSync } from "node:fs"
 import { tmpdir } from "node:os"
 import path from "node:path"
+import { setTimeout as sleep } from "node:timers/promises"
 import { fileURLToPath } from "node:url"
 import { compareGolden, setupConfig } from "./common"
 
@@ -49,11 +50,18 @@ const plan = { kind: "table", source: { type: "scenario", scopes: {} }, scenario
 const FULL = Buffer.from(Array.from({ length: 1000 }, (_, i) => i % 251))
 const CHANGED = Buffer.from(Array.from({ length: 900 }, (_, i) => (i * 7) % 253))
 
-/** A body that streams partway then is cut with ECONNRESET (same code as when node's http is cut by the peer). */
+/** Temp directory of the current run */
+let workDir = ""
+/**
+ * A body that streams partway then is cut with ECONNRESET (same code as when node's http is cut by the peer).
+ * The cut waits until the part is in the file: the resume position is what was written, and on a slow machine a cut after a fixed time can come before that.
+ */
 const cutBody = (data: Buffer, cutAt: number) => new ReadableStream<Uint8Array>({
-    start(controller) {
+    async start(controller) {
         controller.enqueue(new Uint8Array(data.subarray(0, cutAt)))
-        setTimeout(() => controller.error(Object.assign(new Error("aborted"), { code: "ECONNRESET" })), 5)
+        const written = () => readdirSync(workDir).some(f => statSync(path.join(workDir, f)).size >= cutAt)
+        for (let i = 0; i < 1000 && !written(); i++) { await sleep(5) }
+        controller.error(Object.assign(new Error("aborted"), { code: "ECONNRESET" }))
     },
 })
 type Req = { range: string | null, ifRange: string | null }
@@ -67,7 +75,7 @@ const run = async (handler: Handler) => {
         reqs.push(req)
         return handler(req, reqs.length)
     })
-    const workDir = mkdtempSync(path.join(tmpdir(), "kazamap-golden-pfr-"))
+    workDir = mkdtempSync(path.join(tmpdir(), "kazamap-golden-pfr-"))
     let lastBytes: number | null = null
     try {
         const fetched = await FetchScenarioSources(plan, workDir, { maxBytes: 10_000, signal: new AbortController().signal, progress: p => { lastBytes = p.processed_bytes ?? null } })

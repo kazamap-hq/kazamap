@@ -288,7 +288,7 @@
     "[CONTROL] restart <id> is scheduled at <at>",
     "[CONTROL] reload <id>: cancelled",
     "[CONTROL] restart <id>: cancelled",
-    "[CONTROL] cancelled 1 running statement(s) before stopping",
+    "[CONTROL] cancelled 1 or more running statement(s) before stopping",
     "[CONTROL] restart <id>: restarting",
     "[CONTROL] released the restart lock of <task> (it has restarted and this process is up)"
   ],
