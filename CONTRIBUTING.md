@@ -33,7 +33,7 @@ kazamap は「open source, not open contribution」の形で開発していま�
 
 ### issue の扱われ方
 
-- issue は、まず AI が読んで要約と提案ラベルをコメントします。対応するか、優先度をどうするかは、メンテナが決めます
+- issue はメンテナが読み、対応するか、優先度をどうするかを決めます
 - メンテナが取り上げた issue は、メンテナ自身か、メンテナが起動したエージェントが実装します
 - 対応しないと決めた issue は、理由を書いて閉じます
 - issue を上げてくれた方の名前は、対応したリリースのリリースノートに載せます
@@ -70,7 +70,7 @@ Do **not** include passwords, API keys, connection strings, tokens, real user da
 
 How issues are handled:
 
-- An AI first reads each issue and posts a summary with suggested labels. The maintainers decide whether and how to act on it.
+- The maintainers read each issue and decide whether and how to act on it.
 - Accepted issues are implemented by the maintainers or by agents they start.
 - Issues we decide not to address are closed with a reason.
 - Reporters are credited in the release notes of the release that addresses their issue.
