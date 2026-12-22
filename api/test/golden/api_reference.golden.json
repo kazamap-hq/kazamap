@@ -144,6 +144,22 @@
       "allowGuest": false,
       "enableSubPath": true
     },
+    "GET /layers/:uid/style.json": {
+      "fn": "layers.get_index",
+      "write": false,
+      "readOnly": false,
+      "role": "user",
+      "allowGuest": false,
+      "enableSubPath": true
+    },
+    "GET /layers/:uid/style.json5": {
+      "fn": "layers.get_index",
+      "write": false,
+      "readOnly": false,
+      "role": "user",
+      "allowGuest": false,
+      "enableSubPath": true
+    },
     "GET /layers/:uid/columns": {
       "fn": "layers.get_index",
       "write": false,
@@ -209,6 +225,22 @@
       "enableSubPath": true
     },
     "GET /maps/:uid": {
+      "fn": "maps.get_index",
+      "write": false,
+      "readOnly": false,
+      "role": "user",
+      "allowGuest": false,
+      "enableSubPath": true
+    },
+    "GET /maps/:uid/style.json": {
+      "fn": "maps.get_index",
+      "write": false,
+      "readOnly": false,
+      "role": "user",
+      "allowGuest": false,
+      "enableSubPath": true
+    },
+    "GET /maps/:uid/style.json5": {
       "fn": "maps.get_index",
       "write": false,
       "readOnly": false,

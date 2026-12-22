@@ -141,6 +141,8 @@ curl -X POST -H "Authorization: Bearer kz_XXXXXXXX" -H "Content-Type: applicatio
 |---|---|---|
 | `GET /layers` | | The saved layers |
 | `GET /layers/:uid` | | One layer (including its style and tile URL) |
+| `GET /layers/:uid/style.json` | | A layer as a MapLibre style (§6.1) |
+| `GET /layers/:uid/style.json5` | | The same, with its layers in kazamap format (§6.1) |
 | `GET /layers/:uid/columns` | | A layer's columns |
 | `POST /layers` | ✓ | Create a layer (from a table if `source.kind` is `table`, from SQL if it is `query`) |
 | `POST /layers/:uid/duplicate` | ✓ | Duplicate a layer |
@@ -150,6 +152,8 @@ curl -X POST -H "Authorization: Bearer kz_XXXXXXXX" -H "Content-Type: applicatio
 | `GET /layers/:uid/share/public` | | The state of a layer's public link (the owner and administrators only) |
 | `GET /maps` | | The maps |
 | `GET /maps/:uid` | | One map |
+| `GET /maps/:uid/style.json` | | A map as a MapLibre style (§6.1) |
+| `GET /maps/:uid/style.json5` | | The same, with its layers in kazamap format (§6.1) |
 | `POST /maps` | ✓ | Create a map |
 | `PUT /maps/:uid` | ✓ | Change a map (§4.2) |
 | `DELETE /maps/:uid` | ✓ | Delete a map |
@@ -159,6 +163,19 @@ curl -X POST -H "Authorization: Bearer kz_XXXXXXXX" -H "Content-Type: applicatio
 | `GET /rasters` | | The imported images (everyone's) |
 
 The routes that change sharing are not part of this guide. To change sharing, use the screens (the MCP tool `draft_share` makes a draft that opens the sharing screen).
+
+### 6.1 Reading a layer or a map as a style
+
+`style.json` is the saved layer or map as a MapLibre style. It is the same as MapLibre in Export style ([Layers](layers.md) §7), with the default choices: a map includes its basemap, a layer does not. The response is the style itself, not wrapped in `rows`, so a map library can read the URL.
+
+`style.json5` is the same style for people and for `@kazamap/style`: the layers are in kazamap format, and there are comments. A map library cannot read it as is.
+
+- Notes about the style, such as a layer that was left out, are in `metadata["kazamap:export"].issues`, and in the comments at the top of `style.json5`
+- The tile and font URLs start with the address of the kazamap screen. If it is not set you get 409 (`public_url_required`) ([The address of the kazamap screen](public-url.md))
+- A layer shared with the SQL hidden gives 403 (`sql_hidden`)
+- In strict mode, tiles of a private layer need permission of their own, also when the style can be read ([Private tiles](private-tiles.md))
+
+Do not put an API key in a web page to read these: everyone who opens the page can take the key. For a page anyone can open, use a public link ([Sharing](sharing.md) §5.3), which needs no key.
 
 ## 7. Imports
 

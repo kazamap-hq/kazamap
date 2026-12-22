@@ -1,0 +1,500 @@
+{
+  "01 style.json": {
+    "map: equals the export (except metadata)": true,
+    "layer: equals the export (except metadata), no basemap": true,
+    "passes the spec's validation": [
+      [],
+      []
+    ],
+    "map metadata (issues included)": {
+      "kazamap:export": {
+        "kind": "map",
+        "version": null,
+        "map": {
+          "uid": "<map>",
+          "name": "City map"
+        },
+        "issues": [
+          {
+            "level": "info",
+            "code": "font_defaulted",
+            "layer_uid": "GSJ-LAYER-000000001",
+            "sublayer": 1,
+            "layer_id": "kz-GSJL-symbol",
+            "path": [
+              "layout",
+              "text-font"
+            ],
+            "params": {
+              "name": "Parks\n}, evil: { a: 1 }, // still",
+              "fallback": "Noto Sans Regular"
+            },
+            "message": "layer \"Parks\n}, evil: { a: 1 }, // still\" sublayer 1: no text-font. Set to \"Noto Sans Regular\""
+          }
+        ]
+      }
+    },
+    "layer ids in drawing order": [
+      "land",
+      "kz-HSJL-fill",
+      "kz-HSJL-line",
+      "kz-HSJL-line-2",
+      "kz-HSJL-circle",
+      "kz-GSJL-fill",
+      "kz-GSJL-symbol"
+    ],
+    "headers": {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store",
+      "Access-Control-Allow-Origin": null
+    },
+    "same twice": true
+  },
+  "02 style.json5": {
+    "text": [
+      "// MapLibre style with layers in kazamap format. Map libraries read style.json, next to this file",
+      "// info: layer \"Parks }, evil: { a: 1 }, // still\" sublayer 1: no text-font. Set to \"Noto Sans Regular\"",
+      "{",
+      "  version: 8,",
+      "  name: \"City map\",",
+      "  metadata: {",
+      "    \"kazamap:export\": {",
+      "      kind: \"map\",",
+      "      version: null,",
+      "      map: { uid: \"<map>\", name: \"City map\" },",
+      "      issues: [",
+      "        {",
+      "          level: \"info\",",
+      "          code: \"font_defaulted\",",
+      "          layer_uid: \"GSJ-LAYER-000000001\",",
+      "          sublayer: 1,",
+      "          layer_id: \"kz-GSJL-symbol\",",
+      "          path: [\"layout\", \"text-font\"],",
+      "          params: { name: \"Parks\\n}, evil: { a: 1 }, //\\u2028still\", fallback: \"Noto Sans Regular\" },",
+      "          message: \"layer \\\"Parks\\n}, evil: { a: 1 }, //\\u2028still\\\" sublayer 1: no text-font. Set to \\\"Noto Sans Regular\\\"\",",
+      "        },",
+      "      ],",
+      "    },",
+      "  },",
+      "  center: [139.7, 35.6],",
+      "  zoom: 9,",
+      "  bearing: 0,",
+      "  pitch: 0,",
+      "  glyphs: \"https://maps.example.com/fonts/{fontstack}/{range}.pbf\",",
+      "  sources: {",
+      "    base: { type: \"vector\", tiles: [\"https://basemap.example.com/{z}/{x}/{y}.pbf\"] },",
+      "    \"kz-HSJL\": { type: \"vector\", tiles: [\"https://maps.example.com/tiles/HSJ-LAYER-000000002/{z}/{x}/{y}.pbf\"] },",
+      "    \"kz-GSJL\": { type: \"vector\", tiles: [\"https://maps.example.com/tiles/GSJ-LAYER-000000001/{z}/{x}/{y}.pbf\"] },",
+      "  },",
+      "  layers: [",
+      "    // Basemap",
+      "    { id: \"land\", type: \"fill\", source: \"base\", sourceLayer: \"land\", color: \"#eee\" },",
+      "    // Closed (HSJ-LAYER-000000002)",
+      "    {",
+      "      id: \"kz-HSJL-fill\",",
+      "      type: \"fill\",",
+      "      metadata: {",
+      "        \"kazamap:layer\": { uid: \"HSJ-LAYER-000000002\", name: \"Closed\", sublayer: 0, sublayer_id: \"fill\" },",
+      "      },",
+      "      source: \"kz-HSJL\",",
+      "      sourceLayer: \"HSJ-LAYER-000000002\",",
+      "      filter: [\"in\", [\"geometry-type\"], [\"literal\", [\"Polygon\", \"MultiPolygon\"]]],",
+      "      opacity: 0.25,",
+      "      color: \"#1d58d8\",",
+      "    },",
+      "    {",
+      "      id: \"kz-HSJL-line\",",
+      "      type: \"line\",",
+      "      metadata: {",
+      "        \"kazamap:layer\": { uid: \"HSJ-LAYER-000000002\", name: \"Closed\", sublayer: 1, sublayer_id: \"outline\" },",
+      "      },",
+      "      source: \"kz-HSJL\",",
+      "      sourceLayer: \"HSJ-LAYER-000000002\",",
+      "      filter: [\"in\", [\"geometry-type\"], [\"literal\", [\"Polygon\", \"MultiPolygon\"]]],",
+      "      opacity: 1,",
+      "      color: \"#1d58d8\",",
+      "      width: 1.25,",
+      "    },",
+      "    {",
+      "      id: \"kz-HSJL-line-2\",",
+      "      type: \"line\",",
+      "      metadata: {",
+      "        \"kazamap:layer\": { uid: \"HSJ-LAYER-000000002\", name: \"Closed\", sublayer: 2, sublayer_id: \"line\" },",
+      "      },",
+      "      source: \"kz-HSJL\",",
+      "      sourceLayer: \"HSJ-LAYER-000000002\",",
+      "      filter: [\"in\", [\"geometry-type\"], [\"literal\", [\"LineString\", \"MultiLineString\"]]],",
+      "      opacity: 1,",
+      "      color: \"#1d58d8\",",
+      "      width: 2,",
+      "    },",
+      "    {",
+      "      id: \"kz-HSJL-circle\",",
+      "      type: \"circle\",",
+      "      metadata: {",
+      "        \"kazamap:layer\": { uid: \"HSJ-LAYER-000000002\", name: \"Closed\", sublayer: 3, sublayer_id: \"circle\" },",
+      "      },",
+      "      source: \"kz-HSJL\",",
+      "      sourceLayer: \"HSJ-LAYER-000000002\",",
+      "      filter: [\"in\", [\"geometry-type\"], [\"literal\", [\"Point\", \"MultiPoint\"]]],",
+      "      radius: 4,",
+      "      color: \"#1d58d8\",",
+      "      opacity: 1,",
+      "      strokeWidth: 1,",
+      "      strokeColor: \"#ffffff\",",
+      "      strokeOpacity: 1,",
+      "    },",
+      "    // Parks }, evil: { a: 1 }, // still (GSJ-LAYER-000000001)",
+      "    {",
+      "      id: \"kz-GSJL-fill\",",
+      "      type: \"fill\",",
+      "      metadata: {",
+      "        \"kazamap:layer\": {",
+      "          uid: \"GSJ-LAYER-000000001\",",
+      "          name: \"Parks\\n}, evil: { a: 1 }, //\\u2028still\",",
+      "          sublayer: 0,",
+      "          sublayer_id: \"fill\",",
+      "        },",
+      "      },",
+      "      source: \"kz-GSJL\",",
+      "      sourceLayer: \"GSJ-LAYER-000000001\",",
+      "      opacity: 0.25,",
+      "      color: [\"match\", [\"get\", \"name\"], \"a\", \"#ff0000\", \"#00ff00\"],",
+      "    },",
+      "    {",
+      "      id: \"kz-GSJL-symbol\",",
+      "      type: \"symbol\",",
+      "      metadata: {",
+      "        \"kazamap:layer\": {",
+      "          uid: \"GSJ-LAYER-000000001\",",
+      "          name: \"Parks\\n}, evil: { a: 1 }, //\\u2028still\",",
+      "          sublayer: 1,",
+      "          sublayer_id: \"label\",",
+      "        },",
+      "      },",
+      "      source: \"kz-GSJL\",",
+      "      sourceLayer: \"GSJ-LAYER-000000001\",",
+      "      minZoom: 10,",
+      "      textField: [\"get\", \"name\"],",
+      "      textFont: [\"Noto Sans Regular\"],",
+      "      textSize: 12,",
+      "      iconOpacity: 0.5,",
+      "      textOpacity: 0.5,",
+      "    },",
+      "  ],",
+      "}",
+      ""
+    ],
+    "read back: equals style.json (except metadata)": true,
+    "a name does not add keys": [
+      "version",
+      "name",
+      "metadata",
+      "center",
+      "zoom",
+      "bearing",
+      "pitch",
+      "glyphs",
+      "sources",
+      "layers"
+    ],
+    "content type": "application/json5; charset=utf-8",
+    "__proto__ and line separators survive": {
+      "keys": [
+        "__proto__",
+        "a-b"
+      ],
+      "value": true,
+      "polluted": null
+    }
+  },
+  "03 signed in": {
+    "someone it is not shared with -> 404": [
+      {
+        "status": 404,
+        "reason": null,
+        "cors": null
+      },
+      {
+        "status": 404,
+        "reason": null,
+        "cors": null
+      }
+    ],
+    "shared with the SQL hidden -> 403": {
+      "shared": 200,
+      "status": 403,
+      "reason": "sql_hidden",
+      "cors": null
+    },
+    "other file names -> 404": [
+      {
+        "status": 404,
+        "reason": null,
+        "cors": null
+      },
+      {
+        "status": 404,
+        "reason": null,
+        "cors": null
+      },
+      {
+        "status": 404,
+        "reason": null,
+        "cors": null
+      }
+    ],
+    "sign-in is required by uid (allowGuest)": [
+      false,
+      false
+    ]
+  },
+  "04 public link": {
+    "headers": {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store",
+      "Access-Control-Allow-Origin": "*"
+    },
+    "same style as signed in (except metadata)": true,
+    "metadata": {
+      "kazamap:export": {
+        "kind": "map",
+        "version": null,
+        "map": {
+          "name": "City map"
+        },
+        "issues": [
+          {
+            "level": "info",
+            "code": "font_defaulted",
+            "layer_uid": "GSJ-LAYER-000000001",
+            "sublayer": 1,
+            "layer_id": "kz-GSJL-symbol",
+            "path": [
+              "layout",
+              "text-font"
+            ],
+            "params": {
+              "name": "Parks\n}, evil: { a: 1 }, // still",
+              "fallback": "Noto Sans Regular"
+            },
+            "message": "layer \"Parks\n}, evil: { a: 1 }, // still\" sublayer 1: no text-font. Set to \"Noto Sans Regular\""
+          }
+        ]
+      }
+    },
+    "does not include the map uid, owner, SQL or table": [],
+    "style.json5 reads back the same": true,
+    "a layer's link": {
+      "kazamap:export": {
+        "kind": "layer",
+        "version": null,
+        "issues": [
+          {
+            "level": "info",
+            "code": "font_defaulted",
+            "layer_uid": "GSJ-LAYER-000000001",
+            "sublayer": 1,
+            "layer_id": "kz-GSJL-symbol",
+            "path": [
+              "layout",
+              "text-font"
+            ],
+            "params": {
+              "name": "Parks\n}, evil: { a: 1 }, // still",
+              "fallback": "Noto Sans Regular"
+            },
+            "message": "layer \"Parks\n}, evil: { a: 1 }, // still\" sublayer 1: no text-font. Set to \"Noto Sans Regular\""
+          }
+        ]
+      }
+    },
+    "the uid is not a token -> 404": [
+      {
+        "status": 404,
+        "reason": null,
+        "cors": "*"
+      },
+      {
+        "status": 404,
+        "reason": null,
+        "cors": "*"
+      }
+    ],
+    "the page's own view has no CORS header": null
+  },
+  "05 link changes": {
+    "regenerated: old 404, new 200": [
+      {
+        "status": 404,
+        "reason": null,
+        "cors": "*"
+      },
+      200
+    ],
+    "stopped -> 404": {
+      "status": 404,
+      "reason": null,
+      "cors": "*"
+    },
+    "public links turned off -> 404": {
+      "status": 404,
+      "reason": null,
+      "cors": "*"
+    }
+  },
+  "06 basemap": {
+    "the outside style was fetched once for every read so far": 1,
+    "fails -> background only, with a warning": {
+      "sources": [
+        "kz-GSJL"
+      ],
+      "first": "kazamap:background",
+      "issues": [
+        "basemap_unavailable",
+        "font_defaulted"
+      ]
+    },
+    "the failure is remembered": 1,
+    "a metadata address is blocked before any request": {
+      "sources": [
+        "kz-GSJL"
+      ],
+      "first": "kazamap:background",
+      "issues": [
+        "basemap_unavailable",
+        "font_defaulted"
+      ],
+      "requests": 2
+    },
+    "no basemap on the map -> the default (raster, attribution cleaned)": {
+      "sources": [
+        "kazamap:basemap",
+        "kz-GSJL"
+      ],
+      "attribution": "Photo ",
+      "first": "kazamap:background",
+      "issues": [
+        "font_defaulted"
+      ]
+    },
+    "a pack's style is read from the pack": {
+      "sources": [
+        "packed",
+        "kz-GSJL"
+      ],
+      "issues": [
+        "font_defaulted"
+      ],
+      "requests": 2
+    },
+    "a path out of the pack's directory is not read": {
+      "sources": [
+        "kz-GSJL"
+      ],
+      "first": "kazamap:background",
+      "issues": [
+        "basemap_unavailable",
+        "font_defaulted"
+      ],
+      "requests": 2
+    },
+    "simultaneous first reads fetch once": 1
+  },
+  "07 no public_url -> 409": [
+    {
+      "status": 409,
+      "reason": "public_url_required",
+      "cors": null
+    },
+    {
+      "status": 409,
+      "reason": "public_url_required",
+      "cors": "*"
+    }
+  ],
+  "08 strict": {
+    "the role cannot read a layer of a shared map -> left out with a warning, no uid": {
+      "sources": [
+        "kz-GSJL"
+      ],
+      "issues": [
+        {
+          "level": "warning",
+          "code": "layer_missing",
+          "layer_uid": "~1",
+          "message": "layer ~1 is deleted or not visible to you. Left out"
+        },
+        {
+          "level": "info",
+          "code": "font_defaulted",
+          "layer_uid": "GSJ-LAYER-000000001",
+          "sublayer": 1,
+          "layer_id": "kz-GSJL-symbol",
+          "path": [
+            "layout",
+            "text-font"
+          ],
+          "params": {
+            "name": "Parks\n}, evil: { a: 1 }, // still",
+            "fallback": "Noto Sans Regular"
+          },
+          "message": "layer \"Parks\n}, evil: { a: 1 }, // still\" sublayer 1: no text-font. Set to \"Noto Sans Regular\""
+        }
+      ],
+      "leaked": false
+    },
+    "no public link role -> 404": {
+      "status": 404,
+      "reason": null,
+      "cors": "*"
+    },
+    "a blank basemap that needs sign-in is left out for guests": {
+      "allowed": [
+        "kazamap",
+        "kz-GSJL"
+      ],
+      "sign_in_required": [
+        "kazamap:basemap",
+        "kz-GSJL"
+      ]
+    },
+    "with the role: only layers it can read": {
+      "sources": [
+        "kz-GSJL"
+      ],
+      "metadata": {
+        "kazamap:export": {
+          "kind": "map",
+          "version": null,
+          "map": {
+            "name": "City map"
+          },
+          "issues": [
+            {
+              "level": "info",
+              "code": "font_defaulted",
+              "layer_uid": "GSJ-LAYER-000000001",
+              "sublayer": 1,
+              "layer_id": "kz-GSJL-symbol",
+              "path": [
+                "layout",
+                "text-font"
+              ],
+              "params": {
+                "name": "Parks\n}, evil: { a: 1 }, // still",
+                "fallback": "Noto Sans Regular"
+              },
+              "message": "layer \"Parks\n}, evil: { a: 1 }, // still\" sublayer 1: no text-font. Set to \"Noto Sans Regular\""
+            }
+          ]
+        }
+      },
+      "closed": {
+        "status": 404,
+        "reason": null,
+        "cors": "*"
+      }
+    }
+  }
+}

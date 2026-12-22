@@ -21,9 +21,10 @@ import _ from "ansuko"
 import pg from "pg"
 import {
     CheckSeedDestination, LayerApiError, LayerState, LayerStates, ParseLayerStyle, PublicLinkOpen, PublicLinkTileColumns, PublishPublicLinkLayers, RelayPmtilesDownload,
-    RelayTileSeed, SEED_POSITION, ShareCheckOf, TileSeedError, UnpublishPublicLinkLayers, UsableDestinations,
+    RelayTileSeed, SEED_POSITION, ShareCheckOf, StyleLayersOf, TileSeedError, UnpublishPublicLinkLayers, UsableDestinations,
 } from "./layers"
 import { DeleteMapRasterStyle, RefreshMapRaster, SendMapRasterStyle } from "@src/manager/raster_style"
+import { IsStyleJsonFile, type StyleJsonFile, StyleJsonResponse } from "@src/manager/style_json"
 import { CanExport } from "@src/manager/export_access"
 import { FindLayerJob, ListLayerSeeds, RecordLayerSeed } from "@src/manager/layer_seeds"
 import { FillText, NameTextsFor, UserLocale } from "@src/manager/mail_texts"
@@ -408,6 +409,7 @@ const MapsService = () => {
         if (uid && action === "share" && rest.length === 1 && rest[0] === "check") { return checkShare(uid, event) }
         if (uid && action === "share" && rest.length === 1 && rest[0] === "public") { return getPublicLink(uid, event) }
         if (uid && action === "cover" && !rest.length) { return getCover(uid, event) }
+        if (uid && IsStyleJsonFile(action) && !rest.length) { return getStyleJson(uid, action, event) }
         if (action !== undefined) { return ResponseStatusCode(404) }
         if (uid) {
             const row = await loadRow(event, uid)
@@ -679,6 +681,19 @@ const MapsService = () => {
         const row = await loadRow(event, uid)
         const image = row ? await ReadImage(row.cover_sha256) : null
         return image ? ImageResponse(image, "private, max-age=31536000, immutable") : ResponseStatusCode(404)
+    }
+
+    /**
+     * GET /maps/:uid/style.json, style.json5 - the saved map as a style document with its basemap (manager/style_json.ts).
+     * SECURITY (authorization): same readers as GET /maps/:uid; layers the reader may not have are left out (a warning in the document) with the
+     * same check (StyleLayersOf in layers.ts). Without sign-in only GET /public/:token/style.json (see getStyleJson in layers.ts for why)
+     */
+    const getStyleJson = async (uid: string, file: StyleJsonFile, event: RequestEvent): Promise<ResponseData> => {
+        const row = await loadRow(event, uid)
+        if (!row) { return ResponseStatusCode(404) }
+        const doc = await docOf(event, row)
+        const layers = await StyleLayersOf(event, doc.layers.filter(l => !l.missing).map(l => l.layer_uid))
+        return StyleJsonResponse(file, { kind: "map", uid: doc.uid, name: doc.name, items: doc.layers, layers, basemap: doc.basemap, view: doc.view })
     }
 
     /**

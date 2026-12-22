@@ -110,6 +110,24 @@ Links that do not open (stopped, from before a regeneration, of a deleted map or
 
 You can always copy and stop a link that already exists.
 
+### 5.3 Using a public link in your own web page
+
+A public link can also be read as a MapLibre style, to show the map in a page of your own. Take the part after `/p/` from the URL of the link, and put it in this URL:
+
+```
+https://map.example.com/api/public/<the part after /p/>/style.json
+```
+
+```js
+new maplibregl.Map({ container: "map", style: "https://map.example.com/api/public/<the part after /p/>/style.json" })
+```
+
+- No sign-in and no API key are needed, and pages on any site can read it. It shows what the link shows
+- The basemap of the map is included. A layer's link has no basemap
+- When you regenerate or stop the link, the old URL stops working. Pages that already loaded it keep the layers' tile URLs
+- The administrator needs to have set the screen address ([The address of the kazamap screen](public-url.md))
+- `style.json5` in place of `style.json` gives the same style in kazamap format ([API reference](api-reference.md) §6.1)
+
 ## 6. What the people you share with see
 
 **Lists**:
