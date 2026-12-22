@@ -325,6 +325,20 @@
     "a placeholder without an original value is an error": [
       "password"
     ],
+    "redis: a placeholder is an error when tls is turned off": [
+      [
+        "password"
+      ],
+      [
+        "password"
+      ]
+    ],
+    "redis: a placeholder passes when tls stays on, is turned on or stays off": [
+      [],
+      [],
+      [],
+      []
+    ],
     "a top-level placeholder is an error": [
       "$secret"
     ],
@@ -433,6 +447,14 @@
         ]
       },
       "verified": []
+    },
+    "valid_redis (placeholder with tls turned off; nothing is sent)": {
+      "result": true,
+      "rows": [
+        {
+          "status": "SECRET_REENTER_REQUIRED"
+        }
+      ]
     },
     "check (a section with a changed-destination placeholder returns a code)": {
       "result": true,

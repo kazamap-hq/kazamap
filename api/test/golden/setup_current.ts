@@ -2,7 +2,7 @@
 //
 // - MaskSecrets: turns the secrets in the table (shared/setup/secrets.ts) into { $secret: path }. Empty, missing, or only ${KZ_ENV_...} are not hidden
 // - GET /setup/current: shape of values (redis has user and database; mail is a separate section). No secret value string appears anywhere in the response. ${ENV} is not expanded
-// - RestoreSecrets: a marker returns to the current value; a rewritten value stays; a marker whose destination (bound) changed, a marker at a place not in the table, a marker pointing at another row's secret,
+// - RestoreSecrets: a marker returns to the current value; a rewritten value stays; a marker whose destination (bound) changed, a marker whose protection (keptOn: redis tls) was turned off, a marker at a place not in the table, a marker pointing at another row's secret,
 //   and a marker without an original value are errors. Even if webhooks are reordered or removed, each keeps its own secret
 // - PUT /setup: saving with markers keeps the secrets; rewriting changes them; a marker whose destination changed is SECRET_REENTER_REQUIRED and nothing is written
 // - Records (config_changes): only sections and keys, no values or secrets. Nothing is recorded when nothing changed
@@ -167,6 +167,8 @@ const run = async () => {
         "a placeholder in a place not in the table is an error (client_secret in issuer_url)": restore("auth", { type: "oidc", issuer_url: { $secret: "client_secret" }, client_secret: { $secret: "client_secret" } }, { type: "oidc", issuer_url: "https://idp", client_secret: SECRETS.oidc }).errors,
         "a placeholder pointing at another row's secret is an error (token in headers)": restore("app", { notify: { webhooks: [{ type: "json", url: { $secret: "notify.webhooks.2.url" }, headers: { $secret: "notify.webhooks.1.token" } }] } }, appNow).errors,
         "a placeholder without an original value is an error": restore("redis", { host: "h", password: { $secret: "password" } }, { host: "h" }).errors,
+        "redis: a placeholder is an error when tls is turned off": [{}, { tls: false }].map(tls => restore("redis", { host: "h", port: 6379, password: { $secret: "password" }, ...tls }, { host: "h", port: 6379, password: SECRETS.redis, tls: true }).errors),
+        "redis: a placeholder passes when tls stays on, is turned on or stays off": [[true, true], [undefined, true], [false, true], [false, undefined]].map(([from, to]) => restore("redis", { host: "h", port: 6379, password: { $secret: "password" }, tls: to }, { host: "h", port: 6379, password: SECRETS.redis, tls: from }).errors),
         "a top-level placeholder is an error": restore("auth", { $secret: "client_secret" }, { client_secret: SECRETS.oidc }).errors,
         "secrets follow their webhooks when reordered": keptOf(restore("app", { notify: { webhooks: [hooks[2], hooks[0], hooks[1]] } }, appNow).value),
         "removing a webhook does not give its neighbor's secret": keptOf(restore("app", { notify: { webhooks: [hooks[1], hooks[2]] } }, appNow).value),
@@ -191,6 +193,7 @@ const run = async () => {
     out["04 the connection test endpoints also restore placeholders"] = {
         "valid_mail (unchanged placeholder)": { result: (await RunService(service.post_valid_mail, { data: values.mail }, adminEvent)).body, verified: mailLog.splice(0) },
         "valid_mail (placeholder with a changed host)": { result: (await RunService(service.post_valid_mail, { data: { ...values.mail, host: "evil.example" } }, adminEvent)).body, verified: mailLog.splice(0) },
+        "valid_redis (placeholder with tls turned off; nothing is sent)": (await RunService(service.post_valid_redis, { data: { ...values.redis, tls: undefined } }, adminEvent)).body,
         "check (a section with a changed-destination placeholder returns a code)": (await RunService(service.post_check, { data: { ...values, mail: { ...values.mail, host: "evil.example" } } }, adminEvent)).body,
         // Before setup (redis.yaml absent = written halfway), an endpoint open to guests must not let them use the db.yaml password
         "placeholders are not restored before setup": await (async () => {
