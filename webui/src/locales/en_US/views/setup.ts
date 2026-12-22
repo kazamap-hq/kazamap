@@ -254,7 +254,7 @@ const SETUP_EN_US = {
             grant_error: "Failed to set privileges",
             sql_permission_error: "Not enough privileges to initialize the DB (check the admin user's privileges)",
             REDIS_CONNECT_ERROR: "Could not connect to Redis (check the host, user, password and TLS)",
-            SECRET_REENTER_REQUIRED: "A hidden secret (password, etc.) cannot be kept as is. If you changed where it is sent (host, issuer_url, etc.) or the AI provider or base_url, enter the secret again",
+            SECRET_REENTER_REQUIRED: "A hidden secret (password, etc.) cannot be kept as is. If you changed where it is sent (host, issuer_url, etc.) or the AI provider or base_url, or turned off TLS for Redis, enter the secret again",
             CONFIG_CHANGED: "The settings were changed after they were loaded (saved from another screen or by another admin). Reload them and save again",
             TILE_SERVER_CONNECTING: "Connecting to the tile server database…",
             TILE_SERVER_MIGRATING: "Initializing the tile server database…",

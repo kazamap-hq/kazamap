@@ -12,9 +12,11 @@ import { IsEnvRefOnly } from "./env"
 //   mark put in issuer_url or a webhook's headers cannot carry the secret to another destination). Marks elsewhere are errors.
 // - When a bound field (the destination: host, issuer_url, base_url, ...) changes, the mark is an error and the secret must be
 //   entered again (so swapping only the destination cannot send the current secret to the new one).
+// - When a field that protects the secret on the way (keptOn: redis tls) is turned off, the mark is an error too. The Redis client sends
+//   the password as soon as it connects, so even a failed connection test would send the current one in plain text.
 // - A value that is only `${KZ_ENV_...}` (just an environment variable name) is returned unmasked: the name is not a secret, and
 //   the screen can show which variable it points to.
-// When changing: keep these four rules; a new secret field needs a row with its bound destination fields.
+// When changing: keep these five rules; a new secret field needs a row with its bound destination fields.
 
 /** Key of the mark */
 export const SECRET_MARK_KEY = "$secret"
@@ -34,6 +36,11 @@ export interface SecretRule {
      * so ssl.key is bound to host, not ssl.host.
      */
     bound?: readonly string[]
+    /**
+     * Paths (written like bound) that must stay on if they are on in the current value; turning one off is handled like a changed
+     * destination. Turning one on is fine.
+     */
+    keptOn?: readonly string[]
 }
 
 export const SECRET_RULES: Record<SecretSection, readonly SecretRule[]> = {
@@ -54,7 +61,7 @@ export const SECRET_RULES: Record<SecretSection, readonly SecretRule[]> = {
         )),
     ],
     redis: [
-        { path: "password", bound: ["host", "port"] },
+        { path: "password", bound: ["host", "port"], keptOn: ["tls"] },
     ],
     auth: [
         // Sent to discovery's token_endpoint. firebase's api_key is handed to browsers, so it is not a secret
@@ -160,7 +167,7 @@ const marksIn = (v: unknown, prefix = ""): { path: string, mark: SecretMark }[] 
 export interface RestoreSecretsResult<T> {
     /** Copy with marks replaced by the current values (do not use it if errors is not empty) */
     value: T
-    /** Places of marks that could not be restored (not in the table, no original value, destination changed) */
+    /** Places of marks that could not be restored (not in the table, no original value, destination changed, protection turned off) */
     errors: string[]
 }
 
@@ -185,6 +192,7 @@ export const RestoreSecrets = <T>(section: SecretSection, value: T, current: unk
             && ruleOf(section, source) === rule
             && isMaskable(original)
             && (rule.bound ?? []).every(b => JSON.stringify(resolvedAt(boundPathOf(rule, path, b))) === JSON.stringify(valueAt(current, boundPathOf(rule, source, b))))
+            && (rule.keptOn ?? []).every(k => !valueAt(current, boundPathOf(rule, source, k)) || !!valueAt(value, boundPathOf(rule, path, k)))
         if (!ok) {
             errors.push(path || SECRET_MARK_KEY)
             continue

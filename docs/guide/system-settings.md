@@ -82,7 +82,7 @@ Things to know:
 
 You can change the connection to the server used for the job queue and for keeping sign-in sessions (Valkey is bundled). The connection is checked before saving.
 
-- **Connect with TLS**: Turn it on when the server requires TLS (encryption in transit on ElastiCache). Pasting a connection string that starts with `rediss://` turns it on too. The certificate is verified, so a self-signed one is not accepted
+- **Connect with TLS**: Turn it on when the server requires TLS (encryption in transit on ElastiCache). Pasting a connection string that starts with `rediss://` turns it on too. The certificate is verified, so a self-signed one is not accepted. When you turn it off, enter the password again (so the saved one is not sent unencrypted by mistake)
 
 **After saving, nothing changes until the api is restarted.** The tile-server has its own connection, which is not changed here: see [Moving to another database or Redis](moving.md) §3.
 
