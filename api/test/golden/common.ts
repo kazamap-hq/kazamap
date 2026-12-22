@@ -194,7 +194,7 @@ export const resetSql = (roles: string[]) => `
 DO $$
 DECLARE r text;
 BEGIN
-    FOREACH r IN ARRAY ARRAY[${roles.map(r => `'${r}'`).join(",")}] LOOP
+    FOREACH r IN ARRAY ARRAY[${roles.map(r => `'${r}'`).join(",")}]::text[] LOOP
         IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = r) THEN
             EXECUTE format('CREATE ROLE %I NOLOGIN', r);
         END IF;

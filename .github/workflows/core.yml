@@ -35,6 +35,10 @@ jobs:
       redis:
         image: valkey/valkey:9-alpine
         ports: ["6380:6379"]
+      # The tile_* golden tests use their own Redis (default redis://localhost:6381/13)
+      redis-tile:
+        image: valkey/valkey:9-alpine
+        ports: ["6381:6379"]
     steps:
       - uses: actions/checkout@v4
 
@@ -52,6 +56,7 @@ jobs:
             shared/package-lock.json
             api/package-lock.json
             webui/package-lock.json
+            mcp/package-lock.json
 
       # Raster import (gdalinfo / gdal_translate). Same as base in api/Dockerfile
       - name: GDAL
@@ -66,6 +71,8 @@ jobs:
           # migrate_su_user in the golden tests runs the tile-server migrate (npx tsx src/migrate.ts)
           (cd tile-server && npm ci)
           (cd webui && npm ci)
+          # mcp in the golden tests builds the bridge (node bin/build.mjs)
+          (cd mcp && npm ci)
 
       - name: plugins.gen.ts (no packs)
         run: node plugin-api/gen.mjs
