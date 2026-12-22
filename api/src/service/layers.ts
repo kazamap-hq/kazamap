@@ -6,6 +6,7 @@ import { AliasList, ColumnRef, DescribeUserQuery, QueryRunError, SplitUserSql, T
 import { CanUseSql, QueryErrorResponse, WithQueryTransaction } from "@src/manager/query_tx"
 import { DescribeLayerColumns, FetchLayerStats, LayerDataExtent, LayerDataSql, StatsSampleOf } from "@src/manager/layer_stats"
 import { RasterStyleFor, TableAttributionFor, WatchRasterOverview } from "@src/manager/raster_style"
+import { IsStyleJsonFile, type StyleJsonFile, type StyleJsonLayer, StyleJsonResponse } from "@src/manager/style_json"
 import {
     BuildTableLayerSql, DeleteTileLayer, EstimateExtent, ExportTileLayerPmtiles, FetchTilePmtilesFile, GetTileDestinations, GetTileLayerJob, GetTileLayers, PatchTileLayer, PatchTileLayerSettings, PostTileLayer, ReadTileServerError, ResolveGeomColumn,
     SeedTileLayer, TABLE_LAYER_SEARCH_PATH, TableLayerError,
@@ -35,6 +36,7 @@ import {
 } from "kazamap-shared/types/layers"
 import { RowsFilter, RowsKeyKind, TABLE_LAYER_KEY_PROPERTY, TABLE_OVERVIEW_SETTINGS, TableGeomColumn, TableOverviewSetting } from "kazamap-shared/types/tables"
 import { KazaLayer, NormalizeLayer, RepresentativeColor, ValidateLayers } from "kazamap-shared/style"
+import { IsLayerDrawable } from "kazamap-shared/style/export"
 import _ from "ansuko"
 import { Readable } from "node:stream"
 import { pipeline } from "node:stream/promises"
@@ -412,6 +414,18 @@ export const LayerStates = async (event: RequestEvent, uids: string[]): Promise<
         out.set(uid, { access: r.access, name: r.name ?? uid, blocked: blocked.has(uid) ? blocked.get(uid) ?? null : "check_failed" })
     }
     return out
+}
+
+/**
+ * SECURITY (authorization): the layers of a map that may be handed to the viewer, for the map's style.json (called by service/maps.ts).
+ * Same condition as GET /layers/:uid: owner, admin or shared (also through the map), and in strict mode readable with the current role.
+ */
+export const StyleLayersOf = async (event: RequestEvent, uids: string[]): Promise<StyleJsonLayer[]> => {
+    if (!uids.length) { return [] }
+    const rows = await Rows<LayerRow>(LAYERS_BY_UIDS_SQL, [event.userInfo?.user?.pgRole ?? null, userUidOf(event), uids, isAdmin(event), "any"]) ?? []
+    const blocked = await blockedReasons(event, rows)
+    const ok = rows.filter(r => blocked.has(r.uid.trim()) && !blocked.get(r.uid.trim()))
+    return (await toLayers(ok)).map(layer => ({ layer, drawable: IsLayerDrawable(layer) }))
 }
 
 /** Target only the owner and admin may open. Someone who can see it but is not the owner gets 403 not_owner; if not visible, 404. */
@@ -1603,6 +1617,7 @@ const LayersService = () => {
         if (action === "share" && rest.length === 1 && rest[0] === "check") { return checkShare(uid, event) }
         if (action === "share" && rest.length === 1 && rest[0] === "public") { return getPublicLink(uid, event) }
         if (action === "cover" && !rest.length) { return getCover(uid, event) }
+        if (IsStyleJsonFile(action) && !rest.length) { return getStyleJson(uid, action, event) }
         if (action !== undefined) { return ResponseStatusCode(404) }
         if (uid) {
             const row = await loadShared(event, uid)
@@ -1624,6 +1639,22 @@ const LayersService = () => {
         // In strict mode, shared layers the current role cannot read are not listed (their uid and tile URL are not handed out).
         const blocked = await blockedReasons(event, listed)
         return ResponseJson(await toLayers(listed.filter(r => !blocked.get(r.uid.trim()))))
+    }
+
+    /**
+     * GET /layers/:uid/style.json, style.json5: the layer as a style document (manager/style_json.ts), without a basemap.
+     * SECURITY (authorization): same readers and same strict mode check as GET /layers/:uid. A layer shared with its SQL hidden is not
+     * exported, as on screen. Without sign-in only GET /public/:token/style.json: when changing, never open this one because the layer has a
+     * public link. The uid is in tile URLs, so a link that was stopped or regenerated would stay readable by uid.
+     */
+    const getStyleJson = async (uid: string, file: StyleJsonFile, event: RequestEvent): Promise<ResponseData> => {
+        const row = await loadShared(event, uid)
+        if (!row) { return ResponseStatusCode(404) }
+        const blocked = (await blockedReasons(event, [row])).get(uid.trim())
+        if (blocked) { return layerError("blocked_for_role", 403, blocked) }
+        if (row.hide_sql && row.source_kind === "query") { return layerError("sql_hidden", 403) }
+        const [layer] = await toLayers([row])
+        return StyleJsonResponse(file, { kind: "layer", layer: { layer, drawable: IsLayerDrawable(layer) } })
     }
 
     /** GET /layers/:uid/share: the current sharing (ShareState). Owner and admin only. */

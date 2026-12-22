@@ -1,9 +1,7 @@
 import _ from "ansuko"
-import { type CartoProject, type CodeSample, type CodeSdk, type ExportIssue, type ExportLayer, type ExportLayerData, CODE_SDKS, IsLayerDrawable } from "kazamap-shared/style/export"
+import { type CartoProject, type CodeSample, type CodeSdk, type ExportIssue, type ExportLayer, type ExportLayerData, CODE_SDKS, IsLayerDrawable, ToExportLayer } from "kazamap-shared/style/export"
 import type { Layer, LayerDatasource, LayerPmtilesJob } from "kazamap-shared/types/layers"
 import { SeedJobStatus } from "../layer/seed/api"
-import { CanUseLabelPoints, LabelSourceLayerOf, ToMaplibreLayers } from "kazamap-shared/style"
-import { layerStyleOf } from "../map/utils"
 import type STYLE_EXPORT_EN_US from "@_src/locales/en_US/views/main/style_export"
 
 // Non-component parts of the export dialog (./index.tsx), kept apart for Fast Refresh
@@ -55,30 +53,9 @@ const layerDataOf = (layer: Layer, datasource: LayerDatasource | undefined): Exp
 export const ExportLayerOf = (
     layer: Layer, fallbackColor: string, attribution: string | undefined, tileUrl?: string, datasource?: LayerDatasource,
 ): ExportLayer => ({
-    uid: layer.uid,
-    name: layer.name,
-    tile_url: tileUrl ?? layer.tile_url,
-    source_layer: layer.source_layer,
-    style: layerStyleOf(layer, fallbackColor),
-    // Area label points (same condition as the screen). Not used when based on PMTiles (the file may have been exported before the point layer was added)
-    ...(!tileUrl && labelPointsOf(layer, fallbackColor) ? { label_source_layer: LabelSourceLayerOf(layer.source_layer) } : {}),
-    drawable: IsLayerDrawable(layer),
-    ...(attribution ? { attribution } : {}),
+    ...ToExportLayer(layer, { fallbackColor, drawable: IsLayerDrawable(layer), attribution, tileUrl }),
     data: layerDataOf(layer, datasource),
-    // Zoom simplification levels (only the finished ones; colors are the layer's color, same as the screen)
-    ...(layer.overview?.levels?.length && layer.overview.levels.every(l => l.ready)
-        ? { overview: { levels: layer.overview.levels, color: layer.color ?? fallbackColor } }
-        : {}),
 })
-
-/** Whether a point layer can place area labels (tile-server's label_columns has every column the labels use; styles that cannot be converted are not placed) */
-const labelPointsOf = (layer: Layer, fallbackColor: string): boolean => {
-    try {
-        return CanUseLabelPoints(ToMaplibreLayers(layerStyleOf(layer, fallbackColor), { sourceId: "", sourceLayer: layer.source_layer }), layer.label_columns)
-    } catch {
-        return false
-    }
-}
 
 /** PMTiles exports that can be the tile source (finished and served by URL; a download destination has no URL) */
 export interface PmtilesSource {
