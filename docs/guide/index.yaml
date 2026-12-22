@@ -25,6 +25,7 @@ admin:
   - existing-db
   - auth-recovery
   - server-cli
+  - backup
   - config-secrets
 reference:
   - mcp

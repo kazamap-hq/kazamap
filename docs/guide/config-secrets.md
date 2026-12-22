@@ -32,7 +32,7 @@ The encryption key is kept in a different place from the config files.
 - To bring your own key, put 32 bytes in base64 in the environment variable `KZ_CONFIG_KEY` (e.g. made with `openssl rand -base64 32`). In the bundled setup, add it to `environment` of both the api and the tile-server in `docker-compose.override.yml`. Use a different key for each
 - To stop kazamap from creating a key, set `KZ_CONFIG_KEY_AUTOGEN=off` (for example on ECS, when the key is always passed in from outside)
 
-**Back up the key volumes separately from the config volume.** If the key is lost, the encrypted secrets cannot be read (§6). `docker compose down -v` deletes the key volumes too. The actual volume names have the compose project name in front: `kazamap_key_store` and `kazamap_tile_key_store`.
+**Back up the key volumes separately from the config volume.** If the key is lost, the encrypted secrets cannot be read (§6). `docker compose down -v` deletes the key volumes too. The actual volume names have the compose project name in front: `kazamap_key_store` and `kazamap_tile_key_store`. For the steps, see [Backup and restore](backup.md).
 
 If the key value is wrong, or the key file cannot be read (permissions, etc.), the api does not start (this shows under `[CONFIG]` in the api's log).
 

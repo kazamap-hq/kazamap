@@ -113,7 +113,7 @@ This is the same as `node migrate.js`. Use it in a setup where the admin user an
 
 ## 8. Removing kazamap (bundled setup only)
 
-This removes a kazamap that runs on the bundled database and Redis, all of it. What is removed cannot be brought back. Back up anything you need first.
+This removes a kazamap that runs on the bundled database and Redis, all of it. What is removed cannot be brought back. Back up anything you need first ([Backup and restore](backup.md)).
 
 It does not run on an existing database (one you prepared yourself); it stops without changing anything.
 
