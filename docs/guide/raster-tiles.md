@@ -117,6 +117,13 @@ map.on("click", async e => {
 
 - **Credits are not drawn on the image.** Show the source credit yourself (the `attribution` of Leaflet and others). kazamap writes it to the `tiles.json` of a seed and an `ATTRIBUTION.txt`
 - Images are drawn with the style that was saved. After a style change the image URLs show the new style at once, and automatic seeds and exports run again. Files you seeded or exported by hand to S3, a directory or PMTiles stay as they were: seed or export again, or make it automatic
+- **On `localhost` or a private address, images with labels return 502 until you add one setting.** The tile server fetches the label fonts from the address you open kazamap with, and for safety it does not fetch from `localhost` or private addresses (`192.168.x.x`, `10.x.x.x` and so on). Write that address and the address inside Docker in `stack/.env`, as `opened address=inside address`, then run `docker compose up -d` in `stack/`. Separate several pairs with commas
+
+  ```
+  RENDER_ASSET_ORIGINS=http://localhost:8080=http://webui:80
+  ```
+
+  Vector tiles and the map on the screen work without it
 - Labels near tile edges can still be cut in rare cases. A wider `RENDER_MARGIN` makes it rarer (and drawing slower)
 - kazamap does not serve WMS or WMTS, and does not make single snapshot images of an area yet
 - Drawing needs memory: the `render` container uses about 300–700 MB per thread
