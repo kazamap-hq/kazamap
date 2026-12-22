@@ -4,6 +4,7 @@
 // - a worker paused with pause(true) while idle takes no job added afterwards (plain BullMQ takes the first one), and takes them after resume
 // - pause(true) returns while a job is running; that job finishes and the next one waits for resume
 // - a job a paused worker left alone is taken by another worker of the same queue
+// - a job whose fetch was on its way at the pause goes back to the queue without running, and runs after resume (not counted as an attempt)
 //
 //   cd api && npx tsx test/golden/worker_pause.ts
 
@@ -43,7 +44,7 @@ const withQueue = async <T>(name: string, fn: (queue: Queue) => Promise<T>): Pro
 }
 
 const cases = async (label: string, WorkerClass: typeof ApiWorker) => {
-    const [idle, running, other] = await Promise.all([
+    const [idle, running, other, fetching] = await Promise.all([
         withQueue(`${label}-idle`, async queue => {
             const ran: string[] = []
             const worker = new WorkerClass(queue.name, async job => { ran.push(job.name) }, { connection })
@@ -98,11 +99,39 @@ const cases = async (label: string, WorkerClass: typeof ApiWorker) => {
             await Promise.all([paused.close(), active.close()])
             return { taken_by: ran }
         }),
+        withQueue(`${label}-fetching`, async queue => {
+            const ran: { name: string, attempts_made: number }[] = []
+            const worker = new WorkerClass(queue.name, async job => { ran.push({ name: job.name, attempts_made: job.attemptsMade }) }, { connection })
+            await worker.waitUntilReady()
+            // Hold the reply of the fetch that takes the job until after the pause
+            let fetched = false
+            let reply = () => {}
+            const gate = new Promise<void>(res => { reply = res })
+            const scripts = (worker as unknown as { scripts: { moveToActive: (...args: unknown[]) => Promise<unknown[]> } }).scripts
+            const moveToActive = scripts.moveToActive.bind(scripts)
+            scripts.moveToActive = async (...args) => {
+                const result = await moveToActive(...args)
+                if (result[0] && !fetched) { fetched = true; await gate }
+                return result
+            }
+            await queue.add("a", {})
+            await waitFor("the fetch", () => fetched)
+            await worker.pause(true)
+            reply()
+            await sleep(SETTLE_MS)
+            const whilePaused = [...ran]
+            const { active, failed } = await queue.getJobCounts("active", "failed")
+            worker.resume()
+            await waitFor("the job after resume", () => ran.length === 1)
+            await worker.close()
+            return { ran_while_paused: whilePaused, active_while_paused: active, failed_while_paused: failed, ran_after_resume: ran }
+        }),
     ])
     return {
         "paused while idle": idle,
         "paused while a job is running": running,
         "another worker of the queue": other,
+        "paused while a job is being fetched": fetching,
     }
 }
 

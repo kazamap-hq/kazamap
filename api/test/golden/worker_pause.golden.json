@@ -22,6 +22,17 @@
       "taken_by": [
         "other"
       ]
+    },
+    "paused while a job is being fetched": {
+      "ran_while_paused": [],
+      "active_while_paused": 0,
+      "failed_while_paused": 0,
+      "ran_after_resume": [
+        {
+          "name": "a",
+          "attempts_made": 0
+        }
+      ]
     }
   },
   "tile-server": {
@@ -46,6 +57,17 @@
     "another worker of the queue": {
       "taken_by": [
         "other"
+      ]
+    },
+    "paused while a job is being fetched": {
+      "ran_while_paused": [],
+      "active_while_paused": 0,
+      "failed_while_paused": 0,
+      "ran_after_resume": [
+        {
+          "name": "a",
+          "attempts_made": 0
+        }
       ]
     }
   }
