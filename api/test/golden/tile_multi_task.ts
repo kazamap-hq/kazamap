@@ -404,7 +404,8 @@ const run = async () => {
             "tiles after restart": { all: await tile(tasks.all, "/v1/city-a", "golden-tm-a"), serve: await tile(serve, "/v1/city-c", "golden-tm-c") },
         }
         out["08 [CONTROL] log"] = {
-            all: linesOf(tasks.all.out, "[CONTROL]").map(l => l.replace(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/g, "<id>")),
+            // The connections of the status check (every second here) are counted too when it runs at the moment of the stop
+            all: linesOf(tasks.all.out, "[CONTROL]").map(l => l.replace(/cancelled [1-9]\d* running/, "cancelled 1 or more running").replace(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/g, "<id>")),
             serve: linesOf(serve.out, "[CONTROL]").map(l => l.replace(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/g, "<id>")),
         }
     } finally {

@@ -280,6 +280,13 @@ const run = async () => {
     const linesOf = (text: string, tag: string) => plainOf(text).split("\n").filter(l => l.includes(tag)).map(l => l.slice(l.indexOf(tag)).replace(UUID, "<id>"))
 
     /**
+     * The "cancelled N running statement(s)" lines. The connections of the status check (every second here, one per tenant) are counted too when it runs
+     * at the moment of the stop, so more than the job's own connections (least) is the same result.
+     */
+    const cancelledOf = (text: string, least: number) => linesOf(text, "[CONTROL]").filter(l => l.includes("cancelled"))
+        .map(l => l.replace(/cancelled (\d+)/, (m, n) => Number(n) >= least ? `cancelled ${least} or more` : m))
+
+    /**
       * Watches the connections that read the slow view in the DB: looks at pg_stat_activity every 0.1 seconds and records the first and last time each connection (pid) was seen.
       * Connections shorter than 0.8 seconds (such as the pre-build check statement) are not counted.
      */
@@ -471,7 +478,7 @@ const run = async () => {
                 create: created,
                 "the task that was running was identified": !!holder,
                 "exit code": exit,
-                "[SHUTDOWN] and [CONTROL]": holder ? [...linesOf(holder.out, "[SHUTDOWN]"), ...linesOf(holder.out, "[CONTROL]").filter(l => l.includes("cancelled"))] : null,
+                "[SHUTDOWN] and [CONTROL]": holder ? [...linesOf(holder.out, "[SHUTDOWN]"), ...cancelledOf(holder.out, extra.pg_role ? 2 : 1)] : null,
                 "connection that ran the statement": await watch.finish(t0),
                 "another task finished it": built,
                 "generations": await generations(SITES.b, layerId),
@@ -510,7 +517,7 @@ const run = async () => {
             "exit code": exit2,
             "restart": { code: restarted.code, results: resultLines(restarted.out).map(l => l.replace(/golden-tcj-[12]/, "<running task>")) },
             "task result": r5 ? { result: r5.result, released_jobs: r5.released_jobs ?? null } : null,
-            "[CONTROL]": holder2 ? linesOf(holder2.out, "[CONTROL]").filter(l => l.includes("cancelled")) : null,
+            "[CONTROL]": holder2 ? cancelledOf(holder2.out, 2) : null,
             "connection that ran the statement": await watch2.finish(t0),
             "the restarted task finished it": built2,
             "generations": await generations(SITES.b, "golden-tcj-b-slow"),
