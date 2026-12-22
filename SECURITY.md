@@ -33,7 +33,7 @@ GitHub の [Private Vulnerability Reporting](../../security/advisories/new)（�
 
 ## 対象の版
 
-正式公開（v0.1）までは、**最新のリリースだけ**を修正の対象にします。古い版への修正の取り込み（バックポート）はしません。
+**最新のリリースだけ**を修正の対象にします。古い版への修正の取り込み（バックポート）はしません。
 
 ## 対象の範囲
 
@@ -71,7 +71,7 @@ The in-app error report (the Send button on an error screen) is not a vulnerabil
 
 ## Supported versions
 
-Until the first public release (v0.1), only the latest release receives security fixes. No backports.
+Only the latest release receives security fixes. No backports.
 
 ## Scope
 
