@@ -10,16 +10,12 @@
 set -eu
 
 OUT="${1:?usage: build.sh <out_dir>}"
+. "$(cd "$(dirname "$0")" && pwd)/fetch.sh"
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 
 OPENMAPTILES="https://github.com/openmaptiles/fonts/releases/download/v2.0/noto-sans.zip"
 OFL="https://raw.githubusercontent.com/notofonts/noto-cjk/Sans2.004/LICENSE"
-
-fetch() { # <url> <file> <sha256>
-    curl -fsSL --retry 3 -o "$2" "$1"
-    echo "$3  $2" | sha256sum -c -
-}
 
 mkdir -p "$OUT"
 fetch "$OPENMAPTILES" "$WORK/noto-sans.zip" d117316544b43a5dde7ee761b36e17701e9f85574e181d76a74814240fdbaf34

@@ -19,6 +19,7 @@ OUT="${1:?usage: build_all.sh <out_dir> [<pack_dir> ...]}"
 shift
 HERE="$(cd "$(dirname "$0")" && pwd)"
 . "$HERE/unzip_pbf.sh"
+. "$HERE/fetch.sh"
 
 sh "$HERE/build.sh" "$OUT"
 
@@ -39,15 +40,6 @@ if type == "object" and keys_only(["sources", "license"])
         and (.id | IN("OFL-1.1", "Apache-2.0", "UFL-1.0", "MIT")) and (.url | url) and (.sha256 | sha))
 then (.sources[] | [.fontstack, .url, .sha256, .dir // ""] | @tsv), (["-license", .license.url, .license.sha256] | @tsv)
 else error("data/fonts.json does not match the declaration format (plugin-api/index.ts FontSourcesFile)") end'
-
-# SECURITY (download limits): maximum size of a download, so the disk is not filled before the sha256 check (since curl 8.4 it also stops mid-transfer without Content-Length).
-# Time limits: 20 s to connect, 15 minutes in total
-FETCH_MAX=512M
-
-fetch() { # <url> <file> <sha256>
-    curl -fsSL --proto '=https' --proto-redir '=https' --retry 3 --connect-timeout 20 --max-time 900 --max-filesize "$FETCH_MAX" -o "$2" -- "$1"
-    echo "$3  $2" | sha256sum -c -
-}
 
 TAB="$(printf '\t')"
 # fontstacks built by packs (fontstack<TAB>url<TAB>sha256), used for the overlap check
