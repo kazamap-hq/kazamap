@@ -82,6 +82,7 @@ process.env.TILE_SERVER_INTERNAL_URL = `http://127.0.0.1:${(stub.address() as Ad
 process.env.TILE_SERVER_API_KEY = "golden-tile-key"
 
 const { Services } = await import("@src/service/index")
+const { WatchingRasterOverviews } = await import("@src/manager/raster_style")
 const { Close } = await import("kazamap-shared/helpers/db")
 
 const ROLES = ["golden_ltc_owner"]
@@ -106,8 +107,18 @@ type Who = { uid: string, pgRole: string | null, role: string }
 const ME: Who = { uid: TEST_USER_UID, pgRole: null, role: "user" }
 const EDITOR: Who = { uid: EDITOR_USER_UID, pgRole: null, role: "user" }
 
+/** A save resends the raster style in the background (WatchRasterOverview). Waits for it so that the PATCH is recorded with the operation that caused it */
+const settle = async () => {
+    const end = Date.now() + 5_000
+    while (WatchingRasterOverviews() > 0) {
+        if (Date.now() > end) { throw new Error("the raster style resend did not finish") }
+        await new Promise(res => setTimeout(res, 5))
+    }
+}
+
 const callAs = async (who: Who, service: string, method: string, routePath: string[], data?: Body) => {
     const res = await RunService(Services[service][method], { path: routePath, queryString: {}, data }, { userInfo: { user: who } })
+    await settle()
     const body = res.body as any
     return res.statusCode && res.statusCode !== 200
         ? { status: res.statusCode, reason: body?.reason ?? null, ...(body?.detail ? { detail: body.detail } : {}) }

@@ -109,6 +109,7 @@ process.env.TILE_SERVER_INTERNAL_URL = `http://127.0.0.1:${(stub.address() as Ad
 process.env.TILE_SERVER_API_KEY = "golden-tile-key"
 
 const { Services } = await import("@src/service/index")
+const { WatchingRasterOverviews } = await import("@src/manager/raster_style")
 const { Close } = await import("kazamap-shared/helpers/db")
 
 const ROLES = ["golden_reader", "golden_owner"]
@@ -156,9 +157,19 @@ const OTHER = { uid: OTHER_USER_UID, pgRole: null as string | null, role: "user"
 const ADMIN = { uid: ADMIN_USER_UID, pgRole: null as string | null, role: "admin" }
 type Who = typeof ME
 
+/** A save resends the raster style in the background (WatchRasterOverview). Waits for it so that the PATCH is recorded with the operation that caused it */
+const settle = async () => {
+    const end = Date.now() + 5_000
+    while (WatchingRasterOverviews() > 0) {
+        if (Date.now() > end) { throw new Error("the raster style resend did not finish") }
+        await new Promise(res => setTimeout(res, 5))
+    }
+}
+
 const callAs = async (who: Who, service: string, method: string, routePath: string[], data?: Body) => {
     const def = Services[service][method]
     const res = await RunService(def, { path: routePath, queryString: {}, data }, userOf(who.uid, who.pgRole, who.role))
+    await settle()
     const body = res.body as any
     return res.statusCode && res.statusCode !== 200
         ? { status: res.statusCode, reason: body?.reason ?? null, ...(body?.detail ? { detail: body.detail } : {}) }
@@ -750,9 +761,11 @@ try {
     for (const id of [`${ovBack.uid}-ov0`, `${ovBack.uid}-ov1`, `${ovOn.uid}-ov0`, `${ovOn.uid}-ov1`]) { tiles.delete(id) }
     n = sent.length
     await BackfillSavedLayerOverviews()
+    await settle()
     const backfillSent = overviewSent(n)
     n = sent.length
     await BackfillSavedLayerOverviews()
+    await settle()
     const backfillAgainSent = overviewSent(n)
     const backfilled = (await layers(ME, "get_index", [ovBack.uid])).overview
     result["17 zoom simplification tiers"] = {

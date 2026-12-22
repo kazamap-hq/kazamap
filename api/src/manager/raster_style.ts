@@ -190,6 +190,8 @@ const sendLiveLayer = async (r: LiveLayerRow): Promise<{ sent: boolean, pending:
 const WATCH_INTERVAL_MS = 30_000
 const WATCH_MAX_ROUNDS = 2880
 const watching = new Set<string>()
+/** Number of layers being watched. The golden tests wait for 0 before looking at what was sent to the tile-server. */
+export const WatchingRasterOverviews = (): number => watching.size
 
 /**
  * Resends the raster style once the overview levels are built, and also the maps containing the layer. Called (not awaited) after

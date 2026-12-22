@@ -197,18 +197,28 @@ await WithDataExport(async ({ audits }) => {
         const posted = await post(USER, { source: table("slow"), format: "csv" }) as { uid: string }
         return cancelRunning(USER, posted.uid)
     })()
+    // The worker still finishes the previous job for a moment after its row is final, and may take the next job with it. Pause only once it is idle
+    const pauseWorker = async () => {
+        const { PauseDataExportWorker } = await import("@src/manager/data_export/queue")
+        const end = Date.now() + 10_000
+        while (await GetDataExportQueue().getActiveCount() > 0) {
+            if (Date.now() > end) { throw new Error("the export worker did not become idle") }
+            await new Promise(res => setTimeout(res, 20))
+        }
+        await PauseDataExportWorker()
+    }
     result["10 cancel a queued export"] = await (async () => {
         // A job queued while nothing is running is picked up immediately, so stop the worker before queueing
-        const { PauseDataExportWorker, ResumeDataExportWorker } = await import("@src/manager/data_export/queue")
-        await PauseDataExportWorker()
+        const { ResumeDataExportWorker } = await import("@src/manager/data_export/queue")
+        await pauseWorker()
         const posted = await post(USER, minimal) as { uid: string }
         const del = await run("delete_index", USER, [posted.uid])
         ResumeDataExportWorker()
         return { status: del.status, record: recordOf(del.body.rows[0]) }
     })()
     result["10b export permission removed after intake -> fails in the worker"] = await (async () => {
-        const { PauseDataExportWorker, ResumeDataExportWorker } = await import("@src/manager/data_export/queue")
-        await PauseDataExportWorker()
+        const { ResumeDataExportWorker } = await import("@src/manager/data_export/queue")
+        await pauseWorker()
         const posted = await post(USER, minimal) as { uid: string }
         const saved = appConfig.data_export
         appConfig.data_export = { access: "admin" }
@@ -232,8 +242,8 @@ await WithDataExport(async ({ audits }) => {
         "pg_role without connection info -> 403": await post({ ...USER, pgRole: "golden_x_blind" }, minimal),
         "user without a role -> 403 role_required": await post({ ...USER, pgRole: null }, minimal),
         "role connection info removed after intake -> fails in the worker": await (async () => {
-            const { PauseDataExportWorker, ResumeDataExportWorker } = await import("@src/manager/data_export/queue")
-            await PauseDataExportWorker()
+            const { ResumeDataExportWorker } = await import("@src/manager/data_export/queue")
+            await pauseWorker()
             const posted = await post(USER, minimal) as { uid: string }
             const roles = dbConfig.roles
             dbConfig.roles = {}
