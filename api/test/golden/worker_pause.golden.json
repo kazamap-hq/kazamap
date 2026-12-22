@@ -1,0 +1,52 @@
+{
+  "api": {
+    "paused while idle": {
+      "ran_while_paused": [],
+      "waiting_while_paused": 2,
+      "ran_after_resume": [
+        "a",
+        "b"
+      ]
+    },
+    "paused while a job is running": {
+      "done_when_pause_returned": [],
+      "done_while_paused": [
+        "long"
+      ],
+      "done_after_resume": [
+        "long",
+        "next"
+      ]
+    },
+    "another worker of the queue": {
+      "taken_by": [
+        "other"
+      ]
+    }
+  },
+  "tile-server": {
+    "paused while idle": {
+      "ran_while_paused": [],
+      "waiting_while_paused": 2,
+      "ran_after_resume": [
+        "a",
+        "b"
+      ]
+    },
+    "paused while a job is running": {
+      "done_when_pause_returned": [],
+      "done_while_paused": [
+        "long"
+      ],
+      "done_after_resume": [
+        "long",
+        "next"
+      ]
+    },
+    "another worker of the queue": {
+      "taken_by": [
+        "other"
+      ]
+    }
+  }
+}

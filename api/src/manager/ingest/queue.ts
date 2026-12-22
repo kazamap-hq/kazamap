@@ -2,6 +2,7 @@ import { Queue, Worker, Job, Processor } from "bullmq"
 import IORedis from "ioredis"
 import _ from "ansuko"
 import { NewBullMQConnection } from "@src/manager/bullmq"
+import { PausableWorker } from "@src/manager/pausable_worker"
 import { OnReconnect } from "kazamap-shared/helpers/redis"
 import { ImportProgress } from "kazamap-shared/types/import"
 import type { ImportScheduleRunProgress } from "kazamap-shared/types/import_schedule"
@@ -202,7 +203,7 @@ const startIngestWorker = async (
     concurrency: number,
 ): Promise<Worker<IngestJobData, unknown, IngestJobName>> => {
     await addIngestGc()
-    worker = new Worker<IngestJobData, unknown, IngestJobName>(INGEST_QUEUE_NAME, processor, {
+    worker = new PausableWorker<IngestJobData, unknown, IngestJobName>(INGEST_QUEUE_NAME, processor, {
         connection: getConnection(),
         concurrency,
     })
