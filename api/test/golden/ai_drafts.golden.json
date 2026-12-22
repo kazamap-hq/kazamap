@@ -13,6 +13,11 @@
       "role": "user",
       "enableSubPath": true
     },
+    "DELETE /ai/drafts/:uid": {
+      "role": "user",
+      "denyApiKey": true,
+      "enableSubPath": true
+    },
     "default settings": {
       "ttlDays": 7,
       "maxBodyBytes": 1048576
@@ -474,9 +479,6 @@
     "not shaped like a uid": {
       "status": 404
     },
-    "no uid (no list is provided)": {
-      "status": 404
-    },
     "has a lower path level": {
       "status": 404
     },
@@ -929,5 +931,88 @@
       "max_body_bytes: 0": "invalid_parameter",
       "draft is an array": "invalid_parameter"
     }
-  }
+  },
+  "08 list": {
+    "own, newest first (S1 replaced by S3; expired D5 and B's S4 not included)": {
+      "status": 200,
+      "cache_control": "no-store",
+      "rows": [
+        {
+          "uid": "GOLD-AIDR-STYL-0003",
+          "kind": "style",
+          "body_version": 1,
+          "pg_role": "golden_aidr_r1",
+          "target": {
+            "layer_uid": "GOLD-AIDR-LAYR-0001",
+            "map_uid": null
+          },
+          "ttl_hours": 168,
+          "executed": false
+        },
+        {
+          "uid": "GOLD-AIDR-STYL-0002",
+          "kind": "style",
+          "body_version": 1,
+          "pg_role": "golden_aidr_r1",
+          "target": {
+            "layer_uid": "GOLD-AIDR-LAYR-0001",
+            "map_uid": "GOLD-AIDR-MAP0-0001"
+          },
+          "ttl_hours": 168,
+          "executed": false
+        },
+        {
+          "uid": "GOLD-AIDR-DRFT-0001",
+          "kind": "sql",
+          "body_version": 1,
+          "pg_role": "golden_aidr_r1",
+          "target": null,
+          "ttl_hours": 168,
+          "executed": false
+        }
+      ]
+    },
+    "B sees only their own": [
+      "GOLD-AIDR-STYL-0004"
+    ],
+    "admin sees none": [],
+    "call without a uid is 404": {
+      "status": 404
+    }
+  },
+  "09 discard": {
+    "another user gets 404": 404,
+    "admin gets 404 too": 404,
+    "expired is 404": 404,
+    "unknown uid is 404": 404,
+    "no uid is 404": 404,
+    "has a lower path level": 404,
+    "nothing was deleted": [
+      "GOLD-AIDR-STYL-0003",
+      "GOLD-AIDR-STYL-0002",
+      "GOLD-AIDR-DRFT-0001"
+    ],
+    "owner": 200,
+    "S1 went with S3; the map's S2 and B's S4 remain": [
+      "GOLD-AIDR-DRFT-0001",
+      "GOLD-AIDR-DRFT-0005",
+      "GOLD-AIDR-STYL-0002",
+      "GOLD-AIDR-STYL-0004"
+    ],
+    "audit log": [
+      {
+        "tag": "[AI_AUDIT]",
+        "kind": "draft_discarded",
+        "user_uid": "GOLD-AIDR-USER-0001",
+        "api_key_uid": null,
+        "pg_role": "golden_aidr_r1",
+        "draft_uid": "<UID>",
+        "deleted": 2
+      }
+    ]
+  },
+  "10 list after the newest is saved": [
+    "GOLD-AIDR-STYL-0002",
+    "GOLD-AIDR-DRFT-0001"
+  ]
 }

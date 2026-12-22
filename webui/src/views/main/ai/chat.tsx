@@ -24,6 +24,7 @@ import {
     type AiChatPrompt, type AiChatTarget,
 } from "./chat_api"
 import { useAiChatTargets, useAiSecretLoader } from "./access"
+import { AI_DRAFTS_KEY } from "./draft_api"
 import { Paren } from "@_locales/punct"
 import { useAuthRoles } from "../auth_roles"
 
@@ -401,6 +402,8 @@ export const AiChatPanel = ({ info, screen, role, onOpenUrl, onClose, prompt }: 
                     if (tool.confirm === "two_step" && outcome.ok && (call.input as Record<string, unknown> | null)?.confirm === true) {
                         for (const queryKey of WRITE_REFRESH[tool.name] ?? []) { void queryClient.invalidateQueries({ queryKey }) }
                     }
+                    // A new draft shows its notice on the layer and map screens
+                    if (tool.confirm === "draft" && outcome.ok) { void queryClient.invalidateQueries({ queryKey: AI_DRAFTS_KEY }) }
                     if (tool.sends !== "rows" || !outcome.ok) { return Promise.resolve(true) }
                     if (!strict && (sendPolicy.current.all || sendPolicy.current.tools.has(tool.name))) { return Promise.resolve(true) }
                     return ask({ id: `send:${call.id}`, kind: "send", tool, call, outcome }, controller.signal)

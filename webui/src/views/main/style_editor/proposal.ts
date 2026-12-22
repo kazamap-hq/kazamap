@@ -8,6 +8,8 @@ import { createContext, type ReactNode } from "react"
 // - band: the notice shown above the drawer (it is a draft, saved, or the layer changed after the draft).
 // - onSaved: saved in the drawer that took the proposal (edited means saved after editing the proposal). Marks the draft as saved.
 export interface StyleProposal {
+    /** uid of the draft (GET /ai/drafts/:uid) */
+    draftUid: string
     uid: string
     /** For a draft of a map-specific style, the uid of that map (only put in when that map is open in the drawer of the map section). */
     mapUid: string | null

@@ -6,7 +6,7 @@ import { CanUseAi, CanUseAiUserKey, GetAiConfig, RelayAdapterConfig } from "@src
 import { ForgetAiUserKey, GetAiUserKeySecret } from "@src/manager/ai/user_key"
 import { McpOauthAllowedRole, McpOauthUrlsOf } from "@src/manager/mcp_oauth/policy"
 import { ListMcpConnections, McpConsentDenied } from "@src/manager/mcp_oauth/store"
-import { GetAiDraft, MarkAiDraftExecuted, PutAiDraft } from "@src/manager/ai/draft"
+import { DeleteAiDraft, GetAiDraft, ListAiDrafts, MarkAiDraftExecuted, PutAiDraft } from "@src/manager/ai/draft"
 import { HandleResponseRequestParams, HandleResponseServiceDef, ServiceDef } from "@src/router"
 import { AiChatError, ProviderChat } from "kazamap-shared/ai"
 import {
@@ -23,6 +23,7 @@ import { ParseLayerStyle } from "./layers"
 //   GET  /ai/user_key/secret  decryption secret of the user's own key (AiUserKeySecret; created if absent)
 //   DELETE /ai/user_key/secret  the user deletes the decryption secret (ciphertext on every device becomes unusable)
 //   PUT  /ai/drafts/:uid  place an AI-made draft / GET /ai/drafts/:uid  read it / POST /ai/drafts/:uid/executed  executed marker
+//   GET  /ai/drafts  the user's drafts not run yet / DELETE /ai/drafts/:uid  discard one
 //                    (authorization: see manager/ai/draft.ts; callable with an API key, since MCP places drafts)
 //
 // SECURITY (organization key relay):
@@ -303,11 +304,18 @@ const AiService = () => {
         { role: "user", readOnly: true, enableSubPath: true },
     ]
 
-    /** GET /ai/drafts/:uid - the user's own unexpired draft (AiDraft). Someone else's, admin and expired are 404. Not cacheable. */
+    /**
+     * GET /ai/drafts/:uid - the user's own unexpired draft (AiDraft). Someone else's, admin and expired are 404. Not cacheable.
+     * GET /ai/drafts - the user's own unexpired drafts not run yet (AiDraftListItem[], without body), so that the screens can tell that a draft is waiting
+     */
     const get_drafts: ServiceDef = [
         async (params: RequestParams, event: RequestEvent) => {
             const [uid, ...rest] = params.path ?? []
             const userUid = event.userInfo?.user?.uid
+            if (uid === undefined && userUid) {
+                const list = ResponseJson(await ListAiDrafts(userUid))
+                return { ...list, headers: { ...list.headers, "Cache-Control": "no-store" } }
+            }
             if (!IsUid(uid) || rest.length || !userUid) { return ResponseStatusCode(404) }
             const draft = await GetAiDraft(uid, userUid)
             if (!draft) { return ResponseStatusCode(404) }
@@ -339,7 +347,24 @@ const AiService = () => {
         { role: "user", enableSubPath: true },
     ]
 
-    return { get_info, post_messages, get_user_key, delete_user_key, put_drafts, get_drafts, post_drafts }
+    /**
+     * DELETE /ai/drafts/:uid - discard the user's own unexpired draft (others 404). Older unsaved style drafts for the same layer and map go with it (DeleteAiDraft).
+     * Only the screens discard drafts, so API keys are not accepted
+     */
+    const delete_drafts: ServiceDef = [
+        async (params: RequestParams, event: RequestEvent) => {
+            const [uid, ...rest] = params.path ?? []
+            const userUid = event.userInfo?.user?.uid
+            if (!IsUid(uid) || rest.length || !userUid) { return ResponseStatusCode(404) }
+            const deleted = await DeleteAiDraft(uid, userUid)
+            if (!deleted.length) { return ResponseStatusCode(404) }
+            AuditLog("AI", "draft_discarded", AuditActorOf(event), { draft_uid: uid, deleted: deleted.length })
+            return ResponseJson({})
+        },
+        { role: "user", denyApiKey: true, enableSubPath: true },
+    ]
+
+    return { get_info, post_messages, get_user_key, delete_user_key, put_drafts, get_drafts, post_drafts, delete_drafts }
 }
 
 export default AiService

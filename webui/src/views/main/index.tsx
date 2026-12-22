@@ -48,6 +48,7 @@ import type { SeedBbox } from "./layer/seed/api"
 import type * as maplibregl from "maplibre-gl"
 import { NotFoundView } from "./not_found"
 import { AiDraftBand, AiDraftView } from "./ai/draft"
+import { StyleDraftNotice } from "./ai/draft_notice"
 import { SqlDraftBody, StyleDraftBody, useMarkAiDraftExecuted } from "./ai/draft_api"
 import { MapBundle } from "./map/bundle"
 import { type DataPreview, MapPreview } from "./map/preview"
@@ -945,6 +946,7 @@ const MainContent = () => {
         const { draft, uid, mapUid, base, layers, applied } = styleAiDraft
         const mapVersion = openMapVersion
         return {
+            draftUid: draft.uid,
             uid,
             mapUid,
             layers,
@@ -1348,6 +1350,11 @@ const MainContent = () => {
                                             onOpenQuery={sqlEnabled ? openTableQuery : undefined}
                                             onScanned={onScanned}
                                         />
+                                    )}
+                                    {/* Style drafts made by AI that wait to be opened. While the style drawer is open, it shows the one of its layer */}
+                                    {active === "layer" && !editing && <StyleDraftNotice layers={layers.data} named except={styleAiDraft?.draft.uid} />}
+                                    {mapContent && !editing && !mapStrip && openMapUid && (
+                                        <StyleDraftNotice layers={bundleLayers} named mapUid={openMapUid} except={styleAiDraft?.draft.uid} />
                                     )}
                                     {active === "layer" && (
                                         <LayerPanel
