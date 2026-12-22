@@ -25,6 +25,9 @@
 // - 18 stages of the zoomed-out simplified display: with ExportOptions.overview, the stage source and heatmap are added under the real data and the real data starts from z9; a note when not exported;
 //   no stage when the style minzoom is at or above the upper stage's maxzoom; the lower stage is dropped when in between; per-map opacity also applies to the heatmap; passes Mapbox validation
 //
+// - 19 pasting an exported style back (paste.ts): only kazamap's layers, without the basemap and the stages; split polygon labels are one again; saved ids come back unless they clash;
+//   a layer that cannot be put in kazamap format is written as it is in JSON5
+//
 //   cd api && npx tsx test/golden/style_export.ts
 
 import "ansuko/plugins/prototype"
@@ -32,12 +35,12 @@ import _ from "ansuko"
 import { createRequire } from "node:module"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
-import { validateStyleMin, type StyleSpecification } from "kazamap-shared/style"
+import { NormalizeLayer, validateStyleMin, type StyleSpecification } from "kazamap-shared/style"
 import type { KazaLayer } from "kazamap-shared/style"
 import {
     type CartoProject, type CodeSdk, type ExportLayer, type ExportOptions, type ExportResult, type MapboxStyle, type MapnikVersion,
     ArrangeMapLayers, BuildCartoCss, BuildCodeSample, BuildMapboxStyle, BuildMaplibreStyle, CARTO_TABLE, CODE_SDKS, CODE_TEXTS, CodeTextsFor, IsUnreachableHost,
-    MAPNIK_VERSIONS, ResolveUrl, ToMapboxStyle, UnreachableOrigin,
+    MAPNIK_VERSIONS, PickExportedLayers, ResolveUrl, ToKazamapJson5, ToMapboxStyle, UnreachableOrigin,
 } from "kazamap-shared/style/export"
 import type { BasemapDefinition } from "kazamap-shared/types/map"
 import { initialStyle } from "../../../webui/src/views/main/layer/default_layers"
@@ -955,6 +958,59 @@ const mapboxCodes = (r: ExportResult<MapboxStyle>) => r.issues.map(i => i.code)
     check("18-4 the upper stage goes 0.5 -> 0", _.isEqual(heat("kz-OVER-ov1-heatmap"), ["interpolate", ["linear"], ["zoom"], 9, 0.5, 10, 0]))
     out["18-4 per-map opacity"] = summary(map)
     result["18 simplified-at-low-zoom stages"] = out
+}
+
+// ------------------------------------------------------------------ 19 pasting an exported style back
+
+{
+    const layersOf = (style: { layers: unknown[] }) => PickExportedLayers(style.layers)?.map((p, i) => NormalizeLayer(p.layer, i))
+    const readJson5 = (style: StyleSpecification) => _.parseJSON(ToKazamapJson5(style, { header: ["test"] })) as any as { layers: unknown[] }
+    const basemap = {
+        definition: { id: "base", type: "style", url: "https://base.example.com/style.json" } as unknown as BasemapDefinition,
+        style: { version: 8, sources: { b: { type: "vector", url: "https://base.example.com/tiles.json" } }, layers: [
+            { id: "bg", type: "background", paint: { "background-color": "#fff" } },
+            { id: "road", type: "line", source: "b", "source-layer": "road" },
+        ] } as StyleSpecification,
+        background: "#ffffff",
+    }
+    const FONT = OPTIONS.fonts.fallback!
+    const labeled: KazaLayer[] = [
+        ...POLY,
+        { id: "name", type: "symbol", filter: [">", ["get", "pop"], 10], textField: ["get", "name"], textFont: [FONT] },
+    ]
+    const expected = labeled.map((l, i) => NormalizeLayer(l, i))
+
+    // 19-1 basemap and split labels: the saved style comes back, from both formats
+    const layer = layerOf("PAST-1111-1111-1111", "Areas", labeled, { label_source_layer: "PAST-1111-1111-1111:label" })
+    const exported = BuildMaplibreStyle({ kind: "layer", layer }, { ...OPTIONS, basemap })
+    check("19-1 the export has the basemap and the split labels", exported.output.layers.some(l => l.id === "road") && exported.output.layers.some(l => l.id.endsWith(":label")))
+    check("19-1 from MapLibre JSON", _.isEqual(layersOf(exported.output), expected))
+    check("19-1 from kazamap JSON5", _.isEqual(layersOf(readJson5(exported.output)), expected))
+
+    // 19-2 stages are left out, and the minzoom raised for them goes back (a saved minzoom of 9 would also cut the stages below z9); one edited after the export is kept
+    const overview = { levels: [{ tile_url: "/tiles/PAST-ov0/{z}/{x}/{y}.pbf", source_layer: "PAST-ov0", minzoom: 0, maxzoom: 10 }], color: "#1976d2" }
+    const zoomed: KazaLayer[] = [POLY[0], { ...POLY[1], minZoom: 4 } as KazaLayer, { ...POLY[1], id: "detail", minZoom: 12 } as KazaLayer]
+    for (const [name, style] of [["no minzoom", POLY], ["own minzoom", zoomed]] as const) {
+        const staged = BuildMaplibreStyle({ kind: "layer", layer: layerOf("PAST-1111-1111-1111", "Areas", style, { overview }) }, { ...OPTIONS, overview: true }).output
+        const saved = style.map((l, i) => NormalizeLayer(l, i))
+        check(`19-2 ${name}: exported from z9`, staged.layers.filter(l => l.type !== "heatmap").every(l => (l.minzoom ?? 0) >= 9))
+        check(`19-2 ${name}: from MapLibre JSON`, _.isEqual(layersOf(staged), saved))
+        check(`19-2 ${name}: from kazamap JSON5`, _.isEqual(layersOf(readJson5(staged)), saved))
+        const edited = { layers: staged.layers.map(l => l.type === "heatmap" ? l : { ...l, minzoom: 11 }) }
+        check(`19-2 ${name}: an edited minzoom is kept`, !!layersOf(edited)?.every(l => (l as any).minZoom === 11))
+    }
+
+    // 19-3 two layers with the same sublayer ids: the exported ids are kept
+    const two = [layerOf("AAAA-1111-1111-1111", "A", LINE), layerOf("BBBB-1111-1111-1111", "B", LINE)]
+    const map = BuildMaplibreStyle({ kind: "map", uid: "MAP0-1111-1111-1111", name: "Map", items: two.map(l => ({ uid: l.uid, visible: true, opacity: 1 })), layers: two, view: null }, OPTIONS)
+    check("19-3 ids stay unique", new Set(layersOf(map.output)?.map(l => l.id)).size === 2)
+
+    // 19-4 a style that is not from kazamap: nothing is picked (the caller takes every layer)
+    check("19-4 not from kazamap", PickExportedLayers(basemap.style.layers) === null && PickExportedLayers([null, 1, { metadata: 1 }]) === null)
+
+    // 19-5 a layer kazamap format cannot hold is written as it is
+    const odd = { id: "odd", type: "no-such-type", paint: { "x-color": "#fff" } }
+    check("19-5 written as it is", _.isEqual(readJson5({ version: 8, sources: {}, layers: [odd] } as any).layers, [odd]))
 }
 
 compareGolden(GOLDEN_PATH, result)

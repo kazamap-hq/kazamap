@@ -160,9 +160,14 @@ const layerPart = (
         const n = (counts.get(spec.type) ?? 0) + 1
         counts.set(spec.type, n)
         const id = `${sourceId}-${spec.type}${n > 1 ? `-${n}` : ""}`
-        const meta = { uid: layer.uid, name: layer.name, sublayer: i, sublayer_id: spec.id }
         // If a level was exported, the real layer starts from the zoom above the level (same as fromZoom on screen)
-        const shown = overview ? { ...spec, minzoom: Math.max(spec.minzoom ?? 0, overview.realFrom) } : spec
+        const raised = overview !== null && (spec.minzoom ?? 0) < overview.realFrom
+        const shown = raised ? { ...spec, minzoom: overview.realFrom } : spec
+        // raised_minzoom: what pasting the style back needs to undo it (paste.ts)
+        const meta = {
+            uid: layer.uid, name: layer.name, sublayer: i, sublayer_id: spec.id,
+            ...(raised ? { raised_minzoom: { from: spec.minzoom ?? null, to: overview.realFrom } } : {}),
+        }
         const font = resolveFont({ ...shown, id, metadata: { [LAYER_META_KEY]: meta } } as LayerSpecification, fonts)
         if (font.replaced !== undefined) {
             issues.push({

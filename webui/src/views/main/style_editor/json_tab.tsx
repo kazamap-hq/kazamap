@@ -6,6 +6,7 @@ import { Box, Button, Typography } from "@mui/material"
 import _ from "ansuko"
 import stringify from "json-stringify-pretty-compact"
 import { IsLayerType, type KazaLayer, LayerTypeOf, NormalizeLayer, SpecNameOf, StyleError, type StyleIssue, StyleNamesOf } from "kazamap-shared/style"
+import { PickExportedLayers } from "kazamap-shared/style/export"
 import { useMemo, useState } from "react"
 import { isJson5SyntaxError, parseJson5, unquoteKeys } from "./json5"
 import type { StyleEditorStore } from "./state"
@@ -16,6 +17,7 @@ import type { StyleEditorStore } from "./state"
 //   minZoom / sourceLayer of the kazamap format to the back; reordering is left to NormalizeLayer, so format is not used).
 // - On each input it is read with momoa (a JSON5 parser with positions), and if it can be normalized (NormalizeLayer) it goes into the state (UI tab and map).
 //   JSON is readable as JSON5, so a MapLibre-format layer (paint / layout), a whole style or a single layer pasted in is accepted too.
+//   From a style exported by kazamap, only its own layers are taken (PickExportedLayers). What a style document has besides the layers taken is told below the editor.
 //   The typed text is not rewritten (the cursor would jump); "Format" rewrites it into the kazamap format.
 // - Problems from syntax errors, normalization and validation (ValidateLayers) are mapped back to positions in the momoa tree and shown as markers.
 
@@ -42,18 +44,29 @@ const styles = {
 const formatLayers = (layers: readonly KazaLayer[]) =>
     unquoteKeys(stringify({ layers: layers.map((l, i) => _.swallow(() => NormalizeLayer(l, i)) ?? l) }, { indent: 2 }))
 
-/** Positions of the parsed list (the tree, the position of the list ([] or ["layers"]; null when a single layer was pasted), and the original elements). */
+/** Positions of the parsed list (the tree, the position of the list ([] or ["layers"]; null when a single layer was pasted), the elements taken, and where each was in the list). */
 interface Located {
     tree: ValueNode
     base: (string | number)[] | null
     items: unknown[]
+    at: number[]
 }
+
+/** A whole style was read: how many layers were taken, and the top-level keys that have no place in a layer's style */
+interface StyleDocument {
+    total: number
+    exported: boolean
+    unused: string[]
+}
+
+/** Top-level keys that are not worth telling (they do not change how the map looks) */
+const SILENT_KEYS = ["layers", "version", "name", "metadata"]
 
 type Read =
     | { kind: "syntax", offset: number, message: string }
     | { kind: "shape" }
     | ({ kind: "issues", issues: StyleIssue[] } & Located)
-    | ({ kind: "ok", layers: KazaLayer[] } & Located)
+    | ({ kind: "ok", layers: KazaLayer[], document: StyleDocument | null } & Located)
 
 /** Reads the input: an array, { layers } (a whole style too), or a single layer. */
 const read = (text: string): Read => {
@@ -65,11 +78,19 @@ const read = (text: string): Read => {
         throw e
     }
     const value = evaluate(tree) as unknown
-    const [items, base]: [unknown[] | null, (string | number)[] | null] = Array.isArray(value) ? [value, []]
+    const [listed, base]: [unknown[] | null, (string | number)[] | null] = Array.isArray(value) ? [value, []]
         : _.isPlainObject(value) && Array.isArray((value as { layers?: unknown }).layers) ? [(value as { layers: unknown[] }).layers, ["layers"]]
             : _.isPlainObject(value) && "type" in (value as object) ? [[value], null]
                 : [null, null]
-    if (!items) { return { kind: "shape" } }
+    if (!listed) { return { kind: "shape" } }
+    // A whole style has sources ({ layers } alone is what this tab shows)
+    const isDocument = _.isPlainObject(value) && "sources" in (value as object)
+    const picked = isDocument ? PickExportedLayers(listed) : null
+    const items = picked?.map(p => p.layer) ?? listed
+    const at = picked?.map(p => p.index) ?? listed.map((_l, i) => i)
+    const document = isDocument
+        ? { total: listed.length, exported: !!picked, unused: Object.keys(value as object).filter(k => !SILENT_KEYS.includes(k)) }
+        : null
     const issues: StyleIssue[] = []
     const layers: KazaLayer[] = []
     items.forEach((item, i) => {
@@ -79,8 +100,8 @@ const read = (text: string): Read => {
             if (e instanceof StyleError) { issues.push(...e.issues) } else { throw e }
         }
     })
-    const located: Located = { tree, base, items }
-    return issues.length ? { kind: "issues", issues, ...located } : { kind: "ok", layers, ...located }
+    const located: Located = { tree, base, items, at }
+    return issues.length ? { kind: "issues", issues, ...located } : { kind: "ok", layers, document, ...located }
 }
 
 /** The value node at a position (key name or element index), and for an object key the node of that name. The first one if the same key appears twice. */
@@ -107,9 +128,9 @@ const nodeAt = (tree: ValueNode, path: (string | number)[]): { node: ValueNode, 
  * Problem -> marker position. If not found by the kazamap-format key or the accepted spellings (official spec name, old kebab-case), look for the official name inside paint / layout (for MapLibre-format input),
  * and failing that, use the whole sublayer (or the first one)
  */
-const markerOf = ({ tree, base, items }: Located, issue: StyleIssue): CodeEditorRangeMarker => {
+const markerOf = ({ tree, base, items, at }: Located, issue: StyleIssue): CodeEditorRangeMarker => {
     // When a single layer was pasted, that object is layers[0]
-    const layerPath = base ? [...base, issue.layer] : []
+    const layerPath = base ? [...base, at[issue.layer] ?? issue.layer] : []
     const type = LayerTypeOf((items[issue.layer] as { type?: unknown } | undefined)?.type)
     const [key, ...rest] = issue.path
     const known = typeof key === "string" && IsLayerType(type)
@@ -160,6 +181,11 @@ export const JsonTab = ({ store }: { store: StyleEditorStore }) => {
         : result.kind === "shape" ? L.json_not_layers
         : result.kind === "issues" ? (result.issues.length === 1 ? L.json_issues_one : L.json_issues).replace("{n}", String(result.issues.length))
             : null
+    const document = result.kind === "ok" ? result.document : null
+    const taken = document && result.kind === "ok" ? _.compact([
+        (document.exported ? L.json_document_exported : L.json_document).replace("{n}", String(result.layers.length)).replace("{total}", String(document.total)),
+        document.unused.length > 0 ? L.json_document_unused.replace("{keys}", document.unused.join(", ")) : null,
+    ]).join("\n") : null
 
     return (
         <Box style={styles.root}>
@@ -167,8 +193,8 @@ export const JsonTab = ({ store }: { store: StyleEditorStore }) => {
                 <CodeEditor value={text} onChange={onChange} language="json5" markers={markers} />
             </Box>
             <Box style={styles.bar} sx={{ borderTop: 1, borderColor: "divider" }}>
-                <Typography variant="caption" sx={{ flex: 1, color: notice ? "error.main" : "text.secondary" }}>
-                    {notice ?? L.json_hint}
+                <Typography variant="caption" sx={{ flex: 1, whiteSpace: "pre-line", color: notice ? "error.main" : "text.secondary" }}>
+                    {notice ?? taken ?? L.json_hint}
                 </Typography>
                 <Button size="small" onClick={() => setText(formatLayers(layers))} sx={{ textTransform: "none", flexShrink: 0 }}>
                     {L.json_format}

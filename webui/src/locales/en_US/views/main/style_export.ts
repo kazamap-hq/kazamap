@@ -8,6 +8,7 @@ const STYLE_EXPORT_EN_US = {
     formats: {
         maplibre: "MapLibre (JSON)",
         mapbox: "Mapbox (JSON)",
+        kazamap: "kazamap format (JSON5)",
         flutter: "Flutter (sample code)",
         react_native: "React Native (sample code)",
         cartocss: "CartoCSS (.mss, .mml)",
@@ -57,6 +58,7 @@ const STYLE_EXPORT_EN_US = {
     },
     sdk_note: "Sample code that loads the style JSON. Checked with the versions in the comments at the top. The comments are in the screen language (English if there is no translation).",
     mapbox_token: "No Mapbox access token is written in the export. Set it in the reader.",
+    kazamap_note: "A MapLibre style whose layers are in the kazamap format. You can edit it and paste it into the JSON tab of the style editor. MapLibre itself cannot read it, so use MapLibre (JSON) for apps.",
     cartocss_note: "CartoCSS is a lossy approximation (what cannot be written is left out and listed below). The .mml has no connection settings (host, dbname, user, password). The .mml reads the .mss as kazamap.mss.",
     load_failed: "Could not load the map (it was deleted or you cannot see it).",
     issues: "Warnings and notes ({n})",

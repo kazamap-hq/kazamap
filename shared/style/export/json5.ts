@@ -4,6 +4,7 @@
 
 import type { StyleSpecification } from "@maplibre/maplibre-gl-style-spec"
 import { NormalizeLayer } from "../layers"
+import { StyleError } from "../types"
 import { LAYER_META_KEY } from "./maplibre"
 import type { ExportIssue } from "./types"
 
@@ -41,6 +42,19 @@ const block = (value: unknown, indent: string): string => {
     return `{\n${entriesOf(value).map(([k, v]) => `${inner}${keyOf(k)}: ${block(v, inner)},\n`).join("")}${indent}}`
 }
 
+/**
+ * One layer in kazamap format. A basemap layer that cannot be put in it (a type or a duplicate the spec does not allow) is written as it is:
+ * layers may be in either format, and the export already warns about it (spec)
+ */
+const kazaLayer = (layer: StyleSpecification["layers"][number], index: number): unknown => {
+    try {
+        return NormalizeLayer(layer, index)
+    } catch (e) {
+        if (e instanceof StyleError) { return layer }
+        throw e
+    }
+}
+
 /** Layers in groups, each with a comment saying where they come from */
 const layersText = (layers: StyleSpecification["layers"]): string => {
     let last: string | undefined
@@ -49,12 +63,12 @@ const layersText = (layers: StyleSpecification["layers"]): string => {
         const group = meta?.uid ?? ""
         const heading = group === last ? [] : [comment(meta ? `${meta.name ?? ""} (${meta.uid})` : "Basemap")]
         last = group
-        return [...heading, `${block(NormalizeLayer(layer, i), INDENT + INDENT)},`]
+        return [...heading, `${block(kazaLayer(layer, i), INDENT + INDENT)},`]
     })
     return lines.length ? `[\n${lines.map(l => `${INDENT}${INDENT}${l}\n`).join("")}${INDENT}]` : "[]"
 }
 
-/** header: lines written at the top as comments. issues: written below them. StyleError if a layer cannot be put in kazamap format */
+/** header: lines written at the top as comments. issues: written below them */
 export const ToKazamapJson5 = (style: StyleSpecification, { header = [], issues = [] }: { header?: readonly string[], issues?: readonly ExportIssue[] } = {}): string => [
     ...header.map(comment),
     ...issues.map(i => comment(`${i.level}: ${i.message}`)),
