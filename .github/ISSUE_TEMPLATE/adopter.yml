@@ -1,0 +1,52 @@
+name: Adopter
+description: Tell us that your organization uses kazamap, and be listed in ADOPTERS.md and on the website
+title: "Adopter: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for telling us. Being listed is optional. You can write in English or Japanese (日本語でも書けます).
+
+        This issue is public, so write only what may be published.
+  - type: input
+    id: organization
+    attributes:
+      label: Organization
+      description: The name as it should appear
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Website
+      description: Where the name should link to
+      placeholder: https://
+  - type: textarea
+    id: usage
+    attributes:
+      label: What you use kazamap for
+      description: One or two sentences. Using only a part of it, or a modified version, counts too.
+    validations:
+      required: true
+  - type: dropdown
+    id: listing
+    attributes:
+      label: How to list you
+      options:
+        - Name only
+        - Name and logo
+        - Case study (we will write it with you)
+    validations:
+      required: true
+  - type: textarea
+    id: logo
+    attributes:
+      label: Logo
+      description: If you chose the logo, attach the image here (SVG if you have one) with any rules for its use
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Permission
+      options:
+        - label: I may speak for this organization, and it agrees to be listed in ADOPTERS.md and on the kazamap website
+          required: true

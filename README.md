@@ -108,6 +108,8 @@ kazamap is open source, not open contribution: pull requests from outside are cl
 opinions on the design) are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) and [GOVERNANCE.md](GOVERNANCE.md).
 Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
 
+If your organization uses kazamap, tell us and we will list it in [ADOPTERS.md](ADOPTERS.md). This is optional.
+
 ## License
 
 [Apache License 2.0](LICENSE). Free for commercial use. The kazamap name and logo are covered by

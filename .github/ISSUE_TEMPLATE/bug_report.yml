@@ -1,0 +1,66 @@
+name: Bug report
+description: Something does not work as it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting. You can write in English or Japanese (日本語でも書けます).
+
+        This issue is public. Leave out passwords, API keys, connection strings, tokens, real user data and personal information. If it may be a vulnerability, use [Report a vulnerability](https://github.com/kazamap-hq/kazamap/security/advisories/new) instead.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The image tag or the commit
+      placeholder: v0.1.0
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you did, what happened, and what you expected instead
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The smallest SQL, file or configuration that shows the problem
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: Setup
+      description: Fill in what you know
+      value: |
+        - Database (bundled or existing; on RDS or not):
+        - PostgreSQL / PostGIS version:
+        - Authentication type:
+        - Region packs:
+        - Browser:
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error codes and logs
+      description: Remove secrets and personal information first
+      render: text
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you send
+      options:
+        - label: There are no secrets, real user data or personal information in this issue
+          required: true
+        - label: This is not a vulnerability
+          required: true
+  - type: markdown
+    attributes:
+      value: |
+        By opening an issue, you agree that its contents may be incorporated into kazamap under the Apache License 2.0. How issues are handled is in [CONTRIBUTING.md](https://github.com/kazamap-hq/kazamap/blob/main/CONTRIBUTING.md).
