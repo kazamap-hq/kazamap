@@ -34,7 +34,22 @@ kazamap のコードは [Apache License 2.0](LICENSE) で、誰でも自由に�
 
 kazamap を使ったサービス・製品・導入先の組織は、「Powered by kazamap」の表示やバッジを自由に使えます。変更して使っている場合も、kazamap の上に作っていることが事実なら使えます。
 
-使っていることを知らせてもらえれば、[ADOPTERS.md](ADOPTERS.md) と公式サイトで紹介します（任意のお願いで、義務ではありません）。バッジの画像は、公開のときにこのリポジトリに置きます。
+使っていることを知らせてもらえれば、[ADOPTERS.md](ADOPTERS.md) と公式サイトで紹介します（任意のお願いで、義務ではありません）。
+
+| バッジ | ファイル | 向いている場所 |
+|---|---|---|
+| ![Powered by kazamap](assets/logo/powered-by-kazamap.svg) | [`powered-by-kazamap.svg`](assets/logo/powered-by-kazamap.svg) | 明るい背景 |
+| ![Powered by kazamap](assets/logo/powered-by-kazamap-dark.svg) | [`powered-by-kazamap-dark.svg`](assets/logo/powered-by-kazamap-dark.svg) | 暗い背景 |
+
+ファイルを自分のサイトやリポジトリに置いて使ってください。大きさは自由に変えて構いませんが、色・形・比率は変えないでください。リンクは任意です。
+
+```markdown
+[![Powered by kazamap](powered-by-kazamap.svg)](https://kazamap.com)
+```
+
+```html
+<a href="https://kazamap.com"><img src="powered-by-kazamap.svg" alt="Powered by kazamap" height="40"></a>
+```
 
 ## 変更した版について
 
@@ -85,7 +100,22 @@ When in doubt, ask yourself: "Would someone seeing this assume it is official?" 
 
 ## Powered by kazamap
 
-Services, products and organizations that use kazamap may freely display "Powered by kazamap" or the badge, including when they run a modified version, as long as it really is built on kazamap. If you let us know, we will list you in [ADOPTERS.md](ADOPTERS.md) and on the website (optional, never required). The badge image will be added to this repository before the public release.
+Services, products and organizations that use kazamap may freely display "Powered by kazamap" or the badge, including when they run a modified version, as long as it really is built on kazamap. If you let us know, we will list you in [ADOPTERS.md](ADOPTERS.md) and on the website (optional, never required).
+
+| Badge | File | Best on |
+|---|---|---|
+| ![Powered by kazamap](assets/logo/powered-by-kazamap.svg) | [`powered-by-kazamap.svg`](assets/logo/powered-by-kazamap.svg) | Light backgrounds |
+| ![Powered by kazamap](assets/logo/powered-by-kazamap-dark.svg) | [`powered-by-kazamap-dark.svg`](assets/logo/powered-by-kazamap-dark.svg) | Dark backgrounds |
+
+Copy the file to your own site or repository. You may use it at any size, but do not change its colours, shape or proportions. The link is optional.
+
+```markdown
+[![Powered by kazamap](powered-by-kazamap.svg)](https://kazamap.com)
+```
+
+```html
+<a href="https://kazamap.com"><img src="powered-by-kazamap.svg" alt="Powered by kazamap" height="40"></a>
+```
 
 ## Modified versions
 
