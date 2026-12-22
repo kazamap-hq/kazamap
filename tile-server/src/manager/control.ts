@@ -696,7 +696,9 @@ export const LiveTasks = async (): Promise<{ task: string, started_at: string }[
 
 /**
  * Progress of a restart, excluding the last task (except). A task is done when it has a result for the request or no process of it
- * started before the request remains (restarted or gone). Not done while any task holds the lock (restarted but not yet recovered)
+ * started before the request remains (restarted or gone). Not done while any task holds the lock (restarted but not yet recovered).
+ * The lock the last task took for this same request does not count: it takes the lock only after the others are done, and a caller
+ * that polls later than it would otherwise wait until that lock is released or expires
  */
 export const RestartProgress = async (req: ControlRequest, except?: string): Promise<{ done: boolean, results: Record<string, ControlResult | null> }> => {
     const [live, results, lock] = await Promise.all([LiveTasks(), ControlResults(), RestartLock()])
@@ -704,7 +706,7 @@ export const RestartProgress = async (req: ControlRequest, except?: string): Pro
     const finished = (t: string) => results[t]?.id === req.id
         || !live.some(l => l.task === t && Date.parse(l.started_at) <= Date.parse(req.requested_at))
     return {
-        done: !lock && others.every(finished),
+        done: (!lock || (lock.task === except && lock.request_id === req.id)) && others.every(finished),
         results: Object.fromEntries(others.map(t => [t, results[t]?.id === req.id ? results[t] : null])),
     }
 }
