@@ -54,7 +54,8 @@ const runOgr = async (input: ChildExportInput, items: ExportIntermediate[], sign
             await run(["-f", "SQLite", "-dsco", "SPATIALITE=YES", dst(`${base}.sqlite`), src(items[0])])
             return
         case "dxf":
-            await run(["-f", "DXF", dst(`${base}.dxf`), src(items[0])])
+            // One entity per part: the GDAL of the api image (3.6) cannot write a MultiPoint, and one such row would fail the whole export.
+            await run(["-f", "DXF", "-explodecollections", dst(`${base}.dxf`), src(items[0])])
             return
         case "gpx": {
             // Build a GPKG with points as waypoints and lines as tracks, then convert it to one GPX (layers cannot be added to a GPX afterwards).
