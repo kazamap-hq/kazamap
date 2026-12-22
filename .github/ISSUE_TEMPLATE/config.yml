@@ -1,7 +1,10 @@
-# Blank issues stay enabled: the web UI opens issues/new with a prefilled title and body when an error report cannot be sent
-# (ERROR_REPORT_ISSUE_URL in shared/types/error_report.ts), and questions have no form of their own.
+# Blank issues stay enabled: the error screens open issues/new with the title and body filled in
+# (ErrorReportIssueUrlOf), which would be lost if a template were required.
 blank_issues_enabled: true
 contact_links:
   - name: Report a vulnerability
     url: https://github.com/kazamap-hq/kazamap/security/advisories/new
-    about: Please do not report vulnerabilities in public issues. Only the maintainers can see a report sent here.
+    about: Please report vulnerabilities privately here, never in a public issue.
+  - name: User guide
+    url: https://docs.kazamap.com
+    about: Setup, importing data, layers, maps, permissions and operation.

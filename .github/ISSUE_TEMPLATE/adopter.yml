@@ -1,52 +1,56 @@
-name: Adopter
-description: Tell us that your organization uses kazamap, and be listed in ADOPTERS.md and on the website
+name: Adopter listing
+description: Tell us that you use kazamap, to be listed in ADOPTERS.md and on the website
 title: "Adopter: "
 body:
   - type: markdown
     attributes:
       value: |
-        Thank you for telling us. Being listed is optional. You can write in English or Japanese (日本語でも書けます).
+        Thank you for using kazamap. Being listed is optional. 日本語で書いてもかまいません。
 
-        This issue is public, so write only what may be published.
+        **This issue is public.** Write only what may be public. See [ADOPTERS.md](https://github.com/kazamap-hq/kazamap/blob/main/ADOPTERS.md) for how the list works. To change or remove an entry, use this form too.
+  - type: dropdown
+    id: request
+    attributes:
+      label: Request
+      options:
+        - Add
+        - Change
+        - Remove
+      default: 0
+    validations:
+      required: true
   - type: input
     id: organization
     attributes:
-      label: Organization
-      description: The name as it should appear
+      label: Organization, service or product
+      description: As you want it to appear.
     validations:
       required: true
   - type: input
-    id: url
+    id: website
     attributes:
       label: Website
-      description: Where the name should link to
       placeholder: https://
   - type: textarea
-    id: usage
+    id: use
     attributes:
-      label: What you use kazamap for
-      description: One or two sentences. Using only a part of it, or a modified version, counts too.
-    validations:
-      required: true
+      label: How you use kazamap
+      description: One line is enough. Say so if it is a trial or a modified version.
   - type: dropdown
     id: listing
     attributes:
-      label: How to list you
+      label: Listing
       options:
         - Name only
-        - Name and logo
-        - Case study (we will write it with you)
+        - With logo
+        - Case study
+      default: 0
     validations:
       required: true
-  - type: textarea
-    id: logo
-    attributes:
-      label: Logo
-      description: If you chose the logo, attach the image here (SVG if you have one) with any rules for its use
   - type: checkboxes
-    id: consent
+    id: confirm
     attributes:
-      label: Permission
+      label: Before you send
       options:
-        - label: I may speak for this organization, and it agrees to be listed in ADOPTERS.md and on the kazamap website
+        - label: I am allowed to have this organization's name (and logo, if chosen) published or changed.
           required: true

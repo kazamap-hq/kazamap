@@ -107,8 +107,7 @@ start from [docs/plugins/README.md](docs/plugins/README.md).
 kazamap is open source, not open contribution: pull requests from outside are closed, but issues (bugs, requests,
 opinions on the design) are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) and [GOVERNANCE.md](GOVERNANCE.md).
 Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
-
-If your organization uses kazamap, tell us and we will list it in [ADOPTERS.md](ADOPTERS.md). This is optional.
+If you use kazamap, you are welcome to be listed in [ADOPTERS.md](ADOPTERS.md).
 
 ## License
 
