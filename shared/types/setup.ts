@@ -458,6 +458,19 @@ export interface GetBuiltinsResult {
 }
 
 /**
+ * Where the bundled Redis is (BUILTIN_REDIS_INTERNAL_URL of the api). The settings screen compares the saved redis values with it.
+ * The password itself is never returned, only whether there is one.
+ */
+export interface BuiltinRedisTarget {
+    host: string
+    port: number
+    database: number
+    user?: string
+    tls?: true
+    has_password?: true
+}
+
+/**
  * Result of GET /setup/current. values has the same shape as the setup values, with secrets replaced by markers (shared/setup/secrets.ts).
  * revision is the version of the config files (sent back at the top level of the PUT /setup body, which contains the markers). hints is the same as GET /setup/builtins (for the auth form of the settings screen).
  */
@@ -465,6 +478,8 @@ export interface GetCurrentSetupResult {
     values: Record<"db" | "redis" | "auth" | "app" | "mail" | "ai" | "error_report", AnyObject>
     revision: string
     hints: SetupHints
+    /** Absent when the api does not know a bundled Redis (the env var is missing or unreadable). */
+    builtin_redis?: BuiltinRedisTarget
 }
 
 /** Result of POST /setup/valid_auth. Only for OIDC, adds what discovery found out. */

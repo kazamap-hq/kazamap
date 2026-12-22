@@ -684,6 +684,7 @@ const SETUP_EN_US = {
         redis: {
             method: { builtin: "Bundled Valkey (default)", external: "Connect to an existing Redis-compatible server" },
             builtin_summary: "Uses the bundled Valkey ({target}). The values are visible in YAML.",
+            builtin_password_required: "The bundled Valkey has a password. Enter it to connect.",
             url: {
                 label: "Connection string (paste)",
                 placeholder: "redis://user:pass@host:6379/0",

@@ -239,6 +239,35 @@
       "denyApiKey": true
     }
   },
+  "02b GET /setup/current builtin_redis": {
+    "no env var": {
+      "builtin_redis": null,
+      "leaked": []
+    },
+    "unreadable env var": {
+      "builtin_redis": null,
+      "leaked": []
+    },
+    "without a password": {
+      "builtin_redis": {
+        "host": "redis-app",
+        "port": 6379,
+        "database": 0
+      },
+      "leaked": []
+    },
+    "the password is not returned, only that there is one": {
+      "builtin_redis": {
+        "host": "redis-app",
+        "port": 6380,
+        "database": 2,
+        "user": "app",
+        "tls": true,
+        "has_password": true
+      },
+      "leaked": []
+    }
+  },
   "03 RestoreSecrets": {
     "unchanged placeholder keeps the current value": {
       "cors": false,
