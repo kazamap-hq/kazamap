@@ -35,7 +35,9 @@ body:
     id: use
     attributes:
       label: How you use kazamap
-      description: One line is enough. Say so if it is a trial or a modified version.
+      description: One line is enough; it is shown in the list. Say so if it is a trial or a modified version. To remove an entry, write "-".
+    validations:
+      required: true
   - type: dropdown
     id: listing
     attributes:
@@ -47,6 +49,11 @@ body:
       default: 0
     validations:
       required: true
+  - type: textarea
+    id: logo
+    attributes:
+      label: Logo
+      description: Only if you chose "With logo" or "Case study". Attach the image (SVG if you have one) or link to it, and link to the rules for using it, if any.
   - type: checkboxes
     id: confirm
     attributes:
