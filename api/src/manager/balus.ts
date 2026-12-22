@@ -217,6 +217,7 @@ export const RunBalus = async (plan: BalusPlan, client: pg.Client): Promise<Balu
         const tileUrl = ParseRedisUrl(process.env.TILE_SERVER_REDIS_URL ?? "")!
         const tile = new Redis({
             host: tileUrl.host, port: tileUrl.port, db: tileUrl.database, username: tileUrl.user, password: tileUrl.password,
+            tls: tileUrl.tls ? {} : undefined,
             lazyConnect: true, connectTimeout: TILE_REDIS_TIMEOUT_MS, maxRetriesPerRequest: 0, enableOfflineQueue: false, retryStrategy: () => null,
         })
         tile.on("error", () => { })

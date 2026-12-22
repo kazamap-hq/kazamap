@@ -48,7 +48,7 @@ const toProgressStatus = (progress: AnyObject | null): string | undefined => {
 /** The bundled redis-tile (TILE_SERVER_REDIS_URL), in the shape sent to tile-server's /setup (db) */
 const builtinTileRedis = () => {
     const parsed = ParseRedisUrl(process.env.TILE_SERVER_REDIS_URL || "redis://redis-tile:6379")
-    return parsed && { host: parsed.host, port: parsed.port, user: parsed.user, password: parsed.password, db: parsed.database }
+    return parsed && { host: parsed.host, port: parsed.port, user: parsed.user, password: parsed.password, db: parsed.database, tls: parsed.tls }
 }
 
 /**
@@ -196,6 +196,7 @@ export const InitialTileServer: SetupFunc = async (callback, config, options) =>
             user: _.valueOr(redisConfig.user, undefined),
             password: _.valueOr(redisConfig.password, undefined),
             db: _.toNumber(redisConfig.db) ?? undefined,
+            tls: redisConfig.tls || undefined,
         }
         : builtinTileRedis()
 

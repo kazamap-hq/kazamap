@@ -263,6 +263,26 @@
     },
     {
       "input": "rediss://r:6380",
+      "result": {
+        "host": "r",
+        "port": 6380,
+        "database": 0,
+        "tls": true
+      }
+    },
+    {
+      "input": "REDISS://user:p%40w@r/2",
+      "result": {
+        "host": "r",
+        "port": 6379,
+        "user": "user",
+        "password": "p@w",
+        "database": 2,
+        "tls": true
+      }
+    },
+    {
+      "input": "redisss://r",
       "result": null
     },
     {
@@ -270,6 +290,59 @@
       "result": null
     }
   ],
+  "redis_yaml": [
+    {
+      "input": {
+        "host": "r",
+        "port": 6379,
+        "database": 0
+      },
+      "result": {
+        "host": "r",
+        "port": 6379,
+        "db": 0
+      }
+    },
+    {
+      "input": {
+        "host": "r",
+        "port": 6380,
+        "user": "u",
+        "password": "p",
+        "database": 2,
+        "tls": true
+      },
+      "result": {
+        "host": "r",
+        "port": 6380,
+        "username": "u",
+        "password": "p",
+        "db": 2,
+        "tls": true
+      }
+    },
+    {
+      "input": {
+        "host": "r",
+        "port": 6380,
+        "database": 0,
+        "tls": false
+      },
+      "result": {
+        "host": "r",
+        "port": 6380,
+        "db": 0
+      }
+    }
+  ],
+  "redis_tls": {
+    "plain server, tls off": "connected",
+    "plain server, tls on": "failed",
+    "TLS server, tls off": "failed",
+    "TLS server, tls on, untrusted certificate": "failed",
+    "TLS server, tls on, trusted certificate": "connected",
+    "TLS server, tls on, trusted certificate for another host name": "failed"
+  },
   "rds": [
     {
       "host": "mydb.abc.ap-northeast-1.rds.amazonaws.com",

@@ -50,6 +50,8 @@ export interface SetupRedisInput {
     user?: string
     password?: string
     db?: number
+    /** true connects with TLS (the certificate is verified) */
+    tls?: boolean
 }
 
 /**
@@ -99,6 +101,7 @@ const buildRedisYaml = (redis: SetupRedisInput) => ({
     username: _.valueOr(redis.user, undefined),
     password: _.valueOr(redis.password, undefined),
     db: _.toNumber(redis.db) || undefined,
+    tls: redis.tls || undefined,
 })
 
 const isPermissionError = (e: unknown): e is pg.DatabaseError => _.get(e, "code") === "42501"

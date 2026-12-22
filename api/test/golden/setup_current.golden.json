@@ -158,6 +158,7 @@
                 "password": {
                   "$secret": "password"
                 },
+                "tls": true,
                 "user": "default",
                 "database": 3
               },

@@ -3,7 +3,7 @@ import { HelpAdornment, WithHelp } from "@_components/help_tip"
 import { useSetupLocale } from "@_src/locales/helper"
 import type { StyleSet } from "@_src/types"
 import * as Icon from "@_resources/icons"
-import { Alert, Box, Button, CircularProgress, TextField, ToggleButton, ToggleButtonGroup, Typography } from "@mui/material"
+import { Alert, Box, Button, CircularProgress, FormControlLabel, Switch, TextField, ToggleButton, ToggleButtonGroup, Typography } from "@mui/material"
 import _ from "ansuko"
 import { ParseRedisUrl } from "kazamap-shared/setup/connection"
 import type { AnyObject } from "kazamap-shared/types"
@@ -12,7 +12,7 @@ import { SecretInput } from "./secret_input"
 import type { SectionFormProps } from "./types"
 
 // Form of Redis. The method (bundled Redis (default) / connect to an existing Redis), pasting a connection string, the fields, and the connection check (POST /setup/valid_redis).
-// rediss:// (TLS) is not supported yet (redis.ts of the API does not handle it); when pasted, "not available yet" is shown
+// Pasting rediss:// turns TLS on, and redis:// turns it off
 
 const styles = {
     root: {
@@ -41,7 +41,7 @@ const styles = {
 } satisfies StyleSet
 
 /** Keys replaced by the method (GET /setup/builtins returns database; the API's buildRedisYaml also reads db when written in YAML) */
-const CONNECTION_KEYS = ["host", "port", "user", "password", "database", "db"]
+const CONNECTION_KEYS = ["host", "port", "user", "password", "database", "db", "tls"]
 
 type TestState =
     | { state: "running", key: string }
@@ -61,14 +61,16 @@ export const StartExternalRedis = (value: AnyObject, base: AnyObject) => isConne
 /** The set of values that were checked (when it changes, the result is stale) */
 const connectionKey = (v: AnyObject) => JSON.stringify(_.pick(v, CONNECTION_KEYS))
 
-const RedisForm = ({ value, base, onChange, onReplace, memory }: SectionFormProps) => {
+const RedisForm = ({ value, base, onChange, onReplace, memory, mode }: SectionFormProps) => {
 
     const { customize: { redis: L }, progress: { status: statusLabels, error_fallback } } = useSetupLocale()
     const { PostFirst } = UseApiManager()
 
-    const [external, setExternal] = useState(() => isConnectionChanged(value, base))
+    // On the settings screen base is the stored connection, so an unchanged one looks like the bundled Redis. The bundled one does not use TLS,
+    // so a stored connection with TLS opens with the fields (otherwise whether TLS is on could not be seen)
+    const [external, setExternal] = useState(() => isConnectionChanged(value, base) || (mode === "settings" && !!value.tls))
     const [url, setUrl] = useState("")
-    const [urlState, setUrlState] = useState<"applied" | "invalid" | "tls">()
+    const [urlState, setUrlState] = useState<"applied" | "invalid">()
     const [showErrors, setShowErrors] = useState(false)
     const [test, setTest] = useState<TestState>()
 
@@ -97,13 +99,12 @@ const RedisForm = ({ value, base, onChange, onReplace, memory }: SectionFormProp
         setUrl(text)
         const trimmed = _.trim(text)
         if (!trimmed) { setUrlState(undefined); return }
-        if (/^rediss:\/\//i.test(trimmed)) { setUrlState("tls"); return }
         const parsed = ParseRedisUrl(trimmed)
         if (!parsed) { setUrlState("invalid"); return }
         // Values not written are removed (the previous destination's user and password are not carried over). db and database are unified to database
         onReplace({
             ..._.omit(value, CONNECTION_KEYS),
-            ..._.pickBy({ host: parsed.host, port: parsed.port, user: parsed.user, password: parsed.password, database: parsed.database }, v => v !== undefined),
+            ..._.pickBy({ host: parsed.host, port: parsed.port, user: parsed.user, password: parsed.password, database: parsed.database, tls: parsed.tls }, v => v !== undefined),
         })
         setUrlState("applied")
     }
@@ -151,7 +152,7 @@ const RedisForm = ({ value, base, onChange, onReplace, memory }: SectionFormProp
                 placeholder={L.url.placeholder}
                 value={url}
                 onChange={e => onChangeUrl(e.target.value)}
-                error={urlState === "invalid" || urlState === "tls"}
+                error={urlState === "invalid"}
                 helperText={urlState ? L.url[urlState] : undefined}
                 // It contains a secret, so the browser is not allowed to remember it
                 autoComplete="off"
@@ -207,6 +208,12 @@ const RedisForm = ({ value, base, onChange, onReplace, memory }: SectionFormProp
                     />
                 </Box>
             </Box>
+            <WithHelp id="settings.redis" label={L.fields.tls} text={L.fields.tls_hint}>
+                <FormControlLabel
+                    control={<Switch size="small" checked={!!value.tls} onChange={(_e, on) => on ? onChange({ tls: true }) : onReplace(_.omit(value, ["tls"]))} />}
+                    label={L.fields.tls}
+                />
+            </WithHelp>
 
             <Box style={styles.group}>
                 <Box style={{ ...styles.row, alignItems: "center" }}>

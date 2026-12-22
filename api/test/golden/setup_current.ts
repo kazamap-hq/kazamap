@@ -75,7 +75,7 @@ const writeYaml = (key: string, data: unknown) => writeFileSync(path.join(config
 const readYaml = (key: string) => yaml.load(readFileSync(path.join(configDir, `${key}.yaml`), "utf-8")) as any
 // The real db.yaml password (used for the golden connection) is also treated as a secret
 const dbPassword = readYaml("db").password as string
-writeYaml("redis", { host: "redis.internal", port: 6379, username: "default", password: SECRETS.redis, db: 3 })
+writeYaml("redis", { host: "redis.internal", port: 6379, username: "default", password: SECRETS.redis, db: 3, tls: true })
 writeYaml("auth", { type: "oidc", issuer_url: "https://idp.example.jp", client_id: "${KZ_ENV_GOLDEN_CUR_OIDC}", client_secret: SECRETS.oidc })
 
 const { MaskSecrets, RestoreSecrets } = await import("kazamap-shared/setup/secrets")

@@ -7,7 +7,7 @@ import type { MapConfig } from "./map"
 import type { AiProvider } from "./import_assist"
 import type { SqlAccess, SqlWriteAccess } from "./queries"
 import type { ExportAccess } from "./layers"
-import type { ConnectionResult } from "./connection"
+import type { ConnectionResult, RedisConfig } from "./connection"
 import type { PublicUrlEnv } from "../setup/public_url"
 
 // Connection types live in connection.ts, which has no dependencies: the tile server reads them via helpers/db and must not pull in region pack types.
@@ -445,7 +445,7 @@ export type SetupHints = PublicUrlEnv
 
 export interface GetBuiltinsResult {
     db: ConnectionResult
-    redis: ConnectionResult
+    redis: RedisConfig
     auth: AuthOptions
     app: AppConfig
     /** Default way to send mail (empty means no mail). */

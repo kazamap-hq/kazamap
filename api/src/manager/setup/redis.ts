@@ -18,6 +18,8 @@ export const buildRedisYaml = (config: AnyObject): RedisOptions => ({
     password: _.valueOr(config.password, undefined),
     // GET /setup/builtins passes it as database
     db: _.toNumber(config.db ?? config.database) ?? undefined,
+    // Kept as written (the clients connect with TLS whenever it is truthy); off is not written
+    tls: config.tls || undefined,
 })
 
 /** Connects and checks that PING answers. Throws otherwise. Does not reconnect. */

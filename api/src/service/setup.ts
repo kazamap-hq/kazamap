@@ -571,6 +571,7 @@ const SetupService = () => {
                 ...(configured ? {} : { password: parsedRedis.password }),
                 port: parsedRedis.port,
                 database: parsedRedis.database,
+                ...(parsedRedis.tls ? { tls: true } : {}),
             },
             app: {
                 // Same origin only by default (to allow other sites, choose it in setup or set ENABLE_CORS)
