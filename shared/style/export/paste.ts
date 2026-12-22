@@ -1,6 +1,7 @@
 // The layers of an exported style document -> sublayers for the style editor (the document pasted into the JSON tab).
 // Only kazamap's own layers are picked: the basemap and the overview levels are not part of a layer's style.
-// What the export changed inside a layer (minzoom raised for the overview levels, replaced fonts, map opacity) stays as written
+// The minzoom raised for the overview levels goes back to the saved one: a saved style that starts there would show nothing when zoomed out
+// (the levels follow the style's minzoom). What else the export changed inside a layer (replaced fonts, map opacity) stays as written
 
 import _ from "ansuko"
 import { LABEL_LAYER_SUFFIX } from "../labels"
@@ -19,6 +20,16 @@ const metaOf = (layer: unknown): Record<string, unknown> | undefined => {
     const metadata = _.isPlainObject(layer) ? (layer as { metadata?: unknown }).metadata : undefined
     const meta = _.isPlainObject(metadata) ? (metadata as Record<string, unknown>)[LAYER_META_KEY] : undefined
     return _.isPlainObject(meta) ? meta as Record<string, unknown> : undefined
+}
+
+/** Undoes the raised minzoom (raised_minzoom of the export). A minzoom edited after the export is kept */
+const restoreMinzoom = (layer: Record<string, unknown>, raised: unknown): Record<string, unknown> => {
+    if (!_.isPlainObject(raised)) { return layer }
+    const { from, to } = raised as { from?: unknown, to?: unknown }
+    // MapLibre format, kazamap format
+    const key = ["minzoom", "minZoom"].find(k => layer[k] !== undefined)
+    if (!key || layer[key] !== to) { return layer }
+    return typeof from === "number" ? { ...layer, [key]: from } : _.omit(layer, [key])
 }
 
 /**
@@ -41,7 +52,7 @@ export const PickExportedLayers = (layers: readonly unknown[]): PickedLayer[] | 
         return {
             index,
             layer: {
-                ..._.omit(layer, [...EXPORT_ONLY_KEYS, "metadata"]),
+                ..._.omit(restoreMinzoom(layer, meta.raised_minzoom), [...EXPORT_ONLY_KEYS, "metadata"]),
                 ...(unique ? { id: meta.sublayer_id } : {}),
                 ...(_.isEmpty(metadata) ? {} : { metadata }),
             },

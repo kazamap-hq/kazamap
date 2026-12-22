@@ -3625,7 +3625,11 @@
                 "uid": "OVER-1111-1111-1111",
                 "name": "Buildings",
                 "sublayer": 0,
-                "sublayer_id": "fill"
+                "sublayer_id": "fill",
+                "raised_minzoom": {
+                  "from": null,
+                  "to": 9
+                }
               }
             }
           },
@@ -3656,7 +3660,11 @@
                 "uid": "OVER-1111-1111-1111",
                 "name": "Buildings",
                 "sublayer": 1,
-                "sublayer_id": "outline"
+                "sublayer_id": "outline",
+                "raised_minzoom": {
+                  "from": null,
+                  "to": 9
+                }
               }
             }
           }
@@ -3955,7 +3963,11 @@
                   "uid": "OVER-1111-1111-1111",
                   "name": "Buildings",
                   "sublayer": 0,
-                  "sublayer_id": "fill"
+                  "sublayer_id": "fill",
+                  "raised_minzoom": {
+                    "from": 8,
+                    "to": 9
+                  }
                 }
               }
             },
@@ -3986,7 +3998,11 @@
                   "uid": "OVER-1111-1111-1111",
                   "name": "Buildings",
                   "sublayer": 1,
-                  "sublayer_id": "outline"
+                  "sublayer_id": "outline",
+                  "raised_minzoom": {
+                    "from": 8,
+                    "to": 9
+                  }
                 }
               }
             }
@@ -4204,7 +4220,11 @@
                 "uid": "OVER-1111-1111-1111",
                 "name": "Buildings",
                 "sublayer": 0,
-                "sublayer_id": "fill"
+                "sublayer_id": "fill",
+                "raised_minzoom": {
+                  "from": null,
+                  "to": 9
+                }
               }
             }
           },
@@ -4236,7 +4256,11 @@
                 "uid": "OVER-1111-1111-1111",
                 "name": "Buildings",
                 "sublayer": 1,
-                "sublayer_id": "outline"
+                "sublayer_id": "outline",
+                "raised_minzoom": {
+                  "from": null,
+                  "to": 9
+                }
               }
             }
           }

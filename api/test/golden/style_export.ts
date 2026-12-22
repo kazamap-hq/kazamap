@@ -987,10 +987,18 @@ const mapboxCodes = (r: ExportResult<MapboxStyle>) => r.issues.map(i => i.code)
     check("19-1 from MapLibre JSON", _.isEqual(layersOf(exported.output), expected))
     check("19-1 from kazamap JSON5", _.isEqual(layersOf(readJson5(exported.output)), expected))
 
-    // 19-2 stages are left out (the raised minzoom stays)
+    // 19-2 stages are left out, and the minzoom raised for them goes back (a saved minzoom of 9 would also cut the stages below z9); one edited after the export is kept
     const overview = { levels: [{ tile_url: "/tiles/PAST-ov0/{z}/{x}/{y}.pbf", source_layer: "PAST-ov0", minzoom: 0, maxzoom: 10 }], color: "#1976d2" }
-    const staged = layersOf(BuildMaplibreStyle({ kind: "layer", layer: layerOf("PAST-1111-1111-1111", "Areas", POLY, { overview }) }, { ...OPTIONS, overview: true }).output)
-    check("19-2 no heatmap, minZoom as exported", staged?.map(l => `${l.type}@${(l as any).minZoom}`).join() === "fill@9,line@9")
+    const zoomed: KazaLayer[] = [POLY[0], { ...POLY[1], minZoom: 4 } as KazaLayer, { ...POLY[1], id: "detail", minZoom: 12 } as KazaLayer]
+    for (const [name, style] of [["no minzoom", POLY], ["own minzoom", zoomed]] as const) {
+        const staged = BuildMaplibreStyle({ kind: "layer", layer: layerOf("PAST-1111-1111-1111", "Areas", style, { overview }) }, { ...OPTIONS, overview: true }).output
+        const saved = style.map((l, i) => NormalizeLayer(l, i))
+        check(`19-2 ${name}: exported from z9`, staged.layers.filter(l => l.type !== "heatmap").every(l => (l.minzoom ?? 0) >= 9))
+        check(`19-2 ${name}: from MapLibre JSON`, _.isEqual(layersOf(staged), saved))
+        check(`19-2 ${name}: from kazamap JSON5`, _.isEqual(layersOf(readJson5(staged)), saved))
+        const edited = { layers: staged.layers.map(l => l.type === "heatmap" ? l : { ...l, minzoom: 11 }) }
+        check(`19-2 ${name}: an edited minzoom is kept`, !!layersOf(edited)?.every(l => (l as any).minZoom === 11))
+    }
 
     // 19-3 two layers with the same sublayer ids: the exported ids are kept
     const two = [layerOf("AAAA-1111-1111-1111", "A", LINE), layerOf("BBBB-1111-1111-1111", "B", LINE)]
