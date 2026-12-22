@@ -195,6 +195,29 @@ const retryRenderUserLogin = (user: string, run: number): void => {
     }, RENDER_LOGIN_RETRY_MS).unref()
 }
 
+/** Interval and time limit of WaitDbLogin */
+const DB_LOGIN_POLL_MS = 3_000
+const DB_LOGIN_WAIT_MS = 5 * 60_000
+
+/**
+ * Waits until the DB accepts the password in db.yaml. For a setup that saved a new admin password of the bundled database which the
+ * API applies in its last step: checks run before that fail to log in. Returns on any other result, and after the time limit, so the
+ * checks that follow report the problem.
+ */
+export const WaitDbLogin = async (): Promise<void> => {
+    const until = Date.now() + DB_LOGIN_WAIT_MS
+    while (Date.now() < until) {
+        try {
+            await First("SELECT 1")
+            return
+        } catch (e) {
+            if (IsDbSwitchedError(e)) { throw e }
+            if (!isAuthFailure(e)) { return }
+        }
+        await new Promise<void>(resolve => { setTimeout(resolve, DB_LOGIN_POLL_MS).unref() })
+    }
+}
+
 /**
  * Checks the DB setup and warns (at startup, after POST /setup and after switching the connection; always called without awaiting).
  * Depends only on the DB settings, so it also runs without redis.yaml. Failures are only logged.
