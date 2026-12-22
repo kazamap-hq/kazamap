@@ -57,6 +57,7 @@ const isSecure = () => process.env.NODE_ENV === "production"
 /**
  * SECURITY (open redirect): limits the post-sign-in destination (return_to) to same-origin paths, so it cannot send users to other sites.
  * Only values starting with "/" and not with "//" or "/\" (browsers read those as another host) pass; anything else becomes "/".
+ * The path is also judged after URL normalization: removing dot segments can turn "/.//host" into "//host".
  * When changing: keep rejecting control characters as well.
  */
 export const SafeReturnTo = (value: unknown): string => {
@@ -64,16 +65,19 @@ export const SafeReturnTo = (value: unknown): string => {
     if (value.startsWith("//") || value.startsWith("/\\")) { return "/" }
     // Browsers strip control characters (tab, newline, ...), which can turn the value into "//"
     if (/[\x00-\x1f\x7f]/.test(value)) { return "/" }
+    if (new URL(value, "http://kazamap.invalid").pathname.startsWith("//")) { return "/" }
     return value
 }
 
 /**
  * Where to send the browser back to the web UI sign-in screen with a reason (sso_error) when an OIDC sign-in fails
  * (the return path, keeping query and #). A bare 4xx or 5xx in the browser gives no hint what to do and no way back.
+ * SECURITY (open redirect): new URL() removes dot segments, so a pathname that came out as "//host" is not used.
  */
 const ssoErrorBack = (returnTo: string | undefined, reason: string): string => {
     const back = new URL(returnTo ?? "/", "http://kazamap.invalid")
     back.searchParams.set(SSO_ERROR_PARAM, reason)
+    if (back.pathname.startsWith("//")) { return `/?${SSO_ERROR_PARAM}=${encodeURIComponent(reason)}` }
     return back.pathname + back.search + back.hash
 }
 
@@ -336,11 +340,13 @@ const AuthService = (): ServiceType => {
     const get_callback: ServiceDef = [
         async (params: RequestParams, event: RequestEvent): Promise<ResponseData> => {
             const sid = event.cookies?.[COOKIE_NAME]
-            if (!sid) return ResponseStatusCode(400, "session cookie missing")
-
-            const session = await getSession(sid)
-            if (!session?.oidcState || !session?.pkceVerifier) {
-                return ResponseStatusCode(400, "invalid session state")
+            const session = sid ? await getSession(sid) : null
+            if (!sid || !session?.oidcState || !session?.pkceVerifier) {
+                // No sign-in in progress: it expired, or the user went back to the IdP screen after a failed or finished sign-in.
+                // The code is not exchanged and the session is left as it is
+                if (getAuthConfig().type !== "oidc") { return ResponseStatusCode(400, "invalid session state") }
+                if (session && session.user.role !== "guest") { return ResponseRedirect("/") }
+                return ResponseRedirect(ssoErrorBack(undefined, IDP_ERROR))
             }
 
             let cfg: oidcClient.Configuration

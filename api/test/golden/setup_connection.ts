@@ -4,6 +4,7 @@
 //   sslcert, sslkey and sslrootcert are dropped because they would make the server read files (also when percent-encoded;
 //   the run fails if any case reads a file). undefined for non-postgres:// or without host or database
 // - ParseRedisUrl: only redis:// (rediss:// is out of scope and gives undefined). database is 0 when absent
+// - BuildSsl (api/src/manager/setup/db.ts): the certificate is verified unless rejectUnauthorized is explicitly false (a CA alone verifies)
 // - IsRdsHost, GeneratePassword (only the character set and length)
 //
 //   cd api && npx tsx test/golden/setup_connection.ts
@@ -12,6 +13,7 @@ import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { compareGolden } from "./common"
+import { BuildSsl } from "@src/manager/setup/db"
 import { GeneratePassword, IsRdsHost, ParseDbUrl, ParseRedisUrl } from "kazamap-shared/setup/connection"
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
@@ -47,6 +49,20 @@ const redisCases = [
     "http://r",
 ]
 
+const CA = "-----BEGIN CERTIFICATE-----"
+const sslCases: unknown[] = [
+    undefined, null, true, false,
+    { ca: CA },
+    { rejectUnauthorized: null, ca: CA },
+    { rejectUnauthorized: true, ca: CA },
+    { rejectUnauthorized: false, ca: CA },
+    { rejectUnauthorized: "false", ca: CA },
+    {},
+]
+/** What pg does with it (Node verifies unless rejectUnauthorized is false) */
+const sslMode = (ssl: ReturnType<typeof BuildSsl>) =>
+    !ssl ? "no TLS" : typeof ssl === "object" && ssl.rejectUnauthorized === false ? "TLS without verification" : "TLS with verification"
+
 const run = async () => {
     // Any file read while parsing means a certificate path got through to pg-connection-string
     const reads: string[] = []
@@ -62,6 +78,7 @@ const run = async () => {
     const passwords = [GeneratePassword(), GeneratePassword(8), GeneratePassword(64)]
     compareGolden(GOLDEN_PATH, {
         db,
+        ssl: sslCases.map(input => { const ssl = BuildSsl(input); return { input: input === undefined ? "undefined" : input, mode: sslMode(ssl), result: ssl ?? null } }),
         redis: redisCases.map(input => ({ input, result: ParseRedisUrl(input) ?? null })),
         rds: ["mydb.abc.ap-northeast-1.rds.amazonaws.com", "cluster.cluster-abc.us-east-1.rds.amazonaws.com", "db", "rds.amazonaws.com.example.jp"]
             .map(host => ({ host, rds: IsRdsHost(host) })),

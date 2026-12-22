@@ -154,6 +154,85 @@
       "result": null
     }
   ],
+  "ssl": [
+    {
+      "input": "undefined",
+      "mode": "no TLS",
+      "result": null
+    },
+    {
+      "input": null,
+      "mode": "no TLS",
+      "result": null
+    },
+    {
+      "input": true,
+      "mode": "TLS with verification",
+      "result": true
+    },
+    {
+      "input": false,
+      "mode": "no TLS",
+      "result": false
+    },
+    {
+      "input": {
+        "ca": "-----BEGIN CERTIFICATE-----"
+      },
+      "mode": "TLS with verification",
+      "result": {
+        "ca": "-----BEGIN CERTIFICATE-----"
+      }
+    },
+    {
+      "input": {
+        "rejectUnauthorized": null,
+        "ca": "-----BEGIN CERTIFICATE-----"
+      },
+      "mode": "TLS with verification",
+      "result": {
+        "ca": "-----BEGIN CERTIFICATE-----"
+      }
+    },
+    {
+      "input": {
+        "rejectUnauthorized": true,
+        "ca": "-----BEGIN CERTIFICATE-----"
+      },
+      "mode": "TLS with verification",
+      "result": {
+        "rejectUnauthorized": true,
+        "ca": "-----BEGIN CERTIFICATE-----"
+      }
+    },
+    {
+      "input": {
+        "rejectUnauthorized": false,
+        "ca": "-----BEGIN CERTIFICATE-----"
+      },
+      "mode": "TLS without verification",
+      "result": {
+        "rejectUnauthorized": false,
+        "ca": "-----BEGIN CERTIFICATE-----"
+      }
+    },
+    {
+      "input": {
+        "rejectUnauthorized": "false",
+        "ca": "-----BEGIN CERTIFICATE-----"
+      },
+      "mode": "TLS without verification",
+      "result": {
+        "rejectUnauthorized": false,
+        "ca": "-----BEGIN CERTIFICATE-----"
+      }
+    },
+    {
+      "input": {},
+      "mode": "TLS with verification",
+      "result": {}
+    }
+  ],
   "redis": [
     {
       "input": "redis://redis-app:6379",

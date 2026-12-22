@@ -285,6 +285,26 @@
         "/b"
       ],
       "result": "/"
+    },
+    {
+      "value": "/.//evil.example",
+      "result": "/"
+    },
+    {
+      "value": "/a/..//evil.example/x",
+      "result": "/"
+    },
+    {
+      "value": "/%2e//evil.example",
+      "result": "/"
+    },
+    {
+      "value": "/.\\\\evil.example",
+      "result": "/"
+    },
+    {
+      "value": "/a/../b?x=//evil.example",
+      "result": "/a/../b?x=//evil.example"
     }
   ]
 }

@@ -168,6 +168,44 @@
       "guest_session_left": false
     }
   },
+  "05e no sign-in in progress": {
+    "no cookie": {
+      "redirect": "/?sso_error=idp_error",
+      "cookie": false
+    },
+    "the session is gone": {
+      "redirect": "/?sso_error=idp_error",
+      "cookie": false,
+      "session_left": false
+    },
+    "signed in already": {
+      "redirect": "/",
+      "cookie": false,
+      "session_left": true
+    },
+    "not OIDC": {
+      "status": 400,
+      "cookie": false
+    }
+  },
+  "05f return URL that leaves the site after normalization": {
+    "/.//evil.example": {
+      "via login": "/?sso_error=idp_error",
+      "already in the session": "/?sso_error=idp_error"
+    },
+    "/a/..//evil.example/x": {
+      "via login": "/?sso_error=idp_error",
+      "already in the session": "/?sso_error=idp_error"
+    },
+    "/%2e//evil.example": {
+      "via login": "/?sso_error=idp_error",
+      "already in the session": "/?sso_error=idp_error"
+    },
+    "/.\\\\evil.example": {
+      "via login": "/?sso_error=idp_error",
+      "already in the session": "/?sso_error=idp_error"
+    }
+  },
   "07 screen URLs": {
     "from public_url": {
       "login": "https://map-a.example.jp/api/auth/callback",
