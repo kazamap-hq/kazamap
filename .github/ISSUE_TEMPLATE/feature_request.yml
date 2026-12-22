@@ -1,0 +1,32 @@
+name: Feature request
+description: Something you would like to do with kazamap, or an opinion on the design
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for the idea. 日本語で書いてもかまいません。
+
+        **This issue is public.** Do not include real user data or personal information.
+  - type: textarea
+    id: goal
+    attributes:
+      label: What you want to do
+      description: The work you are trying to get done, and where you get stuck today.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How it could work
+      description: Optional. A rough idea is enough. If you already changed it in a fork, describe the change.
+  - type: textarea
+    id: today
+    attributes:
+      label: What you do today
+      description: Optional. Other tools or steps you use instead.
+  - type: markdown
+    attributes:
+      value: |
+        If you paste someone else's code, state its source and license.
+        What you write here may be incorporated into kazamap under the Apache License 2.0 ([CONTRIBUTING.md](https://github.com/kazamap-hq/kazamap/blob/main/CONTRIBUTING.md)).

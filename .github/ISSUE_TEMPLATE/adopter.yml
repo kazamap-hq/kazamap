@@ -1,0 +1,56 @@
+name: Adopter listing
+description: Tell us that you use kazamap, to be listed in ADOPTERS.md and on the website
+title: "Adopter: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for using kazamap. Being listed is optional. 日本語で書いてもかまいません。
+
+        **This issue is public.** Write only what may be public. See [ADOPTERS.md](https://github.com/kazamap-hq/kazamap/blob/main/ADOPTERS.md) for how the list works. To change or remove an entry, use this form too.
+  - type: dropdown
+    id: request
+    attributes:
+      label: Request
+      options:
+        - Add
+        - Change
+        - Remove
+      default: 0
+    validations:
+      required: true
+  - type: input
+    id: organization
+    attributes:
+      label: Organization, service or product
+      description: As you want it to appear.
+    validations:
+      required: true
+  - type: input
+    id: website
+    attributes:
+      label: Website
+      placeholder: https://
+  - type: textarea
+    id: use
+    attributes:
+      label: How you use kazamap
+      description: One line is enough. Say so if it is a trial or a modified version.
+  - type: dropdown
+    id: listing
+    attributes:
+      label: Listing
+      options:
+        - Name only
+        - With logo
+        - Case study
+      default: 0
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Before you send
+      options:
+        - label: I am allowed to have this organization's name (and logo, if chosen) published or changed.
+          required: true

@@ -1,0 +1,10 @@
+# Blank issues stay enabled: the error screens open issues/new with the title and body filled in
+# (ErrorReportIssueUrlOf), which would be lost if a template were required.
+blank_issues_enabled: true
+contact_links:
+  - name: Report a vulnerability
+    url: https://github.com/kazamap-hq/kazamap/security/advisories/new
+    about: Please report vulnerabilities privately here, never in a public issue.
+  - name: User guide
+    url: https://docs.kazamap.com
+    about: Setup, importing data, layers, maps, permissions and operation.

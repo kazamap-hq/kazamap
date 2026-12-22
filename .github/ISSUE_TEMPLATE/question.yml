@@ -1,0 +1,27 @@
+name: Question or documentation
+description: How to use kazamap, or something wrong or missing in the guides
+labels: [question]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        日本語で書いてもかまいません。
+
+        **This issue is public.** Do not include passwords, API keys, tokens, connection strings, real user data or personal information.
+  - type: textarea
+    id: question
+    attributes:
+      label: Question, or what is wrong or missing
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: The guide page or screen it is about, if any.
+      placeholder: https://docs.kazamap.com/...
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The image tag or the commit, if you are running kazamap.

@@ -1,0 +1,83 @@
+name: Bug report
+description: Something does not work as it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for the report. 日本語で書いてもかまいません。
+
+        **This issue is public.** Do not include passwords, API keys, tokens, connection strings, real user data or personal information.
+        Report vulnerabilities [privately](https://github.com/kazamap-hq/kazamap/security/advisories/new), not here.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what happened, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The smallest SQL, file or configuration that shows it, if you have one.
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The image tag or the commit.
+    validations:
+      required: true
+  - type: dropdown
+    id: database
+    attributes:
+      label: Database
+      options:
+        - Bundled database
+        - Existing PostgreSQL
+        - Amazon RDS or Aurora
+        - Other managed PostgreSQL
+        - Not sure
+    validations:
+      required: true
+  - type: dropdown
+    id: auth
+    attributes:
+      label: Sign-in method
+      options:
+        - Password
+        - OIDC
+        - Firebase
+        - None
+        - Not sure
+  - type: input
+    id: environment
+    attributes:
+      label: Region packs and browser
+      description: The packs in use, and the browser if it is about the screens.
+      placeholder: "Example: all_jp, Chrome 150 on Windows"
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error codes and logs
+      description: Remove passwords, keys, tokens and real data first.
+      render: text
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Before you send
+      options:
+        - label: There are no passwords, keys, tokens, real user data or personal information in this issue.
+          required: true
+        - label: This is not a vulnerability.
+          required: true
+  - type: markdown
+    attributes:
+      value: |
+        What you write here may be incorporated into kazamap under the Apache License 2.0 ([CONTRIBUTING.md](https://github.com/kazamap-hq/kazamap/blob/main/CONTRIBUTING.md)).
