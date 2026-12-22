@@ -125,9 +125,11 @@ Where: the layer's ⋮ → Export → Export style, ⋮ at the top of a map → 
 | Format | What you get |
 |---|---|
 | MapLibre, Mapbox | A style JSON |
+| kazamap format | A MapLibre style whose layers are in the kazamap format, with comments (JSON5). MapLibre itself cannot read it |
 | Flutter, React Native | Sample code |
 | CartoCSS | CartoCSS |
 
 - The saved style is exported. Changes you have not saved are not included
 - You can choose whether to include the basemap, Simplify, and so on
+- An exported style can be pasted into the JSON tab of the style editor. Only the layers from kazamap are taken, not the basemap or Simplify. The visible zoom range, fonts and opacity stay as they were exported
 - A layer shared with the SQL hidden cannot be exported

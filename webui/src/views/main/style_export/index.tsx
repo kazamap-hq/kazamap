@@ -49,6 +49,7 @@ import { useMapDoc } from "../map/open_map"
 // Left: destination and settings (reader, SDK, whether to include the basemap, tile source, strict). Right: the result (Monaco, read-only) and the warning list. Copy and download.
 // - Flutter and React Native: choose an SDK and get a loading code sample with the style JSON embedded (MapLibre-based use native, Mapbox-based use mapbox-json).
 //   Comments follow the screen language (if the language pack has a translation), the style JSON can be a separate file (shown in tabs), and whether to write the view can be chosen
+// - kazamap format: the MapLibre (web) export with its layers in kazamap format, as JSON5 with comments. It can be pasted back into the JSON tab of the style editor
 // - CartoCSS: .mss and .mml are shown in tabs (a lossy approximation). Mapnik version and the number of color steps of data expressions can be chosen.
 //   Basemap, tile source and reader are not used (data is read from the PostGIS Datasource in the .mml)
 // - Only the saved one is exported. If the opener has unsaved changes, it tells the user (unsaved)
@@ -141,6 +142,8 @@ export const StyleExportDialog = ({ target, unsaved = false, fallbackColor, onJu
     const [mapnik, setMapnik] = useState<MapnikVersion>(MAPNIK_VERSIONS[0])
     const [steps, setSteps] = useState(CARTO_STEPS_DEFAULT)
     const cartocss = format === "cartocss"
+    /** The kazamap format has no reader choice (the same as the web, as in style.json5 of the API) */
+    const reader = format === "kazamap" ? "web" : platform
     const [withBasemap, setWithBasemap] = useState(target.kind === "map")
     // Whether to also export zoom simplification levels (the user chooses; default is export). CartoCSS has no levels (Mapnik draws)
     const [withOverview, setWithOverview] = useState(true)
@@ -248,11 +251,11 @@ export const StyleExportDialog = ({ target, unsaved = false, fallbackColor, onJu
             glyphs: settings.data.glyphs ?? null,
             fonts: { served: ServedFonts(settings.data), fallback: DefaultFontFor(settings.data, locale) },
             basemap,
-            platform,
+            platform: reader,
             overview: withOverview,
             meta: { version: import.meta.env.VITE_KAZAMAP_BUILD_ID || null, exported_at: exportedAt },
         }
-    }, [settings.data, withBasemap, basemapDef, basemapStyle.data, theme.palette.background.default, locale, platform, withOverview, exportedAt])
+    }, [settings.data, withBasemap, basemapDef, basemapStyle.data, theme.palette.background.default, locale, reader, withOverview, exportedAt])
 
     // CartoCSS does not include a basemap, so it does not wait for it. It waits for the column types
     const basemapPending = !cartocss && withBasemap && basemapDef?.type === "style" && basemapStyle.isPending
@@ -272,7 +275,7 @@ export const StyleExportDialog = ({ target, unsaved = false, fallbackColor, onJu
     const failed = target.kind === "map" && doc.data === null
     // What is shown (JSON, code sample, style JSON as a separate file, .mss / .mml)
     const tabs = cartocss || (!!sdk && styleFile)
-    const shown = useMemo(() => result ? ShownFile(result.output, format, sdk, tabs ? part : "code", name) : null, [result, format, sdk, tabs, part, name])
+    const shown = useMemo(() => result ? ShownFile(result.output, format, sdk, tabs ? part : "code", name, result.issues) : null, [result, format, sdk, tabs, part, name])
     const text = shown?.text ?? ""
 
     const copy = () => void CopyText(text).then(ok => setCopied({ text, ok }))
@@ -349,6 +352,7 @@ export const StyleExportDialog = ({ target, unsaved = false, fallbackColor, onJu
                         {unsaved && <Alert severity="warning" sx={{ py: 0 }}>{L.unsaved[target.kind]}</Alert>}
                         {failed && <Alert severity="error" sx={{ py: 0 }}>{L.load_failed}</Alert>}
                         {sdk && <Alert severity="info" sx={{ py: 0 }}>{L.sdk_note}</Alert>}
+                        {format === "kazamap" && <Alert severity="info" sx={{ py: 0 }}>{L.kazamap_note}</Alert>}
                         {cartocss && <Alert severity="info" sx={{ py: 0, whiteSpace: "pre-line" }}>{L.cartocss_note}</Alert>}
                         {IsMapboxOutput(format, sdk) && <Alert severity="info" sx={{ py: 0 }}>{L.mapbox_token}</Alert>}
                         {chosenPmtiles?.external && <Alert severity="info" sx={{ py: 0 }}>{L.tiles.cors}</Alert>}

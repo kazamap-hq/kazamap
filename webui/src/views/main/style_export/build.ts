@@ -1,14 +1,15 @@
 import _ from "ansuko"
-import { type CartoProject, type CodeSample, type CodeSdk, type ExportIssue, type ExportLayer, type ExportLayerData, CODE_SDKS, IsLayerDrawable, ToExportLayer } from "kazamap-shared/style/export"
+import { type CartoProject, type CodeSample, type CodeSdk, type ExportIssue, type ExportLayer, type ExportLayerData, CODE_SDKS, IsLayerDrawable, ToExportLayer, ToKazamapJson5 } from "kazamap-shared/style/export"
+import type { StyleSpecification } from "kazamap-shared/style"
 import type { Layer, LayerDatasource, LayerPmtilesJob } from "kazamap-shared/types/layers"
 import { SeedJobStatus } from "../layer/seed/api"
 import type STYLE_EXPORT_EN_US from "@_src/locales/en_US/views/main/style_export"
 
 // Non-component parts of the export dialog (./index.tsx), kept apart for Fast Refresh
 
-/** Destination (MapLibre and Mapbox JSON, code samples that load it in Flutter and React Native, CartoCSS .mss and .mml) */
-export type ExportFormat = "maplibre" | "mapbox" | "flutter" | "react_native" | "cartocss"
-export const EXPORT_FORMATS: ExportFormat[] = ["maplibre", "mapbox", "flutter", "react_native", "cartocss"]
+/** Destination (MapLibre and Mapbox JSON, the MapLibre style with layers in kazamap format, code samples that load it in Flutter and React Native, CartoCSS .mss and .mml) */
+export type ExportFormat = "maplibre" | "mapbox" | "kazamap" | "flutter" | "react_native" | "cartocss"
+export const EXPORT_FORMATS: ExportFormat[] = ["maplibre", "mapbox", "kazamap", "flutter", "react_native", "cartocss"]
 
 /** SDK of the code sample destination (the first in the list is the default) */
 export const FORMAT_SDKS: Record<"flutter" | "react_native", CodeSdk[]> = {
@@ -150,14 +151,21 @@ export const ExportFileName = (name: string, suffix: string) =>
 /** Which one is shown when the code sample is a separate file, and for CartoCSS (for CartoCSS, code is .mss and style is .mml) */
 export type ShownPart = "code" | "style"
 
-/** What is shown (editor, copy, download). output is style for a JSON destination, CodeSample for a code sample, CartoProject for CartoCSS */
-export const ShownFile = (output: unknown, format: ExportFormat, sdk: CodeSdk | null, part: ShownPart, name: string) => {
+/** First line of the kazamap format destination */
+const KAZAMAP_HEADER = "MapLibre style with layers in kazamap format. Map libraries read the MapLibre (JSON) export instead"
+
+/** What is shown (editor, copy, download; issues go into the comments of the kazamap format). output is style for a JSON destination, CodeSample for a code sample, CartoProject for CartoCSS */
+export const ShownFile = (output: unknown, format: ExportFormat, sdk: CodeSdk | null, part: ShownPart, name: string, issues: readonly ExportIssue[] = []) => {
     if (format === "cartocss") {
         const project = output as CartoProject
         // .mss keeps the name the .mml reads (kazamap.mss)
         return part === "style"
             ? { text: JSON.stringify(project.mml, null, 2), language: "json" as const, fileName: ExportFileName(name, "mml"), mime: "application/json" }
             : { text: project.mss, language: "cartocss" as const, fileName: project.mss_file, mime: "text/plain" }
+    }
+    if (format === "kazamap") {
+        const text = ToKazamapJson5(output as StyleSpecification, { header: [KAZAMAP_HEADER], issues })
+        return { text, language: "json5" as const, fileName: ExportFileName(name, "kazamap.json5"), mime: "application/json5" }
     }
     if (!sdk) {
         return { text: JSON.stringify(output, null, 2), language: "json" as const, fileName: ExportFileName(name, `${format}.json`), mime: "application/json" }
