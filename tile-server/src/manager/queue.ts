@@ -5,6 +5,7 @@ import { Get as ConfigGet } from "kazamap-shared/helpers/config"
 import { OnReconnect } from "kazamap-shared/helpers/redis"
 import { AnyObject, RedisOptions } from "kazamap-shared/types"
 import { CurrentTenant, DEFAULT_TENANT } from "kazamap-shared/helpers/db"
+import { PausableWorker } from "./pausable_worker"
 import { TenantScopedKey } from "./tenant_scope"
 import { IsMultiTenant, TenantTargetTag } from "./servers"
 import { IsKeylessRequest } from "./request_auth"
@@ -253,7 +254,7 @@ export const SetWorkerName = (name: string): void => { workerName = name }
 
 export const StartLayerBuildWorker = (processor: Processor<LayerBuildJobData>): Worker<LayerBuildJobData> => {
     if (worker) { return worker }
-    worker = new Worker<LayerBuildJobData>(LAYER_BUILD_QUEUE_NAME, processor, { connection: getConnection(), name: workerName })
+    worker = new PausableWorker<LayerBuildJobData>(LAYER_BUILD_QUEUE_NAME, processor, { connection: getConnection(), name: workerName })
     worker.on("error", onWorkerError("LayerBuildWorker"))
     worker.on("completed", (job: Job<LayerBuildJobData> | undefined) => { if (job?.id) { lostJobs.delete(String(job.id)) } })
     worker.on("failed", (job: Job<LayerBuildJobData> | undefined, err: Error) => {
@@ -289,7 +290,7 @@ export const EnqueueTilePrefetch = async (jobId: string, data: TilePrefetchJobDa
 /** Limits concurrency separately (low) so it does not squeeze the normal tile-serving connection pool */
 export const StartTilePrefetchWorker = (processor: Processor<TilePrefetchJobData>): Worker<TilePrefetchJobData> => {
     if (tilePrefetchWorker) { return tilePrefetchWorker }
-    tilePrefetchWorker = new Worker<TilePrefetchJobData>(TILE_PREFETCH_QUEUE_NAME, processor, {
+    tilePrefetchWorker = new PausableWorker<TilePrefetchJobData>(TILE_PREFETCH_QUEUE_NAME, processor, {
         connection: getConnection(),
         name: workerName,
         concurrency: _.toNumber(process.env.TILE_PREFETCH_CONCURRENCY) || 2,
@@ -325,7 +326,7 @@ export const EnqueuePmtilesExport = async (data: PmtilesExportJobData, opts: { d
 
 export const StartPmtilesExportWorker = (processor: Processor<PmtilesExportJobData>): Worker<PmtilesExportJobData> => {
     if (pmtilesExportWorker) { return pmtilesExportWorker }
-    pmtilesExportWorker = new Worker<PmtilesExportJobData>(PMTILES_EXPORT_QUEUE_NAME, processor, {
+    pmtilesExportWorker = new PausableWorker<PmtilesExportJobData>(PMTILES_EXPORT_QUEUE_NAME, processor, {
         connection: getConnection(),
         name: workerName,
         concurrency: _.toNumber(process.env.PMTILES_EXPORT_CONCURRENCY) || 1,
@@ -376,7 +377,7 @@ export const QueuedBasemapBuildIds = async (buildIds: readonly string[]): Promis
 /** Basemap exports run one at a time (one export uses BASEMAP_BUILD_THREADS connections; see basemap.ts) */
 export const StartBasemapBuildWorker = (processor: Processor<BasemapBuildJobData>): Worker<BasemapBuildJobData> => {
     if (basemapBuildWorker) { return basemapBuildWorker }
-    basemapBuildWorker = new Worker<BasemapBuildJobData>(BASEMAP_BUILD_QUEUE_NAME, processor, {
+    basemapBuildWorker = new PausableWorker<BasemapBuildJobData>(BASEMAP_BUILD_QUEUE_NAME, processor, {
         connection: getConnection(),
         name: workerName,
         concurrency: 1,
@@ -423,7 +424,7 @@ export const EnqueueTileSeed = async (data: TileSeedJobData, opts: { delayMs?: n
  */
 export const StartTileSeedWorker = (processor: Processor<TileSeedJobData>): Worker<TileSeedJobData> => {
     if (tileSeedWorker) { return tileSeedWorker }
-    tileSeedWorker = new Worker<TileSeedJobData>(TILE_SEED_QUEUE_NAME, processor, {
+    tileSeedWorker = new PausableWorker<TileSeedJobData>(TILE_SEED_QUEUE_NAME, processor, {
         connection: getConnection(),
         name: workerName,
         concurrency: 1,
@@ -502,7 +503,7 @@ export const StartPeriodicTasks = async (processor: Processor<PeriodicTaskJobDat
     }
 
     if (periodicTaskWorker) { return periodicTaskWorker }
-    periodicTaskWorker = new Worker<PeriodicTaskJobData>(PERIODIC_TASK_QUEUE_NAME, processor, {
+    periodicTaskWorker = new PausableWorker<PeriodicTaskJobData>(PERIODIC_TASK_QUEUE_NAME, processor, {
         connection: getConnection(),
         name: workerName,
         concurrency: 1,

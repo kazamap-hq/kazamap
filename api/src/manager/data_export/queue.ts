@@ -2,6 +2,7 @@ import { Queue, Worker, Job, Processor } from "bullmq"
 import IORedis from "ioredis"
 import _ from "ansuko"
 import { NewBullMQConnection } from "@src/manager/bullmq"
+import { PausableWorker } from "@src/manager/pausable_worker"
 import { OnReconnect } from "kazamap-shared/helpers/redis"
 import { DataExportProgress } from "kazamap-shared/types/data_export"
 import { RecordServerError } from "@src/manager/error_report"
@@ -116,7 +117,7 @@ const startWorker = async (
     await addGc()
     // Re-add the cleanup job after Redis reconnects (the bundled Valkey is empty after being recreated; see OnReconnect). There is one worker, so this is attached once.
     OnReconnect(getConnection(), "DataExportWorker", addGc)
-    worker = new Worker<DataExportJobData, unknown, DataExportJobName>(DATA_EXPORT_QUEUE_NAME, processor, {
+    worker = new PausableWorker<DataExportJobData, unknown, DataExportJobName>(DATA_EXPORT_QUEUE_NAME, processor, {
         connection: getConnection(),
         concurrency,
     })
