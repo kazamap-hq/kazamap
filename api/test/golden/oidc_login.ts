@@ -6,6 +6,8 @@
 // - require_acr is satisfied if it matches any of the space-separated values
 // - when the IdP is unreachable (discovery fails), both login and callback go back to the sign-in screen with sso_error=idp_unavailable
 // - when sign-in did not complete at the IdP (callback got an error, or the token exchange failed), go back to the sign-in screen with sso_error=idp_error
+// - callback with no sign-in in progress (no cookie, expired, or signed in already): back to the sign-in screen, or to / when signed in; the session is kept
+// - the reason is never added to a return URL that leaves the site after normalization (/.//host)
 // - the same check for the Bearer JWT is in bearer_jwt.ts
 // - public URL of the screens: the redirect_uri of login comes from public_url of app.yaml. Even if public_url changes while at the IdP, the token exchange of callback
 //   sends the same redirect_uri as at login (RFC 6749 section 4.1.3)
@@ -82,7 +84,7 @@ const { Services } = await import("@src/service/index")
 const { Put: PutConfig } = await import("kazamap-shared/helpers/config")
 const { Close } = await import("kazamap-shared/helpers/db")
 const Redis = await import("kazamap-shared/helpers/redis")
-const { COOKIE_NAME, getSession } = await import("@src/manager/session")
+const { COOKIE_NAME, createSession, getSession } = await import("@src/manager/session")
 const { SetUserDisabled } = await import("@src/manager/users")
 
 const guest = { userInfo: { user: { isApi: false, role: "guest" } } }
@@ -219,6 +221,36 @@ try {
         "error=access_denied (cancelled)": await callbackWith(state => `error=access_denied&error_description=cancelled&state=${encodeURIComponent(state)}`),
         "state does not match": await callbackWith(() => "code=golden-code&state=golden-wrong-state"),
     }
+
+    // Going back to the IdP screen after a failed or finished sign-in calls callback with no sign-in in progress
+    const callbackWithoutSignIn = async (sid?: string) => {
+        const res = await service("get_callback")(
+            { path: ["callback"], queryString: {}, url: "/auth/callback?code=golden-code&state=golden-state" },
+            { ...guest, cookies: sid ? { [COOKIE_NAME]: sid } : {} })
+        return { status: res.statusCode, redirect: res.redirectTo, cookie: !!res.cookies?.length, ...(sid ? { session_left: !!(await getSession(sid)) } : {}) }
+    }
+    const signedInSid = await createSession({ user: { isApi: false, role: "user" } })
+    const noSignIn = {
+        "no cookie": await callbackWithoutSignIn(),
+        "the session is gone": await callbackWithoutSignIn("golden-no-such-session"),
+        "signed in already": await callbackWithoutSignIn(signedInSid),
+    }
+    PutConfig("auth", { type: "password" })
+    result["05e no sign-in in progress"] = { ...noSignIn, "not OIDC": await callbackWithoutSignIn() }
+    PutConfig("auth", authYaml)
+
+    // SECURITY (open redirect): dot segments that normalize to //host. The session is also written directly, so that ssoErrorBack is seen without SafeReturnTo
+    const offSite = ["/.//evil.example", "/a/..//evil.example/x", "/%2e//evil.example", "/.\\\\evil.example"]
+    const cancelled = async (sid: string, state: string) => (await service("get_callback")(
+        { path: ["callback"], queryString: {}, url: `/auth/callback?error=access_denied&state=${encodeURIComponent(state)}` },
+        { ...guest, cookies: { [COOKIE_NAME]: sid } })).redirectTo
+    const offSiteResult: Record<string, unknown> = {}
+    for (const value of offSite) {
+        const { sid, state } = await loginTo(value)
+        const rawSid = await createSession({ user: { isApi: false, role: "guest" }, oidcState: "golden-state", pkceVerifier: "golden-verifier", returnTo: value })
+        offSiteResult[value] = { "via login": await cancelled(sid, state), "already in the session": await cancelled(rawSid, "golden-state") }
+    }
+    result["05f return URL that leaves the site after normalization"] = offSiteResult
 
     // The redirect_uri of login and the redirect_uri sent in the token exchange
     const { Get: GetConfig } = await import("kazamap-shared/helpers/config")

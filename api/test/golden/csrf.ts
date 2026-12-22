@@ -67,6 +67,13 @@ const returnToCases: unknown[] = [
     "/\t/evil.example",
     "/\n/evil.example",
     ["/a", "/b"],
+    // Dot segments that URL normalization turns into //evil.example
+    "/.//evil.example",
+    "/a/..//evil.example/x",
+    "/%2e//evil.example",
+    "/.\\\\evil.example",
+    // Stays on the site
+    "/a/../b?x=//evil.example",
 ]
 
 compareGolden(GOLDEN_PATH, {
