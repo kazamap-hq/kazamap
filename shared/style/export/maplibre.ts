@@ -12,12 +12,9 @@
 
 import { type LayerSpecification, type SourceSpecification, type StyleSpecification, isExpression, validateStyleMin } from "@maplibre/maplibre-gl-style-spec"
 import { SafeAttribution } from "../../helpers/attribution"
-import { FontIssues } from "../fonts"
 import { SplitPolygonLabels } from "../labels"
-import { ToMaplibreLayers, ValidateLayers } from "../layers"
-import { ApplyOpacity } from "../opacity"
+import { ApplyOpacity, FontIssues, StyleError, ToMaplibreLayers, ValidateLayers } from "@kazamap/style"
 import { OverviewHeatmapOf, StyleMinzoom } from "../overview"
-import { StyleError } from "../types"
 import { ArrangeMapLayers } from "./arrange"
 import { BasemapStyleOf } from "./basemap"
 import type { ExportBasemap, ExportIssue, ExportLayer, ExportOptions, ExportResult, ExportTarget } from "./types"

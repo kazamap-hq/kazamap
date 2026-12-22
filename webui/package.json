@@ -27,6 +27,7 @@
     "@kazamap/draw": "^0.1.2",
     "@kazamap/grid": "^0.1.1",
     "@kazamap/react-maplibre-draw": "^0.1.1",
+    "@kazamap/style": "^0.1.0",
     "@monaco-editor/react": "^4.7.0",
     "@mui/material": "^9.1.1",
     "@tanstack/react-query": "^5.104.0",

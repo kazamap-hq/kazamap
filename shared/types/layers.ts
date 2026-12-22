@@ -1,7 +1,7 @@
 // Types of the layers service: saved layers (data source, style, tile settings, seed and export, column stats).
 
 import type { LonLatBoxes } from "../helpers/lonlat_box"
-import type { KazaLayer, StyleIssue } from "../style/types"
+import type { KazaLayer, StyleIssue } from "@kazamap/style"
 import type { QueryErrorReason } from "./queries"
 import type { TargetAccess } from "./shares"
 import type { LayerVisibility } from "./index"
