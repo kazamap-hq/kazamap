@@ -8,7 +8,7 @@
 //
 //   cd api && npx tsx test/golden/scenario_fetch_retry.ts
 //
-import { mkdtempSync, readFileSync } from "node:fs"
+import { mkdtempSync, readdirSync, readFileSync, statSync } from "node:fs"
 import { tmpdir } from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
@@ -49,11 +49,25 @@ const plan = { kind: "table", source: { type: "scenario", scopes: {} }, scenario
 const FULL = Buffer.from(Array.from({ length: 1000 }, (_, i) => i % 251))
 const CHANGED = Buffer.from(Array.from({ length: 900 }, (_, i) => (i * 7) % 253))
 
-/** A body that streams partway then is cut with ECONNRESET (same code as when node's http is cut by the peer). */
+/** Folder of the fetch in progress (set by run) */
+let workDir = ""
+/** Waits until a file in workDir has the size (up to 10 seconds) */
+const waitWritten = async (size: number) => {
+    const until = Date.now() + 10_000
+    while (Date.now() < until) {
+        if (readdirSync(workDir).some(f => statSync(path.join(workDir, f)).size === size)) { return }
+        await new Promise(resolve => setTimeout(resolve, 5))
+    }
+}
+/**
+ * A body that streams partway then is cut with ECONNRESET (same code as when node's http is cut by the peer).
+ * The cut waits until the first part is in the file, because the resume position is the size of the file (a fixed delay failed on a slow machine).
+ */
 const cutBody = (data: Buffer, cutAt: number) => new ReadableStream<Uint8Array>({
-    start(controller) {
+    async start(controller) {
         controller.enqueue(new Uint8Array(data.subarray(0, cutAt)))
-        setTimeout(() => controller.error(Object.assign(new Error("aborted"), { code: "ECONNRESET" })), 5)
+        await waitWritten(cutAt)
+        controller.error(Object.assign(new Error("aborted"), { code: "ECONNRESET" }))
     },
 })
 type Req = { range: string | null, ifRange: string | null }
@@ -67,7 +81,7 @@ const run = async (handler: Handler) => {
         reqs.push(req)
         return handler(req, reqs.length)
     })
-    const workDir = mkdtempSync(path.join(tmpdir(), "kazamap-golden-pfr-"))
+    workDir = mkdtempSync(path.join(tmpdir(), "kazamap-golden-pfr-"))
     let lastBytes: number | null = null
     try {
         const fetched = await FetchScenarioSources(plan, workDir, { maxBytes: 10_000, signal: new AbortController().signal, progress: p => { lastBytes = p.processed_bytes ?? null } })

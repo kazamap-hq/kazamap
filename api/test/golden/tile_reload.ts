@@ -31,7 +31,7 @@ import { Queue } from "bullmq"
 import { Redis } from "ioredis"
 import * as yaml from "js-yaml"
 import pg from "pg"
-import { compareGolden, SUPERUSER_URL } from "./common"
+import { compareGolden, MaskCancelledCount, SUPERUSER_URL } from "./common"
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const API_DIR = path.resolve(HERE, "../..")
@@ -487,7 +487,7 @@ const run = async () => {
         }
 
         const plain = plainOf(allOutput)
-        out["10 [CONTROL] log"] = plain.split("\n").filter(l => l.includes("[CONTROL]")).map(l => l.slice(l.indexOf("[CONTROL]"))
+        out["10 [CONTROL] log"] = plain.split("\n").filter(l => l.includes("[CONTROL]")).map(l => MaskCancelledCount(l.slice(l.indexOf("[CONTROL]")))
             .replace(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/g, "<id>").replace(/lock of \S+ \(/, "lock of <task> (").replace(/\d{4}-\d\d-\d\dT[\d:.]+Z/, "<at>"))
         out["11 no password or key printed"] = secrets.filter(v => allOutput.includes(v))
         await buildQueue.close()

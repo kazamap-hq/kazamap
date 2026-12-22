@@ -32,7 +32,7 @@ import { Queue } from "bullmq"
 import { Redis } from "ioredis"
 import * as yaml from "js-yaml"
 import pg from "pg"
-import { compareGolden, SUPERUSER_URL } from "./common"
+import { compareGolden, MaskCancelledCount, SUPERUSER_URL } from "./common"
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const API_DIR = path.resolve(HERE, "../..")
@@ -277,7 +277,7 @@ const run = async () => {
         return false
     }
     /** The lines of the log from the given marker onward. */
-    const linesOf = (text: string, tag: string) => plainOf(text).split("\n").filter(l => l.includes(tag)).map(l => l.slice(l.indexOf(tag)))
+    const linesOf = (text: string, tag: string) => plainOf(text).split("\n").filter(l => l.includes(tag)).map(l => MaskCancelledCount(l.slice(l.indexOf(tag))))
     const secrets = [...Object.values(SITES).map(s => s.password), MIG.password, KEY, KEY_A, STATUS_TOKEN]
 
     const out: Record<string, unknown> = {}

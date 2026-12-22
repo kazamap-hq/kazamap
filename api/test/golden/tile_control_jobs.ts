@@ -35,7 +35,7 @@ import { Queue } from "bullmq"
 import { Redis } from "ioredis"
 import * as yaml from "js-yaml"
 import pg from "pg"
-import { compareGolden, SUPERUSER_URL } from "./common"
+import { compareGolden, MaskCancelledCount, SUPERUSER_URL } from "./common"
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const API_DIR = path.resolve(HERE, "../..")
@@ -277,7 +277,7 @@ const run = async () => {
     })
     const controlState = async (t: Task) => (JSON.parse(await redis.get(`tile-status:task:${t.id}`) ?? "null") as any)?.control?.state ?? null
     const resultOf = async (t: Task) => JSON.parse(await redis.get(`tile-control:result:${t.id}`) ?? "null") as any
-    const linesOf = (text: string, tag: string) => plainOf(text).split("\n").filter(l => l.includes(tag)).map(l => l.slice(l.indexOf(tag)).replace(UUID, "<id>"))
+    const linesOf = (text: string, tag: string) => plainOf(text).split("\n").filter(l => l.includes(tag)).map(l => MaskCancelledCount(l.slice(l.indexOf(tag)).replace(UUID, "<id>")))
 
     /**
       * Watches the connections that read the slow view in the DB: looks at pg_stat_activity every 0.1 seconds and records the first and last time each connection (pid) was seen.

@@ -328,6 +328,12 @@ export const packGoldenPath = (goldenPath: string) => {
     return packed
 }
 
+/**
+ * Hides the number in the tile-server's "[CONTROL] cancelled N running statement(s) before stopping" (N is 1 or more; nothing is printed for 0).
+ * It counts every connection in use at that moment, not only the job's, so it changes with the timing.
+ */
+export const MaskCancelledCount = (line: string): string => line.replace(/cancelled [1-9]\d* running statement/, "cancelled <1 or more> running statement")
+
 /** Compares with the golden. Writes it if UPDATE_GOLDEN=1 or no golden exists. On a mismatch writes .actual.json and exits 1 */
 export const compareGolden = (goldenPath: string, result: unknown) => {
     const actual = JSON.stringify(result, null, 2) + "\n"
