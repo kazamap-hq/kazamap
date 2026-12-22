@@ -12,7 +12,8 @@ on:
 
 concurrency:
   group: core-${{ github.ref }}
-  cancel-in-progress: true
+  # On main a new run waits for the one in progress, so that a result comes out even when runs are started often. GitHub keeps only the latest waiting run
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   core:
