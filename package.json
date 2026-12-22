@@ -1,5 +1,5 @@
 {
-  "version": "0.0.1",
+  "version": "0.1.0",
   "scripts": {
     "lint:comments": "node tools/eslint-plugin-kazamap/run_all.mjs",
     "lint:comments:other": "node tools/comment-check/other_comments.mjs"

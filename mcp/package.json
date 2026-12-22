@@ -1,6 +1,6 @@
 {
   "name": "@kazamap/mcp-server",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "MCP bridge for kazamap: lets a stdio-only MCP client use kazamap's remote MCP endpoint (/api/mcp) with your API key",
   "license": "Apache-2.0",
   "private": true,
