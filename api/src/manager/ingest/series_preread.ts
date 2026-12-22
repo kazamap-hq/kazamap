@@ -96,6 +96,7 @@ const runOptions = (budget: { remaining: number }): PrereadRunOptions => ({
 const nativeDescriber = (workDir: string, memoryLimit: string | undefined) => {
     let opened: ReturnType<typeof OpenIngestDuckDB> | null = null
     let seq = 0
+    let failed = false
     // A DuckDB that cannot be opened (no extension etc.) is an environment problem, so it stops the whole preread with read_failed
     // instead of being a per-input "cannot read" (so Shapefiles and CSVs do not all look like broken files)
     const connection = async () => {
@@ -106,7 +107,11 @@ const nativeDescriber = (workDir: string, memoryLimit: string | undefined) => {
             throw new IngestError("read_failed", `DuckDB could not be opened: ${(e as Error)?.message ?? e}`)
         }
     }
-    const describe = async (sql: string) => (await (await connection()).runAndReadAll(sql)).getRowObjectsJS()
+    const run = async (sql: string) => {
+        const conn = await connection()
+        return await conn.runAndReadAll(sql).catch(e => { failed = true; throw e })
+    }
+    const describe = async (sql: string) => (await run(sql)).getRowObjectsJS()
         .map(r => DescribedColumnOf({ column_name: String(r.column_name), column_type: String(r.column_type) }))
     const describer: PrereadDescriber = {
         shapefileSchema: async (shpHeader, dbfHeader, prj, encoding) => {
@@ -139,9 +144,12 @@ const nativeDescriber = (workDir: string, memoryLimit: string | undefined) => {
             }
         },
     }
-    /** Closes it (does nothing if it was never opened; cleanup must not replace the preread result or error) */
+    /**
+     * Closes it (does nothing if it was never opened; cleanup must not replace the preread result or error).
+     * Left open after a failed read (see WithIngestDuckDB in duckdb.ts)
+     */
     const close = async () => {
-        if (!opened) { return }
+        if (!opened || failed) { return }
         try {
             const { instance, connection: conn } = await opened
             conn.closeSync()

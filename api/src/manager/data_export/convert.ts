@@ -6,7 +6,7 @@ import {
     DATA_EXPORT_CELL_LIMIT_FORMATS, DATA_EXPORT_TABLE_FORMATS, DATA_EXPORT_WGS84_FORMATS, DataExportCoordinates, DataExportEncoding, DataExportFormat, DataExportLocale,
     DataExportSplitLayout, DataExportWarnings,
 } from "kazamap-shared/types/data_export"
-import { CSV_LINE_OPTIONS, OpenIngestDuckDB } from "@src/manager/ingest/duckdb"
+import { CSV_LINE_OPTIONS, WithIngestDuckDB } from "@src/manager/ingest/duckdb"
 import { CountCp932Unmappable, EncodeCp932, TranscodeFileToCp932 } from "./cp932"
 import type { ExportColumn } from "./pg_read"
 import { WriteXlsxParts } from "./zip"
@@ -580,16 +580,13 @@ const writeFormat = async (conn: DuckDBConnection, input: ChildExportInput, conv
 export const RunExportConvert = async (input: ChildExportInput): Promise<ChildExportResult> => {
     const conv = path.join(input.workDir, "conv")
     for (const dir of [conv, input.filesDir, input.ogrDir]) { mkdirSync(dir, { recursive: true }) }
-    const { instance, connection } = await OpenIngestDuckDB({
-        tempDir: path.join(input.workDir, "duckdb_tmp"),
-        allowedDirectories: [input.workDir],
-        memoryLimit: input.memoryLimit,
-    })
     try {
-        return await writeFormat(connection, input, conv)
+        return await WithIngestDuckDB({
+            tempDir: path.join(input.workDir, "duckdb_tmp"),
+            allowedDirectories: [input.workDir],
+            memoryLimit: input.memoryLimit,
+        }, connection => writeFormat(connection, input, conv))
     } finally {
-        connection.closeSync()
-        instance.closeSync()
         rmSync(conv, { recursive: true, force: true })
     }
 }

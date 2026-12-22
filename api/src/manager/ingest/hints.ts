@@ -1,7 +1,7 @@
 import { rmSync } from "node:fs"
 import path from "node:path"
 import { IMPORT_HINT_POINTS, ImportTableFormat, ImportUploadHint, ImportUploadHintsRequest, ParseImportPlan } from "kazamap-shared/types/import"
-import { OpenIngestDuckDB } from "./duckdb"
+import { WithIngestDuckDB } from "./duckdb"
 import { IngestError } from "./error"
 import { ReadOutExtent, ReadSource, ToReadError } from "./read"
 import { PrepareSource } from "./source"
@@ -63,25 +63,24 @@ const hintOf = async (input: ChildHintsInput, h: ChildHintsInput["inputs"][numbe
     const prepared = await PrepareSource(plan, { path: input.sourcePath, ...(h.entry ? { entry: h.entry } : {}) }, input.workDir, {
         maxExtractBytes: input.maxExtractBytes, signal: new AbortController().signal, index: index + 1,
     })
-    const { instance, connection } = await OpenIngestDuckDB({
-        tempDir: path.join(input.workDir, "duckdb_tmp"),
-        allowedDirectories: [input.workDir],
-        memoryLimit: input.memoryLimit,
-    })
     try {
-        let read
-        try {
-            read = await ReadSource(connection, plan, prepared.paths ?? [prepared.path], input.workDir)
-        } catch (e) {
-            // 0 rows is a hint with count 0 (an import stops with no_rows)
-            if (e instanceof IngestError && e.reason === "no_rows") { return { entry: h.entry ?? null, rows: 0, bbox: null, points: [], srid: null } }
-            throw e
-        }
-        const { bbox, points } = await ReadOutExtent(connection, IMPORT_HINT_POINTS)
-        return { entry: h.entry ?? null, rows: read.rowCount, bbox, points, srid: plan.geometry.type === "native" && read.geometry?.srid ? read.geometry.srid : null }
+        return await WithIngestDuckDB({
+            tempDir: path.join(input.workDir, "duckdb_tmp"),
+            allowedDirectories: [input.workDir],
+            memoryLimit: input.memoryLimit,
+        }, async connection => {
+            let read
+            try {
+                read = await ReadSource(connection, plan, prepared.paths ?? [prepared.path], input.workDir)
+            } catch (e) {
+                // 0 rows is a hint with count 0 (an import stops with no_rows)
+                if (e instanceof IngestError && e.reason === "no_rows") { return { entry: h.entry ?? null, rows: 0, bbox: null, points: [], srid: null } }
+                throw e
+            }
+            const { bbox, points } = await ReadOutExtent(connection, IMPORT_HINT_POINTS)
+            return { entry: h.entry ?? null, rows: read.rowCount, bbox, points, srid: plan.geometry.type === "native" && read.geometry?.srid ? read.geometry.srid : null }
+        })
     } finally {
-        connection.closeSync()
-        instance.closeSync()
         // Unpacked files and re-encoded files are removed per input (so a zip with many inputs does not fill the disk)
         for (const p of [path.join(input.workDir, `unzipped_${index + 1}`), ...prepared.path.startsWith(path.join(input.workDir, "source_")) ? [prepared.path] : []]) {
             rmSync(p, { recursive: true, force: true })
