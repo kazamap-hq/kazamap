@@ -193,7 +193,7 @@ export interface ErrorReportCountRequest {
 export const ERROR_REPORT_SEND_MODES = ["off", "users"] as const
 export type ErrorReportSendMode = (typeof ERROR_REPORT_SEND_MODES)[number]
 
-/** Default destination (kazamap's receiving endpoint). It is opened only after the company is set up; until then requests fail and the UI shows the could-not-send screen. */
+/** Default destination (kazamap's receiving endpoint). It is not open yet; until it is, reports cannot be sent and the UI shows the could-not-send screen. */
 export const ERROR_REPORT_DEFAULT_ENDPOINT = "https://report.kazamap.com/v1/reports"
 
 /**
