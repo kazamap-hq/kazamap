@@ -26,6 +26,7 @@ admin:
   - auth-recovery
   - server-cli
   - backup
+  - moving
   - config-secrets
 reference:
   - mcp
