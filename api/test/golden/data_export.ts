@@ -309,7 +309,17 @@ await WithDataExport(async ({ audits }) => {
     p2["DXF: attributes dropped"] = await phase2("dxf", { source: table("mixed"), format: "dxf" })
     // UTF-8 MapInfo has charset Neutral, so column names use only alphanumerics and _ (a name made only of Japanese becomes column_<number>)
     p2["MapInfo (UTF-8): column names are alphanumerics and _ only"] = await phase2("tab", { source: table("names"), format: "tab", options: { header: "display" } })
-    p2["MapInfo (CP932)"] = await phase2("tab", { source: table("names"), format: "tab", options: { encoding: "cp932" } }, "shift_jis")
+    p2["MapInfo (CP932)"] = await (async () => {
+        const r = await phase2("tab", { source: table("names"), format: "tab", options: { encoding: "cp932" } }, "shift_jis") as any
+        // Older GDAL (the api image has 3.6) also replaces letters such as Japanese in the column names and reports it; newer GDAL keeps them.
+        // Undo what was reported, so that the golden is the same with both and a rename that is not reported still shows
+        const names = new Map<string, string>((r.warnings?.renamed_columns ?? []).map((c: { from: string, to: string }) => [c.to, c.from]))
+        delete r.warnings?.renamed_columns
+        for (const layer of Object.values<any>(r.file?.layers ?? {})) {
+            layer.rows = layer.rows.map((row: object) => Object.fromEntries(Object.entries(row).map(([k, v]) => [names.get(k) ?? k, v])))
+        }
+        return r
+    })()
     p2["FileGDB: points, lines and polygons as feature classes in one .gdb (default)"] = await phase2("filegdb", { source: table("mixed"), format: "filegdb" })
     p2["FileGDB: points, lines and polygons in one .gdb per type (split_layout = files)"] = await phase2("filegdb", { source: table("mixed"), format: "filegdb", options: { split_layout: "files" } })
     p2["FileGDB: a single .gdb written by DuckDB when there are only points"] = await phase2("filegdb", { source: table("only_points"), format: "filegdb" })
