@@ -15,6 +15,8 @@ kazamap は「open source, not open contribution」の形で開発していま�
 
 バグの報告・機能の要望・ドキュメントの誤りは、すべて issue で受け付けます。実装はメンテナ（と、メンテナが起動するエージェント）が行います。
 
+要望や設計への意見を書く前に、[設計の要約（英語 1 枚）](docs/design-overview.md)を読むと、kazamap の方針に沿った書き方が分かります。AI に issue を書かせるときは、この 1 枚を渡してください。
+
 ### バグの報告に書いてほしいこと
 
 - 版（イメージのタグ、またはコミット）
@@ -59,6 +61,8 @@ kazamap is "open source, not open contribution" (the same model as SQLite). **Pu
 ## Please open an issue instead
 
 Bug reports, feature requests and documentation fixes are all welcome as issues. The maintainers (and agents started by the maintainers) do the implementation.
+
+Before you write a request or an opinion on the design, [the design on one page](docs/design-overview.md) helps you write it in a form that fits kazamap. If an AI writes the issue for you, give it that page.
 
 For bug reports, please include the version, what you did and what happened, steps to reproduce, your setup (bundled or existing DB, RDS or not, authentication type, regional packs) and any error codes or logs.
 
