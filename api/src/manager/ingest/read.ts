@@ -307,19 +307,23 @@ const describeFiles = async (conn: DuckDBConnection, plan: ImportTablePlan, file
     // With a per-input transform, look up even one file (the Plan's columns are names after the transform, so types must not name columns the file lacks)
     if ((files.length < 2 && !transforms.some(t => t)) || anyLayout(plan, files, inputs) || (plan.scenario && ScenarioOf(plan.scenario.id)?.plan.join)) { return undefined }
     const untyped = { ...plan, columns: undefined } as ImportTablePlan
-    return Promise.all(files.map(async (f, i) => {
+    // One at a time: with Promise.all the first failure returned while the other queries were still running, and the caller then closed DuckDB
+    // under them (SIGSEGV, or a child process that never exits). A connection runs one query at a time anyway
+    const columns: FileColumns[] = []
+    for (const [i, f] of files.entries()) {
         const r = buildFileReader(InputReadPlan(untyped, inputs[i]?.label), f, undefined, inputs[i]?.layer)
         const described = (await conn.runAndReadAll(`DESCRIBE SELECT * FROM ${r.sql}`, r.params)).getRowObjectsJS() as { column_name: string, column_type: string }[]
         const geometry = described.find(d => IsGeometryType(d.column_type))
         const typeCrs = geometry ? /^GEOMETRY\('([^']+)'\)$/.exec(geometry.column_type)?.[1] ?? null : null
         const inputSrid = plan.geometry.type === "native" && geometry && !typeCrs ? plan.geometry.input_srids?.[inputs[i]?.label ?? ""] : undefined
-        return {
+        columns.push({
             names: new Set(described.map(d => String(d.column_name))),
             geometry: geometry?.column_name ?? null,
             crs: typeCrs ?? (inputSrid ? `EPSG:${Math.trunc(inputSrid)}` : null),
             assigned: !typeCrs && !!inputSrid,
-        }
-    }))
+        })
+    }
+    return columns
 }
 
 /**
