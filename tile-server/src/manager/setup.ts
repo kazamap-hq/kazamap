@@ -13,7 +13,7 @@ import { ResetDbVersionCheck } from "@src/gateway/db_version"
 import { PurgeAllCachedTiles } from "./local_cache"
 import { PurgeAllLayerMeta } from "./layer_meta"
 import { ObliterateJobQueues, PauseJobQueues, ResumeJobQueues, WorkersStarted } from "./queue"
-import { ReconcileLayers, WarnDbSetup } from "./db_startup"
+import { ReconcileLayers, WaitDbLogin, WarnDbSetup } from "./db_startup"
 import { TenantsSharingTarget } from "./servers"
 import { ReadSqlModeInput, type SqlModeYaml } from "kazamap-shared/setup/sql_mode"
 
@@ -262,8 +262,13 @@ export const RunInitialSetup = async (data: AnyObject, onProgress?: (progress: S
 
     await ReloadDb()
     await ReloadRedis()
-    // DB setup warnings, the same as at startup
-    void WarnDbSetup()
+    // DB setup warnings, the same as at startup. When db.password differs from the admin password used above for the same user, the API
+    // applies it to the DB in its last step, so wait for it
+    const passwordPending = suUser === db.user && !_.isNil(suPassword) && suPassword !== _.valueOr(db.password, undefined)
+    void RunInDbGeneration(async () => {
+        if (passwordPending) { await WaitDbLogin() }
+        await WarnDbSetup()
+    }).catch(e => { if (!IsDbSwitchedError(e)) { console.warn("[SETUP]", "checks after the setup failed", (e as Error)?.message) } })
 
     return { ok: true }
 }
@@ -323,9 +328,11 @@ const applyDb = async ({ switched }: { switched: boolean }): Promise<void> => {
  * It runs only after the version check, so rebuilds are never queued for a DB whose version does not match (as startWorkers waits too).
  * It runs under the connection generation, so if the next replacement (PUT, revert) overlaps, it stops with db_switched instead
  * of borrowing connections to the new DB. Reconciliation runs only in a process that started workers (otherwise nobody would process the rebuilds).
+ * passwordPending: the API applies the new password later, so wait until the DB accepts it.
  */
-const afterDbApplied = (): void => {
+const afterDbApplied = ({ passwordPending = false }: { passwordPending?: boolean } = {}): void => {
     void RunInDbGeneration(async () => {
+        if (passwordPending) { await WaitDbLogin() }
         await WarnDbSetup()
         if (RedisValidConfig() && WorkersStarted()) { await ReconcileLayers() }
     }).catch(e => { if (!IsDbSwitchedError(e)) { console.warn("[SETUP]", "checks after the db change failed", (e as Error)?.message) } })
@@ -571,7 +578,7 @@ const runUpdateSetup = async (data: AnyObject): Promise<SetupResult & { revision
             afterDbApplied()
             return { ok: false, reason: "db_verify_error" }
         }
-        afterDbApplied()
+        afterDbApplied({ passwordPending })
         revision = randomUUID()
         lastDbChange = { revision, previous, at: Date.now() }
         console.info("[SETUP]", "db connection was replaced", _.jsonStringify({

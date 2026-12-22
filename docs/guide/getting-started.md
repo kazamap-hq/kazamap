@@ -37,7 +37,7 @@ The names of the parts of the screen are in [Screen tour](screen-tour.md).
 5. "Schema" and "Table name" can stay as they are (the default is `ne_countries` in `public`)
 6. Click "Fetch and import"
 
-The progress is shown. When it says "Imported 1 table", it is done. "Open the table" shows the imported table and its map. The import goes on even if you leave this screen.
+The progress is shown. When it says "Imported", it is done. "Open the table" shows the imported table and its map. The import goes on even if you leave this screen.
 
 Below the data you see its version, license and attribution. Natural Earth is in the public domain, and credit is optional. For data that asks for attribution, write the attribution whenever the map leaves kazamap, such as when you publish it with a public link or print it or save it as an image to give to others (the attribution is also kept in the imported table's information). Some data shows a checkbox asking you to confirm its conditions of use.
 
