@@ -221,6 +221,8 @@ const SetupCustomize = ({ draft, mode = "setup", sectionNotice, sectionHelp, ext
     const tabs = useMemo(() => SETUP_SECTIONS.filter(d => d.modes.includes(mode)), [mode])
 
     const [current, setCurrent] = useState<SectionId>(initialSection ?? tabs[0].id)
+    // Counts "Discard changes" on the settings screen. The form is remade then, so that the method it holds follows the restored values
+    const [resets, setResets] = useState(0)
     // The id of the selected extraPages item while one is selected (selecting a section clears it)
     const [extraId, setExtraId] = useState<string>()
     const extra = extraPages?.find(p => p.id === extraId)
@@ -341,7 +343,8 @@ const SetupCustomize = ({ draft, mode = "setup", sectionNotice, sectionHelp, ext
         if (pending) { clearTimeout(pending.timer); delete pendingRef.current[current] }
         onResetSection(current)
         dropTexts([current, "all"])
-    }, [current, onResetSection, dropTexts, dialog, L, SL])
+        if (mode === "settings") { setResets(n => n + 1) }
+    }, [current, onResetSection, dropTexts, dialog, L, SL, mode])
 
     /** Loading the all-in-one YAML. Values are unchanged if it cannot be read. Top level keys are handled as in the all-in-one YAML editor */
     const importFile = useCallback(async (file: File) => {
@@ -613,7 +616,7 @@ const SetupCustomize = ({ draft, mode = "setup", sectionNotice, sectionHelp, ext
                                 {!readOnly && !Form && <Typography variant="body2" color="text.secondary">{L.form_not_ready}</Typography>}
                                 {readOnly ?? (editorMode === "yaml" || !Form
                                     ? yamlPane(current)
-                                    : <Form key={current} acknowledgement={ackControl} mode={mode} value={draft.values[current]} base={draft.base[current]} values={draft.values} onChangeOther={onFormChangeOther} hints={draft.hints} memory={memoryOf(current)} onChange={onFormChange} onReplace={onFormReplace} onOpenSection={setCurrent} onGenerated={p => onMarkGenerated(current, p)} />)}
+                                    : <Form key={`${current}:${resets}`} acknowledgement={ackControl} mode={mode} value={draft.values[current]} base={draft.base[current]} values={draft.values} onChangeOther={onFormChangeOther} hints={draft.hints} builtinRedis={draft.builtinRedis} memory={memoryOf(current)} onChange={onFormChange} onReplace={onFormReplace} onOpenSection={setCurrent} onGenerated={p => onMarkGenerated(current, p)} />)}
 
                                 {!readOnly && <Box sx={{ display: "flex", justifyContent: "flex-end" }}>
                                     <Button

@@ -7,6 +7,7 @@ import { Alert, Box, Button, CircularProgress, FormControlLabel, Switch, TextFie
 import _ from "ansuko"
 import { ParseRedisUrl } from "kazamap-shared/setup/connection"
 import type { AnyObject } from "kazamap-shared/types"
+import type { BuiltinRedisTarget } from "kazamap-shared/types/setup"
 import { useCallback, useState } from "react"
 import { SecretInput } from "./secret_input"
 import type { SectionFormProps } from "./types"
@@ -51,6 +52,18 @@ type TestState =
 /** Whether a connection key was changed from the default (if so the form opens with the existing Redis fields) */
 const isConnectionChanged = (v: AnyObject, base: AnyObject) => !_.isEqual(_.pick(v, CONNECTION_KEYS), _.pick(base, CONNECTION_KEYS))
 
+/**
+ * Whether the saved or edited values point to the bundled Redis (settings screen). Every connection key is compared, so a value that
+ * differs only in the DB number, for example, opens with the fields and can be seen. When the bundled one has a password it cannot be compared
+ */
+const isBuiltinTarget = (v: AnyObject, builtin: BuiltinRedisTarget | undefined) => !!builtin
+    && _.trim(String(v.host ?? "")) === builtin.host
+    && (_.toNumber(v.port) ?? 6379) === builtin.port
+    && (_.toNumber(v.database ?? v.db) ?? 0) === builtin.database
+    && (v.user || undefined) === builtin.user
+    && !!v.tls === !!builtin.tls
+    && (!!builtin.has_password || !v.password)
+
 /** Values when switching to an existing Redis (if there is a previous external value it is restored) */
 const externalRedisValue = (value: AnyObject, external?: AnyObject): AnyObject =>
     ({ ..._.omit(value, CONNECTION_KEYS), ...(external ?? { host: "", port: 6379, database: 0 }) })
@@ -58,24 +71,29 @@ const externalRedisValue = (value: AnyObject, external?: AnyObject): AnyObject =
 /** "I have a separate Redis" of "Choose by purpose". If a connection key is already changed it is kept as is */
 export const StartExternalRedis = (value: AnyObject, base: AnyObject) => isConnectionChanged(value, base) ? value : externalRedisValue(value)
 
+/** Keeps the external connection in the form's memory (SectionFormProps.memory may be rewritten) */
+const rememberExternal = (memory: AnyObject, value: AnyObject) => { memory.redis = { external: _.pick(value, CONNECTION_KEYS) } }
+
 /** The set of values that were checked (when it changes, the result is stale) */
 const connectionKey = (v: AnyObject) => JSON.stringify(_.pick(v, CONNECTION_KEYS))
 
-const RedisForm = ({ value, base, onChange, onReplace, memory, mode }: SectionFormProps) => {
+const RedisForm = ({ value, base, onChange, onReplace, memory, mode, builtinRedis }: SectionFormProps) => {
 
     const { customize: { redis: L }, progress: { status: statusLabels, error_fallback } } = useSetupLocale()
     const { PostFirst } = UseApiManager()
 
-    // On the settings screen base is the stored connection, so an unchanged one looks like the bundled Redis. The bundled one does not use TLS,
-    // so a stored connection with TLS opens with the fields (otherwise whether TLS is on could not be seen)
-    const [external, setExternal] = useState(() => isConnectionChanged(value, base) || (mode === "settings" && !!value.tls))
+    // On the settings screen base is the saved connection, not the bundled Redis, so the values are compared with what the API knows
+    const settings = mode === "settings"
+    const [external, setExternal] = useState(() => settings ? !isBuiltinTarget(value, builtinRedis) : isConnectionChanged(value, base))
+    /** Connection keys of the bundled Redis. When the saved values are the bundled one they are used as they are (the password stays saved) */
+    const builtinValue: AnyObject = _.pick(settings && !isBuiltinTarget(base, builtinRedis) ? builtinRedis : base, CONNECTION_KEYS)
     const [url, setUrl] = useState("")
     const [urlState, setUrlState] = useState<"applied" | "invalid">()
     const [showErrors, setShowErrors] = useState(false)
     const [test, setTest] = useState<TestState>()
 
     // Values from before returning to the bundled one (restored when switched again; kept in memory so they survive tab changes; same way of writing as the auth form)
-    const last = (memory.redis ??= {}) as { external?: AnyObject }
+    const lastExternal = (memory.redis as { external?: AnyObject } | undefined)?.external
 
     const key = connectionKey(value)
     const current = test?.key === key ? test : undefined
@@ -83,10 +101,10 @@ const RedisForm = ({ value, base, onChange, onReplace, memory, mode }: SectionFo
     const onChangeMethod = (next: "builtin" | "external" | null) => {
         if (!next || (next === "external") === external) { return }
         if (next === "external") {
-            onReplace(externalRedisValue(value, last.external))
+            onReplace(externalRedisValue(value, lastExternal))
         } else {
-            last.external = _.pick(value, CONNECTION_KEYS)
-            onReplace({ ..._.omit(value, CONNECTION_KEYS), ..._.pick(base, CONNECTION_KEYS) })
+            rememberExternal(memory, value)
+            onReplace({ ..._.omit(value, CONNECTION_KEYS), ...builtinValue })
         }
         setExternal(next === "external")
         setShowErrors(false)
@@ -125,6 +143,8 @@ const RedisForm = ({ value, base, onChange, onReplace, memory, mode }: SectionFo
     }, [value, PostFirst])
 
     const statusText = (code: string) => (statusLabels as AnyObject<string>)[code] ?? error_fallback
+    // Without a bundled Redis there is nothing to switch to (settings screen)
+    const canSwitch = !settings || !!builtinRedis
     const methodToggle = (
         <ToggleButtonGroup size="small" exclusive value={external ? "external" : "builtin"} onChange={(_e, v) => onChangeMethod(v)}>
             <ToggleButton value="builtin">{L.method.builtin}</ToggleButton>
@@ -138,13 +158,28 @@ const RedisForm = ({ value, base, onChange, onReplace, memory, mode }: SectionFo
                 <WithHelp id="settings.redis" label={L.method.builtin} text={L.builtin_summary.replace("{target}", `${value.host ?? ""}:${value.port ?? 6379}`)}>
                     {methodToggle}
                 </WithHelp>
+                {/* The API does not return the bundled Redis's password, so after switching back to it the user enters it */}
+                {settings && builtinRedis?.has_password && (
+                    <Box style={styles.group}>
+                        {!value.password && <Alert severity="warning">{L.builtin_password_required}</Alert>}
+                        <SecretInput
+                            size="small"
+                            fullWidth
+                            label={L.fields.password}
+                            value={value.password}
+                            original={builtinValue.password}
+                            onChange={v => setOptional("password", v)}
+                            autoComplete="new-password"
+                        />
+                    </Box>
+                )}
             </Box>
         )
     }
 
     return (
         <Box style={styles.root}>
-            {methodToggle}
+            {canSwitch && methodToggle}
 
             <TextField
                 size="small"

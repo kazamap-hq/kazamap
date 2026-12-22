@@ -12,7 +12,7 @@ import { BuildSetupConfigs, CheckSetupConfigs, InitialSetup, UpdateSetup } from 
 import { TestDBConfigConnections } from "@manager/setup/db"
 import { InspectDB } from "@manager/setup/inspect_db"
 import type { InspectTileDb } from "@manager/setup/inspect_strict"
-import { TestRedisConnection, buildRedisYaml } from "@manager/setup/redis"
+import { BuiltinRedis, TestRedisConnection, buildRedisYaml } from "@manager/setup/redis"
 import { Get as GetConfig} from "kazamap-shared/helpers/config"
 import { One } from "kazamap-shared/helpers/db"
 import { getAuthConfig } from "@manager/auth_config"
@@ -500,7 +500,7 @@ const SetupService = () => {
     }, { handleResponse: true, role: "admin", denyApiKey: true }]
 
     /**
-     * GET /setup/current - current settings. { values, revision, hints }. values has the same shape as setup's values (db, redis, auth, app, mail, ai).
+     * GET /setup/current - current settings. { values, revision, hints, builtin_redis }. values has the same shape as setup's values (db, redis, auth, app, mail, ai).
      * SECURITY (secrets): secrets are masked as { $secret: path } (the table in shared/setup/secrets.ts). ${ENV} is not expanded.
      * db is for display only (changing it has its own flow).
      * revision is the config files' version. A PUT /setup containing masks carries revision at the top level of the body (if it
@@ -509,11 +509,14 @@ const SetupService = () => {
     const get_current: ServiceDef = [() => {
         // Take the revision first (if config changes while reading, the next PUT fails on a revision mismatch)
         const revision = ConfigRevision()
+        const builtinRedis = BuiltinRedis()
         return ResponseJson({
             values: CurrentSetupValues(),
             revision,
             // Shows the URLs to register with the IdP on the auth form (same as GET /setup/builtins)
             hints: setupHints(),
+            // Lets the redis form tell the bundled Redis from an external one (no password in it)
+            ...(builtinRedis ? { builtin_redis: builtinRedis } : {}),
         } satisfies GetCurrentSetupResult)
     }, { role: "admin", denyApiKey: true }]
 

@@ -66,7 +66,7 @@ const APP = {
 // Where the config secret keys live (used by section 12; not touched while the setup has no encryption)
 const keyDir = mkdtempSync(path.join(tmpdir(), "kazamap-golden-keys-"))
 process.env.KZ_CONFIG_KEY_FILE = path.join(keyDir, "keys", "config.key")
-for (const k of ["KZ_CONFIG_KEY", "KZ_CONFIG_KEY_PREVIOUS", "KZ_CONFIG_KEY_AUTOGEN"]) { delete process.env[k] }
+for (const k of ["BUILTIN_REDIS_INTERNAL_URL", "KZ_CONFIG_KEY", "KZ_CONFIG_KEY_PREVIOUS", "KZ_CONFIG_KEY_AUTOGEN"]) { delete process.env[k] }
 
 // ssl is not written (the golden DB does not accept SSL; ssl.key is checked in section 01)
 setupConfig(APP, { roles: { analyst: { user: "analyst_login", password: SECRETS.roleDb } } })
@@ -142,6 +142,20 @@ const run = async () => {
         "no secret value is exposed": leaked(current),
         "${ENV} is not expanded": current.body?.rows?.[0]?.values?.auth?.client_id,
         "admin only, API keys not allowed": service.get_current[1],
+    }
+
+    // ---------------------------------------------------------------- the bundled Redis (the settings screen compares the saved values with it)
+    const builtinOf = async (url?: string) => {
+        if (url === undefined) { delete process.env.BUILTIN_REDIS_INTERNAL_URL } else { process.env.BUILTIN_REDIS_INTERNAL_URL = url }
+        const r = await RunService(service.get_current, {}, adminEvent)
+        delete process.env.BUILTIN_REDIS_INTERNAL_URL
+        return { builtin_redis: r.body.rows[0].builtin_redis ?? null, leaked: leaked(r) }
+    }
+    out["02b GET /setup/current builtin_redis"] = {
+        "no env var": await builtinOf(),
+        "unreadable env var": await builtinOf("not a url"),
+        "without a password": await builtinOf("redis://redis-app:6379/0"),
+        "the password is not returned, only that there is one": await builtinOf(`rediss://app:${SECRETS.redis}@redis-app:6380/2`),
     }
 
     // ---------------------------------------------------------------- RestoreSecrets

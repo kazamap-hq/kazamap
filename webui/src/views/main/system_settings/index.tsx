@@ -68,7 +68,7 @@ const toDraft = (r: GetCurrentSetupResult, keep?: { draft: SetupDraft, sections:
         values[s] = keep!.draft.values[s]
         if (keep!.draft.acknowledged[s]) { acknowledged[s] = keep!.draft.acknowledged[s] }
     }
-    return { base, values, missingSecrets: {}, generated: {}, acknowledged, hints: r.hints }
+    return { base, values, missingSecrets: {}, generated: {}, acknowledged, hints: r.hints, builtinRedis: r.builtin_redis }
 }
 
 /** Whether the values contain a secret placeholder (the YAML tab then explains "$secret") */

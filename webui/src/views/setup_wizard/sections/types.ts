@@ -1,6 +1,6 @@
 import type { LOCALES } from "@_src/locales/types"
 import type { AnyObject } from "kazamap-shared/types"
-import type { SetupHints } from "kazamap-shared/types/setup"
+import type { BuiltinRedisTarget, SetupHints } from "kazamap-shared/types/setup"
 import type { HelpId } from "kazamap-shared/helpers/help_refs"
 import type { ComponentType, ReactNode } from "react"
 
@@ -23,6 +23,8 @@ export interface SetupDraft {
     acknowledged: Partial<Record<SectionId, SetupAckCode[]>>
     /** Values the API knows (URLs to register with the IdP, etc.; hints of GET /setup/builtins). Not kept in sessionStorage */
     hints?: SetupHints
+    /** Where the bundled Redis is (settings screen only; builtin_redis of GET /setup/current). In setup, base is the bundled one */
+    builtinRedis?: BuiltinRedisTarget
 }
 
 /** Which screen it is used on. setup is the first setup; settings is the system settings (base is the saved value; the wording changes) */
@@ -48,6 +50,8 @@ export interface SectionFormProps {
     errors?: AnyObject<string>
     /** Values the API knows (the auth form shows the URLs to register with the IdP) */
     hints?: SetupHints
+    /** Where the bundled Redis is (settings screen only). Absent when the API does not know one */
+    builtinRedis?: BuiltinRedisTarget
     /**
      * What the form remembers within the screen (values before switching the method, etc.). The customize screen holds it per section and
      * it survives even when the form is remade by switching to another tab or YAML. It may be rewritten. It is not put in the draft (it may contain secrets, so it is not put in sessionStorage)

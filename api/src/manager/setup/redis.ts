@@ -2,6 +2,8 @@ import { CheckConfigFunc, SetupFunc } from "./type";
 import _ from "ansuko";
 import { Redis } from "ioredis";
 import { AnyObject, RedisOptions } from "kazamap-shared/types";
+import type { BuiltinRedisTarget } from "kazamap-shared/types/setup";
+import { ParseRedisUrl } from "kazamap-shared/setup/connection";
 import { WriteConfig } from "./write_config";
 
 // Redis section of the setup: checks the connection and writes redis.yaml.
@@ -21,6 +23,17 @@ export const buildRedisYaml = (config: AnyObject): RedisOptions => ({
     // Kept as written (the clients connect with TLS whenever it is truthy); off is not written
     tls: config.tls || undefined,
 })
+
+/**
+ * Where the bundled Redis is, for the settings screen. Undefined when BUILTIN_REDIS_INTERNAL_URL is missing or unreadable.
+ * SECURITY (secrets): the password in the URL is not returned, only whether there is one. When changing: keep it that way.
+ */
+export const BuiltinRedis = (): BuiltinRedisTarget | undefined => {
+    const parsed = ParseRedisUrl(process.env.BUILTIN_REDIS_INTERNAL_URL)
+    if (!parsed) { return undefined }
+    const { password, user, tls, ...target } = parsed
+    return { ...target, ...(user ? { user } : {}), ...(tls ? { tls } : {}), ...(password ? { has_password: true } : {}) }
+}
 
 /** Connects and checks that PING answers. Throws otherwise. Does not reconnect. */
 export const TestRedisConnection = async (options: RedisOptions): Promise<void> => {
