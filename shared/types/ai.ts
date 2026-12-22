@@ -4,6 +4,7 @@
 //   POST /ai/messages  relay with the organization key. Body is the neutral shape of shared/ai without model. Returns AiChatResult
 //   GET  /ai/user_key/secret  decryption secret for the personal key (AiUserKeySecret) / DELETE /ai/user_key/secret  the user deletes it
 //   PUT  /ai/drafts/:uid  store a draft made by the AI (AiDraftPutRequest -> AiDraftSummary) / GET /ai/drafts/:uid (AiDraft, owner only)
+//   GET  /ai/drafts  the user's drafts not run yet (AiDraftListItem[]) / DELETE /ai/drafts/:uid  discard a draft (owner only)
 //   POST /ai/drafts/:uid/executed  mark a draft as executed on the screen (AiDraftExecutedRequest -> AiDraftSummary)
 //
 // The conversation loop and tool calls run in the browser. The API only adds the organization key, sends the request to the provider
@@ -187,6 +188,12 @@ export interface AiDraft {
 
 /** Response of PUT and POST .../executed (body and result are not returned) */
 export type AiDraftSummary = Omit<AiDraft, "body" | "result">
+
+/** A row of GET /ai/drafts: a live draft of the user that has not been run yet. body is not returned. */
+export interface AiDraftListItem extends AiDraftSummary {
+    /** What a style draft is for (map_uid: a style used only in that map). null for the other kinds. */
+    target: { layer_uid: string, map_uid: string | null } | null
+}
 
 /**
  * Version of the body shape per kind (the body_version a tool stores, and the version the screen can open).

@@ -45,6 +45,7 @@ import { CanReadLayerData } from "../layer/actions"
 import { StyleExportDialog } from "../style_export"
 import { ADDABLE_TYPES, RANGE_KEYS, STYLE_EDITOR_MAX_WIDTH, STYLE_EDITOR_MIN_WIDTH, STYLE_EDITOR_WIDTH, issuesAt, propertyGroups, rangeDef, rangeSpecName, readStyleEditorWidth, writeStyleEditorWidth } from "./properties"
 import { StyleProposalContext } from "./proposal"
+import { StyleDraftNotice } from "../ai/draft_notice"
 import { type StyleEditorStore, type SubLayer, classifyOf, insertLayer, moveLayer, removeLayer, setProperty, uniqueLayerId, useStyleEditorState } from "./state"
 import { Bullet } from "@_locales/punct"
 import { OffTileStyleColumns } from "../layer/off_tile_columns"
@@ -568,6 +569,8 @@ export const StyleEditor = ({ layer, fallbackColor, zoom = null, onDraftChange, 
                     </Tooltip>
                 </Box>
                 {proposal?.band(layer)}
+                {/* A draft not opened yet. Shown beside the band too: the AI may have made another one after the draft in the drawer */}
+                <StyleDraftNotice layers={[layer]} mapUid={mapScope ? mapScope.savedMapUid : undefined} except={proposal?.draftUid} />
                 <Box style={styles.tabs} sx={{ borderBottom: 1, borderColor: "divider" }}>
                     <Tabs value={tab} onChange={(_e, v: TabKey) => { if (tabs.includes(v)) { setTab(v) } }} sx={{ flex: 1, minHeight: 36, "& .MuiTab-root": { minHeight: 36, minWidth: 64, textTransform: "none" } }}>
                         {/* The data tab is only for those who can read the data (the owner and admin) */}

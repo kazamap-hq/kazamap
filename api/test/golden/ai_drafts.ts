@@ -7,6 +7,7 @@
 // - Role record: the session's current role, the API key's use_role, null for users without a role
 // - Readable until expiry even after the executed mark; re-putting clears the mark; body_version is not validated (old versions are readable)
 // - Body shape (kind, body is an object, body_version, extra fields) and the ai.draft settings (ttl_days, max_body_bytes, CheckAiConfig)
+// - List (GET /ai/drafts): own, unexpired and not run only; only the newest style draft per layer and map. Discard (DELETE): owner only, not with an API key, takes the older style drafts for the same target along
 // - Times are not in this output (expiry is checked as hours since the draft was stored)
 //
 //   cd api && npx tsx test/golden/ai_drafts.ts
@@ -34,7 +35,11 @@ const D3 = "GOLD-AIDR-DRFT-0003"
 const D4 = "GOLD-AIDR-DRFT-0004"
 const D5 = "GOLD-AIDR-DRFT-0005"
 const MISSING = "GOLD-AIDR-MISS-0001"
-const DRAFTS = [D1, D2, D3, D4, D5, MISSING]
+const S1 = "GOLD-AIDR-STYL-0001"
+const S2 = "GOLD-AIDR-STYL-0002"
+const S3 = "GOLD-AIDR-STYL-0003"
+const S4 = "GOLD-AIDR-STYL-0004"
+const DRAFTS = [D1, D2, D3, D4, D5, MISSING, S1, S2, S3, S4]
 
 setupConfig({ role_check_cache_sec: 0 })
 const configDir = process.env.CONFIG_DIR!
@@ -84,6 +89,13 @@ const get = async (user: Caller | undefined, routePath: string[]) =>
 const executed = async (user: Caller | undefined, routePath: string[], data: unknown) =>
     out(await RunService(Services.ai.post_drafts, { path: routePath, data, queryString: {} }, { userInfo: { user } }))
 
+const list = async (user: Caller | undefined) => {
+    const res = await RunService(Services.ai.get_drafts, { path: [], queryString: {} }, { userInfo: { user } })
+    return res.statusCode && res.statusCode !== 200 ? { status: res.statusCode } : { status: 200, cache_control: res.headers?.["Cache-Control"], rows: res.body?.rows?.map(shape) }
+}
+const discard = async (user: Caller | undefined, routePath: string[]) =>
+    (await RunService(Services.ai.delete_drafts, { path: routePath, queryString: {} }, { userInfo: { user } })).statusCode ?? 200
+
 /** A Plan that passes the import endpoint's validation (PUT validates an import plan with ParseImportPlan) */
 const PLAN = {
     version: 1, kind: "table", format: "csv",
@@ -113,6 +125,7 @@ try {
         "PUT /ai/drafts/:uid": optsOf(Services.ai.put_drafts),
         "GET /ai/drafts/:uid": optsOf(Services.ai.get_drafts),
         "POST /ai/drafts/:uid/executed": optsOf(Services.ai.post_drafts),
+        "DELETE /ai/drafts/:uid": optsOf(Services.ai.delete_drafts),
         "default settings": GetAiDraftConfig(),
     }
 
@@ -168,7 +181,6 @@ try {
         "call without a uid is 404": await get({ isApi: false, role: "user" }, [D1]),
         "unknown uid is 404": await get(A_USER, [MISSING]),
         "not shaped like a uid": await get(A_USER, ["abc"]),
-        "no uid (no list is provided)": await get(A_USER, []),
         "has a lower path level": await get(A_USER, [D1, "x"]),
         "B can read their own": await get(B_USER, [D3]),
     }
@@ -266,6 +278,49 @@ try {
             "draft is an array": await check([]),
         },
     }
+    audit.take()
+
+    // ---------------------------------------------------------------- List and discard
+    await admin.query(`DELETE FROM ${SYSTEM_SCHEMA}.ai_drafts WHERE uid = ANY($1) OR user_uid = ANY($2)`, [DRAFTS, USERS])
+    const styleBody = (map?: string) => ({
+        kind: "style", body_version: 1,
+        body: { layer_uid: "GOLD-AIDR-LAYR-0001", ...(map ? { map_uid: map } : {}), base_updated_at: "x", style: { type: "kazamap", style: { version: 1, layers: [{ id: "a", type: "circle" }] } } },
+    })
+    const uids = async (user: Caller) => ((await list(user)) as any).rows.map((r: any) => r.uid)
+    await put(A_USER, [D1], { kind: "sql", body: { sql: "SELECT 1" }, body_version: 1 })
+    await put(A_KEY, [S1], styleBody())
+    await put(A_USER, [S2], styleBody("GOLD-AIDR-MAP0-0001"))
+    await put(A_USER, [S3], styleBody())
+    await put(B_USER, [S4], styleBody())
+    await put(A_USER, [D5], { kind: "sql", body: {}, body_version: 1 })
+    await age([D5], 8)
+    audit.take()
+    result["08 list"] = {
+        "own, newest first (S1 replaced by S3; expired D5 and B's S4 not included)": await list(A_USER),
+        "B sees only their own": await uids(B_USER),
+        "admin sees none": await uids(ADMIN_USER),
+        "call without a uid is 404": await list({ isApi: false, role: "user" }),
+    }
+    const othersDiscard = {
+        "another user gets 404": await discard(B_USER, [S3]),
+        "admin gets 404 too": await discard(ADMIN_USER, [S3]),
+        "expired is 404": await discard(A_USER, [D5]),
+        "unknown uid is 404": await discard(A_USER, [MISSING]),
+        "no uid is 404": await discard(A_USER, []),
+        "has a lower path level": await discard(A_USER, [S3, "x"]),
+        "nothing was deleted": await uids(A_USER),
+    }
+    const owner = await discard(A_USER, [S3])
+    result["09 discard"] = {
+        ...othersDiscard,
+        "owner": owner,
+        "S1 went with S3; the map's S2 and B's S4 remain": (await rows()).map(r => r.uid),
+        "audit log": audit.take(),
+    }
+    await put(A_USER, [S1], styleBody())
+    await put(A_USER, [S3], styleBody())
+    await executed(A_USER, [S3, "executed"], { result: null })
+    result["10 list after the newest is saved"] = await uids(A_USER)
     audit.take()
 } finally {
     await admin.query(`DELETE FROM ${SYSTEM_SCHEMA}.ai_drafts WHERE uid = ANY($1) OR user_uid = ANY($2)`, [DRAFTS, USERS]).catch(e => console.error("[GOLDEN] cleanup failed", e))

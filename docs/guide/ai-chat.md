@@ -97,6 +97,7 @@ When the AI makes a draft, "Open" is shown on its tool line. Click it to open th
 | Style | The style editor of the layer (or the map) | Check it on the map and save |
 | Sharing | The share dialog | Check the people and their access, and save. You make public links yourself |
 
+- A style draft also shows a notice on the layer (or the map) it is for until you save it. "Open and Check" opens the draft, and "Don't Use" deletes it. This also works for drafts made by an AI connected with [MCP](mcp.md)
 - Only the person who made a draft can open it. Drafts are kept for 7 days by default
 - If you have SQL in progress or unsaved style changes, you are asked whether to replace them
 - SQL and import drafts are meant to be run with the role they were made with. When your current role differs, "This draft was made with the role {draft}." is shown with a button to switch

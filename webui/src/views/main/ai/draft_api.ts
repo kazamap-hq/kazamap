@@ -1,11 +1,50 @@
 import UseApiManager from "@_manager/api"
+import { useQuery, useQueryClient } from "@tanstack/react-query"
+import { useEffect } from "react"
 import type {
-    AiDraft, AiDraftExecutedRequest, AiDraftShareBody, AiDraftShareResult, AiDraftSqlBody, AiDraftSqlResult, AiDraftStyleResult, AiDraftSummary,
+    AiDraft, AiDraftExecutedRequest, AiDraftListItem, AiDraftShareBody, AiDraftShareResult, AiDraftSqlBody, AiDraftSqlResult, AiDraftStyleResult, AiDraftSummary,
 } from "kazamap-shared/types/ai"
 import type { KazaLayer } from "kazamap-shared/style"
 import type { CreateTablePlanInput } from "../import/create_table"
 
-// Reading the body of an AI-made draft (ai_draft.tsx) and the API that marks it executed
+// Reading the body of an AI-made draft (ai_draft.tsx), the list of drafts waiting, and the APIs that mark a draft executed or discard it
+
+/** Key of the list of waiting drafts (GET /ai/drafts). The chat invalidates it after a draft tool runs */
+export const AI_DRAFTS_KEY = ["ai", "drafts"]
+
+/**
+ * The user's drafts that have not been run yet. Drafts are usually made outside this screen (an AI connected with MCP), so the list is read again
+ * whenever the window gets the focus. A failure only means that no notice is shown.
+ */
+export const useAiDrafts = () => {
+    const { GetRows } = UseApiManager()
+    const query = useQuery({ queryKey: AI_DRAFTS_KEY, queryFn: () => GetRows<AiDraftListItem>("ai/drafts"), staleTime: 0 })
+    const { refetch } = query
+    useEffect(() => {
+        // refetchOnWindowFocus only looks at the visibility, which does not change when coming back from another app beside the browser
+        const onFocus = () => void refetch()
+        window.addEventListener("focus", onFocus)
+        return () => window.removeEventListener("focus", onFocus)
+    }, [refetch])
+    return query.data ?? []
+}
+
+/** Discards a draft (DELETE /ai/drafts/:uid). true also when it was already gone */
+export const useDiscardAiDraft = () => {
+    const { Delete } = UseApiManager()
+    const queryClient = useQueryClient()
+    return async (uid: string): Promise<boolean> => {
+        try {
+            await Delete<unknown, true>(`ai/drafts/${encodeURIComponent(uid)}`, undefined, { responseRaw: true, validateStatus: s => [200, 404].includes(s) })
+            return true
+        } catch (e) {
+            console.error("[AI_DRAFT]", "discard failed", e)
+            return false
+        } finally {
+            void queryClient.invalidateQueries({ queryKey: AI_DRAFTS_KEY })
+        }
+    }
+}
 
 /** Body of a sql draft (null if the shape is wrong) */
 export const SqlDraftBody = (d: AiDraft): AiDraftSqlBody | null => {
@@ -73,12 +112,15 @@ export const IsTableImportDraft = (d: AiDraft): boolean => {
 /** Marks the draft after it was run on the screen (POST /ai/drafts/:uid/executed). Returns the new summary, or null on failure (the run itself is done) */
 export const useMarkAiDraftExecuted = () => {
     const { PostFirst } = UseApiManager()
+    const queryClient = useQueryClient()
     return async (uid: string, result: AiDraftSqlResult | AiDraftStyleResult | AiDraftShareResult | { import_id: string, table_uid?: string }): Promise<AiDraftSummary | null> => {
         try {
             return await PostFirst<AiDraftSummary>(`ai/drafts/${encodeURIComponent(uid)}/executed`, { result: { ...result } } satisfies AiDraftExecutedRequest) ?? null
         } catch (e) {
             console.error("[AI_DRAFT]", "mark executed failed", e)
             return null
+        } finally {
+            void queryClient.invalidateQueries({ queryKey: AI_DRAFTS_KEY })
         }
     }
 }
