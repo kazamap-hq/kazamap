@@ -3,7 +3,8 @@
 // - ParseDbUrl: splitting is the same as pg-connection-string. sslmode maps to ssl with libpq meaning (require does not verify).
 //   sslcert, sslkey and sslrootcert are dropped because they would make the server read files (also when percent-encoded;
 //   the run fails if any case reads a file). undefined for non-postgres:// or without host or database
-// - ParseRedisUrl: redis:// and rediss:// (tls: true; no tls key for redis://). database is 0 when absent
+// - ParseRedisUrl: redis:// and rediss:// (tls: true; no tls key for redis://). database is 0 when absent.
+//   undefined when unreadable, a "%" that is not percent-encoded included
 // - buildRedisYaml (api/src/manager/setup/redis.ts): keeps tls when it is on and does not write it when off
 // - TestRedisConnection: TLS connects only when the certificate verifies; a TLS server without tls and a plain server with tls both fail
 // - BuildSsl (api/src/manager/setup/db.ts): the certificate is verified unless rejectUnauthorized is explicitly false (a CA alone verifies)
@@ -56,6 +57,9 @@ const redisCases = [
     "rediss://r:6380",
     "REDISS://user:p%40w@r/2",
     "redisss://r",
+    // A "%" that is not percent-encoded
+    "redis://:50%off@r",
+    "redis://50%off:p@r",
     "http://r",
 ]
 

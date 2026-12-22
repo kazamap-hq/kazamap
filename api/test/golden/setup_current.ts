@@ -154,6 +154,7 @@ const run = async () => {
     out["02b GET /setup/current builtin_redis"] = {
         "no env var": await builtinOf(),
         "unreadable env var": await builtinOf("not a url"),
+        "unreadable env var (a % that is not percent-encoded)": await builtinOf("redis://:50%off@redis-app:6379/0"),
         "without a password": await builtinOf("redis://redis-app:6379/0"),
         "the password is not returned, only that there is one": await builtinOf(`rediss://app:${SECRETS.redis}@redis-app:6380/2`),
     }

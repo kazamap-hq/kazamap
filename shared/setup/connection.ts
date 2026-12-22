@@ -131,8 +131,13 @@ export const ParseRedisUrl = (raw: string | undefined | null): RedisUrlParts | u
     const protocol = text ? protocolOf(text) : undefined
     if (!text || !protocol || !REDIS_PROTOCOLS.includes(protocol)) { return undefined }
     let url: URL
+    let user: string
+    let password: string
     try {
         url = new URL(text)
+        // Throws when a "%" is not percent-encoded (e.g. a password written as it is), which new URL accepts
+        user = decodeURIComponent(url.username)
+        password = decodeURIComponent(url.password)
     } catch {
         return undefined
     }
@@ -141,8 +146,8 @@ export const ParseRedisUrl = (raw: string | undefined | null): RedisUrlParts | u
     return {
         host: url.hostname,
         port: toPort(url.port, 6379),
-        user: decodeURIComponent(url.username) || undefined,
-        password: decodeURIComponent(url.password) || undefined,
+        user: user || undefined,
+        password: password || undefined,
         database: Number.isInteger(database) && database >= 0 ? database : 0,
         ...(protocol === "rediss:" ? { tls: true } : {}),
     }
