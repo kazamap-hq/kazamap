@@ -11,7 +11,7 @@ import type { UserLayerSpec } from "../map/utils"
 // The two together look almost the same as the old defaultLayers (which embedded highlights in paint)
 // (only polygon fill blends a little, since the highlight color is laid over the normal color)
 
-// The initial style (initialStyle), geometry kind (geomKind) and default values live in shared/style/initial.ts (the api also uses them for raster styles)
+// The initial style (initialStyle), geometry kind (geomKind) and default values live in @kazamap/style (the api also uses them for raster styles)
 export {
     type DefaultLayerOptions, type GeomKind, type InitialStyleOptions, DEFAULT_FILL_OPACITY, POINT_STROKE_COLOR,
     GeomKindOf as geomKind, InitialStyle as initialStyle,
