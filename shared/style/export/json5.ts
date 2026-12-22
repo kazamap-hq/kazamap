@@ -3,8 +3,7 @@
 // Reading it back and converting layers to MapLibre format gives the same style
 
 import type { StyleSpecification } from "@maplibre/maplibre-gl-style-spec"
-import { NormalizeLayer } from "../layers"
-import { StyleError } from "../types"
+import { NormalizeLayer, StyleError } from "@kazamap/style"
 import { LAYER_META_KEY } from "./maplibre"
 import type { ExportIssue } from "./types"
 

@@ -2,9 +2,9 @@
 // so that both export the same thing. Data sources (for CartoCSS) are added by the web UI
 
 import type { Layer } from "../../types/layers"
-import { GeomKindOf, InitialStyle } from "../initial"
+import { GeomKindOf, InitialStyle } from "@kazamap/style"
 import { CanUseLabelPoints, LabelSourceLayerOf } from "../labels"
-import { ToMaplibreLayers } from "../layers"
+import { ToMaplibreLayers } from "@kazamap/style"
 import type { ExportLayer } from "./types"
 
 /** The fields of a layer an export needs (PublicLayer has all of them) */

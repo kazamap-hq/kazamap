@@ -17,6 +17,7 @@
     "@types/pg": "^8.21.0"
   },
   "dependencies": {
+    "@kazamap/style": "^0.1.0",
     "@maplibre/maplibre-gl-style-spec": "^27.2.0",
     "@modelcontextprotocol/node": "2.1.2",
     "@modelcontextprotocol/server": "2.4.0",

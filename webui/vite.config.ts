@@ -232,7 +232,7 @@ export default defineConfig(({ command }) => ({
     // The ja plugin (import 'ansuko/plugins/ja') extends _ of the instance it loads as a side effect, so without a single instance
     // shared's _.toHalfWidth is undefined.
     // style-spec (used by shared/style) is also deduped to the instance maplibre-gl uses (no two copies of the same version).
-    dedupe: ['ansuko', '@maplibre/maplibre-gl-style-spec'],
+    dedupe: ['ansuko', '@kazamap/style', '@maplibre/maplibre-gl-style-spec'],
     alias: {
       "@_views": path.resolve(__dirname, "./src/views"),
       "@_data": path.resolve(__dirname, "./src/data"),

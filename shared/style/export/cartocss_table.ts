@@ -2,7 +2,7 @@
 // The golden test (style_export) checks names, types, enums and whether expressions are accepted against mapnik-reference's reference.json (3.0.22 and 4.2.0).
 // Properties not in the table are dropped with a warning (SILENT ones are meaningless for Mapnik's 2D rendering, so they are dropped silently)
 
-import type { StyleLayerType } from "../types"
+import type { StyleLayerType } from "@kazamap/style"
 
 /** Target Mapnik version (the default is 3.0.22, which carto 1.2.0 can verify down to the XML) */
 export type MapnikVersion = "3.0.22" | "4.2.0"

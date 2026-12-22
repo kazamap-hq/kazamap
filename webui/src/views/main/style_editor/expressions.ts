@@ -13,7 +13,7 @@ import { LAYER_NO_CATEGORY_COLUMN_KINDS, LAYER_NUMERIC_COLUMN_KINDS, type LayerC
 //   ["case", ["==", ["get", column], null], no-value, <step / interpolate>] (aligned with the "other" of match).
 // - Every output is only a fixed value (string or number). Expressions that do not fit are edited with the "expression" chip and the JSON field.
 
-// Parsing (parseZoom, parseData and the types) is shared with the representative color (RampColor in shared; shared/style/ramp.ts).
+// Parsing (parseZoom, parseData and the types) is shared with the representative color (RampColor), in @kazamap/style.
 type Literal = RampLiteral
 export type { DataInput, DataRamp, Interpolation, ZoomRamp }
 export const parseZoom = ParseZoom

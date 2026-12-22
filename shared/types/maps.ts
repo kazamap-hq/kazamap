@@ -1,7 +1,7 @@
 // Types of the maps service (maps that save a named combination of layers).
 // The basemap settings (map in app.yaml) are in map.ts.
 
-import type { LegendSymbol } from "../style/symbol"
+import type { LegendSymbol } from "@kazamap/style"
 import type { LayerStyle } from "./layers"
 import type { ShareBlockReason, TargetAccess } from "./shares"
 import type { MapRasterUrl } from "./setup"

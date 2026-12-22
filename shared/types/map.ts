@@ -20,7 +20,7 @@ export const BUILTIN_BASEMAPS: BasemapDefinition[] = [
     // OpenFreeMap (https://openfreemap.org; OSM vector tiles in the OpenMapTiles schema). The style URLs are the five official ones (3D is not included).
     // The attribution comes from the style's source (TileJSON of https://tiles.openfreemap.org/planet) and shows on the screen automatically (same as GSI vector tiles).
     // Label fonts are Noto Sans Regular, Bold and Italic. Regular and Bold use the bundled noto_sans; Italic is not bundled, so it is fetched from OpenFreeMap's glyphs
-    // by remapping glyphs (glyphRouter in the web UI). The low-zoom shading (a Natural Earth raster) is also inside the style.
+    // by remapping glyphs (GlyphRouter in the web UI). The low-zoom shading (a Natural Earth raster) is also inside the style.
     {
         id: "openfreemap_positron",
         label: { en_US: "OpenFreeMap Positron" },

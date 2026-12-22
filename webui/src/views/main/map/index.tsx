@@ -10,8 +10,9 @@ import { BasemapStyleOf } from "kazamap-shared/style/export"
 import { type BasemapDefinition, BasemapUsable, DefaultFontFor, type MapPurpose, type MapSettings, type MapView as MapViewSetting, type ResolvedBasemap, ServedFonts } from "kazamap-shared/types/map"
 import type { MapViewState } from "kazamap-shared/types/maps"
 import { PreserveDrawLayers } from "@kazamap/draw"
+import { GlyphRouter } from "@kazamap/style/maplibre"
 import * as maplibregl from "maplibre-gl"
-import { type GeoJSONSource, type LayerSpecification, type MapLayerMouseEvent, type RequestTransformFunction, type StyleSpecification } from "maplibre-gl"
+import { type GeoJSONSource, type LayerSpecification, type MapLayerMouseEvent, type StyleSpecification } from "maplibre-gl"
 import "maplibre-gl/dist/maplibre-gl.css"
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { CopyText } from "../api_keys"
@@ -35,7 +36,7 @@ import { LabelSeparator } from "@_locales/punct"
 //   a map (maps) holds the choice from outside through basemap / onBasemapChange (remembered per map; it is shown even if it is not in that purpose's list,
 //   because the map's author chose it; if it exists nowhere the default applies in the same way).
 // - Label fonts come from kazamap's glyphs (GET /system/map; static files of the web UI). A style can have only one glyphs, so the style's glyphs are kazamap's,
-//   and only requests for fontstacks that kazamap does not serve (label fonts of a style basemap) are redirected by transformRequest to the basemap style's glyphs (glyphRouter).
+//   and only requests for fontstacks that kazamap does not serve (label fonts of a style basemap) are redirected by transformRequest to the basemap style's glyphs (GlyphRouter).
 //   Japanese text is drawn from pbf too (localIdeographFontFamily: false, because browser fonts change glyph shapes and weights per OS).
 //   The text-font of userLayer symbols is aligned to the served fonts (anything missing or not served uses the default font; ResolveTextFont).
 // - While kazamap tiles (kzt://) are loading, a hatched placeholder is drawn over the tile's extent (the topmost layer; tile_loading.ts).
@@ -59,30 +60,6 @@ maplibregl.addProtocol("pmtiles", async (params, abortController) => {
     pmtiles ??= import("pmtiles").then(m => new m.Protocol())
     return (await pmtiles).tile(params, abortController)
 })
-
-/**
- * Redirects requests for glyphs of fontstacks that kazamap does not serve to the glyphs of the basemap's style.
- * The text-font of userLayers is aligned to the served fonts (ResolveTextFont), so only basemap labels ask for fontstacks that are not served.
- * MapLibre puts the fontstack into the template as is (without encoding), so it is cut out before and after kazamap's template.
- * Returns null when no redirect is needed (kazamap has no glyphs, so the basemap's glyphs are used as they are, or the basemap has no glyphs).
- */
-const glyphRouter = (kazamap: string | null, served: readonly string[], basemap: string | null | undefined): RequestTransformFunction | null => {
-    const at = kazamap?.indexOf("{fontstack}") ?? -1
-    const rangeAt = kazamap?.indexOf("{range}", at) ?? -1
-    if (!kazamap || !basemap || at < 0 || rangeAt < 0) { return null }
-    const prefix = kazamap.slice(0, at)
-    const middle = kazamap.slice(at + "{fontstack}".length, rangeAt)
-    const suffix = kazamap.slice(rangeAt + "{range}".length)
-    return (url, resourceType) => {
-        if (resourceType !== "Glyphs" || !url.startsWith(prefix) || !url.endsWith(suffix)) { return undefined }
-        const inner = url.slice(prefix.length, url.length - suffix.length)
-        const split = inner.lastIndexOf(middle)
-        const fontstack = inner.slice(0, split)
-        // A text-font that lists several fonts (["A", "B"]) is requested as one "A,B". If all are served, kazamap's is kept
-        if (split < 0 || fontstack.split(",").every(f => served.includes(f))) { return undefined }
-        return { url: basemap.replace("{fontstack}", fontstack).replace("{range}", inner.slice(split + middle.length)) }
-    }
-}
 
 /**
  * Prefix of the layers and sources of shape editing on the map (@kazamap/react-maplibre-draw). They would be removed by setStyle(diff) if the style lacks them,
@@ -573,7 +550,7 @@ export const MapView = ({ purpose, userLayers = NO_LAYERS, onMapChange, children
     // Where basemap label fonts are fetched from (recreated when the basemap changes). Glyph requests come after the style is applied, so this is applied before setStyle.
     // MapLibre remembers what it fetched once per fontstack and range (failures too). Even if the basemap changes to one that serves a fontstack of the same name from another host, it uses what was fetched first
     const basemapGlyphs = basemap?.type === "style" ? external.data?.glyphs : null
-    const router = useMemo(() => glyphRouter(glyphs, fonts.served, basemapGlyphs), [glyphs, fonts.served, basemapGlyphs])
+    const router = useMemo(() => GlyphRouter(glyphs, fonts.served, basemapGlyphs), [glyphs, fonts.served, basemapGlyphs])
     useEffect(() => {
         mapRef.current?.setTransformRequest(router)
     }, [router])
