@@ -7,7 +7,7 @@
 // - Role record: the session's current role, the API key's use_role, null for users without a role
 // - Readable until expiry even after the executed mark; re-putting clears the mark; body_version is not validated (old versions are readable)
 // - Body shape (kind, body is an object, body_version, extra fields) and the ai.draft settings (ttl_days, max_body_bytes, CheckAiConfig)
-// - List (GET /ai/drafts): own, unexpired and not run only; only the newest style draft per layer and map. Discard (DELETE): owner only, not with an API key, takes the older style drafts for the same target along
+// - List (GET /ai/drafts): own, unexpired and not run only; only the newest style draft per layer and map. Discard (DELETE): owner only, not with an API key (nor the list), takes the older style drafts for the same target along
 // - Times are not in this output (expiry is checked as hours since the draft was stored)
 //
 //   cd api && npx tsx test/golden/ai_drafts.ts
@@ -91,7 +91,7 @@ const executed = async (user: Caller | undefined, routePath: string[], data: unk
 
 const list = async (user: Caller | undefined) => {
     const res = await RunService(Services.ai.get_drafts, { path: [], queryString: {} }, { userInfo: { user } })
-    return res.statusCode && res.statusCode !== 200 ? { status: res.statusCode } : { status: 200, cache_control: res.headers?.["Cache-Control"], rows: res.body?.rows?.map(shape) }
+    return res.statusCode && res.statusCode !== 200 ? { status: res.statusCode, ...(res.body?.reason ? { reason: res.body.reason } : {}) } : { status: 200, cache_control: res.headers?.["Cache-Control"], rows: res.body?.rows?.map(shape) }
 }
 const discard = async (user: Caller | undefined, routePath: string[]) =>
     (await RunService(Services.ai.delete_drafts, { path: routePath, queryString: {} }, { userInfo: { user } })).statusCode ?? 200
@@ -300,6 +300,8 @@ try {
         "B sees only their own": await uids(B_USER),
         "admin sees none": await uids(ADMIN_USER),
         "call without a uid is 404": await list({ isApi: false, role: "user" }),
+        "API key is 403 (the owner's drafts of other roles must not be found)": await list(A_KEY),
+        "API key still reads a draft by uid": (await get(A_KEY, [S1])).status,
     }
     const othersDiscard = {
         "another user gets 404": await discard(B_USER, [S3]),

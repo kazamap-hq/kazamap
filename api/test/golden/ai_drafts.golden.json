@@ -978,7 +978,12 @@
     "admin sees none": [],
     "call without a uid is 404": {
       "status": 404
-    }
+    },
+    "API key is 403 (the owner's drafts of other roles must not be found)": {
+      "status": 403,
+      "reason": "api_key_not_allowed"
+    },
+    "API key still reads a draft by uid": 200
   },
   "09 discard": {
     "another user gets 404": 404,

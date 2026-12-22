@@ -399,6 +399,61 @@
       ],
       "requests": 2
     },
+    "a broken style -> background only with a warning, also by a public link": {
+      "sources": [
+        "kz-GSJL"
+      ],
+      "first": "kazamap:background",
+      "issues": [
+        "basemap_unavailable",
+        "font_defaulted"
+      ],
+      "public": [
+        200,
+        200
+      ],
+      "json5 layers": [
+        "kazamap:background",
+        "kz-GSJL-fill",
+        "kz-GSJL-symbol"
+      ]
+    },
+    "a layer kazamap format does not have -> left out of style.json5 only, with a warning": {
+      "style.json": [
+        "fill",
+        "sky",
+        "fill",
+        "symbol"
+      ],
+      "style.json5": [
+        "fill",
+        "fill",
+        "symbol"
+      ],
+      "issues": [
+        {
+          "level": "warning",
+          "code": "layer_invalid",
+          "layer_id": "sky\n}, evil: 1, //",
+          "params": {
+            "name": "sky\n}, evil: 1, //"
+          },
+          "message": "layer \"sky\n}, evil: 1, //\" cannot be written in kazamap format and was left out: layers[1].type: unknown layer type \"sky\""
+        }
+      ],
+      "keys": [
+        "version",
+        "name",
+        "metadata",
+        "center",
+        "zoom",
+        "bearing",
+        "pitch",
+        "glyphs",
+        "sources",
+        "layers"
+      ]
+    },
     "simultaneous first reads fetch once": 1
   },
   "07 no public_url -> 409": [

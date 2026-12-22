@@ -6,9 +6,9 @@ import { Get as GetConfig } from "kazamap-shared/helpers/config"
 import { FetchJson, FetchPolicyOf } from "kazamap-shared/helpers/safe_fetch"
 import { BASEMAP_STYLES_PATH, CheckBasemapStyleFile } from "kazamap-shared/plugin/types"
 import { Packs } from "kazamap-shared/plugin/registry"
-import type { StyleSpecification } from "kazamap-shared/style"
+import { NormalizeLayer, StyleError, type StyleSpecification } from "kazamap-shared/style"
 import {
-    type ArrangeItem, type ExportBasemap, type ExportIssue, type ExportTarget, type ExportableLayer,
+    type ArrangeItem, type ExportBasemap, type ExportIssue, type ExportOptions, type ExportResult, type ExportTarget, type ExportableLayer,
     BuildMaplibreStyle, EXPORT_META_KEY, ResolveUrl, ToExportLayer, ToKazamapJson5,
 } from "kazamap-shared/style/export"
 import { TableAttributionOf } from "kazamap-shared/types/import"
@@ -130,6 +130,42 @@ export type StyleJsonSource =
 
 const itemOf = (i: MapLayerItem): ArrangeItem => ({ uid: i.layer_uid, visible: i.visible, opacity: i.opacity, ...(i.style ? { style: i.style } : {}) })
 
+/**
+ * BuildMaplibreStyle, with a basemap style that breaks it treated like one that cannot be read (only the background, with a warning).
+ * The basemap's JSON comes from outside and only its outline was checked; a public link must not stop opening because of it
+ */
+const buildStyle = (target: ExportTarget, options: ExportOptions): ExportResult<StyleSpecification> => {
+    try {
+        return BuildMaplibreStyle(target, options)
+    } catch (e) {
+        const { basemap } = options
+        if (!basemap?.style) { throw e }
+        // Without the basemap's style. If that fails too, the cause is not the basemap and the error goes up
+        const result = BuildMaplibreStyle(target, { ...options, basemap: { ...basemap, style: null } })
+        console.warn("[STYLE_JSON]", "the basemap style is broken", basemap.definition.id, (e as Error)?.message)
+        return result
+    }
+}
+
+/** For style.json5: leaves out the layers that kazamap format does not have (such as a basemap's "sky"), with a warning each */
+const withoutUnsupported = ({ output, issues }: ExportResult<StyleSpecification>): ExportResult<StyleSpecification> => {
+    const left: ExportIssue[] = []
+    const layers = output.layers.filter((layer, i) => {
+        try {
+            NormalizeLayer(layer, i)
+            return true
+        } catch (e) {
+            if (!(e instanceof StyleError)) { throw e }
+            left.push({
+                level: "warning", code: "layer_invalid", layer_id: layer.id, params: { name: layer.id },
+                message: `layer "${layer.id}" cannot be written in kazamap format and was left out: ${e.message}`,
+            })
+            return false
+        }
+    })
+    return left.length ? { output: { ...output, layers }, issues: [...issues, ...left] } : { output, issues }
+}
+
 /** What style.json's metadata says about the export (instead of the export's time, which would change on every read) */
 const metadataOf = (source: StyleJsonSource, issues: readonly ExportIssue[]) => ({
     kind: source.kind,
@@ -156,7 +192,8 @@ export const StyleJsonResponse = async (file: StyleJsonFile, source: StyleJsonSo
         ? { kind: "layer", layer: layers[0] }
         : { kind: "map", uid: source.uid ?? "", name: source.name, items: source.items.map(itemOf), layers, view: source.view }
 
-    const { output, issues } = BuildMaplibreStyle(target, {
+    const json5 = file === "style.json5"
+    const built = buildStyle(target, {
         origin,
         glyphs: settings.glyphs,
         fonts: { served: ServedFonts(settings), fallback: DefaultFontFor(settings, SystemLocale()) },
@@ -165,7 +202,7 @@ export const StyleJsonResponse = async (file: StyleJsonFile, source: StyleJsonSo
         overview: true,
         meta: { version: null, exported_at: "" },
     })
-    const json5 = file === "style.json5"
+    const { output, issues } = json5 ? withoutUnsupported(built) : built
     const style: StyleSpecification = { ...output, metadata: { [EXPORT_META_KEY]: metadataOf(source, issues) } }
     return {
         statusCode: 200,
