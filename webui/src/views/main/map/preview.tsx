@@ -779,7 +779,9 @@ export const MapPreview = ({
                         onMapChange={setMap}
                         // During a preview, the basemap of that map (the loading hatching is for kazamap tiles only)
                         basemap={peek ? peek.basemap : openMap.basemap}
-                        onBasemapChange={openMap.setBasemap}
+                        // Goes into the open map only while that map is the one shown. With no open map, or while previewing another map from the list,
+                        // MapView keeps it as the user's own choice (setBasemap would drop it, or change the open map out of sight)
+                        onBasemapChange={opened && !peek ? openMap.setBasemap : undefined}
                         onBasemapResolved={setBasemapResolved}
                         notices={(refShown || (sqlQuery && sqlResult && (sqlGeomSelectable || sqlNotes.length > 0))) && (
                             <>
