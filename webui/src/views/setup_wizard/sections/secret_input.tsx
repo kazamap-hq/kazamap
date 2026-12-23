@@ -14,10 +14,12 @@ type Props = Omit<ComponentProps<typeof PasswordInput>, "value" | "onChange"> & 
     original: unknown
     /** The typed string, or the original marker (back to unchanged) */
     onChange: (value: string | SecretMark) => void
+    /** The api would refuse the marker with the values now in the form (destination changed, TLS turned off), so the secret must be entered again */
+    reenter?: boolean
 }
 
 /** Password-like field that shows a stored secret as "Set" and lets the user change it only on request */
-export const SecretInput = ({ value, original, onChange, ...props }: Props) => {
+export const SecretInput = ({ value, original, onChange, reenter, ...props }: Props) => {
     const { secret_input: L } = useSetupLocale()
 
     if (IsSecretMark(value)) {
@@ -27,7 +29,8 @@ export const SecretInput = ({ value, original, onChange, ...props }: Props) => {
                 fullWidth={props.fullWidth}
                 label={props.label}
                 value={L.kept}
-                helperText={L.kept_hint}
+                error={reenter}
+                helperText={reenter ? L.reenter : L.kept_hint}
                 slotProps={{
                     input: {
                         readOnly: true,

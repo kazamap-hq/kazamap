@@ -207,7 +207,8 @@ interface Props {
     onMarkGenerated: (s: SectionId, path: string) => void
     onAcknowledge: (s: SectionId, code: SetupAckCode, on: boolean) => void
     onBack: () => void
-    onNext: () => void
+    /** Gets the section that is open, so the caller can come back to it */
+    onNext: (current: SectionId) => void
 }
 
 const SetupCustomize = ({ draft, mode = "setup", sectionNotice, sectionHelp, extraPages, readOnlyView, nextDisabled, initialSection, onChangeSection, onResetSection, onImport, onMarkGenerated, onAcknowledge, onBack, onNext }: Props) => {
@@ -399,8 +400,8 @@ const SetupCustomize = ({ draft, mode = "setup", sectionNotice, sectionHelp, ext
 
     const onClickNext = useCallback(() => {
         if (flush() || hasError || ackMissing.length || unanswered.length || nextDisabled) { return }
-        onNext()
-    }, [flush, hasError, ackMissing.length, unanswered.length, nextDisabled, onNext])
+        onNext(current)
+    }, [flush, hasError, ackMissing.length, unanswered.length, nextDisabled, onNext, current])
 
     const onClickBack = useCallback(() => {
         flush()

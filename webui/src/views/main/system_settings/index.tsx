@@ -92,6 +92,8 @@ export const SystemSettingsView = ({ onClose }: { onClose: () => void }) => {
     // Sections whose changes are kept on reload (the ones that could not be saved)
     const [keepSections, setKeepSections] = useState<SectionId[]>([])
     const [step, setStep] = useState<"edit" | "review">("edit")
+    // Section to open when coming back from the review (from is the ?section= of that time; a later jump by ?section= wins)
+    const [returnTo, setReturnTo] = useState<{ section: SectionId, from?: SectionId }>()
     if (current.data && current.dataUpdatedAt !== loaded?.at) {
         setLoaded({
             draft: toDraft(current.data, loaded && keepSections.length ? { draft: loaded.draft, sections: keepSections } : undefined),
@@ -128,14 +130,15 @@ export const SystemSettingsView = ({ onClose }: { onClose: () => void }) => {
         return { ...d, acknowledged: { ...d.acknowledged, [s]: on ? [...rest, code] : rest } }
     }), [updateDraft])
 
-    /** Back from the review. After a save, reloads (written sections get the stored contents; unwritten ones keep their changes) */
-    const onReviewBack = useCallback((result?: SettingsSaveResult) => {
+    /** Back from the review, to the section that failed or else the one that was open. After a save, reloads (written sections get the stored contents; unwritten ones keep their changes) */
+    const onReviewBack = useCallback((result?: SettingsSaveResult, failed?: SectionId) => {
         setStep("edit")
+        if (failed) { setReturnTo({ section: failed, from: section }) }
         if (!result || !draft) { return }
         if (result.written.length || result.configChanged) {
             reload(result.configChanged ? [] : ChangedSettingsSections(draft).filter(s => !result.written.includes(s)))
         }
-    }, [draft, reload])
+    }, [draft, reload, section])
 
     const onReload = useCallback(() => {
         setStep("edit")
@@ -205,7 +208,7 @@ export const SystemSettingsView = ({ onClose }: { onClose: () => void }) => {
                         <SetupCustomize
                             // Reopen when ?section= changes (jumping from the jobs box while on this screen)
                             key={section ?? ""}
-                            initialSection={section}
+                            initialSection={returnTo && returnTo.from === section ? returnTo.section : section}
                             mode="settings"
                             draft={draft}
                             sectionNotice={sectionNotice}
@@ -243,7 +246,7 @@ export const SystemSettingsView = ({ onClose }: { onClose: () => void }) => {
                             onMarkGenerated={() => {}}
                             onAcknowledge={onAcknowledge}
                             onBack={onClose}
-                            onNext={() => setStep("review")}
+                            onNext={s => { setReturnTo({ section: s, from: section }); setStep("review") }}
                         />
                     ) : (
                         <SettingsReview draft={draft} revision={loaded.revision} onBack={onReviewBack} onReload={onReload} />

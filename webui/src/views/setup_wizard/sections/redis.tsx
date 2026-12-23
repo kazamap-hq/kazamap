@@ -6,6 +6,7 @@ import * as Icon from "@_resources/icons"
 import { Alert, Box, Button, CircularProgress, FormControlLabel, Switch, TextField, ToggleButton, ToggleButtonGroup, Typography } from "@mui/material"
 import _ from "ansuko"
 import { ParseRedisUrl } from "kazamap-shared/setup/connection"
+import { RestoreSecrets } from "kazamap-shared/setup/secrets"
 import type { AnyObject } from "kazamap-shared/types"
 import type { BuiltinRedisTarget } from "kazamap-shared/types/setup"
 import { useCallback, useState } from "react"
@@ -94,6 +95,9 @@ const RedisForm = ({ value, base, onChange, onReplace, memory, mode, builtinRedi
 
     // Values from before returning to the bundled one (restored when switched again; kept in memory so they survive tab changes; same way of writing as the auth form)
     const lastExternal = (memory.redis as { external?: AnyObject } | undefined)?.external
+
+    // The same rule as the api's (base still holds the marker, which is enough to compare), so the field says it before a test or a save does
+    const reenterPassword = RestoreSecrets("redis", value, base).errors.includes("password")
 
     const key = connectionKey(value)
     const current = test?.key === key ? test : undefined
@@ -239,6 +243,7 @@ const RedisForm = ({ value, base, onChange, onReplace, memory, mode, builtinRedi
                         value={value.password}
                         original={base.password}
                         onChange={v => setOptional("password", v)}
+                        reenter={reenterPassword}
                         autoComplete="new-password"
                     />
                 </Box>

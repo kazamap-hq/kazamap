@@ -67,6 +67,9 @@ export interface SettingsSaveResult {
     configChanged: boolean
 }
 
+/** Codes left on a section that passed its own check but was not written because another section failed */
+const INTERRUPTED_CODES = ["CHECK_CONFIG", "CHECKED"]
+
 type Phase = "idle" | "mail_checking" | "saving" | "done"
 
 /**
@@ -90,8 +93,8 @@ const unreadableLostOf = (s: SettingsSection, draft: SetupDraft, secrets: GetCon
 interface Props {
     draft: SetupDraft
     revision: string
-    /** Back (after saving, passes the result; the parent reloads) */
-    onBack: (result?: SettingsSaveResult) => void
+    /** Back (after saving, passes the result; the parent reloads). failed is the section to fix, if a save failed */
+    onBack: (result?: SettingsSaveResult, failed?: SettingsSection) => void
     /** Reload (drops changes) */
     onReload: () => void
 }
@@ -192,6 +195,10 @@ export const SettingsReview = ({ draft, revision, onBack, onReload }: Props) => 
     const restartItems = done ? changed.filter(s => outcomes[s]?.state === "saved").flatMap(s =>
         ApplyOf(s) === "restart" ? [SL[s].title] : RestartKeysChanged(draft, s)) : []
 
+    // The section to open when going back: the one with its own error first, then one that was only interrupted
+    const notSaved = changed.filter(s => outcomes[s] && outcomes[s].state !== "saved")
+    const failed = mailError ? "mail" : notSaved.find(s => !INTERRUPTED_CODES.includes(StatusOf(s, statuses) ?? "")) ?? notSaved[0]
+
     const format = (value: unknown, secret: boolean) => {
         if (value === undefined) { return LR.empty }
         if (secret) { return LR.masked }
@@ -220,7 +227,7 @@ export const SettingsReview = ({ draft, revision, onBack, onReload }: Props) => 
         }
         const StatusIcon = outcome.state === "partly" ? Icon.Warning : Icon.Error
         // Stopped at the check step (another section's failure stopped it before writing)
-        const detail = !outcome.code ? "" : ["CHECK_CONFIG", "CHECKED"].includes(outcome.code) ? interrupted : label(outcome.code)
+        const detail = !outcome.code ? "" : INTERRUPTED_CODES.includes(outcome.code) ? interrupted : label(outcome.code)
         return (
             <Box style={styles.status}>
                 <StatusIcon fontSize="small" color={outcome.state === "partly" ? "warning" : "error"} />
@@ -304,7 +311,7 @@ export const SettingsReview = ({ draft, revision, onBack, onReload }: Props) => 
                 })}
 
                 <Box sx={{ display: "flex", justifyContent: "flex-end", gap: 1.5, flexWrap: "wrap" }}>
-                    <Button variant="outlined" startIcon={<Icon.Back />} onClick={() => onBack(result)} disabled={busy}>
+                    <Button variant="outlined" startIcon={<Icon.Back />} onClick={() => onBack(result, failed)} disabled={busy}>
                         {done ? L.close : L.back}
                     </Button>
                     {/* Once something was written the config file version changed, so continue only after a reload (going back makes the parent reload) */}
