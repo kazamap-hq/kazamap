@@ -6,7 +6,7 @@ kazamap のコードは [Apache License 2.0](LICENSE) で、誰でも自由に�
 
 名前を守る目的は一つだけです。**利用者が「これは kazamap だ」と信じて自分のデータベースの上で動かすものが、本当に kazamap であるようにすること。** kazamap について話したり、広めたり、一緒に使うものを作ったりするのを妨げるつもりはありません。
 
-> 「kazamap」は日本で商標を出願済みです（2026 年 12 月・第 9 類と第 42 類）。出願人はメンテナで、kazamap を運営する会社ができたら、その会社に移します。
+> 「kazamap」は日本で商標を出願済みです（商願2026-146668、2026 年 12 月・第 9 類と第 42 類）。出願人はメンテナで、kazamap を運営する会社ができたら、その会社に移します。
 
 ## 自由に使ってよいもの（許可も連絡も要りません）
 
@@ -74,7 +74,7 @@ kazamap's code is licensed under the [Apache License 2.0](LICENSE) and is free f
 
 We protect the name for one reason only: **when people run something on top of their database because they trust it is kazamap, it should really be kazamap.** We do not want to get in the way of anyone talking about kazamap, promoting it, or building things that work with it.
 
-> An application to register "kazamap" as a trademark has been filed in Japan (December 2026, Classes 9 and 42). The applicant is the maintainer; the mark will be transferred to the company that runs kazamap once it is established.
+> An application to register "kazamap" as a trademark has been filed in Japan (application no. 2026-146668, December 2026, Classes 9 and 42). The applicant is the maintainer; the mark will be transferred to the company that runs kazamap once it is established.
 
 ## Uses that need no permission
 
