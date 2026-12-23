@@ -366,6 +366,40 @@
         "password"
       ]
     ],
+    "redis: the masked values give the same answer as the real ones (unchanged, tls off, host, port, DB number)": [
+      {
+        "onScreen": [],
+        "inApi": []
+      },
+      {
+        "onScreen": [
+          "password"
+        ],
+        "inApi": [
+          "password"
+        ]
+      },
+      {
+        "onScreen": [
+          "password"
+        ],
+        "inApi": [
+          "password"
+        ]
+      },
+      {
+        "onScreen": [
+          "password"
+        ],
+        "inApi": [
+          "password"
+        ]
+      },
+      {
+        "onScreen": [],
+        "inApi": []
+      }
+    ],
     "redis: a placeholder passes when tls stays on, is turned on or stays off": [
       [],
       [],

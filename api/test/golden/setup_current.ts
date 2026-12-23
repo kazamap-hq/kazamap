@@ -183,6 +183,12 @@ const run = async () => {
         "a placeholder pointing at another row's secret is an error (token in headers)": restore("app", { notify: { webhooks: [{ type: "json", url: { $secret: "notify.webhooks.2.url" }, headers: { $secret: "notify.webhooks.1.token" } }] } }, appNow).errors,
         "a placeholder without an original value is an error": restore("redis", { host: "h", password: { $secret: "password" } }, { host: "h" }).errors,
         "redis: a placeholder is an error when tls is turned off": [{}, { tls: false }].map(tls => restore("redis", { host: "h", port: 6379, password: { $secret: "password" }, ...tls }, { host: "h", port: 6379, password: SECRETS.redis, tls: true }).errors),
+        // The settings screen warns with the same function while it only has the masked values (setup_wizard/sections/redis.tsx)
+        "redis: the masked values give the same answer as the real ones (unchanged, tls off, host, port, DB number)": [{}, { tls: undefined }, { host: "other" }, { port: 6380 }, { database: 3 }].map(patch => {
+            const real = { host: "h", port: 6379, database: 0, password: SECRETS.redis, tls: true }
+            const value = { ...MaskSecrets("redis", real), ...patch }
+            return { onScreen: restore("redis", value, MaskSecrets("redis", real)).errors, inApi: restore("redis", value, real).errors }
+        }),
         "redis: a placeholder passes when tls stays on, is turned on or stays off": [[true, true], [undefined, true], [false, true], [false, undefined]].map(([from, to]) => restore("redis", { host: "h", port: 6379, password: { $secret: "password" }, tls: to }, { host: "h", port: 6379, password: SECRETS.redis, tls: from }).errors),
         "a top-level placeholder is an error": restore("auth", { $secret: "client_secret" }, { client_secret: SECRETS.oidc }).errors,
         "secrets follow their webhooks when reordered": keptOf(restore("app", { notify: { webhooks: [hooks[2], hooks[0], hooks[1]] } }, appNow).value),

@@ -1211,6 +1211,7 @@ const SETUP_EN_US = {
     secret_input: {
         kept: "Set (unchanged)",
         kept_hint: "The saved value is kept as is (it is not shown on screen).",
+        reenter: "The saved value cannot be used with this connection. Press \"Change\" and enter it again (so it is not sent to another server or without encryption).",
         change: "Change",
         keep: "Keep the saved value",
     },
