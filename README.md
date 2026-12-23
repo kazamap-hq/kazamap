@@ -18,6 +18,9 @@
 Your data stays in PostgreSQL. kazamap adds the screens, the tile server and the import pipeline around it: pick a
 public dataset or drop a file, and it becomes a table you can see on a map, edit, style and share, all in the browser.
 
+**Already using QGIS? Keep it.** Both work on the same PostGIS tables. Do the analysis and heavy editing in QGIS, and
+give everyone else a browser link to view and fix the data, with nothing to install.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/guide/shots/dark/map-steps.webp">
   <img src="docs/guide/shots/light/map-steps.webp" alt="A world map of countries coloured in steps by population, with the style panel open">
@@ -45,7 +48,8 @@ public dataset or drop a file, and it becomes a table you can see on a map, edit
   an OIDC provider (Entra ID, Keycloak, Cognito, ...) or Firebase
 - **A tile cache you control.** Per layer: query directly, serve from cache, or let kazamap decide. Rebuilt caches are
   swapped in atomically, and tiles export to PMTiles
-- **Nothing leaves your server by default.** No sign-up, no telemetry
+- **No telemetry, no sign-up.** kazamap contacts outside services only for what you choose, such as basemaps, public
+  datasets and AI
 
 ## Quick start
 
