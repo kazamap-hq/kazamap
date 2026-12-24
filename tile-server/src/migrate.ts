@@ -10,6 +10,7 @@ import _ from "ansuko"
 import { getBaseDir } from "kazamap-shared/node-util"
 import { AnyObject } from "kazamap-shared/types"
 import { AdvisoryLockArgs, Close as DBClose, CurrentTenant, DEFAULT_TENANT, ExpandSchema, First, GetClient, GetConnectionUser, GetRoleMode, GetSystemPrefix, GetSystemRole, GetSystemSchemaName, LoginPasswordsForSetup, Query, RenderConnectionUser, RunInTenant, SetDefaultConnectionTimeoutSec, ValidConfig } from "kazamap-shared/helpers/db"
+import { DB_WAIT_SEC, WaitForDb } from "kazamap-shared/helpers/db_wait"
 import { Get as ConfigGet } from "kazamap-shared/helpers/config"
 import { PrepareOwnerRole, PrepareOwnerUpgrade, PrepareRenderRole, WithOwnerRole, type OwnerRoleError, type OwnerUpgradeError } from "kazamap-shared/helpers/owner_role"
 import { TileCacheSchemaName, TileSystemSchemaTooLong } from "kazamap-shared/helpers/schema_acl"
@@ -845,6 +846,14 @@ const cli = async (): Promise<void> => {
         if (targets.length === 0) {
             console.log(clc.yellow("[Migrate] no db.yaml (DATABASE_URL is not set either); skipping"))
             return
+        }
+        // Nothing runs this migrate again, so do not miss a database that is starting together with the tile-server.
+        // Only for default: a tenant's database that is down must not hold up the startup of the others
+        if (hasDefault && !OwnerModeRole()) {
+            await WaitForDb({
+                connect: async () => { await (await GetClient()).end() },
+                onWait: code => console.log(clc.yellow("[Migrate]"), `the database does not accept connections yet (${code}); waiting up to ${DB_WAIT_SEC} seconds`),
+            })
         }
         if (!await MigrateTenants(targets)) { process.exit(1) }
         return
