@@ -46,5 +46,10 @@
     "s2-pmtiles": "^1.1.2",
     "s2-tilejson": "1.13.0",
     "semver": "^7.8.4"
+  },
+  "overrides": {
+    "bullmq": {
+      "semver": "$semver"
+    }
   }
 }

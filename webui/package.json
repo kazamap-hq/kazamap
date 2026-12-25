@@ -75,6 +75,12 @@
     "vite": "^8.0.12"
   },
   "overrides": {
-    "@kazamap/draw": "$@kazamap/draw"
+    "@kazamap/draw": "$@kazamap/draw",
+    "monaco-editor": {
+      "dompurify": "$dompurify"
+    },
+    "@firebase/firestore": {
+      "@grpc/grpc-js": "^1.14.7"
+    }
   }
 }
