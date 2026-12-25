@@ -91,5 +91,10 @@
     "esbuild": "^0.28.0",
     "recheck": "^4.5.0",
     "typescript": "^6.0.3"
+  },
+  "overrides": {
+    "bullmq": {
+      "semver": "$semver"
+    }
   }
 }
