@@ -16,6 +16,7 @@ import { getBaseDir } from "kazamap-shared/node-util"
 import { AnyObject, DBOptions } from "kazamap-shared/types"
 import type { DbVersionStatus } from "kazamap-shared/types/setup"
 import { ExpandSchema, First, GetClient, GetSystemPrefix, GetSystemSchemaName, Query } from "kazamap-shared/helpers/db"
+import { DB_WAIT_SEC, WaitForDb } from "kazamap-shared/helpers/db_wait"
 import { Get as ConfigGet } from "kazamap-shared/helpers/config"
 import { BUILTIN_DB_EXTENSIONS, PrepareOwnerUpgrade, WithOwnerRole, type OwnerUpgradeError } from "kazamap-shared/helpers/owner_role"
 import { SuPassword } from "kazamap-shared/helpers/su_password"
@@ -562,7 +563,13 @@ const cli = async (): Promise<void> => {
             process.exit(1)
         }
         const role = OwnerModeRole()
-        return role ? skipStartupMigrate(role) : main()
+        if (role) { return skipStartupMigrate(role) }
+        // Nothing runs this migrate again, so do not miss a database that is starting together with the api
+        await WaitForDb({
+            connect: async () => { await (await GetClient()).end() },
+            onWait: code => console.log(clc.yellow("[Migrate]"), `the database does not accept connections yet (${code}); waiting up to ${DB_WAIT_SEC} seconds`),
+        })
+        return main()
     }
     if (!suUser.trim()) {
         console.error(clc.red("[Migrate]"), "--su-user needs the admin user name")

@@ -1,0 +1,38 @@
+{
+  "ready at once": {
+    "ready": true,
+    "attempts": 1,
+    "waits": []
+  },
+  "ready after starting up": {
+    "ready": true,
+    "attempts": 6,
+    "waits": [
+      "ENOTFOUND"
+    ]
+  },
+  "wrong password: no wait": {
+    "ready": false,
+    "attempts": 1,
+    "waits": []
+  },
+  "wrong password after starting up": {
+    "ready": false,
+    "attempts": 2,
+    "waits": [
+      "57P03"
+    ]
+  },
+  "timeout: no wait": {
+    "ready": false,
+    "attempts": 1,
+    "waits": []
+  },
+  "never ready": {
+    "ready": false,
+    "retried": true,
+    "waits": [
+      "ECONNREFUSED"
+    ]
+  }
+}
