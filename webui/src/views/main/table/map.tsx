@@ -174,7 +174,8 @@ const styles = {
     toolbar: {
         position: "absolute",
         top: "8px",
-        insetInlineStart: "8px",
+        // Right of the search button (MapSearch)
+        insetInlineStart: "52px",
         zIndex: 2,
         display: "flex",
         flexDirection: "row",
@@ -182,7 +183,7 @@ const styles = {
         flexWrap: "wrap",
         gap: "0.5rem",
         // Top right has the navigation and the basemap switch
-        maxWidth: "calc(100% - 64px)",
+        maxWidth: "calc(100% - 108px)",
     },
     progress: {
         position: "absolute",
