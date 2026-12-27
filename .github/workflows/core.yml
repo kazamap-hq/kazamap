@@ -4,11 +4,14 @@
 # The main golden tests (npm run test:golden) expect no packs. Golden tests with jp run locally with plugins/all_jp/test/golden/run.sh
 name: core
 
-# Runs only when started by hand until release (golden tests run locally).
-# TODO: rebuild the CI once the public environment and the country or region pack repositories exist.
-# (Original triggers to restore: push on branches: [main] and pull_request)
 on:
+  push:
+    branches: [main]
+  pull_request:
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 concurrency:
   group: core-${{ github.ref }}
