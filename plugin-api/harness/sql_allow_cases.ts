@@ -166,14 +166,13 @@ const keyPack = (id: string, keySql: string) => ({
 })
 console.warn = () => {}
 const startup = LoadPacks([keyPack("sa", "lpad({value}, 5, '0')"), keyPack("sb", "\"pg_read_file\"({value})"), keyPack("sc", "(SELECT {value} FROM pg_shadow)")])
-const startupPacks = Packs().map(p => p.manifest.id)
 const startupFailures = PackFailures()
 console.warn = warn
 UseCodeKeySqlCheck(null)
 const startupResult = {
     "s1 通るものは読み込む": startup.packs.map(p => p.manifest.id),
     "s2 落ちたものは読み込まない": startup.failures,
-    "s3 今のパックと全世界の層は通る": { packs: startupPacks, failures: startupFailures },
+    "s3 今のパックと全世界の層は通る": { failures: startupFailures },
 }
 if (startupResult["s1 通るものは読み込む"].join() !== "sa") { failures.push(`s1：${JSON.stringify(startupResult["s1 通るものは読み込む"])}`) }
 if (startup.failures.length !== 2 || !startup.failures.every(f => f.error.includes("keySql is not allowed"))) { failures.push(`s2：${JSON.stringify(startup.failures)}`) }
@@ -186,15 +185,14 @@ const appliedAst = await pgParse(applied)
 const assembly = { "a1 行コメントの後ろも残る": { sql: applied, from: appliedAst.stmts[0]?.stmt.SelectStmt?.fromClause?.length ?? 0 } }
 if (assembly["a1 行コメントの後ろも残る"].from !== 1) { failures.push(`a1：${JSON.stringify(assembly)}`) }
 
-// ---- the current packs (plugins.gen.ts) report nothing
-const packs: Record<string, SqlProblem[]> = {}
+// ---- the current packs (plugins.gen.ts) report nothing. Not in the golden: which packs are present depends on the checkout
 for (const p of Packs()) {
-    packs[p.manifest.id] = await CheckPackSql(p.pack, p.manifest.id, parsers)
-    if (packs[p.manifest.id].length) { failures.push(`パック ${p.manifest.id}：${JSON.stringify(packs[p.manifest.id])}`) }
+    const problems = await CheckPackSql(p.pack, p.manifest.id, parsers)
+    if (problems.length) { failures.push(`パック ${p.manifest.id}：${JSON.stringify(problems)}`) }
 }
 close()
 
-const actual = JSON.stringify({ cases: results, registry, startup: startupResult, assembly, packs }, null, 2) + "\n"
+const actual = JSON.stringify({ cases: results, registry, startup: startupResult, assembly }, null, 2) + "\n"
 if (UPDATE) {
     writeFileSync(GOLDEN_PATH, actual)
     console.log(`[SQL_ALLOW] golden を書き直した：${path.relative(process.cwd(), GOLDEN_PATH)}`)
