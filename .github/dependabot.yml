@@ -1,0 +1,52 @@
+# Keeps the actions (pinned to commits in .github/workflows), the npm packages and the crates up to date. A release is
+# proposed only once it is two weeks old. Security fixes do not wait: they come from Dependabot security updates (enabled
+# in the repository settings), which neither this cooldown nor the update-types under ignore hold back.
+# core.yml does not run on pull requests: start it by hand on the branch before merging an update
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 14
+    groups:
+      actions:
+        patterns: ["*"]
+  - package-ecosystem: npm
+    directories:
+      - /
+      - /api
+      - /docs-site
+      - /mcp
+      - /shared
+      - /tile-server
+      - /webui
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 14
+    groups:
+      # Minor and patch releases in one pull request; a major release comes on its own
+      npm:
+        update-types: [minor, patch]
+    ignore:
+      # Follows the Node version of the images and CI (24), not the newest Node
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+      # Pinned: the DuckDB extensions and the import code are checked against one DuckDB version. Raised by hand
+      - dependency-name: "@duckdb/*"
+        update-types: ["version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch"]
+  - package-ecosystem: cargo
+    directory: /render
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 14
+    groups:
+      cargo:
+        update-types: [minor, patch]
+    ignore:
+      # Pinned: it decides what the raster tiles look like. Raised by hand
+      - dependency-name: "maplibre_native"
+        update-types: ["version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch"]
