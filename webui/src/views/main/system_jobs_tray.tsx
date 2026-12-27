@@ -7,6 +7,7 @@ import type { SystemJob } from "kazamap-shared/types/system_job"
 import { useState } from "react"
 import { useClearSystemJobs, useSystemJobs } from "./system_jobs_api"
 import { GeneratedBuildStatus } from "./system_settings/generated_basemap_build_status"
+import { GeneratedErrorText } from "./system_settings/generated_basemap_progress"
 import { useGeocodePlaceStageText } from "./system_settings/geocode_place_progress"
 
 // Job tray in the header (admin only; GET /system/jobs: building blank basemaps and search town/lot-number data).
@@ -49,7 +50,7 @@ const SETTINGS_TARGETS: Record<SystemJob["kind"], SystemJobSettingsTarget> = {
 
 /** Header icon and popover listing the jobs. Renders nothing for non-admins or when there is nothing to show. */
 export const SystemJobsTray = ({ admin, onShowSettings }: { admin: boolean, onShowSettings: (target: SystemJobSettingsTarget) => void }) => {
-    const { settings: { jobs: L } } = useSetupLocale()
+    const { settings: { jobs: L, generated_basemaps: GL } } = useSetupLocale()
     const locale = useLocaleKey()
     const jobs = useSystemJobs(admin)
     const clear = useClearSystemJobs()
@@ -98,7 +99,7 @@ export const SystemJobsTray = ({ admin, onShowSettings }: { admin: boolean, onSh
                                     {j.finished_at
                                         ? (
                                             <Typography variant="caption" color={j.status === "error" ? "error" : "success.main"} sx={{ overflowWrap: "anywhere" }}>
-                                                {(j.status === "error" ? L.error.replace("{message}", j.error ?? "") : L.done).replace("{time}", new Date(j.finished_at).toLocaleString())}
+                                                {(j.status === "error" ? L.error.replace("{message}", j.kind === "generated_basemap" ? GeneratedErrorText(GL, j.error ?? "") : j.error ?? "") : L.done).replace("{time}", new Date(j.finished_at).toLocaleString())}
                                             </Typography>
                                         )
                                         : j.kind === "generated_basemap"
