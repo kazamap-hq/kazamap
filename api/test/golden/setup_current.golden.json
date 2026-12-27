@@ -406,6 +406,23 @@
       [],
       []
     ],
+    "mail: a placeholder is an error when secure is turned off": [
+      [
+        "pass"
+      ],
+      [
+        "pass"
+      ]
+    ],
+    "mail: a placeholder passes when secure stays on, is turned on or stays off": [
+      [],
+      [],
+      [],
+      []
+    ],
+    "mail written in app: a placeholder is an error when secure is turned off": [
+      "mail.pass"
+    ],
     "a top-level placeholder is an error": [
       "$secret"
     ],
