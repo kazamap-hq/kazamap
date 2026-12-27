@@ -3,6 +3,8 @@ import { RasterEnabled } from "@src/manager/raster"
 import { GetGlyphs, GetSprite } from "@src/manager/render_assets"
 import { ServiceDef } from "@src/router"
 
+const assetHeaders = (contentType: string) => ({ "Content-Type": contentType, "X-Content-Type-Options": "nosniff" })
+
 /**
  * `POST /render/png` only passes authentication and returns 501 at once, with no logic: an explicit out-of-scope stub,
  * rather than a broken stub that pretends to work.
@@ -21,7 +23,7 @@ const RenderService = () => {
         if (!key || !fontstack || !range || rest.length) { return ResponseStatusCode(404) }
         const asset = await GetGlyphs(key, fontstack, range)
         if (!asset) { return ResponseStatusCode(404) }
-        return { statusCode: 200, headers: { "Content-Type": asset.contentType }, body: asset.body }
+        return { statusCode: 200, headers: assetHeaders(asset.contentType), body: asset.body }
     }, { allowGuest: true, enableSubPath: true }]
 
     /** `GET /render/sprite/<base64url of the original URL>[@2x].json|png` */
@@ -30,7 +32,7 @@ const RenderService = () => {
         if (!file || rest.length) { return ResponseStatusCode(404) }
         const asset = await GetSprite(file)
         if (!asset) { return ResponseStatusCode(404) }
-        return { statusCode: 200, headers: { "Content-Type": asset.contentType }, body: asset.body }
+        return { statusCode: 200, headers: assetHeaders(asset.contentType), body: asset.body }
     }, { allowGuest: true, enableSubPath: true }]
 
     const get_status: ServiceDef = async () => ResponseJson({ enabled: RasterEnabled() })

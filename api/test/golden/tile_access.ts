@@ -14,13 +14,15 @@
 // - No keys, or simple mode: behavior is unchanged (no gate).
 // - The feature attribute API (/tiles/:id/.../features, /maps/:public_id/.../features) uses the same tokens. A map's attributes use the map token (map:<public_id>),
 // and only the layers placed on the map (layer_ids) are queried, even if the style points at other layers.
+// - Fonts and sprites (/render/glyphs, /render/sprite): the Content-Type is fixed per kind, whatever the origin says (an origin that answers HTML).
 // Not checked: raster, map images and internal markers of the render worker (these need the RENDER_URL worker and Redis; check on dev).
 //
 //   cd api && npx tsx test/golden/tile_access.ts
 
 import { spawn } from "node:child_process"
 import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs"
-import { createServer } from "node:net"
+import { createServer as createHttpServer } from "node:http"
+import { createServer, type AddressInfo } from "node:net"
 import { tmpdir } from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
@@ -140,6 +142,7 @@ interface Fetched {
 }
 
 interface Server {
+    base: string
     create: (id: string, extra?: Record<string, unknown>) => Promise<number>
     /** Sends JSON with the admin key (PATCH /layers/:id, GET /layers?ids=). Returns the status and body. */
     admin: (method: string, urlPath: string, body?: unknown) => Promise<{ status: number, body: any }>
@@ -166,6 +169,7 @@ const withServer = async <T>(db: Record<string, unknown>, env: Record<string, st
     const base = `http://127.0.0.1:${port}`
     const adminHeaders = { Authorization: `Bearer ${KEY}` }
     const server: Server = {
+        base,
         create: async (id, extra = {}) => {
             const res = await fetch(`${base}/layers`, {
                 method: "POST", headers: { ...adminHeaders, "Content-Type": "application/json" },
@@ -242,6 +246,36 @@ const queryCache = (f: Fetched, exp: number) => {
         "no immutable": !(f.cache ?? "").includes("immutable"),
         "max-age at most the remaining life of the token": maxAge <= exp - nowSeconds() + 1,
     }
+}
+
+/** The origin sends text/html for everything. The first request goes to the origin, the second (after it is closed) is answered from what was kept. */
+const fontsAndSprites = async () => {
+    const html = "<script>alert(1)</script>"
+    const origin = createHttpServer((_req, res) => { res.writeHead(200, { "Content-Type": "text/html" }); res.end(html) })
+    await new Promise<void>(resolve => origin.listen(0, "127.0.0.1", resolve))
+    const glyphs = "http://fonts.example/{fontstack}/{range}.pbf"
+    const sprite = "http://fonts.example/sprite"
+    await admin.query(`UPDATE ${SCHEMA}.map_configs SET style = $1 WHERE layer_id = $2`, [{ version: 8, sources: {}, layers: [], glyphs, sprite }, PUBLIC])
+    const key = (url: string) => Buffer.from(url).toString("base64url")
+    const env = {
+        RENDER_ASSET_DIR: path.join(tmp, "render-assets"),
+        RENDER_ASSET_ORIGINS: `http://fonts.example=http://127.0.0.1:${(origin.address() as AddressInfo).port}`,
+    }
+    const read = () => withServer({}, env, async s => {
+        const get = async (urlPath: string) => {
+            const res = await fetch(`${s.base}${urlPath}`)
+            return { status: res.status, type: res.headers.get("content-type"), nosniff: res.headers.get("x-content-type-options"), same_body: await res.text() === html }
+        }
+        return {
+            "glyphs": await get(`/render/glyphs/${key(glyphs)}/Any/0-255.pbf`),
+            "sprite .json": await get(`/render/sprite/${key(sprite)}.json`),
+            "sprite @2x.png": await get(`/render/sprite/${key(sprite)}@2x.png`),
+            "URL not in a saved style": (await get(`/render/sprite/${key("http://fonts.example/other")}.json`)).status,
+        }
+    })
+    const fetched = await read()
+    await new Promise(resolve => { origin.close(resolve); origin.closeAllConnections() })
+    return { "fetched from the origin": fetched, "kept copy (the origin is down)": await read() }
 }
 
 const run = async () => {
@@ -375,6 +409,8 @@ const run = async () => {
     out["04 simple mode x keys set (the gate is strict mode only)"] = await withServer({}, keysOn, async s => ({
         "private layer (no token)": await s.get(tilePath(PRIVATE)),
     }))
+
+    out["05 fonts and sprites (the origin answers HTML)"] = await fontsAndSprites()
 
     await cleanup()
     await admin.end()
