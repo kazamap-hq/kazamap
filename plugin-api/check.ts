@@ -409,6 +409,9 @@ for (const b of pack?.generatedBasemaps ?? []) {
     })
     review("Basemaps built from masters (layers, and hosts fetched by the style template; the core adds the source " + GENERATED_SOURCE + ")",
         `${b.id}${b.variants ? ` (variants ${b.variants.map(v => v.id).join(", ")})` : ""}: ${layers.join("; ")}${urls.length ? ` / ${[...new Set(urls.map(hostOf))].join(", ")}` : ""} / attribution ${b.attribution}`)
+    if (b.prebuilt) {
+        review("Ready-made basemaps (downloaded by the api and delivered to users as they are)", `${b.id}: ${b.prebuilt.url} (sha256 ${b.prebuilt.sha256}, ${b.prebuilt.bytes} bytes)`)
+    }
 }
 
 // ------------------------------------------------------------------ attribution HTML

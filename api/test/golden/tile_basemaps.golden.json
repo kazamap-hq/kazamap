@@ -139,6 +139,7 @@
       ]
     }
   },
+  "05b passes the check of ready-made files": "ok",
   "06 tiles": {
     "z2 (state only)": {
       "tile": "2/3/1",
@@ -311,6 +312,132 @@
       "the half-built file was removed": true
     }
   },
+  "08c ready-made file: not accepted": {
+    "without a key is 401": 401,
+    "another content type": {
+      "status": 415,
+      "reason": "invalid_parameter",
+      "message": "Content-Type must be application/vnd.pmtiles"
+    },
+    "no usable header": {
+      "status": 422,
+      "reason": "invalid_parameter",
+      "message": "X-Basemap-File must be a JSON object in base64url"
+    },
+    "unknown key in the header": {
+      "status": 422,
+      "reason": "invalid_parameter",
+      "message": "X-Basemap-File: unknown keys path"
+    },
+    "sha256 format": {
+      "status": 422,
+      "reason": "invalid_parameter",
+      "message": "sha256 is invalid"
+    },
+    "too large": {
+      "status": 422,
+      "reason": "invalid_parameter",
+      "message": "bytes must be 1-2147483648"
+    },
+    "basemap id format": {
+      "status": 404,
+      "reason": "not_found",
+      "message": "not_found"
+    },
+    "contents changed on the way": {
+      "status": 422,
+      "reason": "basemap_file_invalid",
+      "message": "sha256: differs from the description"
+    },
+    "longer than the header says": {
+      "status": 422,
+      "reason": "basemap_file_invalid",
+      "message": "size: more than the expected 25453 bytes"
+    },
+    "shorter than the header says": "basemap_file_invalid",
+    "file of another basemap": {
+      "status": 422,
+      "reason": "basemap_file_invalid",
+      "message": "metadata: name is not the basemap id"
+    },
+    "other layers than the file has": {
+      "status": 422,
+      "reason": "basemap_file_invalid",
+      "message": "metadata: vector_layers differ from the layers of the description"
+    },
+    "served version unchanged": true,
+    "nothing served for the other basemap": 404,
+    "files": {
+      "zz_blank": 1,
+      "zz_other": 0
+    }
+  },
+  "08d ready-made file: the sender went away": {
+    "row": {
+      "status": "error",
+      "error_message": "the upload stopped: aborted"
+    },
+    "served version unchanged": true,
+    "files": 1
+  },
+  "08e ready-made file: accepted": {
+    "409 while building, with the running job": {
+      "status": 409,
+      "reason": "basemap_build_running",
+      "same_job": true
+    },
+    "409 while another tile-server may be receiving, without a job": {
+      "status": 409,
+      "reason": "basemap_build_running",
+      "job": null
+    },
+    "status": 200,
+    "row": {
+      "status": "active",
+      "error_message": null,
+      "tile_url": "/basemaps/zz_blank/latest.pmtiles",
+      "min_zoom": 0,
+      "max_zoom": 14,
+      "tiles_total": 79,
+      "tiles_done": 79,
+      "tile_count": 79,
+      "tile_contents": 0,
+      "contents_fewer_than_tiles": true,
+      "has_bytes": true
+    },
+    "served now": true,
+    "rows": 1,
+    "files": 1,
+    "info is what was sent": true,
+    "info without a key is 401": 401,
+    "info of an unknown basemap": 404
+  },
+  "08f info of a build": {
+    "status": 200,
+    "tile_count": 79,
+    "min_zoom": 0,
+    "max_zoom": 14,
+    "layers": [
+      "state",
+      "county",
+      "county_label"
+    ],
+    "sha256 is that of the served file": true
+  },
+  "08g the api's calls": {
+    "refused before the file is read (the answer still arrives)": {
+      "status": 404,
+      "reason": "not_found",
+      "message": "not_found"
+    },
+    "accepted": {
+      "status": "active",
+      "tile_url": "/basemaps/zz_blank/latest.pmtiles",
+      "served now": true
+    },
+    "info is what was sent": true,
+    "info of an unknown basemap": null
+  },
   "09 latest.pmtiles format": {
     "unknown basemap": 404,
     "a name other than latest": 404
@@ -318,6 +445,8 @@
   "10 a file_path outside the storage location is not served": 404,
   "11 TILE_SERVER_AUTH=none": {
     "POST without a key is 401 (requireApiKey)": 401,
-    "job without a key is also 401": 401
+    "job without a key is also 401": 401,
+    "PUT file without a key is also 401": 401,
+    "info without a key is also 401": 401
   }
 }

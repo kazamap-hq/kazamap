@@ -392,6 +392,8 @@ const collectHosts = (items: Record<string, unknown>, styleUrls: readonly string
             }
             // Basemaps (fetched by the user's browser)
             if (key.startsWith("basemaps/") && ["tiles", "url"].includes(keyPath[0]) && isUrl(s)) { add("browser", s); return }
+            // Ready-made basemaps (fetched by the api)
+            if (key.startsWith("generatedBasemaps/") && keyPath[0] === "prebuilt" && keyPath[1] === "url") { add("api", s); return }
             // Font sources (fetched by the build)
             if (key.startsWith("fontSources/") && isUrl(s)) { add("build", s); return }
             if (isUrl(s)) { add("link", s) }
@@ -459,6 +461,7 @@ const L2_KEYS: Record<string, string> = {
     licenseClass: "License class",
     boundaryPolicy: "Boundary line policy",
     ai: "Description for the AI (ai texts)",
+    prebuilt: "Ready-made basemap (fetched by the api and delivered to users)",
 }
 /** Manifest fields at L4 (they change how packs are loaded and expanded in the build) */
 const MANIFEST_L4 = ["apiVersion", "kind", "packs"]

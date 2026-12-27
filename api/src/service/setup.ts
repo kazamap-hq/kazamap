@@ -37,7 +37,7 @@ import { AuditActorOf } from "@src/manager/audit_log"
 import { WarnApiSystemSchemaAcl } from "@src/manager/tile_connection_check"
 import { WarnRoleLogins } from "kazamap-shared/helpers/role_check"
 import { LoginRoleNameOf, ReadCreateRolesInput } from "kazamap-shared/setup/create_roles"
-import { GeneratedBasemapError, GeneratedBasemapProgresses, StartGeneratedBasemapBuild } from "@src/manager/generated_basemaps"
+import { GeneratedBasemapError, GeneratedBasemapProgresses, ReadSetupGeneratedBasemaps, StartGeneratedBasemapBuild, StartGeneratedBasemapImport } from "@src/manager/generated_basemaps"
 import { GeocodePlaceBuildState, GeocodePlaceError, StartGeocodePlaceBuild } from "@src/manager/geocode_place_jobs"
 import { DiscardSetupFonts, FONT_ZIP_CONTENT_TYPES, FontInstallFailure, FontStoreAvailable, InstallSetupFonts, NewSetupFontStage, ReadSetupFontUploads, ReceiveFontZip, SweepFontStoreTemp } from "@src/manager/fonts"
 import { FONT_PACK_LIMITS, type GetSetupFontsResult, type PostSetupFontResult, type SetupFontResult } from "kazamap-shared/types/fonts"
@@ -96,20 +96,20 @@ const restoredSection = (section: SecretSection, value: AnyObject | undefined): 
  */
 const setupHints = (): SetupHints => PublicUrlEnvOf()
 
-/** Interval for streaming the progress of blank basemaps built after applying, and the maximum count accepted in the body */
+/** Interval for streaming the progress of blank basemaps prepared after applying */
 const GENERATED_RELAY_MS = 3000
-const GENERATED_MAX = 20
 
 /**
- * After applying, starts building the chosen blank basemaps and the search's town blocks and block numbers, and streams progress:
+ * After applying, starts building (or downloading) the chosen blank basemaps and the search's town blocks and block numbers, and streams progress:
  * event: generated_basemaps ({ basemaps: GeneratedBasemapProgress[] }) and event: geocode_places (SetupGeocodePlaceProgress)
  * until they finish, fail or the screen closes. Jobs continue after closing. Failing to build does not roll back setup.
  */
-const relayGeneratedBasemaps = async (ids: string[], places: boolean, res: Response, closed: () => boolean): Promise<void> => {
+const relayGeneratedBasemaps = async (chosen: ReturnType<typeof ReadSetupGeneratedBasemaps>, places: boolean, res: Response, closed: () => boolean): Promise<void> => {
+    const ids = chosen.map(c => c.id)
     const failed = new Map<string, string>()
-    for (const id of ids) {
+    for (const { id, prebuilt } of chosen) {
         try {
-            await StartGeneratedBasemapBuild(id)
+            await (prebuilt ? StartGeneratedBasemapImport(id, { source: "prebuilt" }, null) : StartGeneratedBasemapBuild(id))
         } catch (e) {
             const reason = e instanceof GeneratedBasemapError ? e.reason : (e as Error)?.message ?? String(e)
             console.warn("[SETUP]", "failed to start the generated basemap", id, reason)
@@ -174,13 +174,13 @@ const SetupService = () => {
         if (!params.data?.db || !params.data.redis || !params.data.app) {
             return void res.status(503).end()
         }
-        // Blank basemaps to build after applying (list of ids). Not written to config, so removed before InitialSetup
+        // Blank basemaps to prepare after applying (SetupGeneratedBasemap[]). Not written to config, so removed before InitialSetup
         const requested: unknown = params.data.generated_basemaps
         delete params.data.generated_basemaps
         // Whether to build the search's town blocks and block numbers after applying (when true). Not written to config either
         const geocodePlaces = params.data.geocode_places === true
         delete params.data.geocode_places
-        const generatedIds = Array.isArray(requested) ? _.uniq(requested.filter((v): v is string => typeof v === "string")).slice(0, GENERATED_MAX) : []
+        const generated = ReadSetupGeneratedBasemaps(requested)
         // Font zips provided (temp tokens from POST /setup/fonts). Not written to config either
         const fontUploads = ReadSetupFontUploads(params.data.fonts)
         delete params.data.fonts
@@ -308,7 +308,7 @@ const SetupService = () => {
             // first_admin_setup: the first admin's setup right (only when issued)
             res.write(`event: done\ndata: ${_.jsonStringify({ result: true, config: resp, db_password_generated: dbPasswordGenerated && !dbSeparated, ...(firstAdminSetup ? { first_admin_setup: firstAdminSetup } : {}), ...(createUserSetup ? { create_user_setup: createUserSetup } : {}) })}\n\n`)
             // After done, keep streaming progress until the chosen blank basemaps are built (the screen can wait or move on)
-            if (generatedIds.length || geocodePlaces) { await relayGeneratedBasemaps(generatedIds, geocodePlaces, res, () => closed) }
+            if (generated.length || geocodePlaces) { await relayGeneratedBasemaps(generated, geocodePlaces, res, () => closed) }
         } else {
             await DiscardSetupFonts(fontUploads.map(f => f.token))
             res.write(`event: error\ndata: ${_.jsonStringify({ result: false })}\n\n`)

@@ -1,11 +1,16 @@
 import _ from "ansuko"
 import { createHmac } from "node:crypto"
+import { createReadStream } from "node:fs"
+import http, { type IncomingMessage } from "node:http"
+import https from "node:https"
+import { pipeline } from "node:stream/promises"
 import pg from "pg"
 import { First, Query, pgClient } from "kazamap-shared/helpers/db"
 import { type LonLatBoxes, NarrowerBoxes } from "kazamap-shared/helpers/lonlat_box"
 import { StrictRoleMissing, UsesRoleLogin } from "./role_conn"
 import type { MapRasterUrl } from "kazamap-shared/types/setup"
 import type { LayerVisibility } from "kazamap-shared/types"
+import type { BasemapPackage } from "kazamap-shared/types/basemap_package"
 import { TileWriteBlocked } from "./tile_strict_guard"
 import {
     AUTO_LAYER_TAG, TABLE_LAYER_KEY_PROPERTY, TABLE_LAYER_RESERVED_COLUMNS, TABLE_OVERVIEW_COUNT_PROPERTY, TABLE_OVERVIEW_SETTINGS, TableGeomColumn, TableLayerErrorReason, TableOverviewLevel,
@@ -753,6 +758,66 @@ export const GetTileBasemapBuild = async (basemapId: string, jobUid: string): Pr
         throw new TableLayerError("tile_server_error", 502)
     }
     return (body?.rows?.[0] ?? null) as unknown as TileBasemapBuildRow | null
+}
+
+/** What the tile server needs to know to check a ready-made basemap file. */
+export type TileBasemapFile = Pick<BasemapPackage, "sha256" | "bytes" | "tile_count" | "min_zoom" | "max_zoom" | "layers">
+
+/** Time limit for sending one basemap file (the tile server's own limit for one request is the same). */
+const BASEMAP_SEND_TIMEOUT_MS = 30 * 60_000
+
+/**
+ * The tile server's PUT /basemaps/:id/file: sends a ready-made PMTiles, which is served once the tile server has checked it. Returns the finished row, or reason,
+ * message and status when it was not accepted (the previous version keeps being served). Sent with node:http, not fetch: with fetch the memory of the api
+ * grows by more than 1 GB for a 2 GB file. The answer may come before the whole file is sent.
+ */
+export const PutTileBasemapFile = async (
+    basemapId: string, expected: TileBasemapFile, filePath: string, signal: AbortSignal,
+): Promise<TileBasemapBuildRow | { status: number, reason: string | null, message: string | null }> => {
+    const base = tileServerUrl()
+    const key = tileServerKey()
+    if (!base || !key) { throw new TableLayerError("tile_server_unavailable", 503) }
+    const url = new URL(`${base.replace(/\/$/, "")}/basemaps/${encodeURIComponent(basemapId)}/file`)
+    const req = (url.protocol === "https:" ? https : http).request(url, {
+        method: "PUT",
+        signal: AbortSignal.any([signal, AbortSignal.timeout(BASEMAP_SEND_TIMEOUT_MS)]),
+        headers: {
+            Authorization: `Bearer ${key}`, "Content-Type": "application/vnd.pmtiles", "Content-Length": expected.bytes,
+            "X-Basemap-File": Buffer.from(JSON.stringify(expected)).toString("base64url"),
+        },
+    })
+    let status: number
+    let text = ""
+    try {
+        const answer = new Promise<IncomingMessage>((resolve, reject) => { req.on("response", resolve).on("error", reject) })
+        // A failure to read the file or to send it destroys req, so it arrives through answer
+        pipeline(createReadStream(filePath), req).catch(() => undefined)
+        const res = await answer
+        status = res.statusCode ?? 502
+        for await (const chunk of res.setEncoding("utf8")) { text += chunk }
+    } catch (e) {
+        signal.throwIfAborted()
+        console.error("[TABLE_LAYER]", "sending the basemap file to tile-server failed", e)
+        throw new TableLayerError("tile_server_unavailable", 503)
+    } finally {
+        req.destroy()
+    }
+    const body = _.parseJSON(text) as TileServerBody
+    if (status === 200 && body?.rows?.[0]) { return body.rows[0] as unknown as TileBasemapBuildRow }
+    throwIfTileDbVersion(body)
+    console.error("[TABLE_LAYER]", "tile-server rejected the basemap file", status, body?.reason, body?.message)
+    return { status, reason: body?.reason ?? null, message: typeof body?.message === "string" ? body.message : null }
+}
+
+/** The tile server's GET /basemaps/:id/info (the file it serves now). null if it serves none. */
+export const GetTileBasemapFile = async (basemapId: string): Promise<TileBasemapFile | null> => {
+    const { status, ok, body } = await callTileServer("GET", `/basemaps/${encodeURIComponent(basemapId)}/info`)
+    if (status === 404) { return null }
+    if (!ok) {
+        console.warn("[TABLE_LAYER]", "tile-server rejected the basemap info lookup", status, body?.reason)
+        throw new TableLayerError("tile_server_error", 502)
+    }
+    return (body?.rows?.[0] ?? null) as unknown as TileBasemapFile | null
 }
 
 /** The tile server's GET /layers/:id/jobs/:job_uid/file (PMTiles for the download destination; Range is passed through). Returns the response as is. */
