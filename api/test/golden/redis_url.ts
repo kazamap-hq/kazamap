@@ -48,10 +48,11 @@ const bootstrap = (url: string, existing?: object) => {
     const file = path.join(dir, "redis.yaml")
     if (existing) { writeFileSync(file, yaml.dump(existing)) }
     const run = spawnSync(process.execPath, [...process.execArgv, fileURLToPath(import.meta.url), CHILD], {
-        env: { ...process.env, CONFIG_DIR: dir, REDIS_URL: url }, encoding: "utf-8",
+        // The parent holds the golden lock while it waits here, so the child must not wait for it
+        env: { ...process.env, GOLDEN_NO_LOCK: "1", CONFIG_DIR: dir, REDIS_URL: url }, encoding: "utf-8", timeout: 60_000,
     })
     const line = run.stdout.split("\n").find(l => l.startsWith(CHILD))
-    if (!line) { throw new Error(`the case printed no result: ${run.stderr}`) }
+    if (!line) { throw new Error(`the case printed no result: ${run.error?.message ?? ""} ${run.stderr}`) }
     return { ...JSON.parse(line.slice(CHILD.length)), redis_yaml: existsSync(file) ? yaml.load(readFileSync(file, "utf-8")) : null }
 }
 
