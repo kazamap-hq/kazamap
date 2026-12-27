@@ -68,7 +68,8 @@ const parseRedisYaml = (): RedisOptions | null => (ConfigGet<RedisOptions>("redi
 
 /**
  * SECURITY (irreversible delete): checks that this is the bundled setup and lists what would be removed (changes nothing).
- * Throws BalusError when the database or Redis is not the bundled one, or the system schema is missing or public.
+ * Throws BalusError when the database or Redis is not the bundled one, the system schema is missing or public, or TILE_SERVER_REDIS_URL is
+ * set but cannot be read (the tile Redis would silently be left as it is).
  */
 export const PlanBalus = async (): Promise<BalusPlan> => {
     const dbYaml = ConfigGet<DBOptions>("db") || null
@@ -104,6 +105,9 @@ export const PlanBalus = async (): Promise<BalusPlan> => {
     const cacheSchema = _.trim(String(connection?.cache_schema ?? "")) || (connection ? TileCacheSchemaName(schema) : TileCacheSchema())
 
     const tileRedis = ParseRedisUrl(process.env.TILE_SERVER_REDIS_URL ?? "")
+    if (!otherDb && !tileRedis && _.trim(process.env.TILE_SERVER_REDIS_URL)) {
+        throw new BalusError("tile_redis_unreadable", "TILE_SERVER_REDIS_URL cannot be read as redis://user:password@host:port/db (percent-encode special characters in the password, e.g. % as %25); the tile Redis would be left as it is. Nothing was changed")
+    }
     return {
         db,
         apiSchema,

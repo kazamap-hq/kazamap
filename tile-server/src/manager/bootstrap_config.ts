@@ -2,6 +2,7 @@ import _ from "ansuko"
 import { ConfigKeyStartupProblem, ConfigSecretEncryption, Get as ConfigGet, Put as ConfigPut, SetPlainSecretHint } from "kazamap-shared/helpers/config"
 import { IsPublicSchema, IsReservedSchemaName } from "kazamap-shared/helpers/owner_role"
 import { TileSystemSchemaTooLong } from "kazamap-shared/helpers/schema_acl"
+import { ParseRedisUrl } from "kazamap-shared/setup/connection"
 import { DBOptions } from "kazamap-shared/types"
 
 // Builds CONFIG_DIR/{db,redis}.yaml from DATABASE_URL / REDIS_URL at startup (tile-server has no interactive setup screen).
@@ -36,7 +37,11 @@ const warnTlsMismatch = (db: unknown, redis: unknown) => {
     if (db && !_.isNil(envSsl) && !_.isEqual(normalizeSsl(envSsl), normalizeSsl((db as { ssl?: unknown }).ssl))) {
         console.warn("[CONFIG]", "DATABASE_SSL_CA / DATABASE_SSL differ from ssl in the existing db.yaml, which is used as is; delete db.yaml to recreate it from the environment, or edit its ssl")
     }
-    if (redis && process.env.REDIS_URL && Boolean(parseRedisUrl(process.env.REDIS_URL).tls) !== Boolean((redis as { tls?: unknown }).tls)) {
+    const envRedis = ParseRedisUrl(process.env.REDIS_URL)
+    if (redis && process.env.REDIS_URL && !envRedis) {
+        console.warn("[CONFIG]", `${REDIS_URL_UNREADABLE}; the existing redis.yaml is used as is`)
+    }
+    if (redis && envRedis && Boolean(envRedis.tls) !== Boolean((redis as { tls?: unknown }).tls)) {
         console.warn("[CONFIG]", "REDIS_URL (redis:// or rediss://) differs from tls in the existing redis.yaml, which is used as is; delete redis.yaml to recreate it from the environment, or edit its tls")
     }
 }
@@ -53,17 +58,21 @@ const parseDatabaseUrl = (raw: string) => {
     }
 }
 
-const parseRedisUrl = (raw: string) => {
-    const url = new URL(raw)
-    const db = url.pathname && url.pathname !== "/" ? Number(url.pathname.slice(1)) : undefined
+/** Names the variable, never the value (it can hold a password) */
+const REDIS_URL_UNREADABLE = "REDIS_URL cannot be read as redis://user:password@host:port/db (percent-encode special characters in the password, e.g. % as %25)"
+
+/** redis.yaml from REDIS_URL. Throws when it cannot be read */
+const redisConfigOf = (raw: string) => {
+    const url = ParseRedisUrl(raw)
+    if (!url) { throw new Error(REDIS_URL_UNREADABLE) }
     return {
-        host: url.hostname,
-        port: url.port ? Number(url.port) : 6379,
-        username: url.username || undefined,
-        password: url.password ? decodeURIComponent(url.password) : undefined,
-        db: Number.isFinite(db) ? db : undefined,
+        host: url.host,
+        port: url.port,
+        username: url.user,
+        password: url.password,
+        db: url.database || undefined,
         // rediss:// means TLS (ElastiCache in-transit encryption; its certificate is from a public CA, so Node's default CAs verify it)
-        tls: url.protocol === "rediss:" || undefined,
+        tls: url.tls,
     }
 }
 
@@ -117,6 +126,6 @@ export const BootstrapConfig = ({ redis = true }: { redis?: boolean } = {}): voi
     }
 
     if (redis && !ConfigGet("redis") && process.env.REDIS_URL) {
-        ConfigPut("redis", parseRedisUrl(process.env.REDIS_URL))
+        ConfigPut("redis", redisConfigOf(process.env.REDIS_URL))
     }
 }
