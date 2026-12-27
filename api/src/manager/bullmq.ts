@@ -1,3 +1,4 @@
+import { Queue } from "bullmq"
 import IORedis from "ioredis"
 import _ from "ansuko"
 import { Get as ConfigGet } from "kazamap-shared/helpers/config"
@@ -25,4 +26,18 @@ export const NewBullMQConnection = (position: string): IORedis => {
         tls: config.tls ? {} : undefined,
         maxRetriesPerRequest: null,
     })
+}
+
+/** Key of a registration made with `add({ repeat })` (BullMQ 5): a hash, whereas a job scheduler's key is its id */
+const REPEAT_HASH_KEY_RE = /^[0-9a-f]{32}$/
+
+/**
+ * Registers a queue's periodic cleanup job ("gc") as a job scheduler. The same id overwrites, so restarting the process does not register it twice.
+ * Registrations in the old form (`add({ repeat })`) would keep running next to it, so they are removed.
+ */
+export const UpsertGcScheduler = async (queue: Queue, id: string, pattern: string): Promise<void> => {
+    await queue.upsertJobScheduler(id, { pattern }, { name: "gc", data: {}, opts: { removeOnComplete: true, removeOnFail: 50 } })
+    for (const s of await queue.getJobSchedulers()) {
+        if (s.name === "gc" && REPEAT_HASH_KEY_RE.test(s.key)) { await queue.removeJobScheduler(s.key) }
+    }
 }

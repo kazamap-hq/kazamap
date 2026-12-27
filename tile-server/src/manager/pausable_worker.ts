@@ -1,4 +1,4 @@
-import { DelayedError, Job, RedisClient, Worker } from "bullmq"
+import { DelayedError, Job, Worker } from "bullmq"
 
 /**
  * A BullMQ worker that takes no job once it is paused. Use it for workers stopped with pause(true).
@@ -9,10 +9,10 @@ import { DelayedError, Job, RedisClient, Worker } from "bullmq"
  * Same as api/src/manager/pausable_worker.ts.
  */
 export class PausableWorker<D = unknown, R = unknown, N extends string = string> extends Worker<D, R, N> {
-    protected async moveToActive(client: RedisClient, token: string, name?: string): Promise<Job<D, R, N>> {
+    protected async moveToActive(token: string, name?: string): Promise<Job<D, R, N>> {
         // BullMQ treats undefined as "no job" (the type does not say so)
         if (this.paused) { return undefined as never }
-        return super.moveToActive(client, token, name)
+        return super.moveToActive(token, name)
     }
 
     protected async callProcessJob(job: Job<D, R, N>, token: string, signal?: AbortSignal): Promise<R> {

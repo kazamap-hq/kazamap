@@ -564,12 +564,12 @@ const status = async (args: string[]): Promise<number> => {
 // ---- queue (queues live in Redis, so running it from any task affects all of them) ----
 
 /** States for list, retry and clean (active jobs are not rerun; they are removed only with --active). */
-const LIST_STATES = ["active", "waiting", "prioritized", "delayed", "paused", "waiting-children", "failed", "completed"] as const
+const LIST_STATES = ["active", "waiting", "prioritized", "delayed", "waiting-children", "failed", "completed"] as const
 const CLEAN_STATES = {
     failed: ["failed"],
     completed: ["completed"],
-    waiting: ["waiting", "prioritized", "delayed", "paused", "waiting-children"],
-    all: ["waiting", "prioritized", "delayed", "paused", "waiting-children", "failed", "completed"],
+    waiting: ["waiting", "prioritized", "delayed", "waiting-children"],
+    all: ["waiting", "prioritized", "delayed", "waiting-children", "failed", "completed"],
     active: ["active"],
 } as const
 const PAGE = 1000
@@ -799,7 +799,7 @@ const queueClean = async (args: string[]): Promise<number> => {
         return 1
     }
     const q = queueOf(name)
-    const redis = active ? await q.client : null
+    const redis = active ? await q.getBackend().client : null
     let removed = 0
     for (const { job } of jobs) {
         try {
