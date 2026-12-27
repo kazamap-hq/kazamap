@@ -4,6 +4,7 @@
 //   GET /tables/:uid/changes              list of changes for the whole table (period required, kind, filters)
 //   GET /tables/:uid append_history       whether versions are readable and whether the (kz_created_at) index exists
 //   POST /tables/:uid/rows/:key/revert    revert to an earlier version (conflicts, invalid targets, vanished entities, privileges, concurrency, row_reverts)
+//   Edits, deletes and reverts also copy columns added to the base after the scan
 //
 // Creates schema golden_h in the test DB (kazamap_golden), makes a base and _live shaped like an import (BuildLiveDdl), scans, and rewrites
 // tables_info to the imported shape. Versions are INSERTed directly with fixed times (only the last one is added through the direct edit API).
@@ -282,6 +283,33 @@ try {
         "an edit and a revert overlap (statuses sorted)": mixed.map(r => r.status).sort(),
         "reason for the later one": mixed.filter(r => r.status !== 200).map(r => r.reason),
         "_live has the value of the one that passed": (await liveRow("ENTA-0000-0000-0001"))?.v === (mixed[0].status === 200 ? "edited" : v9b),
+    }
+
+    // ---- 10. Columns added to the base after the scan (tables_info does not know them) ----
+    // memo is copied into new versions; twice (generated) is left to PostgreSQL.
+    await admin.query(`
+        ALTER TABLE golden_h.logs ADD COLUMN memo text, ADD COLUMN twice int GENERATED ALWAYS AS (n * 2) STORED;
+        UPDATE golden_h.logs SET memo = 'memo of ' || kz_id;`)
+    const newest = async (kzUid: string) => (await admin.query(`
+        SELECT kz_id, kz_deleted_at IS NOT NULL AS deleted, v, n, memo, twice FROM golden_h.logs WHERE kz_uid = $1 ORDER BY kz_created_at DESC LIMIT 1`, [kzUid])).rows[0]
+    const C10 = key("ENTC-0000-0000-0001")
+    const a10 = await newest("ENTA-0000-0000-0001")
+    const edited10 = await call("post_index", null, [uidOf(live), "rows"], {}, { updates: [{ key: A, set: { n: 7 }, old: { n: a10.n } }], deletes: [{ key: C10 }] })
+    const a10b = await newest("ENTA-0000-0000-0001")
+    const c10 = await newest("ENTC-0000-0000-0001")
+    const reverted10 = await revert(A, { to: "VA02-0000-0000-0001", base: a10b.kz_id })
+    const a10c = await newest("ENTA-0000-0000-0001")
+    result["10 columns added to the base after the scan"] = {
+        "edit and delete": edited10,
+        "the edited version keeps memo of the previous version": { n: a10b.n, twice: a10b.twice, same_memo: a10b.memo === a10.memo },
+        "the deletion version keeps memo": { deleted: c10.deleted, memo: c10.memo },
+        "revert": reverted10.status,
+        "the reverted version has memo of the target": { v: a10c.v, memo: a10c.memo, twice: a10c.twice },
+        "a column known from the scan that is gone -> rescan_required": await (async () => {
+            await admin.query("ALTER TABLE golden_h.logs RENAME COLUMN n TO n_renamed")
+            const r = await call("post_index", null, [uidOf(live), "rows"], {}, { updates: [{ key: A, set: { v: "x" }, old: { v: a10c.v } }] })
+            return { status: r.status, reason: r.reason }
+        })(),
     }
 } finally {
     await admin.query(CLEANUP_SQL).catch(e => console.error("[GOLDEN] cleanup failed", e))

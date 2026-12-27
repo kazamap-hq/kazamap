@@ -51,8 +51,8 @@ import {
 //   - The version's writer (kz_created_user_uid) is the kazamap user, passed as a bind parameter.
 // - After writing, _live is refreshed in the same transaction with REFRESH MATERIALIZED VIEW CONCURRENTLY (effective role; needs
 //   owner / MAINTAIN). The "current row" of a conflict is read from _live before the save (stale if the base was written externally).
-// - Columns are _live columns (tables_info) not starting with kz_. For geometry, only written columns get new values; others copy
-//   the latest version.
+// - Written columns are _live columns (tables_info) not starting with kz_. Everything else is copied from the latest version, including
+//   columns the base has gained since the scan (AppendCopiedColumns), so that a new version never loses a value silently.
 //
 // SECURITY (geometry writes):
 // - Values are GeoJSON geometry objects (EPSG:4326). The server checks the shape (type, nesting, 2-D numbers within lon +-180 /
@@ -307,18 +307,14 @@ export const AppendLatestSql = (base: string, key: string, select = "b.*") =>
     `SELECT ${select} FROM ${base} AS b WHERE b.${ident(IMPORT_COLUMNS.uid)} = ${key} ORDER BY b.${ident(IMPORT_COLUMNS.created_at)} DESC LIMIT 1`
 
 /**
- * Turns edits of an append _live into version INSERTs on the base. Same order as buildStatements, after its validation
- * (body shape, columns, values).
+ * Turns edits of an append _live into version INSERTs on the base. Same order as buildStatements; the caller has validated the body
+ * with it (body shape, columns, values). dataColumns are the columns copied into versions (AppendCopiedColumns).
  */
-const buildAppendStatements = (meta: RowsMeta, plan: Plan, body: unknown, userUid: string | null): Statement[] => {
-    // Body validation and column matching are the same as for plain tables (only the validation is used, not the SQL).
-    buildStatements(meta, plan, body)
+const buildAppendStatements = (meta: RowsMeta, plan: Plan, body: unknown, userUid: string | null, dataColumns: string[]): Statement[] => {
     const b = body as Record<string, Record<string, unknown>[] | undefined>
     const base = `${ident(meta.append_base!.table_schema)}.${ident(meta.append_base!.table_name)}`
     const writable = writableColumns(meta)
     const C = IMPORT_COLUMNS
-    // Columns copied into versions (_live columns not starting with kz_ = the base's data columns, geometry included).
-    const dataColumns = (meta.columns ?? []).filter(c => !IsReservedImportColumn(c.name))
     // The entity's latest version (0 rows if deleted).
     const latest = (key: string) => `(${AppendLatestSql(base, key)}) AS ${TABLE_ALIAS}`
     // A version's time is always later than the previous one (_live and latest pick the newest by kz_created_at descending, so a
@@ -335,8 +331,8 @@ const buildAppendStatements = (meta: RowsMeta, plan: Plan, body: unknown, userUi
         const user = params.add(userUid)
         statements.push({
             op: "delete", index, key: d.key as string,
-            sql: `INSERT INTO ${base} (${[C.uid, C.created_at, C.deleted_at, C.created_user_uid].map(ident).join(", ")}${dataColumns.map(c => `, ${ident(c.name)}`).join("")})
-SELECT ${TABLE_ALIAS}.${ident(C.uid)}, ${nextVersionAt}, pg_catalog.clock_timestamp(), ${user}${dataColumns.map(c => `, ${TABLE_ALIAS}.${ident(c.name)}`).join("")}
+            sql: `INSERT INTO ${base} (${[C.uid, C.created_at, C.deleted_at, C.created_user_uid].map(ident).join(", ")}${dataColumns.map(c => `, ${ident(c)}`).join("")})
+SELECT ${TABLE_ALIAS}.${ident(C.uid)}, ${nextVersionAt}, pg_catalog.clock_timestamp(), ${user}${dataColumns.map(c => `, ${TABLE_ALIAS}.${ident(c)}`).join("")}
 FROM ${latest(key)}
 WHERE ${TABLE_ALIAS}.${ident(C.deleted_at)} IS NULL`,
             values: params.values,
@@ -353,8 +349,8 @@ WHERE ${TABLE_ALIAS}.${ident(C.deleted_at)} IS NULL`,
         const same = columns.map(c => sameAsOldSql(meta, c, params.add(toOldParam(meta, c, old[c.name]))))
         statements.push({
             op: "update", index, key: u.key as string,
-            sql: `INSERT INTO ${base} (${[C.uid, C.created_at, C.created_user_uid].map(ident).join(", ")}${dataColumns.map(c => `, ${ident(c.name)}`).join("")})
-SELECT ${TABLE_ALIAS}.${ident(C.uid)}, ${nextVersionAt}, ${user}${dataColumns.map(c => `, ${values.get(c.name) ?? `${TABLE_ALIAS}.${ident(c.name)}`}`).join("")}
+            sql: `INSERT INTO ${base} (${[C.uid, C.created_at, C.created_user_uid].map(ident).join(", ")}${dataColumns.map(c => `, ${ident(c)}`).join("")})
+SELECT ${TABLE_ALIAS}.${ident(C.uid)}, ${nextVersionAt}, ${user}${dataColumns.map(c => `, ${values.get(c) ?? `${TABLE_ALIAS}.${ident(c)}`}`).join("")}
 FROM ${latest(key)}
 WHERE ${[`${TABLE_ALIAS}.${ident(C.deleted_at)} IS NULL`, ...same].join(" AND ")}`,
             values: params.values,
@@ -457,14 +453,18 @@ export const ApplyRowChanges = async (client: pgClient, meta: RowsMeta, body: un
     if (plan.keyKind !== "primary" || (!append && (!meta.is_writable || !WRITABLE_TABLE_TYPES.includes(meta.table_type)))) {
         throw new RowChangesError("not_writable")
     }
-    const statements = append ? buildAppendStatements(meta, plan, body, userUid) : buildStatements(meta, plan, body)
+    // For an append _live this only validates the body (same checks as for plain tables).
+    let statements = buildStatements(meta, plan, body)
     // The per-save limit counts from the start (including the geometry check, lock waits and rereading conflicting rows).
     const deadline = Date.now() + EDIT_TRANSACTION_MAX_MS
     const timedOut = (failure: RowChangeFailure | undefined = undefined) => new RowChangesError("statement_timeout", 504, failure)
     // Geometries are checked before writing (an invalid geometry fails the save).
     await runGeomChecks(client, meta, collectGeomChecks(meta, body))
 
-    if (append) { await LockAppendBase(client, meta) }
+    if (append) {
+        await LockAppendBase(client, meta)
+        statements = buildAppendStatements(meta, plan, body, userUid, await AppendCopiedColumns(client, meta))
+    }
     await Query({ text: "SAVEPOINT kazamap_edit" }, client)
     const conflicts: Omit<RowConflict, "current">[] = []
     const result: RowChangesResult = { inserted: 0, updated: 0, deleted: 0, inserted_keys: [] }
@@ -519,6 +519,24 @@ export const LockAppendBase = async (client: pgClient, meta: RowsMeta) => {
         if (code && PG_ERRORS[code]) { throw new RowChangesError(PG_ERRORS[code][0], PG_ERRORS[code][1]) }
         throw e
     }
+}
+
+// Columns of the base that an INSERT can set (generated columns and GENERATED ALWAYS identity columns are left to PostgreSQL).
+const INSERTABLE_COLUMNS_SQL = `
+SELECT a.attname::text AS name FROM pg_catalog.pg_attribute a
+WHERE a.attrelid = $1::pg_catalog.oid AND a.attnum > 0 AND NOT a.attisdropped AND a.attgenerated = '' AND a.attidentity <> 'a'
+ORDER BY a.attnum`
+
+/**
+ * SECURITY (identifiers): data columns copied from an existing version into a new one (edits, deletes, reverts), not starting with kz_:
+ * the _live columns of tables_info, then columns the base has but tables_info does not (added after the scan, or missing from _live).
+ * Without the latter a new version would silently get their default instead of the value. Both lists come from the server (the base
+ * by its checked oid), never from the request. Read it after LockAppendBase.
+ * A known column that is gone still fails with 42703 (409 rescan_required), and one that cannot be read or written with 42501 (403).
+ */
+export const AppendCopiedColumns = async (client: pgClient, meta: RowsMeta): Promise<string[]> => {
+    const rows = await Query<{ name: string }>({ text: INSERTABLE_COLUMNS_SQL, values: [meta.append_base!.table_oid], expandSchema: false }, client) ?? []
+    return _.uniq([...(meta.columns ?? []).map(c => c.name), ...rows.map(r => r.name)]).filter(n => !IsReservedImportColumn(n))
 }
 
 /**
