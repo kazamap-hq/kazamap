@@ -1,7 +1,7 @@
 import { Queue, Worker, Job, Processor } from "bullmq"
 import IORedis from "ioredis"
 import _ from "ansuko"
-import { NewBullMQConnection } from "@src/manager/bullmq"
+import { NewBullMQConnection, UpsertGcScheduler } from "@src/manager/bullmq"
 import { PausableWorker } from "@src/manager/pausable_worker"
 import { OnReconnect } from "kazamap-shared/helpers/redis"
 import { ImportProgress } from "kazamap-shared/types/import"
@@ -158,7 +158,7 @@ export const ListScheduleJobs = async (): Promise<{ scheduleUid: string, next: n
         .filter(s => String(s.key).startsWith(SCHEDULER_PREFIX))
         .map(s => ({ scheduleUid: String(s.key).slice(SCHEDULER_PREFIX.length), next: s.next ?? null }))
 
-/** Interval of cleanup (temp files, lost jobs). It is a repeatable job, so restarting the process does not register it twice */
+/** Schedule of cleanup (temp files, lost jobs) */
 const GC_PATTERN = "*/30 * * * *"
 
 /**
@@ -175,13 +175,8 @@ export const StartIngestWorker = async (
     return starting
 }
 
-/** Adds the cleanup repeatable job (overwritten for the same jobId and pattern) */
-const addIngestGc = () => GetIngestQueue().add("gc", {}, {
-    jobId: "ingest-gc",
-    repeat: { pattern: GC_PATTERN },
-    removeOnComplete: true,
-    removeOnFail: 50,
-})
+/** Registers the cleanup job (overwritten for the same id) */
+const addIngestGc = () => UpsertGcScheduler(GetIngestQueue() as unknown as Queue, "ingest-gc", GC_PATTERN)
 
 /**
  * After Redis reconnects, puts the cleanup and the scheduled imports (onReconnect: reconcile with the records) back (OnReconnect;
@@ -227,7 +222,7 @@ export const PauseIngestWorker = async (): Promise<void> => {
 }
 
 export const ResumeIngestWorker = (): void => {
-    worker?.resume()
+    void worker?.resume()
 }
 
 export const CloseIngestQueue = async (): Promise<void> => {

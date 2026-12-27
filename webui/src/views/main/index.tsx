@@ -497,15 +497,30 @@ const MainContent = () => {
             setMapStyleOpen({ ...mapStyleOpen, missing: true })
         }
     }
+    const [splitWidth, setSplitWidth] = useState(0)
+    const [splitEl, setSplitEl] = useState<HTMLDivElement | null>(null)
+    useEffect(() => {
+        if (!splitEl) { return }
+        const observer = new ResizeObserver(([entry]) => setSplitWidth(entry.contentRect.width))
+        observer.observe(splitEl)
+        return () => observer.disconnect()
+    }, [splitEl])
+        // Minimum width of the left panel: the width at which the top buttons (reload DB, import, new table, etc.) do not wrap (measured, since it changes with the language).
+        // The map section keeps its fixed widths
+    const [toolbarMinWidth, setToolbarMinWidth] = useState(0)
+    const authoringMinWidth = Math.max(PANE_MIN_WIDTH, toolbarMinWidth)
+        // While layers are being selected at a width where the list, the map and the drawer do not fit side by side, the drawer stays closed, because it would hide the list
+        // and no second layer could be selected (the selected layers are still overlaid on the map). Unsaved style changes keep the drawer open
+    const pickingWithoutDrawer = !mapSection && layerPicking && !styleDraft?.dirty && splitWidth > 0 && splitWidth < authoringMinWidth + EDITING_MIN_WIDTH
         // The layer whose style is being edited (the layer section: /layer/:uid; the map section: the one opened from the item list; also a table row of the item list)
-    const styleUid = mapSection ? mapStyleUid : selectedLayer
+    const styleUid = mapSection ? mapStyleUid : pickingWithoutDrawer ? null : selectedLayer
     const editing = !!styleUid && (!!layers.data?.some(l => l.uid === styleUid) || openMap.extraLayers.some(l => l.uid === styleUid)
         || (!mapSection && openedOther?.uid === styleUid)
         || (mapSection && openMap.items.some(i => i.kind === "table" && i.uid === styleUid)))
         // Not decided while a saved map is being read, or a layer of another user placed in it or opened by an admin is being fetched
     const selectedPending = !!selectedLayer && (openedOther === undefined
         || (openMap.current.kind === "saved" && !openMap.current.doc) || (openMap.has(selectedLayer) && !openMap.missing.has(selectedLayer)))
-    const layerNotFound = !!selectedLayer && layers.isSuccess && !editing && !selectedPending
+    const layerNotFound = !!selectedLayer && layers.isSuccess && !editing && !pickingWithoutDrawer && !selectedPending
         // The pair of the left panel and the right map. The pair to apply is decided in one place, the effect below, and only the pair in % (savedLayout; savedMapLayout for the map section) is remembered:
         // - Hidden (previewShown is false; the map section never hides) -> the map is collapsed.
         // - While the style drawer is open -> the map is widened to "the remembered ratio's width + the drawer" (the map is not narrowed; the left goes down to its minimum).
@@ -526,18 +541,6 @@ const MainContent = () => {
     const editingRef = useRef(false)
     const mapSectionRef = useRef(mapSection)
     const groupRef = useGroupRef()
-    const [splitWidth, setSplitWidth] = useState(0)
-    const [splitEl, setSplitEl] = useState<HTMLDivElement | null>(null)
-    useEffect(() => {
-        if (!splitEl) { return }
-        const observer = new ResizeObserver(([entry]) => setSplitWidth(entry.contentRect.width))
-        observer.observe(splitEl)
-        return () => observer.disconnect()
-    }, [splitEl])
-        // Minimum width of the left panel: the width at which the top buttons (reload DB, import, new table, etc.) do not wrap (measured, since it changes with the language).
-        // The map section keeps its fixed widths
-    const [toolbarMinWidth, setToolbarMinWidth] = useState(0)
-    const authoringMinWidth = Math.max(PANE_MIN_WIDTH, toolbarMinWidth)
     const hideAuthoring = editing && previewShown && splitWidth > 0 && splitWidth < (mapSection ? MAP_STRIP_MIN_WIDTH : authoringMinWidth + EDITING_MIN_WIDTH)
         // Map section with the drawer open, at a width (such as 1024) where the map does not fit with the left at 300px: the left becomes a narrow strip
     const mapStrip = editing && mapSection && !hideAuthoring && splitWidth > 0 && splitWidth < MAP_EDITING_MIN_WIDTH
@@ -1017,16 +1020,24 @@ const MainContent = () => {
             return
         }
         if (!selectedLayer) {
-                        // Nothing is open: one selected = open
-            if (!await selectLayer(layer.uid)) { return }
-            focusLayer(layer.uid)
+                        // Nothing is open: one selected = open. The selection is set before the URL changes, so that the drawer does not open for a moment where it does not fit (pickingWithoutDrawer)
+            setLayerPicked([layer.uid])
+            setLayerPickStarted(true)
+            if (!await selectLayer(layer.uid)) {
+                setLayerPicked([])
+                setLayerPickStarted(false)
+                return
+            }
+                        // Where only one of the list and the map is shown, stay on the list
+            if (narrow) { fitToLayer(layer.uid) } else { focusLayer(layer.uid) }
+            return
         } else {
                         // Move the view only when what was overlaid is outside the current extent
             setFitAdded({ uids: [layer.uid], onlyIfOutside: true, nonce: Date.now() })
         }
         setLayerPicked([...layerSelection, layer.uid])
         setLayerPickStarted(true)
-    }, [layerSelection, selectedLayer, selectLayer, focusLayer])
+    }, [layerSelection, selectedLayer, selectLayer, focusLayer, fitToLayer, narrow])
 
         // ---- URLs opened directly ----
         // The URL when MainView was mounted (opened directly, reloaded, or signed in again). Side effects of opening (switching the map, adding to the open map and moving the view,
@@ -1365,8 +1376,12 @@ const MainContent = () => {
                                             picked={layerSelection}
                                             picking={layerPicking}
                                             onTogglePick={l => void toggleLayerPick(l)}
-                                                                                        // Esc: back to the one being edited in the drawer (the open one is not closed)
-                                            onClearPicked={() => { setLayerPicked(selectedLayer ? [selectedLayer] : []); setLayerPickStarted(false) }}
+                                                                                        // Esc: back to the one being edited in the drawer (the open one is not closed). If the drawer is not shown, nothing is left open
+                                            onClearPicked={() => {
+                                                if (pickingWithoutDrawer) { void selectLayer(null); return }
+                                                setLayerPicked(selectedLayer ? [selectedLayer] : [])
+                                                setLayerPickStarted(false)
+                                            }}
                                             unsavedStyle={styleDraft?.dirty ? styleDraft.uid : null}
                                             onOpen={l => void openLayer(l)}
                                             getMap={getPreviewMap}

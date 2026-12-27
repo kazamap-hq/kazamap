@@ -24,6 +24,7 @@ import {
 import _ from "ansuko"
 import { ENV_REF_PREFIX, EnvRefsOf, IsExpandableEnvName } from "kazamap-shared/setup/env"
 import { ApplyMailPreset, DetectMailPreset, MAIL_PRESETS, MailFromAddress, SesIamPolicy, type MailPreset } from "kazamap-shared/setup/mail_presets"
+import { RestoreSecrets } from "kazamap-shared/setup/secrets"
 import type { AnyObject } from "kazamap-shared/types"
 import type { ValidMailResult } from "kazamap-shared/types/setup"
 import { useCallback, useState } from "react"
@@ -105,6 +106,9 @@ const MailForm = ({ mode, value, base, onChange, onReplace, memory }: SectionFor
     const [showErrors, setShowErrors] = useState(false)
     const [test, setTest] = useState<TestState>()
     const [copied, setCopied] = useState(false)
+
+    // The same rule as the api's (base still holds the marker, which is enough to compare), so the field says it before a test or a save does
+    const reenterPassword = RestoreSecrets("mail", value, base).errors.includes("pass")
 
     const key = testKey(value)
     const current = test?.key === key ? test : undefined
@@ -306,6 +310,7 @@ const MailForm = ({ mode, value, base, onChange, onReplace, memory }: SectionFor
                             onChange={v => setOptional("pass", v)}
                             error={preset.credentials === "required" && required(value.pass)}
                             helperText={envHint(value.pass)}
+                            reenter={reenterPassword}
                             autoComplete="new-password"
                         />
                     </Box>

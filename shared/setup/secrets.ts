@@ -12,8 +12,9 @@ import { IsEnvRefOnly } from "./env"
 //   mark put in issuer_url or a webhook's headers cannot carry the secret to another destination). Marks elsewhere are errors.
 // - When a bound field (the destination: host, issuer_url, base_url, ...) changes, the mark is an error and the secret must be
 //   entered again (so swapping only the destination cannot send the current secret to the new one).
-// - When a field that protects the secret on the way (keptOn: redis tls) is turned off, the mark is an error too. The Redis client sends
-//   the password as soon as it connects, so even a failed connection test would send the current one in plain text.
+// - When a field that protects the secret on the way (keptOn: redis tls, mail secure) is turned off, the mark is an error too. The Redis
+//   client sends the password as soon as it connects, so even a failed connection test would send the current one in plain text.
+//   SMTP without secure uses STARTTLS only if the server offers it, so the password could go in plain text.
 // - A value that is only `${KZ_ENV_...}` (just an environment variable name) is returned unmasked: the name is not a secret, and
 //   the screen can show which variable it points to.
 // When changing: keep these five rules; a new secret field needs a row with its bound destination fields.
@@ -68,7 +69,7 @@ export const SECRET_RULES: Record<SecretSection, readonly SecretRule[]> = {
         { path: "client_secret", bound: ["issuer_url"] },
     ],
     mail: [
-        { path: "pass", bound: ["transport", "host", "port"] },
+        { path: "pass", bound: ["transport", "host", "port"], keptOn: ["secure"] },
     ],
     // AI settings. The screen treats ai as its own section and writes to ai in app.yaml (like mail). Changing provider must not send the key to another company
     ai: [
@@ -82,7 +83,7 @@ export const SECRET_RULES: Record<SecretSection, readonly SecretRule[]> = {
         { path: "notify.webhooks.*.token" },
         { path: "notify.webhooks.*.headers", bound: ["notify.webhooks.*.url"] },
         // The screen treats mail as its own section, but app.yaml can also hold mail (when written in app on the YAML tab)
-        { path: "mail.pass", bound: ["mail.transport", "mail.host", "mail.port"] },
+        { path: "mail.pass", bound: ["mail.transport", "mail.host", "mail.port"], keptOn: ["mail.secure"] },
         // Monitoring token. It can read the details of /healthz
         { path: "status.token" },
     ],

@@ -315,19 +315,21 @@ const checkRedis = async (): Promise<CheckResult | null> => {
     }
 }
 
-const QUEUE_COUNT_TYPES = ["waiting", "active", "delayed", "prioritized", "paused", "failed", "completed"] as const
+const QUEUE_COUNT_TYPES = ["waiting", "active", "delayed", "prioritized", "failed", "completed"] as const
 
 /** Counts per queue (BullMQ getJobCounts; queues live in Redis, so every task sees the same values). null if Redis is unreachable */
 const checkQueues = async (): Promise<Record<string, QueueReport> | null> => {
     const stallSec = envSec("TILE_SERVER_STATUS_QUEUE_STALL_SEC", 900, 1)
     try {
         const entries = await withTimeout(Promise.all(Object.entries(JobQueues()).map(async ([name, q]) => {
-            const counts = await q.getJobCounts(...QUEUE_COUNT_TYPES)
-            const [oldest] = await q.getJobs(["waiting"], 0, 0, true)
+            const [counts, isPaused] = await Promise.all([q.getJobCounts(...QUEUE_COUNT_TYPES), q.isPaused()])
+            // BullMQ counts the waiting jobs of a paused queue as waiting; they are reported as paused, and are not stalled
+            const waiting = counts.waiting ?? 0
+            const [oldest] = isPaused ? [] : await q.getJobs(["waiting"], 0, 0, true)
             const oldestSec = oldest?.timestamp ? Math.max(0, Math.floor((Date.now() - oldest.timestamp) / 1000)) : null
             const report: QueueReport = {
-                waiting: counts.waiting ?? 0, active: counts.active ?? 0, delayed: counts.delayed ?? 0, prioritized: counts.prioritized ?? 0,
-                paused: counts.paused ?? 0, failed: counts.failed ?? 0, completed: counts.completed ?? 0,
+                waiting: isPaused ? 0 : waiting, active: counts.active ?? 0, delayed: counts.delayed ?? 0, prioritized: counts.prioritized ?? 0,
+                paused: isPaused ? waiting : 0, failed: counts.failed ?? 0, completed: counts.completed ?? 0,
                 oldest_waiting_sec: oldestSec, stalled: oldestSec !== null && oldestSec > stallSec,
             }
             return [name, report] as const

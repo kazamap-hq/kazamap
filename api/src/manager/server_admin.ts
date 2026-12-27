@@ -29,15 +29,15 @@ export class ServerAdminError extends Error {
 export const ADMIN_QUEUE_NAMES: readonly string[] = API_QUEUE_NAMES
 
 /** States for list (the values --state accepts) */
-export const QUEUE_LIST_STATES = ["active", "waiting", "prioritized", "delayed", "paused", "waiting-children", "failed", "completed"] as const
+export const QUEUE_LIST_STATES = ["active", "waiting", "prioritized", "delayed", "waiting-children", "failed", "completed"] as const
 export type QueueListState = typeof QUEUE_LIST_STATES[number]
 
 /** clean kinds and the states they remove (active jobs only with active; same shape as kazamap-tile queue clean for tile) */
 export const QUEUE_CLEAN_STATES = {
     failed: ["failed"],
     completed: ["completed"],
-    waiting: ["waiting", "prioritized", "delayed", "paused", "waiting-children"],
-    all: ["waiting", "prioritized", "delayed", "paused", "waiting-children", "failed", "completed"],
+    waiting: ["waiting", "prioritized", "delayed", "waiting-children"],
+    all: ["waiting", "prioritized", "delayed", "waiting-children", "failed", "completed"],
     active: ["active"],
 } as const satisfies Record<string, readonly QueueListState[]>
 export type QueueCleanKind = keyof typeof QUEUE_CLEAN_STATES
@@ -227,7 +227,7 @@ export const CleanQueue = async (name: string, kind: string, dryRun: boolean): P
     const jobs = (await collectJobs(q, states)).filter(({ job }) => !job.repeatJobKey)
     const result: QueueCleanResult = { queue: name, kind: k, states, matched: jobs.length, removed: 0, failed: [], cancel_sent: 0, dry_run: dryRun }
     if (dryRun || _.isEmpty(jobs)) { return result }
-    const client = k === "active" ? await q.client : null
+    const client = k === "active" ? await q.getBackend().client : null
     for (const { job } of jobs) {
         try {
             // SECURITY (irreversible delete): removing active jobs. A locked job cannot be removed, so the lock goes first

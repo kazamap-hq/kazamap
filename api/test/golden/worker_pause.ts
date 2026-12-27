@@ -107,9 +107,9 @@ const cases = async (label: string, WorkerClass: typeof ApiWorker) => {
             let fetched = false
             let reply = () => {}
             const gate = new Promise<void>(res => { reply = res })
-            const scripts = (worker as unknown as { scripts: { moveToActive: (...args: unknown[]) => Promise<unknown[]> } }).scripts
-            const moveToActive = scripts.moveToActive.bind(scripts)
-            scripts.moveToActive = async (...args) => {
+            const backend = (worker as unknown as { backend: { moveToActive: (...args: unknown[]) => Promise<unknown[]> } }).backend
+            const moveToActive = backend.moveToActive.bind(backend)
+            backend.moveToActive = async (...args) => {
                 const result = await moveToActive(...args)
                 if (result[0] && !fetched) { fetched = true; await gate }
                 return result

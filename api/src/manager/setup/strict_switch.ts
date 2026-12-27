@@ -16,14 +16,12 @@ import { TileCacheSchema, TileSystemSchema } from "@src/manager/tile_schemas"
 import { GetImportConfig } from "@src/manager/ingest/store"
 import { EnableConfigSecrets } from "@src/manager/config_secrets"
 import { SetUserPgRoles } from "@src/manager/users"
-import { ResumeIngestWorker } from "@src/manager/ingest/queue"
-import { ResumeDataExportWorker } from "@src/manager/data_export/queue"
 import { BeginDbSwitch, EndDbSwitch } from "@src/gateway/db_switch"
 import { CurrentDbVersionCheck } from "@src/gateway/db_version"
 import { BuildSsl, ChangeAdminPassword, CheckDB, IsPg16, IsPg17 } from "./db"
 import { InspectStrictRoles } from "./inspect_strict"
 import { GetTileServerTarget, RevertTileServerDb, SameDbTarget, TileServerAvailable, UpdateTileServerDb } from "./tile_server"
-import { ApplyDbConfig, DbSwitchOptions, QuiesceForSwitch, RerunDbStartupChecks } from "./db_switch"
+import { ApplyDbConfig, DbSwitchOptions, QuiesceForSwitch, RerunDbStartupChecks, ResumeAfterSwitch } from "./db_switch"
 import { RecordStrictSwitch } from "./audit"
 import { ResaveLayersWithoutRole } from "@src/service/layers"
 import { RecordScheduleRoles } from "@src/manager/ingest/schedule"
@@ -984,10 +982,7 @@ export const SwitchStrict = async (
         const revertFailed = replaced && previous ? await revertDbConfig(previous) : false
         return await fail({ db: "system_error" }, revertFailed ? { revert_failed: true } : {})
     } finally {
-        if (paused) {
-            ResumeIngestWorker()
-            ResumeDataExportWorker()
-        }
+        if (paused) { ResumeAfterSwitch() }
         EndDbSwitch()
     }
 }

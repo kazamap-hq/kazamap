@@ -1,4 +1,4 @@
-import cronParser from "cron-parser"
+import { CronExpressionParser } from "cron-parser"
 import { Client, First, Query, RollbackAndRelease, Rows, pgClient } from "kazamap-shared/helpers/db"
 import { GuardTransaction } from "@src/manager/db_guard"
 import { EffectiveRole } from "@src/gateway/auth"
@@ -238,7 +238,7 @@ export const InsertScheduleVersion = async (values: {
  */
 export const CheckSchedulePattern = (pattern: string, timezone: string): string | null => {
     try {
-        const it = cronParser.parseExpression(pattern, { tz: timezone })
+        const it = CronExpressionParser.parse(pattern, { tz: timezone })
         const a = it.next().getTime()
         const b = it.next().getTime()
         if (b - a < 60 * 60 * 1000) { return "runs more than once an hour" }
@@ -252,7 +252,7 @@ export const CheckSchedulePattern = (pattern: string, timezone: string): string 
 export const NextRunAt = (row: Pick<ImportScheduleRow, "pattern" | "timezone" | "enabled">, now = new Date()): string | null => {
     if (!row.enabled || !GetImportConfig().sync.enabled) { return null }
     try {
-        return cronParser.parseExpression(row.pattern, { tz: row.timezone, currentDate: now }).next().toDate().toISOString()
+        return CronExpressionParser.parse(row.pattern, { tz: row.timezone, currentDate: now }).next().toDate().toISOString()
     } catch {
         return null
     }

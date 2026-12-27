@@ -173,7 +173,7 @@
   ],
   "items": [
     { "section": "required", "env": "TILE_SERVER_API_KEY", "kind": "secret", "gen": "hex32", "genOnLoad": true, "def": "", "to": "env", "always": true, "check": "apiKey",
-      "label": { "ja": "api と tile-server の間の合言葉", "en": "Shared key between api and tile-server" },
+      "label": { "ja": "api と tile-server が内部で使うキー", "en": "Shared key between api and tile-server" },
       "hint": { "ja": "開いたときにブラウザの中で作った値（openssl rand -hex 32 と同じ強さ）。", "en": "Generated in your browser when the page opened (as strong as openssl rand -hex 32)." } },
 
     { "section": "network", "env": "WEBUI_PORT", "kind": "port", "def": "8080", "to": "env",
@@ -200,8 +200,8 @@
       "label": { "ja": "使う DB", "en": "Database to use" },
       "options": [
         { "v": "builtin", "ja": "同梱の PostGIS（おすすめ）", "en": "Bundled PostGIS (recommended)" },
-        { "v": "byo", "ja": "既存の DB（RDS など。BYO）", "en": "Existing DB (RDS etc., BYO)" } ],
-      "hint": { "ja": "BYO の接続先はセットアップの画面で入れる。", "en": "The BYO connection is entered in the setup screen." } },
+        { "v": "byo", "ja": "既存の DB（RDS など）", "en": "Existing DB (RDS etc., BYO)" } ],
+      "hint": { "ja": "既存の DB の接続先はセットアップの画面で入れる。", "en": "The BYO connection is entered in the setup screen." } },
     { "section": "db", "env": "BUILTIN_DB_INITIAL_PASSWORD", "kind": "secret", "gen": "hex16", "def": "kazamap_init", "to": "env", "when": { "db_mode": "builtin" },
       "label": { "ja": "同梱の DB の初期のパスワード", "en": "Initial password of the bundled DB" },
       "hint": { "ja": "DB を初めて作るときだけ効く。", "en": "Only used when the DB is first created." } },
@@ -275,7 +275,7 @@
       "hint": { "ja": "表の参照の画面などが作るレイヤ（タグ kazamap:auto）を、読まれなくなってからこの日数で消す。", "en": "Layers created automatically (tag kazamap:auto) are removed after this many days without reads." } },
     { "section": "tile", "env": "TILE_SERVER_STATUS_TOKEN", "kind": "secret", "gen": "hex32", "def": "", "to": "tile", "detail": true,
       "label": { "ja": "監視用のトークン", "en": "Monitoring token" },
-      "hint": { "ja": "GET /status・/healthz?detail=1 の詳細だけを見られる。管理系・レイヤには効かない。空なら合言葉（TILE_SERVER_API_KEY）だけ。", "en": "Lets monitoring read GET /status and /healthz?detail=1 only; no access to admin or layers. If empty, only TILE_SERVER_API_KEY works." } },
+      "hint": { "ja": "GET /status・/healthz?detail=1 の詳細だけを見られる。管理系・レイヤには効かない。空なら TILE_SERVER_API_KEY だけ。", "en": "Lets monitoring read GET /status and /healthz?detail=1 only; no access to admin or layers. If empty, only TILE_SERVER_API_KEY works." } },
 
     { "section": "packs", "env": "KAZAMAP_PLUGINS", "kind": "text", "def": "", "initByLang": { "ja": "all_jp" }, "placeholder": { "ja": "空＝置き場所にあるもの全部", "en": "empty = everything in the folder" }, "to": "env",
       "label": { "ja": "入れるパック（カンマ区切り）", "en": "Packs to include (comma separated)" },
@@ -359,13 +359,13 @@
       sStart: "確認して起動する",
       sStartBody: "初めのビルドは、コンテナのイメージとパッケージを取ってくるので時間がかかる。",
       sStartRender: "render のビルドでは MapLibre Native のコア（約 360 MB）も取る。",
-      sOpen: "ブラウザでセットアップする",
+      sOpen: "ブラウザで初期設定する",
       sOpenLocal: "<code>http://localhost:{WEBUI_PORT}</code> を開く（ほかの PC からはサーバのアドレスの {WEBUI_PORT} 番）。",
       sOpenCloud: "前段のロードバランサ・リバースプロキシの URL を開く。前段を置く前に試すなら、SSH のポート転送で <code>http://localhost:{WEBUI_PORT}</code> を開く。",
       laterTitle: "セットアップの画面で決めるもの：",
       devOverride: "開発用の override（docker-compose.override.yml.example を写したもの）を置いている場合、上書きすると開発の設定が消えます。",
       later: [
-        "DB の接続先（BYO のときは接続の URL。同梱の DB なら入力は要らない）",
+        "DB の接続先（既存の DB のときは接続の URL。同梱の DB なら入力は要らない）",
         "api の Redis の接続先",
         "ログインの方式（ローカル・OIDC・Firebase など）",
         "厳格モード・設定の秘密の暗号化のオンオフ",
@@ -374,7 +374,7 @@
       envHead: "# kazamap の .env（quick-compose で作った）。stack/ に置く\n# 既定のままの項目はコメントで既定を見せている（# を外して値を変えれば効く）\n# シェルに同じ名前の環境変数があると、そちらが .env より優先される",
       ovHead: "# kazamap の docker-compose.override.yml（quick-compose で作った）。stack/ に置く\n# 本体の docker-compose.yaml と違うところだけを書いている。Docker Compose v2.24 以上",
       ovNone: "override は要りません（選んだ項目は .env だけで効きます）。開発用の override を置いていなければ、何も置かなくて構いません。",
-      cDb: "既存の DB（BYO）を使うので、同梱の PostGIS は起動しない（--profile builtin-db を付けたときだけ動く）",
+      cDb: "既存の DB を使うので、同梱の PostGIS は起動しない（--profile builtin-db を付けたときだけ動く）",
       cRender: "ラスタタイルを描かないので、render は起動しない（--profile raster を付けたときだけ動く）",
       cRedis: "外の Redis を使うので、同梱の redis-tile は起動しない（--profile bundled-redis を付けたときだけ動く）",
       cDepends: "redis-tile を起動しないので、tile の depends_on を空にする（無いサービスに依存すると起動できない）",

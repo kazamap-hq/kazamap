@@ -127,6 +127,20 @@
       "tile_url": "/basemaps/zd_blank/latest.pmtiles"
     }
   },
+  "db_switched": {
+    "other_db": {
+      "build_status": "building",
+      "build_error": null,
+      "tiles_done": "3",
+      "tile_url": null
+    },
+    "only_user_or_password": {
+      "build_status": null,
+      "build_error": null,
+      "tiles_done": null,
+      "tile_url": "/basemaps/zd_blank/latest.pmtiles"
+    }
+  },
   "tiles_eta": {
     "start": null,
     "half_minute": null,

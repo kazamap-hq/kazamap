@@ -2,7 +2,7 @@
 //
 // - MaskSecrets: turns the secrets in the table (shared/setup/secrets.ts) into { $secret: path }. Empty, missing, or only ${KZ_ENV_...} are not hidden
 // - GET /setup/current: shape of values (redis has user and database; mail is a separate section). No secret value string appears anywhere in the response. ${ENV} is not expanded
-// - RestoreSecrets: a marker returns to the current value; a rewritten value stays; a marker whose destination (bound) changed, a marker whose protection (keptOn: redis tls) was turned off, a marker at a place not in the table, a marker pointing at another row's secret,
+// - RestoreSecrets: a marker returns to the current value; a rewritten value stays; a marker whose destination (bound) changed, a marker whose protection (keptOn: redis tls, mail secure) was turned off, a marker at a place not in the table, a marker pointing at another row's secret,
 //   and a marker without an original value are errors. Even if webhooks are reordered or removed, each keeps its own secret
 // - PUT /setup: saving with markers keeps the secrets; rewriting changes them; a marker whose destination changed is SECRET_REENTER_REQUIRED and nothing is written
 // - Records (config_changes): only sections and keys, no values or secrets. Nothing is recorded when nothing changed
@@ -190,6 +190,9 @@ const run = async () => {
             return { onScreen: restore("redis", value, MaskSecrets("redis", real)).errors, inApi: restore("redis", value, real).errors }
         }),
         "redis: a placeholder passes when tls stays on, is turned on or stays off": [[true, true], [undefined, true], [false, true], [false, undefined]].map(([from, to]) => restore("redis", { host: "h", port: 6379, password: { $secret: "password" }, tls: to }, { host: "h", port: 6379, password: SECRETS.redis, tls: from }).errors),
+        "mail: a placeholder is an error when secure is turned off": [{}, { secure: false }].map(secure => restore("mail", { host: "h", port: 465, pass: { $secret: "pass" }, ...secure }, { host: "h", port: 465, pass: SECRETS.mail, secure: true }).errors),
+        "mail: a placeholder passes when secure stays on, is turned on or stays off": [[true, true], [undefined, true], [false, true], [false, undefined]].map(([from, to]) => restore("mail", { host: "h", port: 465, pass: { $secret: "pass" }, secure: to }, { host: "h", port: 465, pass: SECRETS.mail, secure: from }).errors),
+        "mail written in app: a placeholder is an error when secure is turned off": restore("app", { mail: { host: "h", pass: { $secret: "mail.pass" } } }, { mail: { host: "h", pass: SECRETS.mail, secure: true } }).errors,
         "a top-level placeholder is an error": restore("auth", { $secret: "client_secret" }, { client_secret: SECRETS.oidc }).errors,
         "secrets follow their webhooks when reordered": keptOf(restore("app", { notify: { webhooks: [hooks[2], hooks[0], hooks[1]] } }, appNow).value),
         "removing a webhook does not give its neighbor's secret": keptOf(restore("app", { notify: { webhooks: [hooks[1], hooks[2]] } }, appNow).value),
