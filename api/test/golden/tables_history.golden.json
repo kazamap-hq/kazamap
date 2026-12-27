@@ -1185,5 +1185,33 @@
       "conflict"
     ],
     "_live has the value of the one that passed": true
+  },
+  "10 columns added to the base after the scan": {
+    "edit and delete": {
+      "status": 200,
+      "inserted": 0,
+      "updated": 1,
+      "deleted": 1,
+      "inserted_keys": []
+    },
+    "the edited version keeps memo of the previous version": {
+      "n": 7,
+      "twice": 14,
+      "same_memo": true
+    },
+    "the deletion version keeps memo": {
+      "deleted": true,
+      "memo": "memo of VC03-0000-0000-0001"
+    },
+    "revert": 200,
+    "the reverted version has memo of the target": {
+      "v": "a2",
+      "memo": "memo of VA02-0000-0000-0001",
+      "twice": 2
+    },
+    "a column known from the scan that is gone -> rescan_required": {
+      "status": 409,
+      "reason": "rescan_required"
+    }
   }
 }

@@ -18,7 +18,7 @@ import {
     TableVersionDetail,
     TableVersionHead,
 } from "kazamap-shared/types/tables"
-import { AppendLatestSql, LockAppendBase, RefreshAppendLive, RowChangesError, ToRowChangeFailure } from "./table_edit"
+import { AppendCopiedColumns, AppendLatestSql, LockAppendBase, RefreshAppendLive, RowChangesError, ToRowChangeFailure } from "./table_edit"
 import { Params, RowsMeta, RowsRequestError, SelectExpr, TABLE_ALIAS, col, ident } from "./table_rows"
 
 // Row version history and revert for append tables' _live views.
@@ -135,7 +135,7 @@ const planHistory = async (client: pgClient, meta: RowsMeta): Promise<HistoryPla
  * each table so indexes apply). The second and later tables drop versions whose kz_id is in an earlier table (NOT EXISTS,
  * measured faster than row_number).
  */
-const versionsSql = (plan: HistoryPlan, where: (alias: string) => string[]): string => {
+const versionsSql = (plan: { sources: HistorySource[], columns: Pick<TableColumn, "name">[] }, where: (alias: string) => string[]): string => {
     const names = [...HISTORY_HEAD_COLUMNS, ...plan.columns.map(c => c.name)]
     const branches = plan.sources.map((s, i) => {
         const a = `h${i}`
@@ -433,7 +433,7 @@ const invalidRevert = (code: RowRevertInvalidCode) => new RowChangesError("inval
  * SECURITY (authorization): the app adds no restrictions; as with edits, only database privileges apply. Required: SELECT on the
  * common version columns of history (planHistory; 403 without it), SELECT on the copied data columns and INSERT on the body
  * (PostgreSQL 42501 -> 403 without them), and REFRESH of _live (owner / MAINTAIN; 403 without it, rolling back the INSERT too).
- * The copied columns are the same as for edits (_live columns not starting with kz_). If any cannot be read it is a 403;
+ * The copied columns are the same as for edits (AppendCopiedColumns). If any cannot be read it is a 403;
  * copying only the readable columns is never done.
  *
  * SECURITY (concurrency): takes the same advisory lock as edits (LockAppendBase), then writes with a single INSERT ... SELECT whose
@@ -448,9 +448,9 @@ export const ApplyRowRevert = async (client: pgClient, meta: RowsMeta, rawKey: u
     const { to, base } = parseRevertBody(rawBody)
     const plan = await planHistory(client, meta)
     const target = relation(bodyOf(meta))
-    const data = (meta.columns ?? []).filter(c => !IsReservedImportColumn(c.name))
-    const dataColumns = data.map(c => ident(c.name))
     await LockAppendBase(client, meta)
+    const data = await AppendCopiedColumns(client, meta)
+    const dataColumns = data.map(ident)
 
     const params = new Params()
     const t = params.add(to)
@@ -459,7 +459,7 @@ export const ApplyRowRevert = async (client: pgClient, meta: RowsMeta, rawKey: u
     const u = params.add(userUid)
     // The target is looked up in history by kz_id (intermediate versions may be missing from the body). Every data column is
     // copied regardless of readability (PostgreSQL stops it if not readable).
-    const source = versionsSql({ ...plan, columns: data }, a => [`${a}.${ident(C.id)} = ${t}`])
+    const source = versionsSql({ ...plan, columns: data.map(name => ({ name })) }, a => [`${a}.${ident(C.id)} = ${t}`])
     const sql = `
 INSERT INTO ${target} (${[C.uid, C.created_at, C.created_user_uid].map(ident).join(", ")}${dataColumns.map(n => `, ${n}`).join("")})
 SELECT h.${ident(C.uid)}, GREATEST(pg_catalog.clock_timestamp(), cur.${ident(C.created_at)} + interval '1 microsecond'), ${u}${dataColumns.map(n => `, h.${n}`).join("")}
