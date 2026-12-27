@@ -13,22 +13,22 @@
   "devDependencies": {
     "@types/cors": "^2.8.19",
     "@types/geojson": "^7946.0.16",
-    "@types/node": "^26.0.1",
-    "@types/pg": "^8.21.0"
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1"
   },
   "dependencies": {
     "@kazamap/style": "^0.1.0",
     "@maplibre/maplibre-gl-style-spec": "^27.2.0",
     "@modelcontextprotocol/node": "2.1.2",
-    "@modelcontextprotocol/server": "2.4.0",
+    "@modelcontextprotocol/server": "2.5.0",
     "ansuko": "^2.0.14",
     "cors": "^2.8.6",
     "deepmerge": "^4.3.1",
     "ioredis": "^5.11.1",
     "js-yaml": "^5.6.0",
-    "pg": "^8.23.0",
+    "pg": "^8.23.1",
     "pg-connection-string": "^2.14.1",
-    "pgpass": "^1.0.5",
+    "pgpass": "^1.0.6",
     "zod": "^4.6.7"
   }
 }
