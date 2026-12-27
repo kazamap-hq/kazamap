@@ -46,7 +46,7 @@
     "@types/semver": "^7.7.1",
     "ansuko": "^2.0.14",
     "body-parser": "^2.4.0",
-    "bullmq": "^5.81.5",
+    "bullmq": "^6.7.14",
     "busboy": "^1.6.0",
     "cli-color": "^2.0.4",
     "compression": "^1.8.2",
