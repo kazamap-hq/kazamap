@@ -76,7 +76,7 @@
     "wkx": "^0.5.0"
   },
   "devDependencies": {
-    "@mapbox/mapbox-gl-style-spec": "13.28.0",
+    "@mapbox/mapbox-gl-style-spec": "14.37.0",
     "@mapnik/mapnik-reference": "9.0.2",
     "@types/busboy": "^1.5.4",
     "@types/cli-color": "^2.0.6",
