@@ -135,6 +135,37 @@ try {
             await RollbackAndRelease(client)
         }
     }
+
+    // ---- 5. a statement that disables statement_timeout at plan time (an IMMUTABLE set_config, which per-row set_config does not do)
+    // is still cut off by the client-side query_timeout, even though db.yaml configures neither statement_timeout_sec nor query_timeout_sec ----
+    await admin.query(`CREATE OR REPLACE FUNCTION public.kz_gold_off() RETURNS text LANGUAGE plpgsql IMMUTABLE AS $$ BEGIN PERFORM set_config('statement_timeout', '0', true); RETURN 'x'; END $$`)
+    await admin.query("GRANT EXECUTE ON FUNCTION public.kz_gold_off() TO PUBLIC")
+    // A short guard statement_timeout via app.yaml, so the backstop (statement_timeout + 5s margin) fires quickly
+    setupConfig({ transaction: { query: { statement_timeout: "500ms" } } }, { pool_options: { max_connection: 1 } })
+    await Reload()
+    {
+        const client = await Client(true)
+        try {
+            await GuardTransaction(client, "query", undefined)
+            const guardedTimeout = (client as unknown as { connectionParameters: { query_timeout?: number } }).connectionParameters.query_timeout ?? null
+            const run = async (sql: string) => {
+                await Query({ text: "SAVEPOINT q" }, client)
+                const r = await RunUserQuery(client, await SplitUserSql(sql), 100, null)
+                    .then(r => `${r.rows.length} rows`)
+                    .catch((e: { reason?: string, statusCode?: number }) => `${e.reason ?? "?"} ${e.statusCode ?? "?"}`)
+                await Query({ text: "ROLLBACK TO SAVEPOINT q" }, client).catch(() => undefined)
+                return r
+            }
+            result["05 IMMUTABLE set_config cannot disable the read timeout"] = {
+                // The backstop is installed even with no db.yaml query_timeout (was null before the fix)
+                "query_timeout under the guard (500ms + 5s margin)": guardedTimeout,
+                // Disabling statement_timeout from an IMMUTABLE function (folded at plan time) no longer runs unbounded
+                "IMMUTABLE set_config then pg_sleep(6) -> cut off": await run("SELECT public.kz_gold_off(), pg_sleep(6)"),
+            }
+        } finally {
+            await RollbackAndRelease(client)
+        }
+    }
 } finally {
     await admin.end()
     await Close()

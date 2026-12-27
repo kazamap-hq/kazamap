@@ -316,19 +316,25 @@ const baseQueryTimeouts = new WeakMap<pgClient, number | undefined>()
 type WithConnectionParameters = { connectionParameters?: { query_timeout?: number } }
 
 /**
- * When statement_timeout is raised inside a transaction (SET LOCAL; the API's GuardTransaction), extends the client-side
- * query_timeout to that statement_timeout plus the margin, for as long as this connection is borrowed. Otherwise a short
- * statement_timeout_sec or pool_options.query_timeout_sec in db.yaml would make node-pg cut off first although PG allows longer.
- * It changes the connection's value rather than per query, so paths calling client.query directly (COPY, the query tab's
- * readUserRows) are covered too. Only extends, never shortens. statement_timeout 0 (unlimited) means no query_timeout.
- * The original value is restored at the next borrow.
+ * When statement_timeout is set inside a transaction (SET LOCAL; the API's GuardTransaction), sets the client-side query_timeout
+ * to that statement_timeout plus the margin, for as long as this connection is borrowed. It changes the connection's value rather
+ * than per query, so paths calling client.query directly (COPY, the query tab's readUserRows) are covered too. Only extends, never
+ * shortens. statement_timeout 0 (unlimited, e.g. export) means no query_timeout. The original value is restored at the next borrow.
+ *
+ * SECURITY (SQL sandbox, resource limits): the client-side read timeout is set even when db.yaml configured none (no
+ * statement_timeout_sec or pool_options.query_timeout_sec). PG arms statement_timeout when it reads the Execute message, but a
+ * statement can still disable it at plan time with an IMMUTABLE function that calls set_config('statement_timeout', '0', true)
+ * (constant-folded before execution; the per-row set_config the golden tests cover does not do this). Without a client-side read
+ * timeout, that statement then runs unbounded and holds the connection. node-pg abandons the read at statement_timeout + margin and
+ * the connection is discarded (MarkClientBroken / release(true)), so the login/connection role cannot be held indefinitely.
+ * When changing: keep a finite query_timeout for every finite statement_timeout (0 stays unlimited for export).
  */
 export const ExtendQueryTimeout = (client: pgClient, statementTimeout: string | number | null | undefined) => {
     const params = (client as unknown as WithConnectionParameters).connectionParameters
     const ms = PgDurationMs(statementTimeout)
-    if (!params || ms === null || !params.query_timeout) { return }
+    if (!params || ms === null) { return }
     if (!baseQueryTimeouts.has(client)) { baseQueryTimeouts.set(client, params.query_timeout) }
-    params.query_timeout = ms === 0 ? 0 : Math.max(params.query_timeout, ms + QUERY_TIMEOUT_MARGIN_MS)
+    params.query_timeout = ms === 0 ? 0 : Math.max(params.query_timeout ?? 0, ms + QUERY_TIMEOUT_MARGIN_MS)
 }
 
 /** Restores a query_timeout extended by ExtendQueryTimeout (called on every borrow from a pool) */
