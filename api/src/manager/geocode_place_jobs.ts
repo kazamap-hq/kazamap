@@ -1,12 +1,13 @@
 import { rm } from "node:fs/promises"
-import { Job, Queue, Worker } from "bullmq"
+import { Job, Queue, type Worker } from "bullmq"
 import IORedis from "ioredis"
 import _ from "ansuko"
-import { ValidConfig as DBValidConfig } from "kazamap-shared/helpers/db"
+import { IsDbSwitchedError, RunInDbGeneration, ValidConfig as DBValidConfig } from "kazamap-shared/helpers/db"
 import { ValidConfig as RedisValidConfig } from "kazamap-shared/helpers/redis"
 import type { GeocodePlaceBuild, GeocodePlaceFinish, GeocodePlaceState } from "kazamap-shared/types/geocode_place"
 import type { GeneratedBuildProgress } from "kazamap-shared/types/generated_basemap"
 import { NewBullMQConnection } from "@src/manager/bullmq"
+import { PausableWorker } from "@src/manager/pausable_worker"
 import { RecordServerError } from "@src/manager/error_report"
 import { IngestError } from "@src/manager/ingest/error"
 import { ClaimScenarioUploads, DetailProgress, GeneratedBasemapError } from "@src/manager/generated_basemaps"
@@ -49,12 +50,19 @@ const queue = (): Queue<JobData> => {
 }
 
 const failureMessage = (e: unknown): string =>
-    e instanceof RegionMasterDetailError || e instanceof IngestError ? `${e.reason}: ${e.message}` : (e as Error)?.message ?? String(e)
+    IsDbSwitchedError(e) ? "db_switched: the database connection was changed during the build"
+        : e instanceof RegionMasterDetailError || e instanceof IngestError ? `${e.reason}: ${e.message}` : (e as Error)?.message ?? String(e)
 
-/** Body of the job (runs Load and writes progress. Failures are thrown, so the job becomes failed and the reason stays in failedReason). */
-export const ProcessGeocodePlaceBuild = async (
+/**
+ * Body of the job (runs Load and writes progress. Failures are thrown, so the job becomes failed and the reason stays in failedReason).
+ * It runs under the DB generation it started with: while files are being downloaded no connection is borrowed, so a switch of the DB connection
+ * does not wait for it, and the job must not go on to write into the new DB.
+ */
+export const ProcessGeocodePlaceBuild = (
     data: JobData, signal: AbortSignal, write: (p: JobProgress) => Promise<unknown>,
-): Promise<void> => {
+): Promise<void> => RunInDbGeneration(() => runBuild(data, signal, write))
+
+const runBuild = async (data: JobData, signal: AbortSignal, write: (p: JobProgress) => Promise<unknown>): Promise<void> => {
     let latest: GeneratedBuildProgress | null = null
     let lastAt = 0
     let step = { key: "", startedAt: "" }
@@ -82,7 +90,7 @@ export const ProcessGeocodePlaceBuild = async (
     } catch (e) {
         const message = failureMessage(e)
         console.error("[GEOCODE_PLACES]", "build failed", message)
-        if (!(e instanceof RegionMasterDetailError) && !(e instanceof IngestError)) { void RecordServerError("worker", e as Error, null) }
+        if (!(e instanceof RegionMasterDetailError) && !(e instanceof IngestError) && !IsDbSwitchedError(e)) { void RecordServerError("worker", e as Error, null) }
         throw new Error(message)
     } finally {
         clearInterval(heartbeat)
@@ -94,7 +102,7 @@ export const StartGeocodePlaceWorker = async (): Promise<boolean> => {
     if (!DBValidConfig() || !RedisValidConfig()) { return false }
     if (worker) { return true }
     queue()
-    worker = new Worker<JobData>(GEOCODE_PLACE_QUEUE_NAME, async (job: Job<JobData>, _token, signal) => {
+    worker = new PausableWorker<JobData>(GEOCODE_PLACE_QUEUE_NAME, async (job: Job<JobData>, _token, signal) => {
         try {
             await ProcessGeocodePlaceBuild(job.data, signal ?? new AbortController().signal, p => job.updateProgress(p as unknown as object))
         } finally {
@@ -109,6 +117,16 @@ export const StartGeocodePlaceWorker = async (): Promise<boolean> => {
     })
     worker.on("failed", (job, err) => console.error("[GEOCODE_PLACES]", "job failed", job?.id, err))
     return true
+}
+
+/** Stops this process's worker from taking new jobs (used when the DB connection target changes; same as PauseIngestWorker). A running one stops by itself (RunInDbGeneration). */
+export const PauseGeocodePlaceWorker = async (): Promise<void> => {
+    await worker?.pause(true)
+}
+
+/** Lets the worker take jobs again. */
+export const ResumeGeocodePlaceWorker = (): void => {
+    void worker?.resume()
 }
 
 export const CloseGeocodePlaceQueue = async (): Promise<void> => {
