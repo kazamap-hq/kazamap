@@ -2,11 +2,10 @@
 # Stacked per version: a v0.1.x tag goes to /v0.1/, and if it is the newest version it is also built with base "/" for the root.
 # Older versions are not rebuilt (nor deleted).
 # Exception to "CI is manual until release": runs automatically on a tag push. Until there are tags, run it by hand from main for the root only.
-# The Japanese guides and the region pack guides (jp-data etc.) are collected from the pack repositories (collect). The packs are private repositories
-# of kazamap-hq (the bundling repositories kazamap-plugin-jp and kazamap-plugin-us and their 6 submodules), so a read-only fine-grained PAT
-# (secret PLUGINS_READ_TOKEN) checks them out into plugins/all_jp and plugins/us_all. Pack version: on a tag push, the tag of the same name in the
-# bundling repositories (also added to both at release); by hand, main. Stops here if the token is missing or cannot read, or the tag is missing
-# (never publishes without the packs)
+# The Japanese guides and the region pack guides (jp-data etc.) are collected from the pack repositories (collect): the bundling repositories
+# kazamap-plugin-jp and kazamap-plugin-us and their 6 submodules, all public, checked out into plugins/all_jp and plugins/us_all.
+# Pack version: on a tag push, the tag of the same name in the bundling repositories (also added to both at release); by hand, main.
+# Stops here if the tag is missing (never publishes without the packs)
 name: docs-deploy
 
 on:
@@ -86,7 +85,6 @@ jobs:
           repository: kazamap-hq/kazamap-plugin-jp
           path: plugins/all_jp
           ref: ${{ steps.target.outputs.pack_ref }}
-          token: ${{ secrets.PLUGINS_READ_TOKEN }}
           submodules: recursive
           persist-credentials: false
 
@@ -96,7 +94,6 @@ jobs:
           repository: kazamap-hq/kazamap-plugin-us
           path: plugins/us_all
           ref: ${{ steps.target.outputs.pack_ref }}
-          token: ${{ secrets.PLUGINS_READ_TOKEN }}
           submodules: recursive
           persist-credentials: false
 
