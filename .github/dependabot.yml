@@ -1,7 +1,6 @@
 # Keeps the actions (pinned to commits in .github/workflows), the npm packages and the crates up to date. A release is
 # proposed only once it is two weeks old. Security fixes do not wait: they come from Dependabot security updates (enabled
-# in the repository settings), which neither this cooldown nor the update-types under ignore hold back.
-# core.yml does not run on pull requests: start it by hand on the branch before merging an update
+# in the repository settings), which neither this cooldown nor the update-types under ignore hold back
 version: 2
 updates:
   - package-ecosystem: github-actions
