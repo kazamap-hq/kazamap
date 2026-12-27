@@ -60,7 +60,7 @@
     "unknown state": {
       "exit": 1,
       "lines": [
-        "[kazamap] --state must be one of active | waiting | prioritized | delayed | paused | waiting-children | failed | completed"
+        "[kazamap] --state must be one of active | waiting | prioritized | delayed | waiting-children | failed | completed"
       ]
     },
     "unknown queue": {
@@ -124,7 +124,7 @@
     "exit": 0,
     "lines": [
       "[kazamap] direct (Redis is reachable from here)",
-      "Removing 3 jobs in queue ingest (waiting, prioritized, delayed, paused, waiting-children). Active jobs are not removed. Recurring jobs (cleanup, schedules) are kept.",
+      "Removing 3 jobs in queue ingest (waiting, prioritized, delayed, waiting-children). Active jobs are not removed. Recurring jobs (cleanup, schedules) are kept.",
       "Removed waiting jobs do not run. Imports whose job is gone are marked as failed by the api's cleanup.",
       "[CLI_AUDIT] {\"cli\":\"kazamap\",\"command\":\"queue clean\",\"via\":\"direct\",\"queue\":\"ingest\",\"kind\":\"waiting\",\"matched\":3,\"removed\":3,\"failed\":0}",
       "[Queue] removed 3 jobs"
@@ -280,7 +280,7 @@
     "exit": 0,
     "lines": [
       "[kazamap] via the api at http://127.0.0.1:<port> (Redis is not reachable from here: ECONNREFUSED)",
-      "Removing 4 jobs in queue ingest (waiting, prioritized, delayed, paused, waiting-children, failed, completed). Active jobs are not removed. Recurring jobs (cleanup, schedules) are kept.",
+      "Removing 4 jobs in queue ingest (waiting, prioritized, delayed, waiting-children, failed, completed). Active jobs are not removed. Recurring jobs (cleanup, schedules) are kept.",
       "Removed waiting jobs do not run. Imports whose job is gone are marked as failed by the api's cleanup.",
       "[CLI_AUDIT] {\"cli\":\"kazamap\",\"command\":\"queue clean\",\"via\":\"api\",\"queue\":\"ingest\",\"kind\":\"all\",\"matched\":4,\"removed\":4,\"failed\":0}",
       "[Queue] removed 4 jobs"
@@ -410,7 +410,6 @@
             "waiting",
             "prioritized",
             "delayed",
-            "paused",
             "waiting-children"
           ],
           "matched": 2,

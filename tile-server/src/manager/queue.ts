@@ -469,7 +469,7 @@ export const SyncPeriodicTasks = async (tenants: string[]): Promise<void> => {
     periodicTenants = tenants
     const q = GetPeriodicTaskQueue()
     const all = _.uniq([DEFAULT_TENANT, ...tenants])
-    // The job scheduler id is the key itself (registrations from the earlier `add({ repeat })` had hash keys, and getRepeatableJobs returned no id, so they could not be removed)
+    // The job scheduler id is the key itself (registrations from the earlier `add({ repeat })` had hash keys)
     for (const tenant of all) {
         for (const t of PERIODIC_TASKS) {
             await q.upsertJobScheduler(periodicJobId(tenant, t.name), { pattern: t.pattern }, {
@@ -483,7 +483,7 @@ export const SyncPeriodicTasks = async (tenants: string[]): Promise<void> => {
     const keep = new Set(all.flatMap(tenant => PERIODIC_TASKS.map(t => periodicJobId(tenant, t.name))))
     for (const r of await q.getJobSchedulers()) {
         if (keep.has(r.key)) { continue }
-        if (!await q.removeJobScheduler(r.key)) { await q.removeRepeatableByKey(r.key) }
+        await q.removeJobScheduler(r.key)
     }
 }
 
@@ -544,7 +544,7 @@ export const ShutdownWorkers = async (): Promise<void> => {
 /** Resumes workers stopped by PauseWorkers (does nothing while shutting down) */
 export const ResumeWorkers = (): void => {
     if (shuttingDown) { return }
-    for (const w of localWorkers()) { if (w.isPaused()) { w.resume() } }
+    for (const w of localWorkers()) { if (w.isPaused()) { void w.resume() } }
 }
 
 /** CloseQueue has started (prefetch is not enqueued) */
@@ -595,7 +595,7 @@ export const ObliterateJobQueues = async (): Promise<void> => {
 }
 
 /** States removeTenantJobs looks at (running = active cannot be removed because it holds a lock; see below) */
-const REMOVABLE_JOB_STATES = ["waiting", "delayed", "prioritized", "paused", "waiting-children", "failed", "completed"] as const
+const REMOVABLE_JOB_STATES = ["waiting", "delayed", "prioritized", "waiting-children", "failed", "completed"] as const
 const REMOVE_PAGE = 1000
 
 /**
@@ -682,7 +682,7 @@ export const ResumeJobQueues = async (): Promise<void> => {
 const obliterateQueue = async (q: Queue): Promise<void> => {
     const done = q.obliterate({ force: true }).then(() => true, async e => {
         console.warn("[QUEUE]", "failed to obliterate a queue", q.name, (e as Error)?.message)
-        // If it fails midway, meta's paused stays (only the final DEL removes it), and all later jobs go into the paused list
+        // If it fails midway, meta's paused stays (only the final DEL removes it), and later jobs are never taken
         await q.resume().catch(e2 => console.warn("[QUEUE]", "failed to resume a queue after a failed obliterate", q.name, (e2 as Error)?.message))
         return true
     })
