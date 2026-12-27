@@ -40,7 +40,7 @@ jobs:
       BUCKET: ${{ secrets.SITE_DOCS_BUCKET }}
       DISTRIBUTION: ${{ secrets.SITE_DOCS_DISTRIBUTION }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           fetch-depth: 0  # to find the newest tag
 
@@ -81,7 +81,7 @@ jobs:
           echo "version: ${version:-(none)}, root: $latest, packs: $pack_ref"
 
       - name: Packs (Japan)
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           repository: kazamap-hq/kazamap-plugin-jp
           path: plugins/all_jp
@@ -91,7 +91,7 @@ jobs:
           persist-credentials: false
 
       - name: Packs (United States)
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           repository: kazamap-hq/kazamap-plugin-us
           path: plugins/us_all
@@ -106,7 +106,7 @@ jobs:
             [ -e "$f" ] || { echo "Pack guide missing: $f" >&2; exit 1; }
           done
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 24
           cache: npm
@@ -116,7 +116,7 @@ jobs:
         working-directory: docs-site
         run: npm ci
 
-      - uses: aws-actions/configure-aws-credentials@v4
+      - uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a # v4.3.1
         with:
           role-to-assume: ${{ secrets.SITE_DEPLOY_ROLE_ARN }}
           aws-region: ap-northeast-1
