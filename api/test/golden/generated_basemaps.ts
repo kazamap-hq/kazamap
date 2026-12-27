@@ -2,6 +2,7 @@
 // - List and state (GeneratedBasemapStates): before building, building, after building, estimates, reasons it cannot be built
 // - Build: set the row to building (409 if already building) -> fetch the source boundaries (a file endpoint for closed networks) -> send the body to tile-server -> poll the state and record when done
 // - tile-server rejecting, failing to build, or a stalled build in progress (stale heartbeat) gives error (the distributed version stays as is)
+// - The DB connection changes while tiles are watched: the job stops without writing to the new DB; when only the user or password changed it goes on
 // - Whether it is stale (definition, master, detail) and the mark in GET /system/map
 // - style (GET /system/basemaps/:id/style.json): the source "kazamap" URL, replacing names with ?locale=, 404 if not built,
 //   and in strict mode with map.basemap_style_guest: false, guests get 401
@@ -74,7 +75,7 @@ const registry = await import("kazamap-shared/plugin/registry")
 const gb = await import("../../src/manager/generated_basemaps")
 const { ResolveMapSettings } = await import("../../src/service/system")
 const SystemService = (await import("../../src/service/system")).default
-const { Close } = await import("kazamap-shared/helpers/db")
+const { Close, Reload } = await import("kazamap-shared/helpers/db")
 const configHelper = await import("kazamap-shared/helpers/config")
 const { MasterToday } = await import("../../src/manager/region_masters")
 
@@ -224,6 +225,21 @@ result.poll_flaky = await (async () => {
     return { requests: requests.map(r => `${r.method} ${r.path}`), row }
 })()
 check("a failed poll is retried", (result.poll_flaky as { row: { tile_url: string | null } }).row.tile_url === "/basemaps/zd_blank/latest.pmtiles")
+// The DB connection is replaced (ReloadDb after a switch) between two polls. The connection used here is the same one, so an unchanged row means the job wrote nothing
+result.db_switched = await (async () => {
+    const run = async (opts: { sameTarget?: boolean }) => {
+        await su.query(`UPDATE ${SYSTEM_SCHEMA}.generated_basemaps SET build_status = 'building', build_stage = 'tiles', tile_job_uid = 'job1', tile_url = NULL,
+            build_progress = '{"tiles_done": 3, "tiles_total": 10, "step_started_at": "2026-11-11T00:00:00.000Z"}'::jsonb, build_started_at = pg_catalog.clock_timestamp(),
+            updated_at = pg_catalog.clock_timestamp() WHERE basemap_id = 'zd_blank'`)
+        polls = 0
+        const job = gb.ProcessGeneratedBasemapBuild("zd_blank", AbortSignal.timeout(120_000), FILES)
+        while (polls < 1) { await new Promise(resolve => setTimeout(resolve, 10)) }
+        await Reload(opts)
+        await job
+        return (await su.query(`SELECT build_status, build_error, build_progress->>'tiles_done' AS tiles_done, tile_url FROM ${SYSTEM_SCHEMA}.generated_basemaps WHERE basemap_id = 'zd_blank'`)).rows[0]
+    }
+    return { other_db: await run({}), only_user_or_password: await run({ sameTarget: true }) }
+})()
 // The remaining-time estimate: divide the remainder by the speed of the last 5 minutes (the fast first half drops out after 5 minutes). Null until a minute has accumulated and when there is no progress
 result.tiles_eta = (() => {
     const samples: import("../../src/manager/generated_basemaps").TileSample[] = []

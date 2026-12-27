@@ -2,10 +2,10 @@ import { createHash } from "node:crypto"
 import { existsSync } from "node:fs"
 import { mkdir, mkdtemp, readdir, readFile, rm } from "node:fs/promises"
 import path from "node:path"
-import { Job, Queue, Worker } from "bullmq"
+import { Job, Queue, type Worker } from "bullmq"
 import IORedis from "ioredis"
 import _ from "ansuko"
-import { First, GetSystemPrefix, GetSystemSchemaName, Query, Rows, ValidConfig as DBValidConfig } from "kazamap-shared/helpers/db"
+import { First, GetSystemPrefix, GetSystemSchemaName, IsDbSwitchedError, Query, Rows, RunInDbGeneration, ValidConfig as DBValidConfig } from "kazamap-shared/helpers/db"
 import { Get as GetConfig } from "kazamap-shared/helpers/config"
 import { ValidConfig as RedisValidConfig } from "kazamap-shared/helpers/redis"
 import { CurrentRegions, GeneratedBasemapEntries, MasterOf, ScenarioOf } from "kazamap-shared/plugin/registry"
@@ -16,6 +16,7 @@ import type {
 import type { BasemapDefinition, GeneratedBasemapMark } from "kazamap-shared/types/map"
 import type { AppConfig } from "kazamap-shared/types/setup"
 import { NewBullMQConnection } from "@src/manager/bullmq"
+import { PausableWorker } from "@src/manager/pausable_worker"
 import { RecordServerError } from "@src/manager/error_report"
 import { IngestError } from "@src/manager/ingest/error"
 import { IngestTempRoot } from "@src/manager/ingest/store"
@@ -606,8 +607,16 @@ const fetchDetails = async (id: string, row: Row, signal: AbortSignal, files?: R
     signal.throwIfAborted()
 }
 
-/** The body of a job: finishes a building row or sets it to error. Does not throw. */
-export const ProcessGeneratedBasemapBuild = async (id: string, signal: AbortSignal, files?: Record<string, string[]>): Promise<void> => {
+/**
+ * The body of a job: finishes a building row or sets it to error. Does not throw.
+ * It runs under the DB generation it started with: no connection is borrowed while files are downloaded or tile-server is polled, so a switch of the
+ * DB connection does not wait for it, and the job must not go on to write into the new DB. The row is left as it is (markLost: a row in the
+ * tile stage is watched again, any other becomes error).
+ */
+export const ProcessGeneratedBasemapBuild = (id: string, signal: AbortSignal, files?: Record<string, string[]>): Promise<void> =>
+    RunInDbGeneration(() => processBuild(id, signal, files))
+
+const processBuild = async (id: string, signal: AbortSignal, files?: Record<string, string[]>): Promise<void> => {
     const heartbeat = setInterval(() => {
         void Query({ text: "UPDATE $T{generated_basemaps} SET updated_at = pg_catalog.clock_timestamp() WHERE basemap_id = $1 AND build_status = 'building'", values: [id] })
             .catch(e => console.warn("[GENERATED_BASEMAP]", "heartbeat failed", id, (e as Error)?.message))
@@ -683,6 +692,10 @@ export const ProcessGeneratedBasemapBuild = async (id: string, signal: AbortSign
             return
         }
     } catch (e) {
+        if (IsDbSwitchedError(e)) {
+            console.warn("[GENERATED_BASEMAP]", `stopped ${id}: the database connection was changed`)
+            return
+        }
         const message = e instanceof RegionMasterDetailError ? `${e.reason}: ${e.message}` : (e as Error)?.message ?? String(e)
         console.error("[GENERATED_BASEMAP]", "build failed", id, message)
         await failBuild(id, message).catch(() => undefined)
@@ -744,7 +757,7 @@ export const StartGeneratedBasemapWorker = async (): Promise<boolean> => {
     if (!DBValidConfig() || !RedisValidConfig()) { return false }
     if (worker) { return true }
     queue()
-    worker = new Worker<JobData>(GENERATED_BASEMAP_QUEUE_NAME, async (job: Job<JobData>, _token, signal) => {
+    worker = new PausableWorker<JobData>(GENERATED_BASEMAP_QUEUE_NAME, async (job: Job<JobData>, _token, signal) => {
         try {
             await ProcessGeneratedBasemapBuild(job.data.basemap_id, signal ?? new AbortController().signal, job.data.files)
         } finally {
@@ -762,6 +775,16 @@ export const StartGeneratedBasemapWorker = async (): Promise<boolean> => {
     })
     worker.on("failed", (job, err) => console.error("[GENERATED_BASEMAP]", "job failed", job?.id, err))
     return true
+}
+
+/** Stops this process's worker from taking new jobs (used when the DB connection target changes; same as PauseIngestWorker). A running one stops by itself (RunInDbGeneration). */
+export const PauseGeneratedBasemapWorker = async (): Promise<void> => {
+    await worker?.pause(true)
+}
+
+/** Lets the worker take jobs again. */
+export const ResumeGeneratedBasemapWorker = (): void => {
+    void worker?.resume()
 }
 
 /** Closes the worker, queue and Redis connection. */

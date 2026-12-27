@@ -13,6 +13,8 @@ import { BeginDbSwitch, BlockRequestsForDbSwitch, EndDbSwitch } from "@src/gatew
 import { ForgetAllUserRoles } from "@src/gateway/auth"
 import { PauseIngestWorker, ResumeIngestWorker } from "@src/manager/ingest/queue"
 import { PauseDataExportWorker, ResumeDataExportWorker } from "@src/manager/data_export/queue"
+import { PauseGeneratedBasemapWorker, ResumeGeneratedBasemapWorker } from "@src/manager/generated_basemaps"
+import { PauseGeocodePlaceWorker, ResumeGeocodePlaceWorker } from "@src/manager/geocode_place_jobs"
 import { InterruptRunningIngests, RunningIngestJobs } from "@src/worker/ingest"
 import { DeleteAllSessions } from "@src/manager/session"
 import { EnsureLocalAdmin, LOCAL_ADMIN_PROVIDER } from "@src/manager/local_admin"
@@ -550,10 +552,11 @@ const verifyNew = async (p: Prepared): Promise<true | string> => {
 
 /**
  * Starts using the replaced (or restored) db.yaml: recreates the three pools and drops the caches of the version check, the role checks
- * and the connection role name sent to tile-server.
+ * and the connection role name sent to tile-server. sameTarget: only the user or password changed, so running blank basemap and place name
+ * builds go on; otherwise they stop with db_switched before they write (RunInDbGeneration).
  */
-export const ApplyDbConfig = async () => {
-    await ReloadDb()
+export const ApplyDbConfig = async (opts: { sameTarget?: boolean } = {}) => {
+    await ReloadDb(opts)
     ResetDbVersionCheck()
     ForgetAllUserRoles()
     ForgetTileConnectionRole()
@@ -578,9 +581,10 @@ export const RerunDbStartupChecks = () => {
 }
 
 /**
- * Quiesces before a switch (also used by the simple-to-strict switch): blocks new requests with 503 db_switching, stops the import and
- * data export workers from taking new jobs, and waits for running work. If it does not finish, stops it only with cancelRunning (consent)
- * and waits again. After calling it, whatever the result, the caller must finally call ResumeIngestWorker, ResumeDataExportWorker and EndDbSwitch.
+ * Quiesces before a switch (also used by the simple-to-strict switch): blocks new requests with 503 db_switching, stops the import,
+ * data export, blank basemap and place name workers from taking new jobs, and waits for running work. If it does not finish, stops it only with cancelRunning (consent)
+ * and waits again. Running blank basemap and place name builds are not waited for (they take hours); they stop by themselves
+ * when the target changes (ApplyDbConfig). After calling it, whatever the result, the caller must finally call ResumeAfterSwitch and EndDbSwitch.
  */
 export const QuiesceForSwitch = async (
     cancelRunning: boolean, options: DbSwitchOptions, update: (stat: AnyObject<string>) => void,
@@ -589,6 +593,8 @@ export const QuiesceForSwitch = async (
     await PauseIngestWorker()
     // The data export worker takes no new jobs either (a running COPY is waited for / stopped as a db_session)
     await PauseDataExportWorker()
+    await PauseGeneratedBasemapWorker()
+    await PauseGeocodePlaceWorker()
     update({ jobs: "DB_SWITCH_WAITING_JOBS" })
     if (!(await waitIdle(options.waitMs ?? WAIT_MS))) {
         const running = { jobs: RunningIngestJobs(), db_sessions: BusyDbSessions().length }
@@ -603,6 +609,14 @@ export const QuiesceForSwitch = async (
     }
     update({ jobs: "DB_SWITCH_JOBS_STOPPED" })
     return { ok: true }
+}
+
+/** Lets the workers stopped by QuiesceForSwitch take jobs again */
+export const ResumeAfterSwitch = (): void => {
+    ResumeIngestWorker()
+    ResumeDataExportWorker()
+    ResumeGeneratedBasemapWorker()
+    ResumeGeocodePlaceWorker()
 }
 
 export type DbSwitchOutcome = {
@@ -706,7 +720,7 @@ export const SwitchDb = async (
         update({ db: "DB_SWITCH_REPLACING" })
         if (!PutConfig("db", p.next)) { return await fail({ db: "update_config_error" }) }
         replaced = true
-        await ApplyDbConfig()
+        await ApplyDbConfig({ sameTarget: !p.switching && sameTarget(p.before, p.after) })
         // The version must check out on the new pool. Otherwise restore the previous db.yaml
         const after = await CurrentDbVersionCheck()
         if (after?.status !== "ok") {
@@ -747,10 +761,7 @@ export const SwitchDb = async (
         }
         return await fail({ db: "system_error" })
     } finally {
-        if (paused) {
-            ResumeIngestWorker()
-            ResumeDataExportWorker()
-        }
+        if (paused) { ResumeAfterSwitch() }
         EndDbSwitch()
     }
 }
