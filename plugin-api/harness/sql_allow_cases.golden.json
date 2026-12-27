@@ -455,12 +455,6 @@
       }
     ],
     "s3 今のパックと全世界の層は通る": {
-      "packs": [
-        "jp",
-        "ja_jp",
-        "jp_crs",
-        "us"
-      ],
       "failures": []
     }
   },
@@ -469,11 +463,5 @@
       "sql": "SELECT (lower((c)) --\n) AS k FROM t",
       "from": 1
     }
-  },
-  "packs": {
-    "jp": [],
-    "ja_jp": [],
-    "jp_crs": [],
-    "us": []
   }
 }
