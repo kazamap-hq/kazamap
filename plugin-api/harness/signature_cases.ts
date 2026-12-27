@@ -68,7 +68,7 @@ const verifyCase = (name: string, expect: string, setup: (dir: string) => { dir?
 
 try {
     // ---- passes
-    verifyCase("s1 署名した版", "signed", d => { signPack(d) })
+    verifyCase("s1 署名したバージョン", "signed", d => { signPack(d) })
     verifyCase("s2 署名の後に contentHash の外のもの（.git・.DS_Store・*.golden.actual.json・node_modules）を足した", "signed", d => {
         signPack(d)
         mkdirSync(path.join(d, ".git"))
@@ -79,8 +79,8 @@ try {
         mkdirSync(path.join(d, "node_modules"))
         writeFileSync(path.join(d, "node_modules/x.js"), "x")
     })
-    verifyCase("s3 最小の版をちょうど満たす", "signed", d => { signPack(d); return { trust: trustOf({ minimumVersions: { zz: "1.2.0" } }) } })
-    verifyCase("s4 失効の一覧に別の版", "signed", d => { signPack(d); return { trust: trustOf({ revoked: [{ id: "zz", version: "1.1.0", reason: "x" }] }) } })
+    verifyCase("s3 最小のバージョンをちょうど満たす", "signed", d => { signPack(d); return { trust: trustOf({ minimumVersions: { zz: "1.2.0" } }) } })
+    verifyCase("s4 失効の一覧に別のバージョン", "signed", d => { signPack(d); return { trust: trustOf({ revoked: [{ id: "zz", version: "1.1.0", reason: "x" }] }) } })
     verifyCase("s5 鍵の期限は署名した時で見る（今は期限の後でも、期限の前に署名したものは通す）", "signed", d => {
         signPack(d, { reviewedAt: iso(new Date(Date.now() - 10 * DAY)) })
         return { trust: trustOf({ keys: { test1: { x: X, notAfter: iso(new Date(Date.now() - 5 * DAY)) } } }) }
@@ -117,25 +117,25 @@ try {
         writeFileSync(path.join(moved, "kazamap-plugin.json"), JSON.stringify({ ...manifestOf(moved), id: "ww" }))
         return { dir: moved }
     })
-    verifyCase("n11 マニフェストの版を上げた（署名は前の版）", "unsigned:version_mismatch", d => {
+    verifyCase("n11 マニフェストのバージョンを上げた（署名は前のバージョン）", "unsigned:version_mismatch", d => {
         signPack(d)
         writeFileSync(path.join(d, "kazamap-plugin.json"), JSON.stringify({ ...manifestOf(d), version: "1.3.0" }))
     })
     verifyCase("n12 期限切れ", "unsigned:expired", d => { signPack(d); return { now: new Date(Date.now() + 31 * DAY) } })
-    verifyCase("n13 失効（版）", "unsigned:revoked", d => { signPack(d); return { trust: trustOf({ revoked: [{ id: "zz", version: "1.2.0", reason: "CVE" }] }) } })
+    verifyCase("n13 失効（バージョン）", "unsigned:revoked", d => { signPack(d); return { trust: trustOf({ revoked: [{ id: "zz", version: "1.2.0", reason: "CVE" }] }) } })
     // Versions are parsed before comparing (a leading v is the same version)
-    verifyCase("n13b 失効（版に v を付けた）", "unsigned:revoked", d => { signPack(d); return { trust: trustOf({ revoked: [{ id: "zz", version: "v1.2.0", reason: "CVE" }] }) } })
+    verifyCase("n13b 失効（バージョンに v を付けた）", "unsigned:revoked", d => { signPack(d); return { trust: trustOf({ revoked: [{ id: "zz", version: "v1.2.0", reason: "CVE" }] }) } })
     verifyCase("n14 失効（中身のハッシュ）", "unsigned:revoked", d => {
         signPack(d)
         return { trust: trustOf({ revoked: [{ id: "zz", contentHash: PackContentHash(d), reason: "CVE" }] }) }
     })
-    verifyCase("n15 最小の版より古い（M-6）", "unsigned:below_minimum", d => { signPack(d); return { trust: trustOf({ minimumVersions: { zz: "1.2.1" } }) } })
-    verifyCase("n16 最小の版より古い（プレリリース）", "unsigned:below_minimum", d => {
+    verifyCase("n15 最小のバージョンより古い（M-6）", "unsigned:below_minimum", d => { signPack(d); return { trust: trustOf({ minimumVersions: { zz: "1.2.1" } }) } })
+    verifyCase("n16 最小のバージョンより古い（プレリリース）", "unsigned:below_minimum", d => {
         writeFileSync(path.join(d, "kazamap-plugin.json"), JSON.stringify({ ...manifestOf(d), version: "1.2.0-rc.1" }))
         signPack(d)
         return { trust: trustOf({ minimumVersions: { zz: "1.2.0" } }) }
     })
-    verifyCase("n17 読めない版は最小の版を満たさない", "unsigned:below_minimum", d => {
+    verifyCase("n17 読めないバージョンは最小のバージョンを満たさない", "unsigned:below_minimum", d => {
         writeFileSync(path.join(d, "kazamap-plugin.json"), JSON.stringify({ ...manifestOf(d), version: "latest" }))
         signPack(d)
         return { trust: trustOf({ minimumVersions: { zz: "0.0.1" } }) }
@@ -211,7 +211,7 @@ try {
         n++
         let threw = false
         try { trustOf({ revoked: [{ id: "zz", version: "latest", reason: "x" }] }) } catch { threw = true }
-        if (!threw) { failures.push("t2 失効の版が版として読めないのに trust.json を受けた") }
+        if (!threw) { failures.push("t2 失効のバージョンがバージョンとして読めないのに trust.json を受けた") }
     }
 
     // ---- gen.mjs --list0 (where the admission decision by signature applies). A copy of the core in a temp directory, run with a replaced trust.json
