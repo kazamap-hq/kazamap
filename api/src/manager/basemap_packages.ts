@@ -1,6 +1,8 @@
 import { createHash } from "node:crypto"
-import { open, readFile, stat } from "node:fs/promises"
+import { createReadStream } from "node:fs"
+import { readFile, stat } from "node:fs/promises"
 import path from "node:path"
+import { buffer } from "node:stream/consumers"
 import { BASEMAP_PACKAGE_MAX_BYTES, BasemapPackageFileUrl, CheckBasemapPackageTarget, ParseBasemapPackage } from "kazamap-shared/helpers/basemap_package"
 import { IsAllowedScenarioUrl } from "kazamap-shared/ingest/scenarios"
 import type { GeneratedBasemapDef, PrebuiltBasemapDef } from "kazamap-shared/plugin/types"
@@ -32,15 +34,11 @@ const downloadPolicy = (url: string): FetchPolicy => {
     return { allowHosts: [], denyHosts: GetImportConfig().url.deny_hosts, allowPrivate: null, allowHttp: false, extraCheck: u => IsAllowedScenarioUrl(u.toString(), hosts) }
 }
 
-/** Reads a description file. The size is checked on the opened file, so that the file read is the one that was checked. */
+/** Reads a description file, at most one byte over the limit (end is inclusive), so that a larger file is found without reading all of it. */
 const readDescription = async (descriptionPath: string): Promise<string> => {
-    const file = await open(descriptionPath, "r")
-    try {
-        if ((await file.stat()).size > BASEMAP_PACKAGE_MAX_BYTES) { throw new BasemapPackageError(`description: larger than ${BASEMAP_PACKAGE_MAX_BYTES} bytes`) }
-        return await file.readFile("utf8")
-    } finally {
-        await file.close()
-    }
+    const bytes = await buffer(createReadStream(descriptionPath, { end: BASEMAP_PACKAGE_MAX_BYTES }))
+    if (bytes.length > BASEMAP_PACKAGE_MAX_BYTES) { throw new BasemapPackageError(`description: larger than ${BASEMAP_PACKAGE_MAX_BYTES} bytes`) }
+    return bytes.toString("utf8")
 }
 
 /** Reads a description file and checks that it is for def and that the PMTiles has the size it says. */
