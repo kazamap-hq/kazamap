@@ -55,7 +55,7 @@
     "cors": "^2.8.6",
     "cron-parser": "^5.10.7",
     "dayjs": "^1.11.20",
-    "dotenv": "^17.4.2",
+    "dotenv": "^18.0.10",
     "express": "^5.3.0",
     "express-fileupload": "^1.5.2",
     "fast-xml-parser": "^5.12.1",
