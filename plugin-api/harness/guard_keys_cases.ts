@@ -26,7 +26,7 @@ const requireApi = createRequire(path.join(REPO, "api/package.json"))
 const requireWebui = createRequire(path.join(REPO, "webui/package.json"))
 
 const failures: string[] = []
-const check = (name: string, ok: boolean, detail = "") => { if (!ok) { failures.push(`${name}${detail ? `：${detail}` : ""}`) } }
+const check = (name: string, ok: boolean, detail = "") => { if (!ok) { failures.push(`${name}${detail ? `: ${detail}` : ""}`) } }
 const results: Record<string, unknown> = {}
 const root = realpathSync(mkdtempSync(path.join(os.tmpdir(), "kz-guard-")))
 
@@ -36,21 +36,21 @@ const shorten = (code: string) => code.replace(new RegExp(`^function ${GUARD_FN}
 // ------------------------------------------------------------------ 1. rewriting
 
 const TRANSFORMS: [string, string][] = [
-    ["読み出し・書き込み・呼び出し・delete・複合代入・?.[]", `export const f = (o: any, k: string) => [o[k], o[k] = 1, o[k](), delete o[k], o[k] += 1, o?.[k]]`],
-    ["入れ子", `export const f = (o: any, k: string) => o[o[k]][k]`],
-    ["書き換えない：直書き・構文で数値", `export const f = (o: any, i: number) => [o["a"], o[0], o[i - 1], o[i * 2 + 1], o[-1], o[i++], o["a" as const]]`],
-    ["書き換える：識別子・呼び出し・+・テンプレート", `export const f = (o: any, i: number, s: string) => [o[i], o[Math.floor(i)], o[i + s], o[\`\${s}x\`], o[s + "x"]]`],
-    ["分割代入の計算したキー（作るほうの { [k]: v } は書き換えない）", `export const f = (o: any, k: string, j: string, xs: any[]) => { const { [k]: a } = o; let b, c, d; ({ [j]: b } = o); [{ [k]: c }] = xs; for ({ [j]: d } of xs) {} return { [k]: a, b, c, d } }`],
-    ["書き換えない：クラスの計算したキー・型", `const K = "x"\nexport class C { [K] = 1 }\nexport type T = { [P in "a"]: 1 }\nexport const n = 1`],
-    ["行番号が変わらない", `// 1 行目\nconst T: Record<string, number> = { a: 1 }\nexport const get = (k: string) => T[k]\n`],
+    ["read, write, call, delete, compound assignment, ?.[]", `export const f = (o: any, k: string) => [o[k], o[k] = 1, o[k](), delete o[k], o[k] += 1, o?.[k]]`],
+    ["nested", `export const f = (o: any, k: string) => o[o[k]][k]`],
+    ["not rewritten: literals, numbers by syntax", `export const f = (o: any, i: number) => [o["a"], o[0], o[i - 1], o[i * 2 + 1], o[-1], o[i++], o["a" as const]]`],
+    ["rewritten: identifiers, calls, +, templates", `export const f = (o: any, i: number, s: string) => [o[i], o[Math.floor(i)], o[i + s], o[\`\${s}x\`], o[s + "x"]]`],
+    ["computed key in destructuring ({ [k]: v } that builds an object is not rewritten)", `export const f = (o: any, k: string, j: string, xs: any[]) => { const { [k]: a } = o; let b, c, d; ({ [j]: b } = o); [{ [k]: c }] = xs; for ({ [j]: d } of xs) {} return { [k]: a, b, c, d } }`],
+    ["not rewritten: class computed keys, types", `const K = "x"\nexport class C { [K] = 1 }\nexport type T = { [P in "a"]: 1 }\nexport const n = 1`],
+    ["line numbers stay the same", `// line 1\nconst T: Record<string, number> = { a: 1 }\nexport const get = (k: string) => T[k]\n`],
 ]
 results.transforms = Object.fromEntries(TRANSFORMS.map(([name, src]) => {
     const r = GuardSource(ts, src, "x.ts")
     return [name, { count: r.count, code: shorten(r.code) }]
 }))
 const lineKept = GuardSource(ts, TRANSFORMS[6][1], "x.ts").code.split("\n")
-check("1. 行番号が変わらない", lineKept[2].includes(`T[${GUARD_FN}(k)]`), lineKept.join("\\n"))
-check("1. 書き換えないものは関数を足さない", GuardSource(ts, TRANSFORMS[2][1], "x.ts").code === TRANSFORMS[2][1])
+check("1. line numbers stay the same", lineKept[2].includes(`T[${GUARD_FN}(k)]`), lineKept.join("\\n"))
+check("1. no function is added when nothing is rewritten", GuardSource(ts, TRANSFORMS[2][1], "x.ts").code === TRANSFORMS[2][1])
 
 // ------------------------------------------------------------------ 2. run time
 
@@ -71,7 +71,7 @@ export const method = (k: string) => { const o = { n: 5, get() { return this.n }
 export const symbol = () => { const o = { [Symbol.iterator]: function* () { yield 1 } } as Record<symbol, () => Iterator<number>>; return [...{ [Symbol.iterator]: () => o[Symbol.iterator]() }] }
 /** A local fake Math.floor and a computed key in destructuring */
 export const shadowMathDestructure = (o: any) => { const Math = { floor: (_: number): number => "constructor" as unknown as number }; const { [Math.floor(1)]: value } = o; return value }
-/** セキュリティ討論 M-14（GRK-2）：* は構文で数値とみなして包まない（キーは "NaN" になり、constructor には届かない） */
+/** * counts as a number by syntax, so it is not wrapped (the key becomes "NaN" and never reaches constructor) */
 export const numericSyntax = (o: any) => o[("constructor" as any) * 1]
 export default { id: "kz_guard_probe" }
 `
@@ -92,26 +92,26 @@ const run = (f: () => unknown): string => {
     }
 }
 const RUNTIME: [string, (m: typeof g) => unknown, "blocked" | "ok"][] = [
-    ["型を偽ったキー（9g）", m => m.spoof("constructor"), "blocked"],
-    ["any のキー", m => m.anyKey({}, "constructor"), "blocked"],
-    ["呼び出し o[k](…)", m => m.callKey({}, "constructor"), "blocked"],
+    ["key with a false type (check_code case 9g)", m => m.spoof("constructor"), "blocked"],
+    ["any key", m => m.anyKey({}, "constructor"), "blocked"],
+    ["call o[k](…)", m => m.callKey({}, "constructor"), "blocked"],
     ["__proto__", m => m.anyKey({}, "__proto__"), "blocked"],
-    ["分割代入 { [k]: v } = o", m => m.destructure({}, "constructor"), "blocked"],
-    ["分割代入の代入 ({ [k]: v } = o)", m => m.assignDestructure({}, "constructor"), "blocked"],
-    ["書き込み o.__proto__ = …", m => m.write({}, "__proto__", { polluted: true }), "blocked"],
-    ["作るほうの { [k]: v } は今までどおり", m => m.build("constructor"), "ok"],
-    ["toString の副作用（1 回だけ文字列にする）", m => m.flip(), "ok"],
-    ["ふつうのキー・添字", m => m.normal("x", 1), "ok"],
-    ["メソッドの this", m => m.method("get"), "ok"],
+    ["destructuring { [k]: v } = o", m => m.destructure({}, "constructor"), "blocked"],
+    ["destructuring assignment ({ [k]: v } = o)", m => m.assignDestructure({}, "constructor"), "blocked"],
+    ["write o.__proto__ = …", m => m.write({}, "__proto__", { polluted: true }), "blocked"],
+    ["{ [k]: v } that builds an object works as before", m => m.build("constructor"), "ok"],
+    ["toString with a side effect (converted to a string only once)", m => m.flip(), "ok"],
+    ["ordinary keys and indexes", m => m.normal("x", 1), "ok"],
+    ["this in a method", m => m.method("get"), "ok"],
     ["Symbol.iterator", m => m.symbol(), "ok"],
-    ["偽の Math.floor と分割代入（M-14 GPT-1）", m => m.shadowMathDestructure({}), "blocked"],
-    ["* で作ったキーは NaN（M-14 GRK-2。包まないが届かない）", m => m.numericSyntax({ NaN: 1, constructor: 2 }), "ok"],
+    ["fake Math.floor and destructuring", m => m.shadowMathDestructure({}), "blocked"],
+    ["a key made with * is NaN (not wrapped, but never reaches constructor)", m => m.numericSyntax({ NaN: 1, constructor: 2 }), "ok"],
 ]
 results.runtime = Object.fromEntries(RUNTIME.map(([name, f, expect]) => {
     const guarded = run(() => f(g))
     const unguarded = run(() => f(plain))
     const blocked = guarded.startsWith(`throws: ${GUARD_ERROR}`)
-    check(`2. ${name}`, expect === "blocked" ? blocked : !guarded.startsWith("throws") && guarded === unguarded, `守りあり ${guarded}／守りなし ${unguarded}`)
+    check(`2. ${name}`, expect === "blocked" ? blocked : !guarded.startsWith("throws") && guarded === unguarded, `guarded ${guarded} / unguarded ${unguarded}`)
     return [name, { guarded, unguarded }]
 }))
 
@@ -141,9 +141,9 @@ const genOut = path.join(sharedOut, "plugins.gen.ts")
 execFileSync(process.execPath, [path.join(REPO, "plugin-api/gen.mjs"), "--plugins", pluginsDir, "--out", genOut], { cwd: path.join(REPO, "api"), stdio: "pipe" })
 const genText = readFileSync(genOut, "utf8")
 const imports = [...genText.matchAll(/^import pack_\d+.* from "([^"]+)"$/gm)].map(m => m[1])
-check("3. gen.mjs：写しを import する", imports.length === 1 && imports.every(s => s.startsWith("./plugins.guarded/")), imports.join(", "))
-check("3. gen.mjs：印を読む", /guarded: guarded_0/.test(genText))
-check("3. gen.mjs：コードの検査に落ちたパックは取り込まない（M-1）", !/"zy"/.test(genText) && !readdirSync(path.join(sharedOut, "plugins.guarded")).includes("zy"), genText)
+check("3. gen.mjs: imports the copies", imports.length === 1 && imports.every(s => s.startsWith("./plugins.guarded/")), imports.join(", "))
+check("3. gen.mjs: reads the marker", /guarded: guarded_0/.test(genText))
+check("3. gen.mjs: a pack that fails the code check is not included", !/"zy"/.test(genText) && !readdirSync(path.join(sharedOut, "plugins.guarded")).includes("zy"), genText)
 
 type Gen = { PLUGIN_MODULES: { pack: { probe: (k: string) => unknown }, guarded?: boolean }[] }
 const probe = (m: Gen) => ({ guarded: m.PLUGIN_MODULES[0]?.guarded, constructor: run(() => m.PLUGIN_MODULES[0].pack.probe("constructor")), a: run(() => m.PLUGIN_MODULES[0].pack.probe("a")) })
@@ -177,7 +177,7 @@ try {
     entries.vite = probe(await import(pathToFileURL(path.join(viteOut, outFile)).href) as Gen)
     check("3. vite", blockedProbe(entries.vite as ReturnType<typeof probe>), JSON.stringify(entries.vite))
 } catch (e) {
-    entries.vite = `vite で束ねられない：${(e as Error).message.split("\n")[0]}`
+    entries.vite = `cannot bundle with vite: ${(e as Error).message.split("\n")[0]}`
     check("3. vite", false, String(entries.vite))
 }
 results.entries = entries
@@ -194,13 +194,13 @@ const unguardedIds = registry.WarnUnguardedModules([
 ])
 console.warn = warn
 results.registry = { unguarded: unguardedIds, warnings }
-check("3. registry：印の無いパックに警告を出す", JSON.stringify(unguardedIds) === JSON.stringify(["no", "fake"]) && warnings.length === 2)
+check("3. registry: warns about packs without the marker", JSON.stringify(unguardedIds) === JSON.stringify(["no", "fake"]) && warnings.length === 2)
 
 // The current shared/plugins.gen.ts (from gen.mjs run in npm run's pre script): every pack is loaded from a copy, and none failed to load
 const { PLUGIN_MODULES } = await import("../../shared/plugins.gen")
 const unguarded = PLUGIN_MODULES.filter(m => m.guarded !== true).map(m => String((m.manifest as { id?: unknown }).id))
-check("3. 今の plugins.gen.ts のパックがすべて写しから", unguarded.length === 0, unguarded.join(", "))
-check("3. 今のパックが読み込める", registry.PackFailures().length === 0, JSON.stringify(registry.PackFailures()))
+check("3. every pack in the current plugins.gen.ts comes from the copies", unguarded.length === 0, unguarded.join(", "))
+check("3. the current packs load", registry.PackFailures().length === 0, JSON.stringify(registry.PackFailures()))
 
 rmSync(root, { recursive: true, force: true })
 
@@ -209,12 +209,12 @@ rmSync(root, { recursive: true, force: true })
 const actual = JSON.stringify(results, null, 2) + "\n"
 if (UPDATE) {
     writeFileSync(GOLDEN_PATH, actual)
-    console.log(`[GUARD] golden を書き直した：${path.relative(process.cwd(), GOLDEN_PATH)}`)
+    console.log(`[GUARD] golden rewritten: ${path.relative(process.cwd(), GOLDEN_PATH)}`)
 } else {
     let expected = ""
-    try { expected = readFileSync(GOLDEN_PATH, "utf8") } catch { failures.push("golden が無い（--update で作る）") }
-    if (expected && expected !== actual) { failures.push("golden と違う（--update で書き直して差分を目で見る）") }
+    try { expected = readFileSync(GOLDEN_PATH, "utf8") } catch { failures.push("no golden (make it with --update)") }
+    if (expected && expected !== actual) { failures.push("differs from the golden (rewrite it with --update and read the diff)") }
 }
 for (const f of failures) { console.error("[GUARD] NG", f) }
-console.log(`[GUARD] 書き換え ${TRANSFORMS.length} 件・実行時 ${RUNTIME.length} 件・入口 3 つ・NG ${failures.length}`)
+console.log(`[GUARD] ${TRANSFORMS.length} rewrites, ${RUNTIME.length} at run time, 3 entry points, NG ${failures.length}`)
 process.exit(failures.length ? 1 : 0)
