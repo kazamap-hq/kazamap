@@ -94,7 +94,16 @@ for (const { pkg, source } of accepted) {
 }
 writeFileSync(path.join(outDir, "SHA256SUMS"), `${sums.join("\n")}\n`)
 
-const plain = (html: string) => _.unescape(html.replace(/<a\s[^>]*href="([^"]*)"[^>]*>(.*?)<\/a>/gs, "$2 ($1)").replace(/<[^>]*>/g, ""))
+/** An attribution as plain text: links become "text (URL)" and other tags are removed (again until none is left, as removing one can form another). */
+const plain = (html: string) => {
+    let text = html.replace(/<a\s[^>]*href="([^"]*)"[^>]*>(.*?)<\/a>/gs, "$2 ($1)")
+    let previous: string
+    do {
+        previous = text
+        text = text.replace(/<[^>]*>/g, "")
+    } while (text !== previous)
+    return _.unescape(text)
+}
 writeFileSync(notesFile, [
     "Blank basemaps for kazamap. Each one is a `.json` (description) and a `.pmtiles` (map); kazamap needs both.",
     "",
