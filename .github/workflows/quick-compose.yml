@@ -5,6 +5,9 @@
 on:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   quick-compose:
     runs-on: ubuntu-24.04
