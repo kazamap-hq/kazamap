@@ -10,7 +10,7 @@ publish = false
 # Rendering uses MapLibre Native, drawn headless through EGL (no X needed). The prebuilt core is used (MLN_PRECOMPILE=1).
 maplibre_native = { version = "=0.10.0", default-features = false, features = ["opengl", "log", "json"] }
 image = { version = "0.25", default-features = false, features = ["png"] }
-png = "0.17"
+png = "0.18"
 quantizr = "1.4"
 webp = { version = "0.3", default-features = false }
 tiny_http = "0.12"
