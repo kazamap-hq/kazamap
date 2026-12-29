@@ -1,6 +1,37 @@
-# kazamap を使っている組織 / Adopters
+# Adopters / kazamap を使っている組織
 
-[English follows Japanese.](#english)
+[日本語は下にあります。](#japanese)
+
+Organizations and services that use kazamap. Being listed is optional and nobody has to tell us, so this is not everyone who uses it.
+
+The list is at [the bottom](#list).
+
+## Getting listed
+
+Open a [listing request](https://github.com/kazamap-hq/kazamap/issues/new?template=adopter.yml). The maintainers write this list (we do not accept pull requests; see [CONTRIBUTING.md](CONTRIBUTING.md)).
+
+- Using it for only part of your work, or as a trial, is fine.
+- Services and products that run a modified version can be listed too. See [TRADEMARKS.md](TRADEMARKS.md) for how to name them.
+- The issue is public, so write only what may be public.
+- Please make sure you are allowed to have your organization's name published.
+
+Choose one of three ways to be listed:
+
+| Listing | What is shown |
+|---|---|
+| Name only | The name of the organization and one line on how it uses kazamap |
+| With logo | The above, and the logo on the website |
+| Case study | The above, and an article on the website (you review it before it is published) |
+
+## After you are listed
+
+- Each entry has the month it was added, and we check once a year that it is still right.
+- To change or remove an entry, open an issue at any time. You do not need to give a reason for removal.
+- A listing does not mean that the organization endorses kazamap.
+
+---
+
+<a id="japanese"></a>
 
 kazamap を使っている組織とサービスの一覧です。載せるかどうかは任意で、連絡の義務はありません。ここに無い利用者もいます。
 
@@ -31,40 +62,11 @@ kazamap を使っている組織とサービスの一覧です。載せるかど
 
 ---
 
-<a id="english"></a>
-
-Organizations and services that use kazamap. Being listed is optional and nobody has to tell us, so this is not everyone who uses it.
-
-## Getting listed
-
-Open a [listing request](https://github.com/kazamap-hq/kazamap/issues/new?template=adopter.yml). The maintainers write this list (we do not accept pull requests; see [CONTRIBUTING.md](CONTRIBUTING.md)).
-
-- Using it for only part of your work, or as a trial, is fine.
-- Services and products that run a modified version can be listed too. See [TRADEMARKS.md](TRADEMARKS.md) for how to name them.
-- The issue is public, so write only what may be public.
-- Please make sure you are allowed to have your organization's name published.
-
-Choose one of three ways to be listed:
-
-| Listing | What is shown |
-|---|---|
-| Name only | The name of the organization and one line on how it uses kazamap |
-| With logo | The above, and the logo on the website |
-| Case study | The above, and an article on the website (you review it before it is published) |
-
-## After you are listed
-
-- Each entry has the month it was added, and we check once a year that it is still right.
-- To change or remove an entry, open an issue at any time. You do not need to give a reason for removal.
-- A listing does not mean that the organization endorses kazamap.
-
----
-
 <a id="list"></a>
 
-## 一覧 / List
+## List / 一覧
 
-| 組織 / Organization | 使い方 / Use | 掲載 / Listed since |
+| Organization / 組織 | Use / 使い方 | Listed since / 掲載 |
 |---|---|---|
 
-まだありません。 / None yet.
+None yet. / まだありません。

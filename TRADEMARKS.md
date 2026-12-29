@@ -1,6 +1,70 @@
-# kazamap の名前の使い方 / Trademark Policy
+# Trademark Policy / kazamap の名前の使い方
 
-[English follows Japanese.](#english)
+[日本語は下にあります。](#japanese)
+
+kazamap's code is licensed under the [Apache License 2.0](LICENSE) and is free for anyone to use. Apache 2.0 does not, however, grant permission to use the project's name or logo (Section 6). This document explains how you may use the name "kazamap" and its logo.
+
+We protect the name for one reason only: **when people run something on top of their database because they trust it is kazamap, it should really be kazamap.** We do not want to get in the way of anyone talking about kazamap, promoting it, or building things that work with it.
+
+> An application to register "kazamap" as a trademark has been filed in Japan (application no. 2026-146668, December 2026, Classes 9 and 42). The applicant is the maintainer; the mark will be transferred to the company that runs kazamap once it is established.
+
+## Uses that need no permission
+
+- **Stating facts**: "we use kazamap", "a map built with kazamap", "compared with kazamap".
+- **Stating compatibility**: if something really is compatible, you may say so descriptively ("kazamap-compatible", "supports the kazamap API"), but not as the core of a product name (see below). Once kazamap publishes a compatibility test suite, passing it is the yardstick.
+- **Showing the logo to refer to kazamap**, unaltered, in articles, slides, comparison tables or lists of integrations.
+- **Articles, books, teaching material, videos, meetups and user groups**, including in titles ("Getting started with kazamap", "kazamap Tokyo meetup").
+- **Distributing or running unmodified official releases** and calling them kazamap, for yourself or for your customers. Adding configuration, plugins, regional packs or styles still counts as unmodified (see "Modified versions").
+- **"Powered by kazamap"** on services and products built with kazamap (see below).
+- **Naming things that work with kazamap**: regional packs, plugins, tools and libraries named "for kazamap", "X for kazamap" or `kazamap-plugin-x`. If it is not official, please say so in its README.
+- **Hosting unmodified official releases as a business**, described alongside your own name ("kazamap hosting by Example Inc."). Adding configuration, plugins, regional packs or styles, or applying official fixes ahead of a release, is fine.
+
+## Uses we ask you to avoid (open an issue if you want to discuss)
+
+- **Calling a modified version (a fork) "kazamap"**. Forks are welcome ([GOVERNANCE.md](GOVERNANCE.md)), but please give yours a different name. Saying it is "based on kazamap" is fine.
+- **Using the name as the core of a product, service, company, domain or account name** in a way that suggests it is official ("kazamap Cloud", "kazamap Pro", "kazamap Compatible Server", "kazamap-japan.com").
+- **Using confusingly similar names**, such as "カザマップ", "kazamaps" or "kazamap-ng" (this applies to forks and related products too).
+- **Claiming to be official, certified or a partner** without an agreement with us.
+- **Altering the logo** (colours, shape, proportions, or combining it with other marks). Resizing is fine.
+- **Misleading uses**, such as implying endorsement or using the name in a way that harms its reputation.
+
+When in doubt, ask yourself: "Would someone seeing this assume it is official?" If you are still unsure, open an issue.
+
+## Powered by kazamap
+
+Services, products and organizations that use kazamap may freely display "Powered by kazamap" or the badge, including when they run a modified version, as long as it really is built on kazamap. If you let us know, we will list you in [ADOPTERS.md](ADOPTERS.md) and on the website (optional, never required).
+
+| Badge | File | Best on |
+|---|---|---|
+| ![Powered by kazamap](assets/logo/powered-by-kazamap.svg) | [`powered-by-kazamap.svg`](assets/logo/powered-by-kazamap.svg) | Light backgrounds |
+| ![Powered by kazamap](assets/logo/powered-by-kazamap-dark.svg) | [`powered-by-kazamap-dark.svg`](assets/logo/powered-by-kazamap-dark.svg) | Dark backgrounds |
+
+Copy the file to your own site or repository. You may use it at any size, but do not change its colours, shape or proportions. The link is optional.
+
+```markdown
+[![Powered by kazamap](powered-by-kazamap.svg)](https://kazamap.com)
+```
+
+```html
+<a href="https://kazamap.com"><img src="powered-by-kazamap.svg" alt="Powered by kazamap" height="40"></a>
+```
+
+## Modified versions
+
+- A "modified version" is one in which kazamap's **core code** has been changed. Adding configuration, plugins, regional packs, styles or themes, or applying fixes already merged into the official repository ahead of the next release, does not count as a modification.
+- If you distribute a modified version or offer it as a service, remove the kazamap name and logo and use a different name.
+- You do not need to rename internal identifiers such as package names, schema names or environment variables. Changing the user-facing name (product name, page titles, logo, image names) is enough.
+- Please follow the terms of Apache 2.0 (keep LICENSE and NOTICE, and state that you changed the files).
+
+## Contact
+
+Questions about using the name are welcome as issues.
+
+To report impersonation or misleading use, or to discuss something you would rather not raise in public, email trademark@kazamap.com.
+
+---
+
+<a id="japanese"></a>
 
 kazamap のコードは [Apache License 2.0](LICENSE) で、誰でも自由に使えます。ただし Apache 2.0 は名前（商標）の使用までは許していません（第 6 条）。この文書は、「kazamap」の名前とロゴをどう使ってよいかを書いたものです。
 
@@ -63,69 +127,3 @@ kazamap を使ったサービス・製品・導入先の組織は、「Powered b
 名前の使い方の相談は、issue で受け付けます。
 
 成りすましや誤解を招く使い方の通報、公開の場で話しにくい個別の相談は、trademark@kazamap.com にメールしてください。
-
----
-
-<a id="english"></a>
-
-## kazamap Trademark Policy
-
-kazamap's code is licensed under the [Apache License 2.0](LICENSE) and is free for anyone to use. Apache 2.0 does not, however, grant permission to use the project's name or logo (Section 6). This document explains how you may use the name "kazamap" and its logo.
-
-We protect the name for one reason only: **when people run something on top of their database because they trust it is kazamap, it should really be kazamap.** We do not want to get in the way of anyone talking about kazamap, promoting it, or building things that work with it.
-
-> An application to register "kazamap" as a trademark has been filed in Japan (application no. 2026-146668, December 2026, Classes 9 and 42). The applicant is the maintainer; the mark will be transferred to the company that runs kazamap once it is established.
-
-## Uses that need no permission
-
-- **Stating facts**: "we use kazamap", "a map built with kazamap", "compared with kazamap".
-- **Stating compatibility**: if something really is compatible, you may say so descriptively ("kazamap-compatible", "supports the kazamap API"), but not as the core of a product name (see below). Once kazamap publishes a compatibility test suite, passing it is the yardstick.
-- **Showing the logo to refer to kazamap**, unaltered, in articles, slides, comparison tables or lists of integrations.
-- **Articles, books, teaching material, videos, meetups and user groups**, including in titles ("Getting started with kazamap", "kazamap Tokyo meetup").
-- **Distributing or running unmodified official releases** and calling them kazamap, for yourself or for your customers. Adding configuration, plugins, regional packs or styles still counts as unmodified (see "Modified versions").
-- **"Powered by kazamap"** on services and products built with kazamap (see below).
-- **Naming things that work with kazamap**: regional packs, plugins, tools and libraries named "for kazamap", "X for kazamap" or `kazamap-plugin-x`. If it is not official, please say so in its README.
-- **Hosting unmodified official releases as a business**, described alongside your own name ("kazamap hosting by Example Inc."). Adding configuration, plugins, regional packs or styles, or applying official fixes ahead of a release, is fine.
-
-## Uses we ask you to avoid (open an issue if you want to discuss)
-
-- **Calling a modified version (a fork) "kazamap"**. Forks are welcome ([GOVERNANCE.md](GOVERNANCE.md)), but please give yours a different name. Saying it is "based on kazamap" is fine.
-- **Using the name as the core of a product, service, company, domain or account name** in a way that suggests it is official ("kazamap Cloud", "kazamap Pro", "kazamap Compatible Server", "kazamap-japan.com").
-- **Using confusingly similar names**, such as "カザマップ", "kazamaps" or "kazamap-ng" (this applies to forks and related products too).
-- **Claiming to be official, certified or a partner** without an agreement with us.
-- **Altering the logo** (colours, shape, proportions, or combining it with other marks). Resizing is fine.
-- **Misleading uses**, such as implying endorsement or using the name in a way that harms its reputation.
-
-When in doubt, ask yourself: "Would someone seeing this assume it is official?" If you are still unsure, open an issue.
-
-## Powered by kazamap
-
-Services, products and organizations that use kazamap may freely display "Powered by kazamap" or the badge, including when they run a modified version, as long as it really is built on kazamap. If you let us know, we will list you in [ADOPTERS.md](ADOPTERS.md) and on the website (optional, never required).
-
-| Badge | File | Best on |
-|---|---|---|
-| ![Powered by kazamap](assets/logo/powered-by-kazamap.svg) | [`powered-by-kazamap.svg`](assets/logo/powered-by-kazamap.svg) | Light backgrounds |
-| ![Powered by kazamap](assets/logo/powered-by-kazamap-dark.svg) | [`powered-by-kazamap-dark.svg`](assets/logo/powered-by-kazamap-dark.svg) | Dark backgrounds |
-
-Copy the file to your own site or repository. You may use it at any size, but do not change its colours, shape or proportions. The link is optional.
-
-```markdown
-[![Powered by kazamap](powered-by-kazamap.svg)](https://kazamap.com)
-```
-
-```html
-<a href="https://kazamap.com"><img src="powered-by-kazamap.svg" alt="Powered by kazamap" height="40"></a>
-```
-
-## Modified versions
-
-- A "modified version" is one in which kazamap's **core code** has been changed. Adding configuration, plugins, regional packs, styles or themes, or applying fixes already merged into the official repository ahead of the next release, does not count as a modification.
-- If you distribute a modified version or offer it as a service, remove the kazamap name and logo and use a different name.
-- You do not need to rename internal identifiers such as package names, schema names or environment variables. Changing the user-facing name (product name, page titles, logo, image names) is enough.
-- Please follow the terms of Apache 2.0 (keep LICENSE and NOTICE, and state that you changed the files).
-
-## Contact
-
-Questions about using the name are welcome as issues.
-
-To report impersonation or misleading use, or to discuss something you would rather not raise in public, email trademark@kazamap.com.
