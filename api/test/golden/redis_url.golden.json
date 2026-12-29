@@ -1,0 +1,68 @@
+{
+  "tile-server: redis.yaml from REDIS_URL": {
+    "host only": {
+      "warned": [],
+      "redis_yaml": {
+        "host": "redis-tile",
+        "port": 6379
+      }
+    },
+    "encoded user and password, TLS, DB number": {
+      "warned": [],
+      "redis_yaml": {
+        "host": "cache.example",
+        "port": 6380,
+        "username": "us@er",
+        "password": "p%@ss",
+        "db": 3,
+        "tls": true
+      }
+    },
+    "a % that is not percent-encoded": {
+      "warned": [],
+      "thrown": "REDIS_URL cannot be read as redis://user:password@host:port/db (percent-encode special characters in the password, e.g. % as %25)",
+      "redis_yaml": null
+    },
+    "not a Redis URL": {
+      "warned": [],
+      "thrown": "REDIS_URL cannot be read as redis://user:password@host:port/db (percent-encode special characters in the password, e.g. % as %25)",
+      "redis_yaml": null
+    },
+    "cannot be read, with an existing redis.yaml": {
+      "warned": [
+        "[CONFIG] REDIS_URL cannot be read as redis://user:password@host:port/db (percent-encode special characters in the password, e.g. % as %25); the existing redis.yaml is used as is"
+      ],
+      "redis_yaml": {
+        "host": "kept",
+        "port": 6379
+      }
+    },
+    "TLS differs from the existing redis.yaml": {
+      "warned": [
+        "[CONFIG] REDIS_URL (redis:// or rediss://) differs from tls in the existing redis.yaml, which is used as is; delete redis.yaml to recreate it from the environment, or edit its tls"
+      ],
+      "redis_yaml": {
+        "host": "kept",
+        "port": 6379
+      }
+    }
+  },
+  "api: warning in strict mode": {
+    "not set": {
+      "warned": []
+    },
+    "with a password": {
+      "warned": []
+    },
+    "without a password": {
+      "warned": [
+        "[SECURITY] strict mode, but the tile Redis (TILE_SERVER_REDIS_URL has no password): anyone who reaches Redis can read sessions and change queues. Set a password on Redis (requirepass or an ACL user) and write it in redis.yaml / the URL."
+      ]
+    },
+    "a % that is not percent-encoded": {
+      "warned": [
+        "[SECURITY] strict mode, but TILE_SERVER_REDIS_URL cannot be read, so whether the tile Redis has a password was not checked. Write it as redis://user:password@host:port/db (percent-encode special characters in the password, e.g. % as %25)."
+      ]
+    }
+  }
+}
