@@ -1,0 +1,28 @@
+# Builds the image of the raster renderer (render/, Rust) and draws a few tiles with it.
+# The core workflow does not build render, so a crate update that does not compile would pass there.
+name: render
+
+on:
+  push:
+    branches: [main]
+    paths: [render/**, .github/workflows/render.yml]
+  pull_request:
+    paths: [render/**, .github/workflows/render.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: render-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - run: docker build -t kazamap-render:ci render
+      - name: Draw tiles
+        run: node render/test/smoke.mjs kazamap-render:ci
