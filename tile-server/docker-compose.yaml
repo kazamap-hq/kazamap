@@ -23,8 +23,10 @@ services:
       # Management schema name dedicated to tile-server. Independent of the api's system_schema ("kazamap_tile" when unset)
       TILE_SERVER_SYSTEM_SCHEMA: ${TILE_SERVER_SYSTEM_SCHEMA:-kazamap_tile}
       # Bearer key for the layer management endpoints (including /setup). When included from the stack,
-      # it must share the same value as the api side (see stack/docker-compose.yaml)
+      # it must share the same value as the api side (see stack/docker-compose.yaml).
+      # When empty, tile-server creates a random key in TILE_SERVER_API_KEY_FILE on the first start, and the api reads it from the same volume
       TILE_SERVER_API_KEY: ${TILE_SERVER_API_KEY:-}
+      TILE_SERVER_API_KEY_FILE: /var/lib/kazamap-tile-api-key/api.key
       # Public keys that verify the permission for tiles of private layers in strict mode (pairs with the api's TILE_SIGN_KEY; list old and new when rotating). When empty, no permission is required
       TILE_VERIFY_KEYS: ${TILE_VERIFY_KEYS:-}
       # Where db.yaml / redis.yaml are stored (the bootstrap result from DATABASE_URL, or the result of POST /setup).
@@ -48,6 +50,7 @@ services:
     volumes:
       - tile_config_store:/var/lib/kazamap-tile
       - tile_key_store:/var/lib/kazamap-keys  # Key that encrypts config secrets (back it up separately from tile_config_store)
+      - tile_api_key:/var/lib/kazamap-tile-api-key  # Key shared with the api when TILE_SERVER_API_KEY is empty. Holds nothing else, because the api mounts it too
       # Shared with the api (the api in stack/docker-compose.yaml mounts the same name). tile-server only reads it
       - raster_store:/var/lib/kazamap-raster:ro
       # Default PMTILES_DIR (generated basemaps and automatic layer exports). Inside the container it would vanish when the container is recreated,
@@ -82,5 +85,6 @@ services:
 volumes:
   tile_config_store:  # Persistent store of tile-server's db.yaml / redis.yaml (separate from the api's config_store)
   tile_key_store:     # Key for encrypting tile-server's config secrets (separate from the api's key_store; back it up in a different place from tile_config_store)
+  tile_api_key:       # Key between the api and tile-server, created when TILE_SERVER_API_KEY is empty (if lost, a new one is created on the next start of tile-server)
   raster_store:       # COGs of imported rasters (shared with the api)
   tile_pmtiles_store: # PMTiles built by tile-server (default PMTILES_DIR; basemaps and automatic layer exports)

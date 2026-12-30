@@ -1,4 +1,5 @@
 import _ from "ansuko"
+import { TileServerApiKey } from "kazamap-shared/helpers/tile_server_key"
 import { createHmac } from "node:crypto"
 import { createReadStream } from "node:fs"
 import http, { type IncomingMessage } from "node:http"
@@ -50,9 +51,8 @@ export class TableLayerError extends Error {
 }
 
 const tileServerUrl = () => _.trim(process.env.TILE_SERVER_INTERNAL_URL) || undefined
-const tileServerKey = () => _.trim(process.env.TILE_SERVER_API_KEY) || undefined
 /** Whether the tile server can be called (URL and API key are set). Without them, calls fail with 503 tile_server_unavailable. */
-export const TileServerConfigured = (): boolean => !!tileServerUrl() && !!tileServerKey()
+export const TileServerConfigured = (): boolean => !!tileServerUrl() && !!TileServerApiKey()
 
 let connectionRole: string | undefined
 /** Number of connection switches, so a SESSION_USER result read before a switch is not remembered after it. */
@@ -416,7 +416,7 @@ export const TABLE_LAYER_SEARCH_PATH: string[] = []
  * (409 layer_id_already_exists).
  */
 export const RegisterTableLayer = async (uid: string, built: TableLayerSql, pgRole: string | null): Promise<TileLayerRow> => {
-    const key = tileServerKey()
+    const key = TileServerApiKey()
     if (!key) { throw new TableLayerError("tile_server_unavailable", 503) }
     const role = await TileLayerRole(pgRole)
     return PostTileLayer({
@@ -444,7 +444,7 @@ export const QUERY_TILES_TAGS = [AUTO_LAYER_TAG, "kazamap:query"]
  * runs it READ ONLY.
  */
 export const RegisterQueryTileLayer = async (built: { sql: string, geomName: string, searchPath: string[] }, pgRole: string | null): Promise<TileLayerRow> => {
-    const key = tileServerKey()
+    const key = TileServerApiKey()
     if (!key) { throw new TableLayerError("tile_server_unavailable", 503) }
     const role = await TileLayerRole(pgRole)
     const registered = await PostTileLayer({
@@ -495,7 +495,7 @@ const fetchTileServer = async (
     { accept, signal, range }: { accept?: string, signal?: AbortSignal, range?: string } = {},
 ): Promise<Response> => {
     const url = tileServerUrl()
-    const key = tileServerKey()
+    const key = TileServerApiKey()
     if (!url || !key) { throw new TableLayerError("tile_server_unavailable", 503) }
     // SECURITY (loose tile server): while the API is in strict mode and the tile server is loose (not strict, or accepting admin calls
     // without a key), new writes are blocked. app.yaml allow_loose lifts this.
@@ -775,7 +775,7 @@ export const PutTileBasemapFile = async (
     basemapId: string, expected: TileBasemapFile, filePath: string, signal: AbortSignal,
 ): Promise<TileBasemapBuildRow | { status: number, reason: string | null, message: string | null }> => {
     const base = tileServerUrl()
-    const key = tileServerKey()
+    const key = TileServerApiKey()
     if (!base || !key) { throw new TableLayerError("tile_server_unavailable", 503) }
     const url = new URL(`${base.replace(/\/$/, "")}/basemaps/${encodeURIComponent(basemapId)}/file`)
     const req = (url.protocol === "https:" ? https : http).request(url, {
@@ -825,7 +825,7 @@ export const FetchTilePmtilesFile = (layerId: string, jobUid: string, range: str
     fetchTileServer("GET", layerPath(layerId, `/jobs/${encodeURIComponent(jobUid)}/file`), undefined, { range, signal })
 
 /** The tile server URL (TILE_SERVER_INTERNAL_URL). undefined unless both it and the key are set. */
-export const TileServerTarget = (): string | undefined => tileServerUrl() && tileServerKey() ? tileServerUrl() : undefined
+export const TileServerTarget = (): string | undefined => tileServerUrl() && TileServerApiKey() ? tileServerUrl() : undefined
 
 /**
  * The tile server's GET /errors (error records; since = next from the previous response). Returns status and body as is.
@@ -1008,7 +1008,7 @@ export const OverviewLevelsOf = (ids: string[], rows: Map<string, TileLayerRow>,
 export const ResolveTableOverview = async (
     uid: string, levels: TableOverviewSql[], pgRole: string | null, { refresh, endpoint }: { refresh: boolean, endpoint: string },
 ): Promise<TableOverviewLevel[]> => {
-    const key = tileServerKey()
+    const key = TileServerApiKey()
     if (!key) { throw new TableLayerError("tile_server_unavailable", 503) }
     const role = await TileLayerRole(pgRole)
     const ids = await Promise.all(levels.map(async level => {
@@ -1095,7 +1095,7 @@ export const RebuildSavedOverviews = (tableUid: string): Promise<void> => bumpLa
  */
 const bumpLayersByTag = async (tag: string): Promise<void> => {
     const url = tileServerUrl()
-    const key = tileServerKey()
+    const key = TileServerApiKey()
     if (!url || !key) { return }
     try {
         const res = await fetch(`${url.replace(/\/$/, "")}/layers/bump`, {

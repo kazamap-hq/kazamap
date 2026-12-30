@@ -26,7 +26,7 @@ import { ProcessTileSeedJob } from "./manager/seed"
 import { RunTtlRefreshScan, RunGcStaleCacheTables, RunGcIdleAutoLayers } from "./manager/gc"
 import { Get as ConfigGet } from "kazamap-shared/helpers/config"
 import { CountJobRun, HealthzHandler, LatestStatus, NoteJobFailedForVersion, NotePeriodicFailure, NotePeriodicSuccess, StartStatusMonitor, StopStatusMonitor, SUPPORTED_API_VERSIONS, TenantStatusHandler } from "./manager/status"
-import { TileServerApiKeyWarning } from "kazamap-shared/helpers/tile_server_key"
+import { EnsureTileServerApiKeyFile, TileServerApiKey, TileServerApiKeyWarning } from "kazamap-shared/helpers/tile_server_key"
 import { WarnTileVerifyKeys } from "./manager/tile_token"
 import { IsServeMode, ServerMode } from "./manager/mode"
 import { TaskId } from "./manager/task"
@@ -63,6 +63,18 @@ if (!ServerMode()) {
  * keys, other workers or periodic tasks
  */
 const serveOnly = IsServeMode()
+
+// SECURITY (authentication): without TILE_SERVER_API_KEY, creates the key shared with the API in TILE_SERVER_API_KEY_FILE (compose sets it).
+// Also with TILE_SERVER_AUTH=none, because /setup always needs the key. Not in serve-only mode, which has no management endpoints.
+// When it cannot be written, the server still starts: tiles work, and management requests get 401 as without a key
+if (!serveOnly) {
+    try {
+        const created = EnsureTileServerApiKeyFile()
+        if (created) { console.log(clc.green("[CONFIG]", `TILE_SERVER_API_KEY is not set; created a random key in ${created}`)) }
+    } catch (e) {
+        console.error("[CONFIG]", clc.red(`cannot create the key file ${process.env.TILE_SERVER_API_KEY_FILE}: ${(e as Error).message}. Set TILE_SERVER_API_KEY for both api and tile, or make the directory writable`))
+    }
+}
 
 BootstrapConfig()
 // SECURITY (tenant isolation): the multi-DB registry (servers.yaml). With at least one tenant, touching the DB outside a tenant
@@ -148,7 +160,7 @@ const server = app.listen(port, () => {
             + "/setup still needs TILE_SERVER_API_KEY."))
     }
     // In serve mode the key only unlocks status details. It is optional, so no "empty key" warning, only the weak-key warning when set
-    const keyWarning = (keyless || serveOnly) && !_.trim(process.env.TILE_SERVER_API_KEY) ? undefined : TileServerApiKeyWarning(process.env.TILE_SERVER_API_KEY)
+    const keyWarning = (keyless || serveOnly) && !TileServerApiKey() ? undefined : TileServerApiKeyWarning(TileServerApiKey())
     if (keyWarning) { console.warn(clc.yellow(keyWarning)) }
     // Keys that verify tile tokens for private layers (nothing is printed when not set)
     WarnTileVerifyKeys()

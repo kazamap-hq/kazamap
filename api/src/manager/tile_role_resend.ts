@@ -1,4 +1,5 @@
 import _ from "ansuko"
+import { TileServerApiKey } from "kazamap-shared/helpers/tile_server_key"
 import { GetSqlMode, Rows, ValidConfig } from "kazamap-shared/helpers/db"
 import { OwnerLayerRole } from "./layer_owner_role"
 import { LookupTileLayers, PatchTileLayer, TileLayerRole } from "./table_layer"
@@ -27,7 +28,7 @@ let run = 0
  * If tile-server is unreachable, it retries after a pause.
  */
 export const ResendLegacyTileRoles = async (): Promise<void> => {
-    if (!_.trim(process.env.TILE_SERVER_INTERNAL_URL) || !_.trim(process.env.TILE_SERVER_API_KEY)) { return }
+    if (!_.trim(process.env.TILE_SERVER_INTERNAL_URL) || !TileServerApiKey()) { return }
     // Nothing before setup (ValidConfig comes before GetSqlMode, which would otherwise warn every time)
     if (!ValidConfig() || GetSqlMode() === "strict") { return }
     const mine = ++run

@@ -58,10 +58,11 @@ RUN printf '#!/bin/sh\nexec node /app/cli.js "$@"\n' > /usr/local/bin/kazamap-ti
 # kazamap-tile run with docker exec also runs as node (so the owner of servers.yaml written by tenant add matches the server)
 #  - /var/lib/kazamap-tile : CONFIG_DIR (db.yaml, servers.yaml, destinations.yaml; the compose / ECS volume)
 #  - /var/lib/kazamap-keys : key that encrypts config secrets (default of KZ_CONFIG_KEY_FILE)
+#  - /var/lib/kazamap-tile-api-key : key shared with the api, created when TILE_SERVER_API_KEY is empty (TILE_SERVER_API_KEY_FILE in compose)
 #  - /app/config, cache, pmtiles, render-assets : defaults of CONFIG_DIR, LOCAL_CACHE_DIR, PMTILES_DIR, RENDER_ASSET_DIR
-RUN mkdir -p /var/lib/kazamap-tile /var/lib/kazamap-keys /app/config /app/cache /app/pmtiles /app/render-assets \
-    && chown node:node /var/lib/kazamap-tile /var/lib/kazamap-keys /app/config /app/cache /app/pmtiles /app/render-assets \
-    && chmod 700 /var/lib/kazamap-keys
+RUN mkdir -p /var/lib/kazamap-tile /var/lib/kazamap-keys /var/lib/kazamap-tile-api-key /app/config /app/cache /app/pmtiles /app/render-assets \
+    && chown node:node /var/lib/kazamap-tile /var/lib/kazamap-keys /var/lib/kazamap-tile-api-key /app/config /app/cache /app/pmtiles /app/render-assets \
+    && chmod 700 /var/lib/kazamap-keys /var/lib/kazamap-tile-api-key
 USER node
 
 EXPOSE 3030
