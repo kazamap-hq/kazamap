@@ -35,7 +35,7 @@ import { DEFAULT_MAP_COLORS, type MapColors } from "kazamap-shared/types/map"
 import type { MapViewState } from "kazamap-shared/types/maps"
 import type { TableListItem } from "kazamap-shared/types/tables"
 import { type ComponentPropsWithRef, createElement, Suspense, lazy, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react"
-import { Group, type Layout, Panel, useDefaultLayout, useGroupRef, usePanelRef } from "react-resizable-panels"
+import { Group, type Layout, type LayoutChangedMeta, Panel, useDefaultLayout, useGroupRef, usePanelRef } from "react-resizable-panels"
 import { ImportSendingDock } from "./import/sending_dock"
 import { HasPackScenarios } from "./import/pack_list"
 import { layoutStorage, readStorage, writeStorage } from "./pane_layout"
@@ -629,14 +629,14 @@ const MainContent = () => {
     }, [editing, mapSection, previewShown, previewNonce, hideAuthoring, mapStrip, narrow, narrowMap, splitWidth, authoringMinWidth, groupRef, previewRef, authoringRef])
         // Collapsed widths (0, for the map or the left) are not remembered (whether to show is previewWanted).
         // A pair whose total exceeds 100% because both minimum widths (320px) do not fit on a narrow screen is not remembered either (it would return to 50:50 on reload and the ratio chosen on a wide screen would be lost)
-    const onMainLayoutChanged = useCallback((layout: Layout) => {
+    const onMainLayoutChanged = useCallback((layout: Layout, meta: LayoutChangedMeta) => {
         if (!editingRef.current && layout.preview > 0 && layout.authoring > 0 && layout.authoring + layout.preview <= 100.5) {
             if (mapSectionRef.current) {
                 savedMapLayout.current = layout
-                saveMapLayout(layout)
+                saveMapLayout(layout, meta)
             } else {
                 savedLayout.current = layout
-                saveMainLayout(layout)
+                saveMainLayout(layout, meta)
             }
         }
     }, [saveMainLayout, saveMapLayout])

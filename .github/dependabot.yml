@@ -36,6 +36,12 @@ updates:
       # Pinned: the DuckDB extensions and the import code are checked against one DuckDB version. Raised by hand
       - dependency-name: "@duckdb/*"
         update-types: ["version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch"]
+      # 14.x has its own license, so it is not used
+      - dependency-name: "@mapbox/mapbox-gl-style-spec"
+        update-types: ["version-update:semver-major"]
+      # The type definitions of 1.14.0 do not compile
+      - dependency-name: "s2-tilejson"
+        versions: ["1.14.0"]
   - package-ecosystem: cargo
     directory: /render
     schedule:

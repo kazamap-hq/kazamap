@@ -275,7 +275,7 @@ const receiveMultipart = (event: RequestEvent, pgRole: string | null, maxBytes: 
                 return
             }
             PrepareImportTempDir(p.importId)
-            const dest = SourceFilePath(p.importId, p.plan.source.type === "upload" ? p.plan.source.filename : info.filename)
+            const dest = SourceFilePath(p.importId, p.plan.source.filename)
             await pipeline(stream, createWriteStream(dest))
             if (stream.truncated) {
                 fail(importError("file_too_large", 413, { message: `max ${maxBytes} bytes` }))
