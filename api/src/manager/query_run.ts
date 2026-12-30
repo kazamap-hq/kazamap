@@ -1,7 +1,7 @@
 import _ from "ansuko"
 import { parse } from "libpg-query"
 import pg from "pg"
-import { IsQueryReadTimeout, MarkClientBroken, Query, Rows, WrapQueryError, pgClient } from "kazamap-shared/helpers/db"
+import { AbandonClient, IsQueryReadTimeout, Query, Rows, WrapQueryError, pgClient } from "kazamap-shared/helpers/db"
 import { Get as GetConfig } from "kazamap-shared/helpers/config"
 import { AppConfig } from "kazamap-shared/types/setup"
 import {
@@ -458,10 +458,10 @@ const readUserRows = async (
                 finished = res ?? null
                 return resolve()
             }
-            // Read timeout: no answer even after PG's statement_timeout. The connection is discarded (a ROLLBACK would wait behind
-            // the stuck statement), and the status matches the 504 of a timeout.
+            // Read timeout: no answer even after PG's statement_timeout. The statement is cancelled and the connection discarded
+            // (a ROLLBACK would wait behind the stuck statement), and the status matches the 504 of a timeout.
             if (IsQueryReadTimeout(e)) {
-                MarkClientBroken(client)
+                AbandonClient(client)
                 return reject(new QueryRunError("statement_timeout", 504))
             }
             reject(ToQueryError(WrapQueryError(e), stmt, head.length))

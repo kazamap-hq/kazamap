@@ -135,6 +135,82 @@ try {
             await RollbackAndRelease(client)
         }
     }
+
+    // ---- 5. a statement that disables statement_timeout at plan time (an IMMUTABLE set_config, which per-row set_config does not do)
+    // is still cut off by the client-side query_timeout, even though db.yaml configures neither statement_timeout_sec nor query_timeout_sec ----
+    await admin.query(`CREATE OR REPLACE FUNCTION public.kz_gold_off() RETURNS text LANGUAGE plpgsql IMMUTABLE AS $$ BEGIN PERFORM set_config('statement_timeout', '0', true); RETURN 'x'; END $$`)
+    await admin.query("GRANT EXECUTE ON FUNCTION public.kz_gold_off() TO PUBLIC")
+    // A short guard statement_timeout via app.yaml, so the backstop (statement_timeout + 5s margin) fires quickly
+    setupConfig({ transaction: { query: { statement_timeout: "500ms" } } }, { pool_options: { max_connection: 1 } })
+    // A changed app.yaml is only looked at again after CONFIG_RECHECK_MS, so force the reread (otherwise the default 30s applies)
+    GetConfig("app", true)
+    await Reload()
+    {
+        const client = await Client(true)
+        try {
+            await GuardTransaction(client, "query", undefined)
+            const guardedTimeout = (client as unknown as { connectionParameters: { query_timeout?: number } }).connectionParameters.query_timeout ?? null
+            // No savepoint: after the cutoff the connection is discarded, and a ROLLBACK would wait behind the statement still running in PG
+            const startedAt = performance.now()
+            const cutOff = await RunUserQuery(client, await SplitUserSql("SELECT public.kz_gold_off(), pg_sleep(8)"), 100, null)
+                .then(r => `${r.rows.length} rows`)
+                .catch((e: { reason?: string, statusCode?: number }) => `${e.reason ?? "?"} ${e.statusCode ?? "?"}`)
+            const elapsedMs = performance.now() - startedAt
+            result["05 IMMUTABLE set_config cannot disable the read timeout"] = {
+                // The backstop is installed even with no db.yaml query_timeout (was null before the fix)
+                "query_timeout under the guard (500ms + 5s margin)": guardedTimeout,
+                // Disabling statement_timeout from an IMMUTABLE function (folded at plan time) no longer runs unbounded
+                "IMMUTABLE set_config then pg_sleep(8) -> cut off": cutOff,
+                // PG would cut off at 500ms. Later than that means its timeout really was disabled and node-pg made the cut
+                "cut off by node-pg, not by PG": elapsedMs > 5000 && elapsedMs < 7500,
+            }
+        } finally {
+            await RollbackAndRelease(client)
+            await admin.query("DROP FUNCTION IF EXISTS public.kz_gold_off()")
+        }
+    }
+
+    // ---- 6. a statement that also disables client_connection_check_interval, so PG does not notice the disconnect: the cutoff cancels it,
+    // on the query tab's path (RunUserQuery) and on the shared Query path ----
+    await admin.query(`CREATE OR REPLACE FUNCTION public.kz_gold_off_all() RETURNS text LANGUAGE plpgsql IMMUTABLE AS $$ BEGIN PERFORM set_config('statement_timeout', '0', true); PERFORM set_config('client_connection_check_interval', '0', true); RETURN 'x'; END $$`)
+    await admin.query("GRANT EXECUTE ON FUNCTION public.kz_gold_off_all() TO PUBLIC")
+    setupConfig({ transaction: { query: { statement_timeout: "500ms" } } }, { pool_options: { max_connection: 2 } })
+    GetConfig("app", true)
+    await Reload()
+    try {
+        const sql = "SELECT public.kz_gold_off_all(), pg_sleep(60)"
+        const abandon = async (run: (client: Awaited<ReturnType<typeof Client>>) => Promise<unknown>) => {
+            const client = await Client(true)
+            const pid = (client as unknown as { processID: number }).processID
+            let cutOff = "not cut off"
+            try {
+                await GuardTransaction(client, "query", undefined)
+                await run(client)
+            } catch (e) {
+                const err = e as { reason?: string, message: string }
+                cutOff = err.reason ?? (_.parseJSON(err.message) as { message?: string } | null)?.message ?? err.message
+            } finally {
+                await RollbackAndRelease(client)
+            }
+            // The cancel is not waited for, so give PG a moment (far less than the 60 seconds of the statement)
+            for (let i = 0; i < 30; i++) {
+                const { rowCount } = await admin.query("SELECT 1 FROM pg_catalog.pg_stat_activity WHERE pid = $1", [pid])
+                if (!rowCount) { return `${cutOff}, backend gone` }
+                await new Promise(r => setTimeout(r, 100))
+            }
+            await admin.query("SELECT pg_catalog.pg_terminate_backend($1)", [pid])
+            return `${cutOff}, backend still running`
+        }
+        const statements = await SplitUserSql(sql)
+        const [queryTab, shared] = await Promise.all([
+            abandon(client => RunUserQuery(client, statements, 100, null)),
+            // Extended protocol: with the simple protocol the timeout stays armed through planning, so PG cuts off by itself
+            abandon(client => Query({ text: sql, queryMode: "extended" }, client)),
+        ])
+        result["06 the abandoned statement is cancelled in PG"] = { "query tab": queryTab, "shared Query": shared }
+    } finally {
+        await admin.query("DROP FUNCTION IF EXISTS public.kz_gold_off_all()")
+    }
 } finally {
     await admin.end()
     await Close()
