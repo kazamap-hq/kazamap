@@ -57,7 +57,7 @@ export const EnsureTileServerApiKeyFile = (): string | undefined => {
     }
 }
 
-/** Example values from stack/.env.example. Copied as is, they match on both sides and everything works, insecurely */
+/** Example values that stack/.env.example had before, so an older .env may still hold them. They match on both sides and everything works, insecurely */
 const EXAMPLE_KEYS = ["change-me-to-a-random-secret"]
 
 /** Keys shorter than this are weak (openssl rand -hex 32, the example in .env.example, gives 64 characters) */
