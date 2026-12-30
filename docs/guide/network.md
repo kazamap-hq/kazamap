@@ -32,7 +32,7 @@ The browser fetches only the tiles, style and glyphs (the shapes of the text) of
 | Sentinel-2 cloudless | `tiles.maps.eox.at` | core |
 | A region pack's basemaps | the hosts written in the pack (for example `basemap.nationalmap.gov` for USGS Topo in the us pack, `cyberjapandata.gsi.go.jp` for GSI in the jp pack) | region packs |
 
-- Blank basemaps (built by kazamap from the region masters) are served by kazamap, tiles and glyphs alike. They connect to nothing outside
+- Blank basemaps (made from the region masters, ready-made or built here) are served by kazamap, tiles and glyphs alike. They connect to nothing outside
 - You can limit the basemaps in use under "Countries/regions and map" in System settings, or with `map.basemaps` in `app.yaml` ([Configuration reference](config-reference.md) §3)
 - Basemaps that an administrator adds, and outside sources written in a style, are fetched from their own hosts
 
@@ -78,6 +78,7 @@ api fetches from the publisher when you choose public data to import, and when a
 
 - For the public data you can import, see [Public data list](data.md)
 - For data marked "download the file yourself", kazamap does not fetch anything (it only shows the link)
+- A ready-made blank basemap is downloaded when you choose it in setup or System settings. The place is written in the region pack; for the official packs it is a release on GitHub, so allow `github.com` and the hosts GitHub redirects the files to (`release-assets.githubusercontent.com`, `objects.githubusercontent.com`)
 - The region masters (states, counties and so on) are in the packs. They are not fetched
 - To stop this, set `import.scenario_fetch: false`
 
@@ -165,7 +166,7 @@ Where there is no internet access (for example a government network closed to th
        enabled: false        # do not import from URLs
    ```
 
-2. For basemaps, use a blank basemap built by kazamap, or tiles kept inside your network (PMTiles and so on). Remove the outside basemaps with `map.basemaps`. A blank basemap can be built from boundary files downloaded on another machine, with "Build from files" under "Countries/regions and map" in System settings ([System settings](system-settings.md) §8.2)
+2. For basemaps, use a blank basemap served by kazamap, or tiles kept inside your network (PMTiles and so on). Remove the outside basemaps with `map.basemaps`. For a blank basemap, download the two files of a ready-made one on another machine and add them with "Add from files" under "Countries/regions and map" in System settings. You can also build one from boundary files downloaded the same way, with "Build from boundary files" ([System settings](system-settings.md) §8.2)
 3. Point AI, mail, notifications and error reports at servers inside your network, or leave them unset
 4. For sign-in, use passwords or an IdP inside your network (OIDC)
 
