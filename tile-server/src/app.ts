@@ -130,6 +130,9 @@ if (serveOnly) {
     app.use(AppRouter)
 }
 
+/** Time limit for receiving one whole request (Node's default is 5 minutes, too short for a basemap file on a slow link). The headers keep their own 60 seconds. */
+const REQUEST_TIMEOUT_MS = 30 * 60_000
+
 const server = app.listen(port, () => {
     console.log(clc.green(`Tile server started: ${port}`))
     StartStatusMonitor()
@@ -154,6 +157,8 @@ const server = app.listen(port, () => {
     // Tenants' DB versions. A mismatched tenant gets 503 for that tenant only (DbVersionGateway). The command to run is logged
     void warnTenantDbVersions()
 })
+
+if (!serveOnly) { server.requestTimeout = REQUEST_TIMEOUT_MS }
 
 /** Checks the DB version of each tenant in servers.yaml and logs the command to run under [DB_VERSION] on a mismatch (once at startup) */
 const warnTenantDbVersions = async (): Promise<void> => {

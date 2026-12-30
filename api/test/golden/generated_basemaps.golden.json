@@ -294,7 +294,18 @@
         "tile_count": 10,
         "bytes": 2048,
         "as_of": "2020-01-01",
-        "stale": []
+        "stale": [],
+        "origin": {
+          "kind": "built",
+          "built_at": "string",
+          "generator": {
+            "pack": {
+              "id": "zd",
+              "version": "0.0.1"
+            },
+            "kazamap": "dev"
+          }
+        }
       },
       "build": null,
       "estimate": {
@@ -559,7 +570,18 @@
       "tile_count": 10,
       "bytes": 2048,
       "as_of": "2020-01-01",
-      "stale": []
+      "stale": [],
+      "origin": {
+        "kind": "built",
+        "built_at": "string",
+        "generator": {
+          "pack": {
+            "id": "zd",
+            "version": "0.0.1"
+          },
+          "kazamap": "dev"
+        }
+      }
     },
     "build": {
       "status": "error",

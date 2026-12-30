@@ -323,6 +323,7 @@ check("LoadPacks: disabled by geocoder declarations that use region masters",
 // and passes because its id differs from the basemap of ja. Others: unknown master, level, overlapping layer ids, the original boundary of a point layer, zoom, minzoom of the original boundary,
 // a scenario that is not a boundary, a scenario without geometry, unknown scenario, core id, id of a pack read earlier, id of basemaps in the same pack, template location, unknown field,
 // the id of basemaps of a pack read later equals a basemap made by an earlier pack, and a scenario with a required range whose values cannot be listed.
+// prebuilt (jw has it and passes): http, an IP address, a port, not .json, a bad sha256, no bytes.
 // variants (ja has them and passes): same id as the parent, id of variants of a pack read earlier, empty variants, basemaps of a pack read later with the same id as variants of an earlier pack
 const shp = (columns: [string, string][]) => ({
     format: "shapefile", columns: columns.map(([source, name]) => ({ source, name, type: "text" })), geometry: { type: "native", column: "geom", srid: 4269 }, defaultTable: "t", fileImportable: true,
@@ -376,12 +377,19 @@ const generatedLoaded = LoadPacks([
     genPack("js", { variants: [{ id: "js_blank", label: { en_US: "x" }, style: "data/basemaps/js_blank_dark.json" }] }),
     genPack("jt", { variants: [{ id: "ja_blank_dark", label: { en_US: "x" }, style: "data/basemaps/jt_blank_dark.json" }] }),
     genPack("ju", { variants: [] }),
+    genPack("jw", { prebuilt: { url: "https://example.com/v1/jw_blank.json", sha256: "0".repeat(64), bytes: 1 } }),
+    genPack("jx", { prebuilt: { url: "http://example.com/v1/jx_blank.json", sha256: "0".repeat(64), bytes: 1 } }),
+    genPack("jy", { prebuilt: { url: "https://127.0.0.1/v1/jy_blank.json", sha256: "0".repeat(64), bytes: 1 } }),
+    genPack("kc", { prebuilt: { url: "https://example.com:8443/v1/kc_blank.json", sha256: "0".repeat(64), bytes: 1 } }),
+    genPack("jz", { prebuilt: { url: "https://example.com/v1/jz_blank.pmtiles", sha256: "0".repeat(64), bytes: 1 } }),
+    genPack("ka", { prebuilt: { url: "https://example.com/v1/ka_blank.json", sha256: "x", bytes: 1 } }),
+    genPack("kb", { prebuilt: { url: "https://example.com/v1/kb_blank.json", sha256: "0".repeat(64) } }),
     { manifest: manifest("jv"), pack: { basemaps: [{ id: "ja_blank_dark", label: { en_US: "x" }, type: "raster", tiles: ["https://example.com/{z}/{x}/{y}.png"] }] } },
 ] as never)
 console.warn = warn
 result["load_generated_basemaps"] = { ids: generatedLoaded.packs.map(p => p.manifest.id), failures: generatedLoaded.failures }
 check("LoadPacks: disabled by declarations of basemaps built from masters",
-    generatedLoaded.packs.map(p => p.manifest.id).join() === "ja,jb" && generatedLoaded.failures.length === 20)
+    generatedLoaded.packs.map(p => p.manifest.id).join() === "ja,jb,jw" && generatedLoaded.failures.length === 26)
 {
     const { GeneratedLayerZooms } = await import("kazamap-shared/plugin/types")
     const layers = generatedLoaded.packs[0].pack.generatedBasemaps![0].layers
