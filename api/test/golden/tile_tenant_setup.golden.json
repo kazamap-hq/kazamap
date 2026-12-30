@@ -410,7 +410,7 @@
       "output": [
         "NG city-x (/v1/city-x/)",
         "   target <relay>/golden_ts_a (schema golden_ts_tile), auth=none, role_mode=switch",
-        "   cannot connect to the DB or read the version (Hostname/IP does not match certificate's altnames: Host: localhost. is not cert's CN: golden-pg.local)"
+        "   cannot connect to the DB or read the version (Hostname/IP does not match certificate's altnames: IP: 127.0.0.1 is not in the cert's list: )"
       ]
     },
     "another CA": {
