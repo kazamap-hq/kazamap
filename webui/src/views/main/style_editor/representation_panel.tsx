@@ -126,7 +126,7 @@ export const RepresentationPanel = ({ store, kind, color }: { store: StyleEditor
             >
                 {options.map(r => (
                     <Tooltip key={r} title={L.hints[r]} describeChild>
-                        <ToggleButton value={r} sx={{ py: 0.5 }}>{L[r]}</ToggleButton>
+                        <ToggleButton value={r} sx={{ py: 0.5, px: 0.5, width: "auto", flex: "1 0 auto", whiteSpace: "nowrap" }}>{L[r]}</ToggleButton>
                     </Tooltip>
                 ))}
             </ToggleButtonGroup>
