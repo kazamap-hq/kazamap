@@ -142,28 +142,31 @@ try {
     await admin.query("GRANT EXECUTE ON FUNCTION public.kz_gold_off() TO PUBLIC")
     // A short guard statement_timeout via app.yaml, so the backstop (statement_timeout + 5s margin) fires quickly
     setupConfig({ transaction: { query: { statement_timeout: "500ms" } } }, { pool_options: { max_connection: 1 } })
+    // A changed app.yaml is only looked at again after CONFIG_RECHECK_MS, so force the reread (otherwise the default 30s applies)
+    GetConfig("app", true)
     await Reload()
     {
         const client = await Client(true)
         try {
             await GuardTransaction(client, "query", undefined)
             const guardedTimeout = (client as unknown as { connectionParameters: { query_timeout?: number } }).connectionParameters.query_timeout ?? null
-            const run = async (sql: string) => {
-                await Query({ text: "SAVEPOINT q" }, client)
-                const r = await RunUserQuery(client, await SplitUserSql(sql), 100, null)
-                    .then(r => `${r.rows.length} rows`)
-                    .catch((e: { reason?: string, statusCode?: number }) => `${e.reason ?? "?"} ${e.statusCode ?? "?"}`)
-                await Query({ text: "ROLLBACK TO SAVEPOINT q" }, client).catch(() => undefined)
-                return r
-            }
+            // No savepoint: after the cutoff the connection is discarded, and a ROLLBACK would wait behind the statement still running in PG
+            const startedAt = performance.now()
+            const cutOff = await RunUserQuery(client, await SplitUserSql("SELECT public.kz_gold_off(), pg_sleep(8)"), 100, null)
+                .then(r => `${r.rows.length} rows`)
+                .catch((e: { reason?: string, statusCode?: number }) => `${e.reason ?? "?"} ${e.statusCode ?? "?"}`)
+            const elapsedMs = performance.now() - startedAt
             result["05 IMMUTABLE set_config cannot disable the read timeout"] = {
                 // The backstop is installed even with no db.yaml query_timeout (was null before the fix)
                 "query_timeout under the guard (500ms + 5s margin)": guardedTimeout,
                 // Disabling statement_timeout from an IMMUTABLE function (folded at plan time) no longer runs unbounded
-                "IMMUTABLE set_config then pg_sleep(6) -> cut off": await run("SELECT public.kz_gold_off(), pg_sleep(6)"),
+                "IMMUTABLE set_config then pg_sleep(8) -> cut off": cutOff,
+                // PG would cut off at 500ms. Later than that means its timeout really was disabled and node-pg made the cut
+                "cut off by node-pg, not by PG": elapsedMs > 5000 && elapsedMs < 7500,
             }
         } finally {
             await RollbackAndRelease(client)
+            await admin.query("DROP FUNCTION IF EXISTS public.kz_gold_off()")
         }
     }
 } finally {

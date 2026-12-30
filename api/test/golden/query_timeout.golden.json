@@ -23,5 +23,10 @@
   "04 reasons for 57014 in the query tab": {
     "timed out": "statement_timeout 504",
     "stopped": "canceled 503"
+  },
+  "05 IMMUTABLE set_config cannot disable the read timeout": {
+    "query_timeout under the guard (500ms + 5s margin)": 5500,
+    "IMMUTABLE set_config then pg_sleep(8) -> cut off": "statement_timeout 504",
+    "cut off by node-pg, not by PG": true
   }
 }
