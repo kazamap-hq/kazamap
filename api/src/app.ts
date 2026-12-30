@@ -37,7 +37,7 @@ import { CloseDataExportQueue } from "./manager/data_export/queue"
 import { CloseGeneratedBasemapQueue, StartGeneratedBasemapWorker } from "./manager/generated_basemaps"
 import { CloseGeocodePlaceQueue, StartGeocodePlaceWorker } from "./manager/geocode_place_jobs"
 import { BUILD_ID_HEADER } from "kazamap-shared/helpers/build_id"
-import { TileServerApiKeyWarning } from "kazamap-shared/helpers/tile_server_key"
+import { TileServerApiKey, TileServerApiKeyWarning } from "kazamap-shared/helpers/tile_server_key"
 import { WarnTileSignKey } from "@src/manager/tile_token"
 import { AI_RELAY_MAX_BODY_BYTES } from "kazamap-shared/types/ai"
 import { MCP_MAX_BODY_BYTES } from "@src/service/mcp"
@@ -179,7 +179,9 @@ const startServer = () => app.listen(port, () => {
     if (!DBValidConfig()) {
         console.info("[SETUP]", "Ports, BYO DB, external Redis, leaving out render: build .env and docker-compose.override.yml at https://kazamap.com/en/start/compose/ (or installation/customize/quick-compose.html)")
     }
-    const tileKeyWarning = TileServerApiKeyWarning(process.env.TILE_SERVER_API_KEY)
+    // With a key file (TILE_SERVER_API_KEY_FILE), a missing key is not a problem yet: tile-server creates it, possibly after the api starts
+    const tileKey = TileServerApiKey()
+    const tileKeyWarning = !tileKey && _.trim(process.env.TILE_SERVER_API_KEY_FILE) ? undefined : TileServerApiKeyWarning(tileKey)
     if (tileKeyWarning) { console.warn("[SYSTEM]", clc.yellow(tileKeyWarning)) }
     // The key that signs tile permissions for private layers (prints nothing when not set)
     WarnTileSignKey()

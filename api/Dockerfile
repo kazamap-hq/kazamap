@@ -82,6 +82,10 @@ RUN chmod +x docker-entrypoint.sh
 # Put the server admin CLI on PATH (kazamap first-admin status|cancel|reissue etc.; src/cli.ts). Same shape as kazamap-tile in tile-server.
 RUN printf '#!/bin/sh\nexec node --disallow-code-generation-from-strings /app/cli.js "$@"\n' > /usr/local/bin/kazamap && chmod +x /usr/local/bin/kazamap
 
+# Mount point of the key shared with tile-server (tile_api_key in compose; the api only reads it). An empty volume takes the owner from the image
+# that mounts it first, so it belongs to node here too: tile-server runs as node and must be able to write.
+RUN install -d -o node -g node -m 700 /var/lib/kazamap-tile-api-key
+
 EXPOSE 3000
 ENTRYPOINT ["./docker-entrypoint.sh"]
 # SECURITY (code generation): strings must not become code (blocks eval and new Function), so pack code that reaches Function

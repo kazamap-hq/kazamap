@@ -1,4 +1,5 @@
 import _ from "ansuko"
+import { TileServerApiKey } from "kazamap-shared/helpers/tile_server_key"
 import pg from "pg"
 import { Redis } from "ioredis"
 import { readdirSync, rmSync } from "node:fs"
@@ -124,7 +125,7 @@ export const PlanBalus = async (): Promise<BalusPlan> => {
 
 const tileGet = async (urlPath: string): Promise<Response> => {
     const url = _.trim(process.env.TILE_SERVER_INTERNAL_URL)
-    const key = _.trim(process.env.TILE_SERVER_API_KEY)
+    const key = TileServerApiKey()
     if (!url || !key) { throw new Error("the tile-server is not known (TILE_SERVER_INTERNAL_URL / TILE_SERVER_API_KEY)") }
     return fetch(`${url.replace(/\/+$/, "")}${urlPath}`, { headers: { Authorization: `Bearer ${key}` }, signal: AbortSignal.timeout(TILE_TIMEOUT_MS) })
 }

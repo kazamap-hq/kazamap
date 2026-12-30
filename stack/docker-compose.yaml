@@ -15,8 +15,10 @@ include:
   # The tile-server is kept as a separate compose file and included here.
   # The tile-server can also be started alone with `cd tile-server && docker compose up`.
   - path: ../tile-server/docker-compose.yaml
+    # Values in .env reach the included file anyway. This only keeps Compose from reading tile-server/.env (for the standalone start) instead.
+    # .env itself cannot be named here: Compose stops when a named file is missing, and .env is optional. Keep every item in .env.example commented out.
     env_file:
-      - .env
+      - .env.example
 
 services:
   api:
@@ -49,9 +51,10 @@ services:
       WEBUI_PORT: ${WEBUI_PORT:-8080}
       # When the setup wizard finishes, the api calls POST /setup of the tile-server to have it write db.yaml.
       # These are orchestration variables for that.
-      # TILE_SERVER_API_KEY shares the same value as the tile side.
+      # TILE_SERVER_API_KEY shares the same value as the tile side. When empty, the api reads the key that the tile-server creates in tile_api_key below.
       TILE_SERVER_INTERNAL_URL: http://tile:${TILE_PORT:-3030}
       TILE_SERVER_API_KEY: ${TILE_SERVER_API_KEY:-}
+      TILE_SERVER_API_KEY_FILE: /var/lib/kazamap-tile-api-key/api.key
       # Private key that signs permissions for private layer tiles in strict mode (passed to the api only; the tile-server gets the public keys in TILE_VERIFY_KEYS)
       TILE_SIGN_KEY: ${TILE_SIGN_KEY:-}
       TILE_TOKEN_BUCKET_SECONDS: ${TILE_TOKEN_BUCKET_SECONDS:-}
@@ -93,6 +96,7 @@ services:
     volumes:
       - config_store:${KAZAMAP_CONFIG_DIR:-/var/lib/kazamap}  # persists app.yaml / redis.yaml / db.yaml / auth.yaml generated in setup
       - key_store:/var/lib/kazamap-keys  # key that encrypts settings secrets (kept apart from config_store: in the same place a settings backup would leak the key too)
+      - tile_api_key:/var/lib/kazamap-tile-api-key:ro  # key shared with the tile-server when TILE_SERVER_API_KEY is empty (the tile-server creates it; see tile-server/docker-compose.yaml)
       - ingest_temp:/var/lib/kazamap-ingest  # temporary import files (deleted when done; leftovers are cleaned by the worker every 30 minutes)
       - raster_store:/var/lib/kazamap-raster  # imported raster COGs (the api writes them; the tile-server serves them with GET /cogs/...)
       - import_reports:/var/lib/kazamap-import-reports  # import reports (e.g. the list of addresses that could not be resolved; contains users' addresses)

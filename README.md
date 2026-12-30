@@ -58,7 +58,6 @@ Any machine with Docker (Docker Compose v2.24 or later) will do, including a lap
 ```bash
 git clone https://github.com/kazamap-hq/kazamap.git
 cd kazamap/stack
-cp .env.example .env   # set TILE_SERVER_API_KEY to a long random string
 docker compose up --build
 ```
 

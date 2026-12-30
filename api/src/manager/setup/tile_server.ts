@@ -1,6 +1,7 @@
 import { AnyObject } from "kazamap-shared/types";
 import { CheckConfigFunc, SetupFunc } from "./type";
 import _ from "ansuko";
+import { TileServerApiKey } from "kazamap-shared/helpers/tile_server_key";
 import { ReadSSE } from "kazamap-shared/helpers/sse";
 import { ParseRedisUrl } from "kazamap-shared/setup/connection";
 import { EffectiveOwnerRole, ExplicitOwnerRole, IsPublicSchema, IsReservedSchemaName, IsSeparatedUser } from "kazamap-shared/helpers/owner_role";
@@ -222,6 +223,7 @@ export const InitialTileServer: SetupFunc = async (callback, config, options) =>
         redis,
     }
 
+    const apiKey = TileServerApiKey()
     let res: Response
     try {
         res = await fetch(`${internalUrl.replace(/\/+$/, "")}/setup`, {
@@ -230,7 +232,7 @@ export const InitialTileServer: SetupFunc = async (callback, config, options) =>
                 "Content-Type": "application/json",
                 // Receive progress over SSE (otherwise tile-server waits until done and returns JSON)
                 Accept: "text/event-stream",
-                ...(process.env.TILE_SERVER_API_KEY ? { Authorization: `Bearer ${process.env.TILE_SERVER_API_KEY}` } : {}),
+                ...(apiKey ? { Authorization: `Bearer ${apiKey}` } : {}),
             },
             body: _.jsonStringify(body),
         })
@@ -265,7 +267,7 @@ export const InitialTileServer: SetupFunc = async (callback, config, options) =>
     }
     // TILE_SERVER_API_KEY missing or wrong (tile-server's AuthGateway always rejects when its key is empty)
     if (res.status === 401) {
-        console.error("SETUP", "tile-server setup unauthorized (check TILE_SERVER_API_KEY on api/tile)")
+        console.error("SETUP", "tile-server setup unauthorized (check TILE_SERVER_API_KEY, or the file TILE_SERVER_API_KEY_FILE, on api/tile)")
         return "tile_server_unauthorized"
     }
 
@@ -343,19 +345,17 @@ export const PasswordPendingOf = (db: AnyObject): boolean =>
 /** Wait for GET /connection and POST /setup/revert */
 const TILE_SHORT_TIMEOUT_MS = 10_000
 
-const tileServerApiKey = (): string | undefined => _.trim(process.env.TILE_SERVER_API_KEY) || undefined
-
 /**
- * Whether the API knows a tile-server (TILE_SERVER_INTERNAL_URL and TILE_SERVER_API_KEY are set). It knows only this one;
+ * Whether the API knows a tile-server (TILE_SERVER_INTERNAL_URL is set and there is a key). It knows only this one;
  * other tile-servers in a multi-server setup must be changed separately.
  */
-export const TileServerAvailable = (): boolean => !!tileServerInternalUrl() && !!tileServerApiKey()
+export const TileServerAvailable = (): boolean => !!tileServerInternalUrl() && !!TileServerApiKey()
 
 const tileFetch = (urlPath: string, init: { method: string, body?: unknown, timeoutMs: number }) =>
     fetch(`${tileServerInternalUrl()!.replace(/\/+$/, "")}${urlPath}`, {
         method: init.method,
         headers: {
-            Authorization: `Bearer ${tileServerApiKey()}`,
+            Authorization: `Bearer ${TileServerApiKey()}`,
             ...(init.body === undefined ? {} : { "Content-Type": "application/json" }),
         },
         ...(init.body === undefined ? {} : { body: _.jsonStringify(init.body) }),

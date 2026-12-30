@@ -4,7 +4,7 @@ import pg, { escapeIdentifier } from "pg"
 import { to as copyTo, from as copyFrom } from "pg-copy-streams"
 import _ from "ansuko"
 import { AdvisoryLockArgs, AllowsKeylessStrict, AllowsWeakKey, Client, ExtendQueryTimeout, First, GetConnectionUser, GetRoleMode, GetSqlMode, GetSystemSchemaName, HasRenderConnection, HasRoleConnection, PoolStats, Query, RenderClient, RenderConnectionUser, RenderPoolStats, RoleClient, RollbackAndRelease, Rows, SearchPathConfigValue, TenantLocal, UseSystemSearchPath, pgClient } from "kazamap-shared/helpers/db"
-import { IsWeakTileServerApiKey } from "kazamap-shared/helpers/tile_server_key"
+import { IsWeakTileServerApiKey, TileServerApiKey } from "kazamap-shared/helpers/tile_server_key"
 import { SCHEMA_CREATORS_SQL, TileCacheSchemaName } from "kazamap-shared/helpers/schema_acl"
 import { LayerMetaLocalTtlSeconds, LayerMetaTtlSeconds } from "./layer_meta"
 import { ConfigLabel, TenantMark } from "./tenant_scope"
@@ -712,7 +712,7 @@ const keylessAuthLabel = (): string => TenantMark() ? `${ConfigLabel()} auth: no
  */
 export const WeakKeyStrictError = (): string | undefined => {
     if (GetSqlMode() === "strict" && !TenantMark() && AuthMode() === "key" && !IsServeMode()
-        && !AllowsWeakKey() && IsWeakTileServerApiKey(process.env.TILE_SERVER_API_KEY)) {
+        && !AllowsWeakKey() && IsWeakTileServerApiKey(TileServerApiKey())) {
         return "TILE_SERVER_API_KEY is weak (shorter than 32 characters, or the example value), but in strict mode the key is the admin boundary, "
             + "so anyone who guesses it can choose a layer's DB role and read owner-role values through anonymous /tiles. "
             + "Use a long random value (openssl rand -hex 32), or set allow_weak_key: true in db.yaml to accept this at your own risk"
