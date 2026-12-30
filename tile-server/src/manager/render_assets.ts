@@ -59,8 +59,7 @@ const RENDER_ASSET_POLICY: FetchPolicy = { allowHosts: [], denyHosts: [], allowP
 /** No timeout is applied (tiles are always rendered), so a signal that never fires is passed to SafeFetch. */
 const NEVER_ABORT = new AbortController().signal
 
-const toAsset = async (res: Response, url: string): Promise<Asset> =>
-    ({ body: Buffer.from(await res.arrayBuffer()), contentType: contentTypeOf(url, res.headers.get("content-type")) })
+const bodyOf = async (res: Response): Promise<Buffer> => Buffer.from(await res.arrayBuffer())
 
 const isHttpUrl = (url: unknown): url is string => typeof url === "string" && /^https?:\/\//i.test(url)
 
@@ -76,37 +75,36 @@ const decodeKey = (key: string): string | null => {
 
 interface Asset { body: Buffer, contentType: string }
 
+/**
+ * SECURITY (XSS): the type sent for each kind of asset. The origin's own Content-Type is never passed on, so a page of HTML at that URL cannot be opened as a page of tile-server.
+ */
+const CONTENT_TYPES = { pbf: "application/x-protobuf", json: "application/json", png: "image/png" } as const
+
 // Memory entries expire after the same number of days (then the file is checked, and fetched again if old)
-const memory = new LRUCache<string, Asset>({ maxSize: 32 * 1024 * 1024, sizeCalculation: a => a.body.length || 1, ttl: maxAgeMs() })
+const memory = new LRUCache<string, Buffer>({ maxSize: 32 * 1024 * 1024, sizeCalculation: b => b.length || 1, ttl: maxAgeMs() })
 /** Remembers URLs that could not be fetched (404 etc.) for a short time (so they are not fetched on every draw). */
 const missing = new LRUCache<string, true>({ max: 10000, ttl: 5 * 60 * 1000 })
-const inFlight = new Map<string, Promise<Asset | null>>()
+const inFlight = new Map<string, Promise<Buffer | null>>()
 
 const fileOf = (url: string): string => path.join(assetDir(), createHash("sha256").update(url).digest("hex"))
 
-const contentTypeOf = (url: string, header: string | null): string =>
-    header || (/\.png(\?|$)/.test(url) ? "image/png" : /\.json(\?|$)/.test(url) ? "application/json" : "application/x-protobuf")
-
 /** What is in the file. stale means maxAgeMs has passed since fetching (fetch again). */
-const readFile = async (url: string): Promise<{ asset: Asset, stale: boolean } | null> => {
+const readFile = async (url: string): Promise<{ body: Buffer, stale: boolean } | null> => {
     const file = fileOf(url)
-    const [body, meta, stat] = await Promise.all([
-        fsp.readFile(file).catch(() => null), fsp.readFile(`${file}.type`, "utf8").catch(() => null), fsp.stat(file).catch(() => null),
-    ])
-    return body && meta && stat ? { asset: { body, contentType: meta }, stale: Date.now() - stat.mtimeMs > maxAgeMs() } : null
+    const [body, stat] = await Promise.all([fsp.readFile(file).catch(() => null), fsp.stat(file).catch(() => null)])
+    return body && stat ? { body, stale: Date.now() - stat.mtimeMs > maxAgeMs() } : null
 }
 
-const writeFile = async (url: string, asset: Asset): Promise<void> => {
+const writeFile = async (url: string, body: Buffer): Promise<void> => {
     const file = fileOf(url)
     await fsp.mkdir(path.dirname(file), { recursive: true })
     // Do not let readers see a half-written file (write under another name, then rename)
     const tmp = `${file}.${randomBytes(6).toString("hex")}.tmp`
-    await fsp.writeFile(tmp, asset.body)
-    await fsp.writeFile(`${file}.type`, asset.contentType)
+    await fsp.writeFile(tmp, body)
     await fsp.rename(tmp, file)
 }
 
-const download = async (url: string): Promise<Asset | null> => {
+const download = async (url: string): Promise<Buffer | null> => {
     const target = fetchTargetOf(url)
     if (target.trusted) {
         // An internal origin the admin named explicitly in RENDER_ASSET_ORIGINS (the dev / compose remap) is fetched as is.
@@ -116,13 +114,13 @@ const download = async (url: string): Promise<Asset | null> => {
             if (res.status !== 404) { console.warn("[RENDER_ASSETS]", "fetch failed", res.status, url) }
             return null
         }
-        return toAsset(res, url)
+        return bodyOf(res)
     }
     // Even a public URL from a saved style goes through the check, because anyone can call the endpoint and arbitrary URLs must not be fetched.
     // Internal network, link-local and cloud metadata addresses are not fetched. Redirect targets get the same check, and DNS is pinned to prevent rebinding.
     try {
         const { res } = await SafeFetch(target.url, { policy: RENDER_ASSET_POLICY, signal: NEVER_ABORT })
-        return await toAsset(res, url)
+        return await bodyOf(res)
     } catch (e) {
         // A 404 (e.g. no @2x sprite) is silent. Blocks (url_not_allowed) and other failures are logged (tiles can still be rendered without it)
         if (!(e instanceof SafeFetchError && e.code === "fetch_failed" && /^HTTP 404 /.test(e.message))) {
@@ -133,7 +131,7 @@ const download = async (url: string): Promise<Asset | null> => {
 }
 
 /** Contents of a URL (memory, then file, then the original URL). Null if it cannot be fetched. */
-const getAsset = (url: string): Promise<Asset | null> => {
+const getAsset = (url: string): Promise<Buffer | null> => {
     const hot = memory.get(url)
     if (hot) { return Promise.resolve(hot) }
     if (missing.has(url)) { return Promise.resolve(null) }
@@ -141,13 +139,13 @@ const getAsset = (url: string): Promise<Asset | null> => {
     if (!flight) {
         flight = (async () => {
             const cached = await readFile(url)
-            if (cached && !cached.stale) { memory.set(url, cached.asset); return cached.asset }
+            if (cached && !cached.stale) { memory.set(url, cached.body); return cached.body }
             const fetched = await download(url).catch(e => {
                 console.warn("[RENDER_ASSETS]", "fetch failed", url, (e as Error)?.message)
                 return null
             })
             // If it cannot be fetched again, keep using the old copy (it is fetched again on next use)
-            if (!fetched && cached) { return cached.asset }
+            if (!fetched && cached) { return cached.body }
             if (!fetched) { missing.set(url, true); return null }
             memory.set(url, fetched)
             await _.swallow(() => writeFile(url, fetched))
@@ -188,6 +186,8 @@ const isAllowed = async (kind: keyof typeof ALLOWED_SQL, url: string): Promise<b
 // ---------------------------------------------------------------------------
 // Endpoints (service/render.ts)
 
+const assetOf = (body: Buffer | null, kind: keyof typeof CONTENT_TYPES): Asset | null => body && { body, contentType: CONTENT_TYPES[kind] }
+
 /** fontstack is the font names MapLibre joins with commas (`Noto Sans Regular,Arial Unicode MS Regular`). The separating comma is kept when it is put into the original URL. */
 const encodeFontstack = (fontstack: string): string => encodeURIComponent(fontstack).replace(/%2C/gi, ",")
 
@@ -202,7 +202,7 @@ export const GetGlyphs = async (key: string, fontstack: string, range: string): 
         return null
     }
     if (!template || !m || !stack || !await isAllowed("glyphs", template)) { return null }
-    return getAsset(template.replace("{fontstack}", encodeFontstack(stack)).replace("{range}", m[1]))
+    return assetOf(await getAsset(template.replace("{fontstack}", encodeFontstack(stack)).replace("{range}", m[1])), "pbf")
 }
 
 /** `GET /render/sprite/<key>[@2x].json|png`. Null if it is not the sprite of a saved style, or cannot be fetched. */
@@ -210,7 +210,7 @@ export const GetSprite = async (file: string): Promise<Asset | null> => {
     const m = /^([A-Za-z0-9_-]+)((?:@2x)?\.(?:json|png))$/.exec(file)
     const base = m ? decodeKey(m[1]) : null
     if (!m || !base || !await isAllowed("sprite", base)) { return null }
-    return getAsset(spriteFileUrl(base, m[2]))
+    return assetOf(await getAsset(spriteFileUrl(base, m[2])), m[2].endsWith(".png") ? "png" : "json")
 }
 
 /** Appends `.json`, `@2x.png` etc. to a sprite URL (before the query if there is one). */

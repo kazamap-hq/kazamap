@@ -1,7 +1,7 @@
 // Golden test for `kazamap balus`, which deletes the whole bundled setup (src/manager/balus.ts and balus in src/cli.ts).
 // Not run on dev (uses only a throwaway DB and Redis dbs).
 //
-// - Refusals (nothing changes): non-bundled DB, non-bundled Redis, the db.yaml user is not a superuser, not a terminal and no --confirm, a wrong name for --confirm,
+// - Refusals (nothing changes): non-bundled DB, non-bundled Redis, a TILE_SERVER_REDIS_URL that cannot be read, the db.yaml user is not a superuser, not a terminal and no --confirm, a wrong name for --confirm,
 //   --yes (not accepted), --su-password without --su-user
 // - Normal runs: the split setup (db.yaml has the app user) with --su-user and PGPASSWORD. Only the api, tile and tile-cache schemas are dropped; other schemas and public tables stay.
 //   Only the configured db of the app and tile Redis is emptied; other dbs stay. In the app db, pausing the api queue (paused in meta) comes before FLUSHDB
@@ -194,6 +194,7 @@ const appDir = makeConfigDir({ user: APP_ROLE, password: APP_PASSWORD })
 // ---- Refusals (nothing changes) ----
 result.not_builtin_db = await cli(["--confirm", API_SCHEMA], superDir, { BUILTIN_DB_INTERNAL_URL: builtinDbUrl("some_other_db") })
 result.not_builtin_redis = await cli(["--confirm", API_SCHEMA], superDir, { BUILTIN_REDIS_INTERNAL_URL: `redis://${REDIS_HOST}:${REDIS_PORT + 1}/0` })
+result.tile_redis_unreadable = await cli(["--confirm", API_SCHEMA], superDir, { TILE_SERVER_REDIS_URL: `redis://:50%off@${REDIS_HOST}:${REDIS_PORT}/${TILE_DB}` })
 result.not_superuser = await cli(["--confirm", API_SCHEMA], appDir)
 result.no_tty_without_confirm = await cli([], superDir)
 result.confirm_mismatch = await cli(["--confirm", "kazamap"], superDir)

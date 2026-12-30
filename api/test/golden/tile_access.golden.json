@@ -285,5 +285,49 @@
       "status": 200,
       "cache": "public, max-age=60, must-revalidate"
     }
+  },
+  "05 fonts and sprites (the origin answers HTML)": {
+    "fetched from the origin": {
+      "glyphs": {
+        "status": 200,
+        "type": "application/x-protobuf",
+        "nosniff": "nosniff",
+        "same_body": true
+      },
+      "sprite .json": {
+        "status": 200,
+        "type": "application/json; charset=utf-8",
+        "nosniff": "nosniff",
+        "same_body": true
+      },
+      "sprite @2x.png": {
+        "status": 200,
+        "type": "image/png",
+        "nosniff": "nosniff",
+        "same_body": true
+      },
+      "URL not in a saved style": 404
+    },
+    "kept copy (the origin is down)": {
+      "glyphs": {
+        "status": 200,
+        "type": "application/x-protobuf",
+        "nosniff": "nosniff",
+        "same_body": true
+      },
+      "sprite .json": {
+        "status": 200,
+        "type": "application/json; charset=utf-8",
+        "nosniff": "nosniff",
+        "same_body": true
+      },
+      "sprite @2x.png": {
+        "status": 200,
+        "type": "image/png",
+        "nosniff": "nosniff",
+        "same_body": true
+      },
+      "URL not in a saved style": 404
+    }
   }
 }

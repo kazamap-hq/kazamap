@@ -1,0 +1,6 @@
+# Read by .github/workflows/codeql.yml.
+name: CodeQL config
+
+# The golden tests are not shipped. They build SQL from fixed values, run servers without limits and accept self-signed certificates on purpose.
+paths-ignore:
+  - api/test

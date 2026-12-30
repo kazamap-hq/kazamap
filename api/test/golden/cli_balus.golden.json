@@ -11,6 +11,12 @@
       "[kazamap] balus removes only the bundled setup; redis.yaml points to a Redis of your own (not the bundled redis-app). Nothing was changed"
     ]
   },
+  "tile_redis_unreadable": {
+    "exit": 1,
+    "lines": [
+      "[kazamap] TILE_SERVER_REDIS_URL cannot be read as redis://user:password@host:port/db (percent-encode special characters in the password, e.g. % as %25); the tile Redis would be left as it is. Nothing was changed"
+    ]
+  },
   "not_superuser": {
     "exit": 1,
     "lines": [
@@ -72,6 +78,7 @@
     ]
   },
   "tile_calls_before": [
+    "GET /connection",
     "GET /connection",
     "GET /destinations",
     "GET /connection",

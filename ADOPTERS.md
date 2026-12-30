@@ -11,7 +11,7 @@ kazamap を使っている組織とサービスの一覧です。載せるかど
 [掲載の申請の issue](https://github.com/kazamap-hq/kazamap/issues/new?template=adopter.yml) を上げてください。この一覧はメンテナが書きます（プルリクエストは受け付けていません。[CONTRIBUTING.md](CONTRIBUTING.md)）。
 
 - 一部の業務だけでの利用や、試験的な利用でもかまいません
-- 改変した版を使っているサービスや製品も載せられます。名前の付け方は [TRADEMARKS.md](TRADEMARKS.md) を見てください
+- 改変したバージョンを使っているサービスや製品も載せられます。名前の付け方は [TRADEMARKS.md](TRADEMARKS.md) を見てください
 - issue は公開されます。公開してよいことだけを書いてください
 - 申請は、組織の名前を出してよいと確認できる方がお願いします
 
