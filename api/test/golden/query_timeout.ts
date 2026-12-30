@@ -169,6 +169,48 @@ try {
             await admin.query("DROP FUNCTION IF EXISTS public.kz_gold_off()")
         }
     }
+
+    // ---- 6. a statement that also disables client_connection_check_interval, so PG does not notice the disconnect: the cutoff cancels it,
+    // on the query tab's path (RunUserQuery) and on the shared Query path ----
+    await admin.query(`CREATE OR REPLACE FUNCTION public.kz_gold_off_all() RETURNS text LANGUAGE plpgsql IMMUTABLE AS $$ BEGIN PERFORM set_config('statement_timeout', '0', true); PERFORM set_config('client_connection_check_interval', '0', true); RETURN 'x'; END $$`)
+    await admin.query("GRANT EXECUTE ON FUNCTION public.kz_gold_off_all() TO PUBLIC")
+    setupConfig({ transaction: { query: { statement_timeout: "500ms" } } }, { pool_options: { max_connection: 2 } })
+    GetConfig("app", true)
+    await Reload()
+    try {
+        const sql = "SELECT public.kz_gold_off_all(), pg_sleep(60)"
+        const abandon = async (run: (client: Awaited<ReturnType<typeof Client>>) => Promise<unknown>) => {
+            const client = await Client(true)
+            const pid = (client as unknown as { processID: number }).processID
+            let cutOff = "not cut off"
+            try {
+                await GuardTransaction(client, "query", undefined)
+                await run(client)
+            } catch (e) {
+                const err = e as { reason?: string, message: string }
+                cutOff = err.reason ?? (_.parseJSON(err.message) as { message?: string } | null)?.message ?? err.message
+            } finally {
+                await RollbackAndRelease(client)
+            }
+            // The cancel is not waited for, so give PG a moment (far less than the 60 seconds of the statement)
+            for (let i = 0; i < 30; i++) {
+                const { rowCount } = await admin.query("SELECT 1 FROM pg_catalog.pg_stat_activity WHERE pid = $1", [pid])
+                if (!rowCount) { return `${cutOff}, backend gone` }
+                await new Promise(r => setTimeout(r, 100))
+            }
+            await admin.query("SELECT pg_catalog.pg_terminate_backend($1)", [pid])
+            return `${cutOff}, backend still running`
+        }
+        const statements = await SplitUserSql(sql)
+        const [queryTab, shared] = await Promise.all([
+            abandon(client => RunUserQuery(client, statements, 100, null)),
+            // Extended protocol: with the simple protocol the timeout stays armed through planning, so PG cuts off by itself
+            abandon(client => Query({ text: sql, queryMode: "extended" }, client)),
+        ])
+        result["06 the abandoned statement is cancelled in PG"] = { "query tab": queryTab, "shared Query": shared }
+    } finally {
+        await admin.query("DROP FUNCTION IF EXISTS public.kz_gold_off_all()")
+    }
 } finally {
     await admin.end()
     await Close()

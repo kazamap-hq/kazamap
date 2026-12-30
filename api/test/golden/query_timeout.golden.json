@@ -28,5 +28,9 @@
     "query_timeout under the guard (500ms + 5s margin)": 5500,
     "IMMUTABLE set_config then pg_sleep(8) -> cut off": "statement_timeout 504",
     "cut off by node-pg, not by PG": true
+  },
+  "06 the abandoned statement is cancelled in PG": {
+    "query tab": "statement_timeout, backend gone",
+    "shared Query": "Query read timeout, backend gone"
   }
 }
