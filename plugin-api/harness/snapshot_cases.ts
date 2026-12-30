@@ -46,7 +46,7 @@ const apply = (dir: string, edits: SnapshotEdit[]) => {
         const file = path.join(dir, e.file)
         if ("write" in e) { mkdirSync(path.dirname(file), { recursive: true }); writeFileSync(file, e.write); continue }
         const text = readFileSync(file, "utf8")
-        if (!text.includes(e.from)) { throw new Error(`${e.file} に「${e.from.slice(0, 60)}」が無い（パックが変わったら見本の置き換え先も直す）`) }
+        if (!text.includes(e.from)) { throw new Error(`"${e.from.slice(0, 60)}" is not in ${e.file} (when the pack changes, update what the case replaces too)`) }
         writeFileSync(file, text.replace(e.from, e.to))
     }
 }
@@ -67,9 +67,9 @@ const HOST_KEYS: [string, string][] = [
 let hostNg = 0
 for (const [url, key] of HOST_KEYS) {
     const got = HostKey(url)
-    if (got !== key) { hostNg++; console.log(`NG HostKey(${url}) = ${got}（期待 ${key}）`) }
+    if (got !== key) { hostNg++; console.log(`NG HostKey(${url}) = ${got} (expected ${key})`) }
 }
-console.log(`${hostNg ? "NG" : "ok"} 共有のホストのキー ${HOST_KEYS.length} 件`)
+console.log(`${hostNg ? "NG" : "ok"} ${HOST_KEYS.length} shared host keys`)
 
 const casesFile = process.argv[2]
 const { PACK_DIR, CASES } = casesFile
@@ -89,7 +89,7 @@ for (const [i, c] of CASES.entries()) {
     // A shallow checkout (the CI default) has no old commits. Reported as skipped, not as a failure
     if (c.ref) {
         try { execFileSync("git", ["-C", PACK_DIR, "cat-file", "-e", `${c.ref}^{commit}`], { stdio: "ignore" }) } catch {
-            console.log(`skip ${c.name}（git の履歴に ${c.ref} が無い）`)
+            console.log(`skip ${c.name} (${c.ref} is not in the git history)`)
             continue
         }
     }
@@ -113,33 +113,33 @@ for (const [i, c] of CASES.entries()) {
             stdout = execFileSync("npx", ["tsx", CHECK, packDir, "--base", c.ref ?? (c.ownRepo ? "HEAD" : base), "--json", out], { cwd: API, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] })
         } catch (e) {
             stdout = (e as { stdout?: string }).stdout ?? ""
-            if (!existsSync(out)) { throw new Error(`check.ts が結果を書かなかった：${(e as Error).message.split("\n").slice(0, 3).join(" ")}`) }
+            if (!existsSync(out)) { throw new Error(`check.ts wrote no result: ${(e as Error).message.split("\n").slice(0, 3).join(" ")}`) }
         }
         result = JSON.parse(readFileSync(out, "utf8"))
     } catch (e) {
-        console.log(`NG ${c.name}：${(e as Error).message}`)
+        console.log(`NG ${c.name}: ${(e as Error).message}`)
         ng++
         continue
     }
     const problems: string[] = []
-    if (result.level !== c.level) { problems.push(`段 L${result.level}（期待 L${c.level}）`) }
+    if (result.level !== c.level) { problems.push(`level L${result.level} (expected L${c.level})`) }
     const text = (ch: SnapshotChange) => `${ch.kind} ${ch.item} ${ch.detail}`
     for (const e of c.expect ?? []) {
-        if (!result.changes?.some(ch => ch.level === e.level && text(ch).includes(e.text))) { problems.push(`L${e.level} の「${e.text}」が無い`) }
+        if (!result.changes?.some(ch => ch.level === e.level && text(ch).includes(e.text))) { problems.push(`no "${e.text}" at L${e.level}`) }
     }
-    if (c.expect && c.expect.length === 0 && result.changes?.length) { problems.push(`変わったものがある：${result.changes.map(text).join(" / ").slice(0, 200)}`) }
+    if (c.expect && c.expect.length === 0 && result.changes?.length) { problems.push(`there are changes: ${result.changes.map(text).join(" / ").slice(0, 200)}`) }
     for (const a of c.absent ?? []) {
-        if (result.changes?.some(ch => text(ch).includes(a))) { problems.push(`「${a}」が出た`) }
+        if (result.changes?.some(ch => text(ch).includes(a))) { problems.push(`"${a}" appeared`) }
     }
     const shownFull = stdout.includes("### Needs human review")
-    if (c.full !== undefined && shownFull !== c.full) { problems.push(c.full ? "全文の一覧が出ない" : "全文の一覧が出た") }
+    if (c.full !== undefined && shownFull !== c.full) { problems.push(c.full ? "the full lists did not appear" : "the full lists appeared") }
     if (problems.length) {
         ng++
-        console.log(`NG ${c.name}：${problems.join("・")}`)
+        console.log(`NG ${c.name}: ${problems.join(", ")}`)
         for (const ch of result.changes ?? []) { console.log(`     L${ch.level} ${text(ch).slice(0, 160)}`) }
     } else {
-        console.log(`ok ${c.name}（L${result.level}）`)
+        console.log(`ok ${c.name} (L${result.level})`)
     }
 }
-console.log(`[SNAPSHOT_DIFF] 見本 ${CASES.length} 件・NG ${ng}`)
+console.log(`[SNAPSHOT_DIFF] ${CASES.length} cases, NG ${ng}`)
 process.exit(ng ? 1 : 0)

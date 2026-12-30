@@ -30,7 +30,7 @@ import { IsEmptyZipFile, IsZipFile } from "./source"
 // When changing: keep every URL going through ScenarioDownloadsOf and SafeFetch.
 
 /** Time limit for one file (a nationwide N03 is about 800 MB) */
-const FETCH_TIMEOUT_MS = 30 * 60 * 1000
+export const FETCH_TIMEOUT_MS = 30 * 60 * 1000
 /** Interval between progress reports */
 const PROGRESS_INTERVAL_MS = 1000
 // The 60 s and 120 s delays exist because e-Stat kept returning 503 for nearly 2 minutes and the fetch of 47 prefectures stopped midway
@@ -62,7 +62,7 @@ const rangeValidatorOf = (res: Response): string | null => {
  * Fetches one URL to dest. Transient failures retry at retryDelaysMs intervals and resume midway when possible (see the top of the file).
  * onLength receives Content-Length of the first response (a hint for the total; not called on retries)
  */
-const fetchToFile = async (url: string, dest: string, policy: FetchPolicy, counter: { received: number, maxBytes: number, onBytes?: () => void },
+export const FetchToFile = async (url: string, dest: string, policy: FetchPolicy, counter: { received: number, maxBytes: number, onBytes?: () => void },
     signal: AbortSignal, onLength: (length: number | null) => void): Promise<void> => {
     let written = 0
     let validator: string | null = null
@@ -175,7 +175,7 @@ export const FetchScenarioSources = async (
         const signal = AbortSignal.any([options.signal, AbortSignal.timeout(FETCH_TIMEOUT_MS)])
         const ext = path.extname(new URL(d.url).pathname).toLowerCase()
         let dest = path.join(workDir, `download_${i}${/^\.[a-z0-9]{1,10}$/.test(ext) ? ext : ""}`)
-        await fetchToFile(d.url, dest, policy, counter, signal, length => {
+        await FetchToFile(d.url, dest, policy, counter, signal, length => {
             if (length === null) { total = null } else if (total !== null) { total += length }
         })
         // A URL path with no extension (an e-Stat zip chosen by query) becomes .zip when the content is a zip (preprocessing tells zips by extension).

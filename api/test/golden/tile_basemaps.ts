@@ -22,11 +22,14 @@
 // it would be about 1.5 if drawn twice). Edges made by clipping polygons at the tile extent do not appear (same ratio at z11, where tiles split).
 // - Rebuilding removes the previous rows and files. GET /basemaps/:id/jobs/:job_uid.
 // - A stalled build (status building with updated_at older than 10 minutes) becomes error on GET jobs, and rebuilding also removes the half-written file.
+// - Ready-made files (PUT /basemaps/:id/file, GET /basemaps/:id/info): key, header, wrong contents, a sender that goes away, 409 while building, replacement.
 //
 //   cd api && npx tsx test/golden/tile_basemaps.ts
 
 import { spawn } from "node:child_process"
+import { createHash } from "node:crypto"
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, writeFileSync } from "node:fs"
+import { request as httpRequest } from "node:http"
 import { createServer } from "node:net"
 import { tmpdir } from "node:os"
 import path from "node:path"
@@ -35,6 +38,7 @@ import { gunzipSync } from "node:zlib"
 import * as yaml from "js-yaml"
 import _ from "ansuko"
 import pg from "pg"
+import { CheckBasemapPmtiles } from "../../../tile-server/src/manager/basemap_check"
 import { compareGolden, SUPERUSER_URL } from "./common"
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
@@ -383,6 +387,13 @@ const run = async () => {
             ..._.omit(pm.header, ["rootOffset", "rootLength", "metadataOffset", "metadataLength", "leafOffset", "leafLength", "dataOffset"]),
             metadata: pm.metadata,
         }
+        // The file the writer makes passes the check used for ready-made files (basemap_check.ts; broken files are in basemap_package.ts)
+        const saved = path.join(configDir, "saved.pmtiles")
+        writeFileSync(saved, file.raw)
+        out["05b passes the check of ready-made files"] = await CheckBasemapPmtiles(saved, {
+            basemap_id: "zz_blank", sha256: createHash("sha256").update(file.raw).digest("hex"), bytes: Number(firstRow.bytes), tile_count: Number(firstRow.tile_count),
+            min_zoom: firstRow.min_zoom, max_zoom: firstRow.max_zoom, layers: LAYERS.map(l => l.id),
+        }) ?? "ok"
         const at = (z: number, lon: number, lat: number) => {
             const t = tileOf(z, lon, lat)
             const body = pm.tile(t.z, t.x, t.y)
@@ -441,6 +452,103 @@ const run = async () => {
             "files before the rebuild": filesBefore,
             "rebuild": { status: third.status, files: localFiles("zz_blank"), "the half-built file was removed": !existsSync(path.join(pmtilesDir, ".basemaps", "zz_blank", `${lost.id}.pmtiles`)) },
         }
+        // Ready-made files (PUT /basemaps/:id/file). file.raw is the file of the first build. Whatever fails, the version served before stays.
+        const hashOf = (b: Buffer) => createHash("sha256").update(b).digest("hex")
+        const fact = {
+            sha256: hashOf(file.raw), bytes: file.raw.length, tile_count: Number(firstRow.tile_count), min_zoom: firstRow.min_zoom, max_zoom: firstRow.max_zoom, layers: LAYERS.map(l => l.id),
+        }
+        const put = async (body: Buffer, header: unknown, { id = "zz_blank", key = true, type = "application/vnd.pmtiles" } = {}) => {
+            const res = await fetch(`${s.base}/basemaps/${id}/file`, {
+                method: "PUT",
+                headers: { ...key ? { Authorization: `Bearer ${KEY}` } : {}, "Content-Type": type, "X-Basemap-File": Buffer.from(JSON.stringify(header)).toString("base64url") },
+                body: new Uint8Array(body),
+            })
+            const json = await res.json().catch(() => null) as any
+            return { status: res.status, reason: json?.reason ?? null, message: json?.message ?? null, detail: json?.detail ?? null, row: json?.rows?.[0] }
+        }
+        const refused = (r: Awaited<ReturnType<typeof put>>) => _.pick(r, ["status", "reason", "message"])
+        const served = async (id = "zz_blank") => {
+            const r = await s.call("GET", `/basemaps/${id}/latest.pmtiles`, undefined, false)
+            return r.status === 200 ? hashOf(r.raw) : r.status
+        }
+        // Other contents than the first file, so that a replacement is visible
+        const other = await build({ ...BODY, layers: [LAYERS[0]] })
+        const before = await served()
+        const flipped = Buffer.from(file.raw)
+        flipped[flipped.length - 1] ^= 1
+        const big = Buffer.concat([file.raw, Buffer.alloc(8 * 1024 * 1024)])
+        out["08c ready-made file: not accepted"] = {
+            "without a key is 401": (await put(file.raw, fact, { key: false })).status,
+            "another content type": refused(await put(file.raw, fact, { type: "application/octet-stream" })),
+            "no usable header": refused(await put(file.raw, "x")),
+            "unknown key in the header": refused(await put(file.raw, { ...fact, path: "/etc/x" })),
+            "sha256 format": refused(await put(file.raw, { ...fact, sha256: "x" })),
+            "too large": refused(await put(file.raw, { ...fact, bytes: 3 * 1024 ** 3 })),
+            "basemap id format": refused(await put(file.raw, fact, { id: "Bad-Id" })),
+            "contents changed on the way": refused(await put(flipped, fact)),
+            "longer than the header says": refused(await put(big, fact)),
+            "shorter than the header says": refused(await put(file.raw.subarray(0, 1000), fact)).reason,
+            "file of another basemap": refused(await put(file.raw, fact, { id: "zz_other" })),
+            "other layers than the file has": refused(await put(file.raw, { ...fact, layers: ["state"] })),
+            "served version unchanged": other.status === 200 && before !== fact.sha256 && await served() === before,
+            "nothing served for the other basemap": await served("zz_other"),
+            "files": { zz_blank: localFiles("zz_blank"), zz_other: localFiles("zz_other") },
+        }
+        // The sender goes away in the middle
+        await new Promise<void>(resolve => {
+            const req = httpRequest(`${s.base}/basemaps/zz_blank/file`, {
+                method: "PUT",
+                headers: { Authorization: `Bearer ${KEY}`, "Content-Type": "application/vnd.pmtiles", "Content-Length": file.raw.length, "X-Basemap-File": Buffer.from(JSON.stringify(fact)).toString("base64url") },
+            })
+            req.on("error", () => resolve())
+            req.write(file.raw.subarray(0, 1000), () => setTimeout(() => req.destroy(new Error("gone")), 300))
+        })
+        const latestRow = async () => (await admin.query(`SELECT status, error_message FROM ${SCHEMA}.basemap_builds WHERE basemap_id = 'zz_blank' ORDER BY id DESC LIMIT 1`)).rows[0]
+        for (let i = 0; i < 50 && (await latestRow()).status === "building"; i++) { await sleep(100) }
+        out["08d ready-made file: the sender went away"] = { row: await latestRow(), "served version unchanged": await served() === before, files: localFiles("zz_blank") }
+
+        const running = (await admin.query(`INSERT INTO ${SCHEMA}.basemap_builds (basemap_id, status, request, min_zoom, max_zoom) VALUES ('zz_blank', 'building', '{}', 0, 14) RETURNING id, job_uid`)).rows[0]
+        const conflict = await put(big, { ...fact, bytes: big.length })
+        await admin.query(`DELETE FROM ${SCHEMA}.basemap_builds WHERE id = $1`, [running.id])
+        // A row left by a tile-server that stopped while receiving: its job is not handed out (the api would watch it as a build), and it is given up after 5 minutes
+        const left = (await admin.query(`INSERT INTO ${SCHEMA}.basemap_builds (basemap_id, status, request, min_zoom, max_zoom, updated_at)
+            VALUES ('zz_blank', 'building', '{"ready_made": true, "layers": []}', 0, 14, pg_catalog.clock_timestamp() - interval '4 minutes') RETURNING id`)).rows[0]
+        const early = await put(file.raw, fact)
+        await admin.query(`UPDATE ${SCHEMA}.basemap_builds SET updated_at = pg_catalog.clock_timestamp() - interval '6 minutes' WHERE id = $1`, [left.id])
+        const accepted = await put(file.raw, fact)
+        const info = await s.call("GET", "/basemaps/zz_blank/info")
+        out["08e ready-made file: accepted"] = {
+            "409 while building, with the running job": { status: conflict.status, reason: conflict.reason, same_job: conflict.detail?.job_uid === running.job_uid },
+            "409 while another tile-server may be receiving, without a job": { status: early.status, reason: early.reason, job: early.detail?.job_uid ?? null },
+            status: accepted.status,
+            row: rowView(accepted.row),
+            "served now": await served() === fact.sha256,
+            rows: Number((await admin.query(`SELECT pg_catalog.count(*) AS n FROM ${SCHEMA}.basemap_builds WHERE basemap_id = 'zz_blank'`)).rows[0].n),
+            files: localFiles("zz_blank"),
+            "info is what was sent": _.isEqual(info.json?.rows?.[0], fact),
+            "info without a key is 401": (await s.call("GET", "/basemaps/zz_blank/info", undefined, false)).status,
+            "info of an unknown basemap": (await s.call("GET", "/basemaps/zz_none/info")).status,
+        }
+        // A file built here is described the same way (its zooms come from the file)
+        const rebuilt = await build(BODY)
+        const builtInfo = (await s.call("GET", "/basemaps/zz_blank/info")).json?.rows?.[0]
+        out["08f info of a build"] = { status: rebuilt.status, ..._.pick(builtInfo, ["tile_count", "min_zoom", "max_zoom", "layers"]), "sha256 is that of the served file": builtInfo?.sha256 === await served() }
+
+        // The api's own calls against this tile-server (basemap_import.ts uses a fake one)
+        process.env.TILE_SERVER_INTERNAL_URL = s.base
+        process.env.TILE_SERVER_API_KEY = KEY
+        const { GetTileBasemapFile, PutTileBasemapFile } = await import("../../src/manager/table_layer")
+        const zeros = path.join(configDir, "zeros.pmtiles")
+        writeFileSync(zeros, Buffer.alloc(32 * 1024 * 1024))
+        const wrong = await PutTileBasemapFile("Bad-Id", { ...fact, bytes: 32 * 1024 * 1024 }, zeros, AbortSignal.timeout(60_000))
+        const sent = await PutTileBasemapFile("zz_blank", fact, saved, AbortSignal.timeout(60_000))
+        out["08g the api's calls"] = {
+            "refused before the file is read (the answer still arrives)": wrong,
+            accepted: { status: sent.status, tile_url: "tile_url" in sent ? sent.tile_url : null, "served now": await served() === fact.sha256 },
+            "info is what was sent": _.isEqual(await GetTileBasemapFile("zz_blank"), fact),
+            "info of an unknown basemap": await GetTileBasemapFile("zz_none"),
+        }
+
         out["09 latest.pmtiles format"] = {
             "unknown basemap": (await s.call("GET", "/basemaps/zz_none/latest.pmtiles", undefined, false)).status,
             "a name other than latest": (await s.call("GET", "/basemaps/zz_blank/1.pmtiles", undefined, false)).status,
@@ -453,6 +561,8 @@ const run = async () => {
         out["11 TILE_SERVER_AUTH=none"] = {
             "POST without a key is 401 (requireApiKey)": (await s.call("POST", "/basemaps/zz_blank/build", BODY, false)).status,
             "job without a key is also 401": (await s.call("GET", "/basemaps/zz_blank/jobs/0000000000000000000", undefined, false)).status,
+            "PUT file without a key is also 401": (await s.call("PUT", "/basemaps/zz_blank/file", undefined, false)).status,
+            "info without a key is also 401": (await s.call("GET", "/basemaps/zz_blank/info", undefined, false)).status,
         }
     })
     return out

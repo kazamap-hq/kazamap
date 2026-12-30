@@ -1,6 +1,37 @@
-# セキュリティポリシー / Security Policy
+# Security Policy / セキュリティポリシー
 
-[English follows Japanese.](#english)
+[日本語は下にあります。](#japanese)
+
+## Reporting a vulnerability
+
+**Please do not report vulnerabilities in public issues.**
+
+Use GitHub's [Private Vulnerability Reporting](../../security/advisories/new) (the "Security" tab → "Report a vulnerability"). Only the maintainers can see the report.
+
+Please include the affected version, steps to reproduce (minimal SQL, requests or configuration), the expected impact, and your setup (bundled or existing DB, RDS or not, authentication type). Do not include real user data, passwords or API keys.
+
+The in-app error report (the Send button on an error screen) is not a vulnerability channel: it carries a fixed set of fields, has no room for reproduction steps or impact, and passes through an AI first look during triage. If you think you found a vulnerability, use the channel above. Error reports that touch authentication, the SQL sandbox or permissions are handled like reports to this channel and are not passed to an AI.
+
+## What happens next
+
+- We aim to acknowledge your report within 7 days.
+- We will not disclose the report until a fixed release is available, and ask you to do the same.
+- With your permission, we credit you in the advisory and the release notes.
+- Reports sent through this channel are never passed to an AI automatically.
+
+## Supported versions
+
+Only the latest release receives security fixes. No backports.
+
+## Scope
+
+In scope: the core of this repository (api, webui, tile-server, shared, migrate) and the default docker compose setup.
+
+Out of scope (reports are still welcome): regional plugin packs hosted in separate repositories, limitations documented in the guides ([docs/guide/](docs/guide/)), and settings an administrator weakened on purpose (e.g. `none` authentication, allowing unsigned packs).
+
+---
+
+<a id="japanese"></a>
 
 ## 脆弱性の報告
 
@@ -47,34 +78,3 @@ GitHub の [Private Vulnerability Reporting](../../security/advisories/new)（�
 - 地域パック（`plugins/` の外にある別のリポジトリ）。それぞれのリポジトリに報告してください
 - 手引き（[docs/guide/](docs/guide/)）に制約として書いているもの（認証なしのタイル・接続ロールの権限の設定など）
 - 管理者が自分で弱めた設定（認証を `none` にする、署名の無いパックを許可する、など）
-
----
-
-<a id="english"></a>
-
-## Reporting a vulnerability
-
-**Please do not report vulnerabilities in public issues.**
-
-Use GitHub's [Private Vulnerability Reporting](../../security/advisories/new) (the "Security" tab → "Report a vulnerability"). Only the maintainers can see the report.
-
-Please include the affected version, steps to reproduce (minimal SQL, requests or configuration), the expected impact, and your setup (bundled or existing DB, RDS or not, authentication type). Do not include real user data, passwords or API keys.
-
-The in-app error report (the Send button on an error screen) is not a vulnerability channel: it carries a fixed set of fields, has no room for reproduction steps or impact, and passes through an AI first look during triage. If you think you found a vulnerability, use the channel above. Error reports that touch authentication, the SQL sandbox or permissions are handled like reports to this channel and are not passed to an AI.
-
-## What happens next
-
-- We aim to acknowledge your report within 7 days.
-- We will not disclose the report until a fixed release is available, and ask you to do the same.
-- With your permission, we credit you in the advisory and the release notes.
-- Reports sent through this channel are never passed to an AI automatically.
-
-## Supported versions
-
-Only the latest release receives security fixes. No backports.
-
-## Scope
-
-In scope: the core of this repository (api, webui, tile-server, shared, migrate) and the default docker compose setup.
-
-Out of scope (reports are still welcome): regional plugin packs hosted in separate repositories, limitations documented in the guides ([docs/guide/](docs/guide/)), and settings an administrator weakened on purpose (e.g. `none` authentication, allowing unsigned packs).

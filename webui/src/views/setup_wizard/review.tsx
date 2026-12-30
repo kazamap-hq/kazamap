@@ -9,6 +9,7 @@ import { useCallback, useEffect, useState } from "react"
 import { SETUP_SECTIONS } from "./sections"
 import { DiffSection, IsSectionChanged, MissingSecretsOf } from "./sections/draft"
 import type { SectionId, SetupDraft } from "./sections/types"
+import type { SetupGeneratedChoice } from "./generated_basemap_choice"
 import { SetupGeneratedBasemapsCard } from "./generated_basemaps"
 import { SetupGeocodePlacesCard } from "./geocode_places"
 import { SetupFontsCard, SetupFontsUploading, type SetupFontFile } from "./fonts"
@@ -47,8 +48,8 @@ interface Props {
     onBack: (s?: SectionId) => void
     onRun: () => void
     /** Blank basemaps to build after applying (the card above the Run button) */
-    generated: readonly string[]
-    onChangeGenerated: (ids: string[]) => void
+    generated: Readonly<Record<string, SetupGeneratedChoice>>
+    onChangeGenerated: (value: Record<string, SetupGeneratedChoice>) => void
     places: boolean
     onChangePlaces: (on: boolean) => void
     fonts: readonly SetupFontFile[]

@@ -26,7 +26,8 @@ import { useCallback, useEffect, useState } from "react"
 import type { AnyObject } from "kazamap-shared/types"
 import type { MapConfig } from "kazamap-shared/types/map"
 import { SetupMapOptions } from "./map"
-import { SetupGeneratedBasemaps, SetupGeneratedBasemapsCard } from "./generated_basemaps"
+import { type SetupGeneratedChoice, SetupGeneratedPayload } from "./generated_basemap_choice"
+import { SetupGeneratedBasemapsCard } from "./generated_basemaps"
 import { SetupGeocodePlacesCard, SetupHasGeocodePlaces } from "./geocode_places"
 import { SetupFontsCard, SetupFontsPayload, SetupFontsUploading, type SetupFontFile } from "./fonts"
 import { ApplyRegions, FoldRegionMap } from "./map_config"
@@ -66,8 +67,8 @@ const SetupWizardView = () => {
     const [runCount, setRunCount] = useState(0)
     const { draft, init, setSection, resetSection, importValues, markGenerated, acknowledge, clear } = useSetupDraft()
     const [customizeSection, setCustomizeSection] = useState<SectionId>()
-    // Blank basemaps to build after applying (generated_basemaps of POST /setup; none selected by default)
-    const [generated, setGenerated] = useState<string[]>([])
+    // What the user chose for each blank basemap (generated_basemaps of POST /setup; what is selected from the start is decided by the card)
+    const [generated, setGenerated] = useState<Record<string, SetupGeneratedChoice>>({})
     // Town blocks and lot numbers for the search box, built after applying (geocode_places of POST /setup; none selected by default)
     const [places, setPlaces] = useState(false)
     // Font zips to hand over (choosing one uploads it to temporary storage with POST /setup/fonts; sent as fonts of POST /setup)
@@ -92,13 +93,12 @@ const SetupWizardView = () => {
         // The first admin's role (auth.first_admin) is not sent after returning to simple mode
         const body = FoldRegionMap(DropUnusedFirstAdmin(p))
         const regions = ((body.app as AnyObject | undefined)?.regions ?? []) as string[]
-        // A blank basemap that disappeared after the user changed the countries or regions is not sent
-        const available = SetupGeneratedBasemaps(regions).map(d => d.id)
-        const ids = generated.filter(id => available.includes(id))
+        // Only the blank basemaps of the countries or regions as they are now, and only when downloads are allowed
+        const basemaps = SetupGeneratedPayload(regions, generated, ((body.app as AnyObject | undefined)?.import as AnyObject | undefined)?.scenario_fetch !== false)
         // Not sent when it can no longer be built after changing the countries or regions
         const withPlaces = places && SetupHasGeocodePlaces(regions)
         const fontUploads = SetupFontsPayload(fonts)
-        setPayload({ ...body, ...ids.length ? { generated_basemaps: ids } : {}, ...withPlaces ? { geocode_places: true } : {}, ...fontUploads.length ? { fonts: fontUploads } : {} })
+        setPayload({ ...body, ...basemaps.length ? { generated_basemaps: basemaps } : {}, ...withPlaces ? { geocode_places: true } : {}, ...fontUploads.length ? { fonts: fontUploads } : {} })
         setStep("progress")
     }, [dialog, FA, generated, places, fonts])
 
@@ -252,9 +252,9 @@ const SetupStep: React.FC<{
     onStart: (payload: AnyObject) => void
     /** A purpose was chosen (without a section, "View all settings": opens the first of the list) */
     onChoose: (section?: SectionId, entry?: SetupEntry) => void
-    /** Blank basemaps to build after applying (the card above the Start button) */
-    generated: readonly string[]
-    onChangeGenerated: (ids: string[]) => void
+    /** What the user chose for each blank basemap (the card above the Start button) */
+    generated: Readonly<Record<string, SetupGeneratedChoice>>
+    onChangeGenerated: (value: Record<string, SetupGeneratedChoice>) => void
     places: boolean
     onChangePlaces: (on: boolean) => void
     fonts: readonly SetupFontFile[]

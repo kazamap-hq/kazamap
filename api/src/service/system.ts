@@ -1,5 +1,5 @@
 import { RequestEvent, RequestParams } from "@src/app"
-import { ResponseApiError, ResponseJson } from "@src/manager/api_gateway"
+import { ResponseApiError, type ResponseData, ResponseJson } from "@src/manager/api_gateway"
 import { ServiceDef, ServiceFunc } from "@src/router"
 import { First, GetSqlMode, GetSystemSchemaName, Rows, ValidConfig, pgClient } from "kazamap-shared/helpers/db"
 import { TileCacheSchema, TileSystemSchema } from "@src/manager/tile_schemas"
@@ -24,7 +24,8 @@ import { CleanQueue, FlushSessions, ListQueueJobs, QueueCounts, RedisInfo, Retry
 import { AuditActorOf, AuditLog } from "@src/manager/audit_log"
 import { AppOrigin } from "@src/manager/public_url"
 import {
-    GeneratedBasemapDefinitions, GeneratedBasemapError, GeneratedBasemapFinished, GeneratedBasemapProgresses, GeneratedBasemapStates, GeneratedBasemapStyle, StartGeneratedBasemapBuild,
+    GeneratedBasemapDefinitions, GeneratedBasemapError, GeneratedBasemapFinished, GeneratedBasemapPackage, GeneratedBasemapProgresses, GeneratedBasemapStates, GeneratedBasemapStyle,
+    ParseGeneratedBasemapImport, StartGeneratedBasemapBuild, StartGeneratedBasemapImport,
 } from "@src/manager/generated_basemaps"
 import { GeocodePlaceBuildState, GeocodePlaceLastFinished, GeocodePlaceError, GeocodePlaceStates, StartGeocodePlaceBuild } from "@src/manager/geocode_place_jobs"
 import { GeocodePlaceFiles } from "@src/manager/geocode_places"
@@ -33,7 +34,7 @@ import { type GeneratedBasemapBuildRequest, type GetGeneratedBasemapsResult, typ
 import type { GeocodePlaceBuildRequest, GetGeocodePlacesResult } from "kazamap-shared/types/geocode_place"
 import type { GetSystemJobsResult, PostSystemJobsBody, SystemJob } from "kazamap-shared/types/system_job"
 import { ClearSystemJobs, SystemJobClears } from "@src/manager/system_job_clears"
-import { TileRasterEnabled } from "@src/manager/table_layer"
+import { TableLayerError, TileRasterEnabled } from "@src/manager/table_layer"
 import type { GetLocalAdminResult } from "kazamap-shared/types/system"
 import { FONT_PACK_LIMITS, type GetFontsResult } from "kazamap-shared/types/fonts"
 import { FONT_ZIP_CONTENT_TYPES, FontInstallFailure, FontStoreAvailable, FontStoreTempPath, InstalledFonts, InstallFontPack, ListFonts, ReceiveFontZip, RemoveInstalledFont } from "@src/manager/fonts"
@@ -101,6 +102,15 @@ export const SystemSchemas = (): string[] => _.compact([GetSystemSchemaName(), T
 /** Database privileges of the effective role (kazamap_app when null). Shared by GET /system/privileges and import target candidates */
 export const FetchPrivileges = (pgRole: string | null, client?: pgClient) =>
     First<Omit<GetPrivilegesResult, "can_create_table">>(PRIVILEGES_SQL, [SystemSchemas(), pgRole], client)
+
+/** Error response of the blank basemap endpoints. The message is added where the reason alone does not say what is wrong. Anything unexpected is rethrown. */
+const generatedBasemapError = (e: unknown): ResponseData => {
+    if (e instanceof GeneratedBasemapError) {
+        return { ...ResponseApiError({ position: "GENERATED_BASEMAP", reason: e.reason, ...e.message !== e.reason ? { message: e.message } : {} }), statusCode: e.statusCode }
+    }
+    if (e instanceof TableLayerError) { return { ...ResponseApiError({ position: "GENERATED_BASEMAP", reason: e.reason }), statusCode: e.statusCode } }
+    throw e
+}
 
 /** Unknown ids already warned about (called on every GET /system/map, so each is warned once) */
 const warnedDefinitions = new Set<string>()
@@ -392,11 +402,19 @@ const SystemService = () => {
     /**
      * GET /system/generated_basemaps - blank basemaps generated from masters: list, state and estimates before building. Admins only.
      * GET /system/generated_basemaps/detail_files - source boundary files to be provided for closed networks (name and source per scenario)
+     * GET /system/generated_basemaps/:id/package - description of the served version, to hand it over to another kazamap together with its PMTiles
      */
     const get_generated_basemaps: ServiceDef = [
         async (params: RequestParams) => {
             const [sub, ...rest] = params.path ?? []
             if (!sub) { return ResponseJson({ basemaps: await GeneratedBasemapStates() } satisfies GetGeneratedBasemapsResult) }
+            if (rest.length === 1 && rest[0] === "package") {
+                try {
+                    return ResponseJson(await GeneratedBasemapPackage(sub))
+                } catch (e) {
+                    return generatedBasemapError(e)
+                }
+            }
             if (sub !== "detail_files" || rest.length) { return { ...ResponseApiError({ position: "GENERATED_BASEMAP", reason: "not_found" }), statusCode: 404 } }
             try {
                 return ResponseJson({
@@ -509,21 +527,33 @@ const SystemService = () => {
      * POST /system/generated_basemaps/:id/build - build or rebuild (body GeneratedBasemapBuildRequest; force also re-fetches source
      * boundaries; uploads are files placed via tus for closed networks). Queues a job and returns 202. 409 while building, 503
      * without tile-server or Redis. Admins only, not with API keys (heavy work must not be driven by a key).
+     * POST /system/generated_basemaps/:id/import - puts a ready-made one in place instead (body GeneratedBasemapImportRequest). Same answers, plus 403 when
+     * downloads are turned off (import.scenario_fetch) and 422 invalid_package (with a message) when the handed-over files cannot be used.
      */
     const post_generated_basemaps: ServiceDef = [
         async (params: RequestParams, event: RequestEvent) => {
             const [id, action, ...rest] = params.path ?? []
-            if (!id || action !== "build" || rest.length) { return { ...ResponseApiError({ position: "GENERATED_BASEMAP", reason: "not_found" }), statusCode: 404 } }
+            if (!id || !["build", "import"].includes(action) || rest.length) { return { ...ResponseApiError({ position: "GENERATED_BASEMAP", reason: "not_found" }), statusCode: 404 } }
+            const userUid = event.userInfo?.user?.uid ?? null
+            if (action === "import") {
+                const request = ParseGeneratedBasemapImport(params.data)
+                if (!request) { return { ...ResponseApiError({ position: "GENERATED_BASEMAP", reason: "invalid_request" }), statusCode: 400 } }
+                try {
+                    await StartGeneratedBasemapImport(id, request, userUid)
+                } catch (e) {
+                    return generatedBasemapError(e)
+                }
+                return { ...ResponseJson({ id }), statusCode: 202 }
+            }
             const body = (params.data ?? {}) as { [K in keyof GeneratedBasemapBuildRequest]?: unknown }
             if (body.uploads !== undefined && !_.isPlainObject(body.uploads)) { return { ...ResponseApiError({ position: "GENERATED_BASEMAP", reason: "invalid_uploads" }), statusCode: 400 } }
             try {
                 await StartGeneratedBasemapBuild(id, {
                     force: body.force === true,
-                    ...body.uploads ? { uploads: body.uploads as Record<string, string[]>, userUid: event.userInfo?.user?.uid ?? null } : {},
+                    ...body.uploads ? { uploads: body.uploads as Record<string, string[]>, userUid } : {},
                 })
             } catch (e) {
-                if (e instanceof GeneratedBasemapError) { return { ...ResponseApiError({ position: "GENERATED_BASEMAP", reason: e.reason }), statusCode: e.statusCode } }
-                throw e
+                return generatedBasemapError(e)
             }
             return { ...ResponseJson({ id }), statusCode: 202 }
         },

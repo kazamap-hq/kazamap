@@ -1,0 +1,383 @@
+{
+  "package before anything is built": {
+    "reason": "not_built"
+  },
+  "no ready-made version in the pack": {
+    "status": 404,
+    "reason": "no_prebuilt",
+    "message": null,
+    "state": {
+      "built": null,
+      "build": null,
+      "prebuilt": null,
+      "tiles_seconds": null
+    }
+  },
+  "request shape": {
+    "none": 400,
+    "unknown_source": 400,
+    "prebuilt_with_uploads": 400,
+    "files_without_uploads": 400,
+    "ids_not_strings": 400,
+    "unknown_basemap": 404,
+    "unknown_action": 404
+  },
+  "downloads turned off": {
+    "status": 403,
+    "reason": "scenario_fetch_disabled",
+    "message": null,
+    "prebuilt": {
+      "bytes": 288,
+      "available": false
+    }
+  },
+  "generated_basemaps of the setup request": {
+    "both forms": [
+      {
+        "id": "a",
+        "prebuilt": false
+      },
+      {
+        "id": "b",
+        "prebuilt": true
+      }
+    ],
+    "the first of the same id": [
+      {
+        "id": "a",
+        "prebuilt": true
+      }
+    ],
+    "other shapes are left out": [],
+    "not a list": [
+      [],
+      [],
+      [],
+      []
+    ],
+    "at most": 20
+  },
+  "prebuilt": {
+    "status": 202,
+    "build_status": null,
+    "build_error": null,
+    "tile_count": "1",
+    "fetched": [
+      "github.com/zd/basemaps/releases/download/v1/zd_blank.json",
+      "release-assets.githubusercontent.com/a",
+      "github.com/zd/basemaps/releases/download/v1/zd_blank-1.pmtiles",
+      "release-assets.githubusercontent.com/b",
+      "github.com/zd/basemaps/releases/download/v1/zd_blank-1.pmtiles",
+      "release-assets.githubusercontent.com/b"
+    ]
+  },
+  "prebuilt: recorded": {
+    "row": {
+      "build_status": null,
+      "build_stage": null,
+      "build_error": null,
+      "tile_url": "/basemaps/zd_blank/latest.pmtiles",
+      "tile_count": "1",
+      "built_with": {
+        "days": {
+          "label": "2026-01-01",
+          "state": "2026-01-01"
+        },
+        "details": {},
+        "masters": {
+          "zd.area": {
+            "as_of": "2025-01-01",
+            "sha256": "6d54bff80738212fdddf2b7a46488b8a58eb7198135ceac8b0c7dfe258db9d70"
+          }
+        },
+        "definition": "c7dd8b5dcec291c83e88197822ad9cad0973c19a4b3c603ee9cb894019800e92"
+      },
+      "origin": {
+        "kind": "prebuilt",
+        "built_at": "2026-01-02T03:04:05.000Z",
+        "generator": {
+          "pack": {
+            "id": "zd",
+            "version": "0.0.1"
+          },
+          "kazamap": "0.0.9"
+        }
+      },
+      "tiles_elapsed_ms": null
+    },
+    "state": {
+      "built": {
+        "built_at": "string",
+        "tile_count": 1,
+        "bytes": 288,
+        "as_of": "2025-01-01",
+        "stale": [
+          "master"
+        ],
+        "origin": {
+          "kind": "prebuilt",
+          "built_at": "2026-01-02T03:04:05.000Z",
+          "generator": {
+            "pack": {
+              "id": "zd",
+              "version": "0.0.1"
+            },
+            "kazamap": "0.0.9"
+          }
+        }
+      },
+      "build": null,
+      "prebuilt": {
+        "bytes": 288,
+        "available": true
+      },
+      "tiles_seconds": null
+    }
+  },
+  "prebuilt: failures": {
+    "description changed at the source": {
+      "status": 202,
+      "build_status": "error",
+      "build_error": "invalid_package: description: sha256 differs from the pack",
+      "tile_count": "1",
+      "fetched": [
+        "github.com/zd/basemaps/releases/download/v1/zd_blank.json",
+        "release-assets.githubusercontent.com/a"
+      ],
+      "sent": 0
+    },
+    "size differs from the pack": {
+      "status": 202,
+      "build_status": "error",
+      "build_error": "invalid_package: description: 288 bytes, the pack says 289",
+      "tile_count": "1",
+      "fetched": [
+        "github.com/zd/basemaps/releases/download/v1/zd_blank.json",
+        "release-assets.githubusercontent.com/a"
+      ],
+      "sent": 0
+    },
+    "description of another basemap": {
+      "status": 202,
+      "build_status": "error",
+      "build_error": "invalid_package: the package is for \"zz_blank\", not \"zd_blank\"",
+      "tile_count": "1",
+      "fetched": [
+        "github.com/zd/basemaps/releases/download/v1/zd_blank.json",
+        "release-assets.githubusercontent.com/a"
+      ],
+      "sent": 0
+    },
+    "PMTiles changed at the source": {
+      "status": 202,
+      "build_status": "error",
+      "build_error": "invalid_package: sha256: differs from the description",
+      "tile_count": "1",
+      "fetched": [
+        "github.com/zd/basemaps/releases/download/v1/zd_blank.json",
+        "release-assets.githubusercontent.com/a",
+        "github.com/zd/basemaps/releases/download/v1/zd_blank-1.pmtiles",
+        "release-assets.githubusercontent.com/b"
+      ],
+      "sent": 1
+    },
+    "PMTiles longer than described": {
+      "status": 202,
+      "build_status": "error",
+      "build_error": "fetch_failed: too large: > 288 bytes",
+      "tile_count": "1",
+      "fetched": [
+        "github.com/zd/basemaps/releases/download/v1/zd_blank.json",
+        "release-assets.githubusercontent.com/a",
+        "github.com/zd/basemaps/releases/download/v1/zd_blank-1.pmtiles",
+        "release-assets.githubusercontent.com/b"
+      ],
+      "sent": 0
+    },
+    "metadata the tile-server does not accept": {
+      "status": 202,
+      "build_status": "error",
+      "build_error": "invalid_package: metadata: unknown key \"attribution\"",
+      "tile_count": "1",
+      "fetched": [
+        "github.com/zd/basemaps/releases/download/v1/zd_blank.json",
+        "release-assets.githubusercontent.com/a",
+        "github.com/zd/basemaps/releases/download/v1/zd_blank-1.pmtiles",
+        "release-assets.githubusercontent.com/b"
+      ],
+      "sent": 1
+    },
+    "redirect to a host that is not allowed": {
+      "status": 202,
+      "build_status": "error",
+      "build_error": "url_not_allowed: not allowed: evil.example.com",
+      "tile_count": "1",
+      "fetched": [
+        "github.com/zd/basemaps/releases/download/v1/zd_blank.json"
+      ],
+      "sent": 0
+    },
+    "not found": {
+      "status": 202,
+      "build_status": "error",
+      "build_error": "fetch_failed: HTTP 404 github.com",
+      "tile_count": "1",
+      "fetched": [
+        "github.com/zd/basemaps/releases/download/v1/zd_blank.json"
+      ],
+      "sent": 0
+    }
+  },
+  "prebuilt: the tile-server is building": {
+    "status": 202,
+    "build_status": "error",
+    "build_error": "basemap_build_running (409)",
+    "tile_count": "1",
+    "fetched": [
+      "github.com/zd/basemaps/releases/download/v1/zd_blank.json",
+      "release-assets.githubusercontent.com/a",
+      "github.com/zd/basemaps/releases/download/v1/zd_blank-1.pmtiles",
+      "release-assets.githubusercontent.com/b"
+    ],
+    "sent": 1
+  },
+  "after failures": {
+    "built": {
+      "built_at": "string",
+      "tile_count": 1,
+      "bytes": 288,
+      "as_of": "2025-01-01",
+      "stale": [
+        "master"
+      ],
+      "origin": {
+        "kind": "prebuilt",
+        "built_at": "2026-01-02T03:04:05.000Z",
+        "generator": {
+          "pack": {
+            "id": "zd",
+            "version": "0.0.1"
+          },
+          "kazamap": "0.0.9"
+        }
+      }
+    },
+    "build": {
+      "status": "error",
+      "stage": "import",
+      "error": "basemap_build_running (409)"
+    },
+    "prebuilt": {
+      "bytes": 288,
+      "available": true
+    },
+    "tiles_seconds": null
+  },
+  "files: not accepted": {
+    "uploads of another user": {
+      "status": 404,
+      "reason": "upload_not_found",
+      "message": "GOLD-BIMP-FILE-0001"
+    },
+    "size differs": {
+      "status": 422,
+      "reason": "invalid_package",
+      "message": "invalid_package: size: 287 bytes, expected 288"
+    },
+    "not a description": {
+      "status": 422,
+      "reason": "invalid_package",
+      "message": "invalid_package: description: not JSON"
+    },
+    "the same upload twice": {
+      "status": 400,
+      "reason": "invalid_uploads",
+      "message": "GOLD-BIMP-FILE-0005"
+    },
+    "the uploads stay": true
+  },
+  "files": {
+    "status": 202,
+    "build_status": null,
+    "build_error": null,
+    "tile_count": "2",
+    "fetched": []
+  },
+  "files: recorded": {
+    "origin": {
+      "kind": "file",
+      "built_at": "2026-02-02T00:00:00.000Z",
+      "generator": {
+        "pack": {
+          "id": "zd",
+          "version": "0.0.1"
+        },
+        "kazamap": "0.0.9"
+      }
+    },
+    "tiles_seconds": 5,
+    "the uploads are gone": true
+  },
+  "package": {
+    "status": 200,
+    "package": {
+      "format": "kazamap-basemap",
+      "version": 1,
+      "basemap_id": "zd_blank",
+      "file": "zd_blank.pmtiles",
+      "bytes": 288,
+      "tile_count": 2,
+      "min_zoom": 0,
+      "max_zoom": 14,
+      "layers": [
+        "state",
+        "label"
+      ],
+      "built_with": {
+        "definition": "c7dd8b5dcec291c83e88197822ad9cad0973c19a4b3c603ee9cb894019800e92",
+        "masters": {
+          "zd.area": {
+            "sha256": "6d54bff80738212fdddf2b7a46488b8a58eb7198135ceac8b0c7dfe258db9d70",
+            "as_of": "2025-01-01"
+          }
+        },
+        "details": {},
+        "days": {
+          "label": "2026-01-01",
+          "state": "2026-01-01"
+        }
+      },
+      "built_at": "2026-02-02T00:00:00.000Z",
+      "attribution": "zd now",
+      "generator": {
+        "kazamap": "0.0.9",
+        "pack": {
+          "id": "zd",
+          "version": "0.0.1"
+        }
+      }
+    },
+    "url": "/basemaps/zd_blank/latest.pmtiles"
+  },
+  "package: imported again": null,
+  "package: without an origin": {
+    "generator": {
+      "kazamap": "dev",
+      "pack": {
+        "id": "zd",
+        "version": "0.0.2"
+      }
+    },
+    "built_at is that of the record": true
+  },
+  "package: the tile-server serves something else": {
+    "status": 409,
+    "reason": "basemap_changed"
+  },
+  "package: the tile-server serves nothing": {
+    "status": 404,
+    "reason": "not_built"
+  },
+  "left in the temporary directories": [],
+  "failures": []
+}

@@ -150,7 +150,7 @@ registry.UseActiveRegions(() => null)
 /** What to look at in the state (times and seconds are excluded) */
 const states = async () => (await gb.GeneratedBasemapStates()).map(s => ({
     id: s.id, pack: s.pack, label: s.label,
-    built: s.built && { ...s.built, built_at: typeof s.built.built_at },
+    built: s.built && { ...s.built, built_at: typeof s.built.built_at, origin: s.built.origin && { ...s.built.origin, built_at: typeof s.built.origin.built_at } },
     build: s.build && {
         ...s.build, started_at: typeof s.build.started_at, updated_at: typeof s.build.updated_at,
         progress: s.build.progress && { ...s.build.progress, ...s.build.progress.step_started_at ? { step_started_at: typeof s.build.progress.step_started_at } : {} },

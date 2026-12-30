@@ -1,5 +1,6 @@
 import path from "node:path"
 import { promises as fsp } from "node:fs"
+import type { Readable } from "node:stream"
 import pg from "pg"
 import _ from "ansuko"
 import { AnyObject } from "kazamap-shared/types"
@@ -8,6 +9,7 @@ import { type LonLatBoxes, NarrowerBoxes } from "kazamap-shared/helpers/lonlat_b
 import { LayerError, PgErrorCode, PostgisSchema, toLayerError } from "./layer_sql"
 import { MVT_BUFFER, MVT_EXTENT, SimplifyToleranceForZoom, TileBounds3857, TileBoundsSelect, TileEnvelopeSql } from "./tile"
 import { CountTiles, EnumerateTiles, type TileCoord } from "./tile_enum"
+import { type BasemapPmtilesExpected, CheckBasemapPmtiles, DescribeBasemapPmtiles } from "./basemap_check"
 import { BasemapPmtilesWriter } from "./basemap_pmtiles"
 import { type Destination, DestinationKey, DestinationUrl, OpenDestinationWriter, ResolveDestination } from "./destination"
 import { SeedStatementTimeoutMs } from "./seed"
@@ -32,6 +34,7 @@ import { IsJobRunningHere, RunningJobIds, StartHeartbeat } from "./held_table"
  * - Output location: .basemaps/<id>/<row id>.pmtiles under PMTILES_DIR (layer export levels are sanitized and contain no '.', so they never collide).
  *   GET /basemaps/:id/latest.pmtiles serves the latest finished one. A configured destination (s3, dir) is overwritten at _basemaps/<id>/latest.pmtiles.
  *   When a build finishes, the previous rows and files are deleted.
+ * - PUT /basemaps/:id/file puts a ready-made PMTiles in the same place instead of building one (ImportBasemapFile).
  * - Feature properties: code, level, name (the name for name_locale; else en_US; else the first locale's name) and name_<locale> (all of them).
  *   Same as the comment of GeneratedBasemapDef in plugin-api.
  */
@@ -62,6 +65,8 @@ const PROGRESS_INTERVAL_MS = 5_000
  * Rows waiting in the queue behind another build (builds run one at a time) are not checked either.
  */
 const BUILD_LOST_MS = 10 * 60_000
+/** The same for a ready-made file being received. Nothing resumes it after a restart, so it is given up after two missed heartbeats. */
+const RECEIVE_LOST_MS = 5 * 60_000
 /**
  * Interval at which the parallel workers yield to macrotasks (timers, I/O). A subtree that is interior-only waits only on already-resolved Promises
  * (enumeration with the check skipped, contents already built, writer for identical contents), so it would loop on microtasks alone and starve
@@ -562,8 +567,9 @@ const markLost = async (basemapId: string): Promise<void> => {
     }
     const old = (await Rows<{ id: string }>(
         `SELECT id::text FROM $T{basemap_builds}
-         WHERE basemap_id = $1 AND status = 'building' AND updated_at < clock_timestamp() - make_interval(secs => $2) AND NOT (id = ANY($3::bigint[]))`,
-        [basemapId, BUILD_LOST_MS / 1000, mine])) ?? []
+         WHERE basemap_id = $1 AND status = 'building' AND NOT (id = ANY($3::bigint[]))
+           AND updated_at < clock_timestamp() - make_interval(secs => CASE WHEN request ? 'ready_made' THEN $4::float8 ELSE $2::float8 END)`,
+        [basemapId, BUILD_LOST_MS / 1000, mine, RECEIVE_LOST_MS / 1000])) ?? []
     if (!old.length) { return }
     // If the queue state is unreadable (Redis is down), proceed as before (waiting rows do not advance either).
     const queued = await QueuedBasemapBuildIds(old.map(r => r.id)).catch(e => {
@@ -593,6 +599,26 @@ const withQueue = async (row: AnyObject | null, buildId: string): Promise<AnyObj
 }
 
 /**
+ * Creates the building row, only when the same basemap has none being built (one statement, so of two simultaneous requests only one wins).
+ * Otherwise 409.
+ */
+const insertBuilding = async (basemapId: string, request: object, destination: string | null, minZoom: number, maxZoom: number): Promise<{ id: string, job_uid: string }> => {
+    const row = await First<{ id: string, job_uid: string }>(
+        `INSERT INTO $T{basemap_builds} (basemap_id, status, request, destination, min_zoom, max_zoom)
+         SELECT $1, 'building', $2::jsonb, $3, $4, $5
+         WHERE NOT EXISTS (SELECT 1 FROM $T{basemap_builds} WHERE basemap_id = $1 AND status = 'building')
+         RETURNING id, job_uid`,
+        [basemapId, JSON.stringify(request), destination, minZoom, maxZoom],
+    )
+    if (row) { return row }
+    // Attach the job_uid of the building job (so the api can keep watching a job it lost track of by re-requesting; same shape as the 409 detail of POST /layers).
+    // Not for a file being received: the api would record it as built there.
+    const running = await First<{ job_uid: string }>(
+        `SELECT job_uid FROM $T{basemap_builds} WHERE basemap_id = $1 AND status = 'building' AND NOT request ? 'ready_made' ORDER BY id DESC LIMIT 1`, [basemapId])
+    throw new LayerError("basemap_build_running", 409, `basemap "${basemapId}" is being built`, running ? { job_uid: running.job_uid } : undefined)
+}
+
+/**
  * `POST /basemaps/:id/build`. Building rows that stopped (updated_at older than BUILD_LOST_MS) become error; if a row is still being built, 409.
  * Readability is checked at request time (if unreadable, 409 and no row is created).
  */
@@ -610,20 +636,7 @@ export const CreateBasemapBuild = async (basemapId: string, body: unknown): Prom
     await markLost(basemapId)
     const minZoom = Math.min(...req.layers.map(l => l.minzoom))
     const maxZoom = Math.max(...req.layers.map(l => l.maxzoom))
-    // Create a row only when the same basemap has none being built (one statement, so of two simultaneous requests only one wins).
-    const row = await First<{ id: string, job_uid: string }>(
-        `INSERT INTO $T{basemap_builds} (basemap_id, status, request, destination, min_zoom, max_zoom)
-         SELECT $1, 'building', $2::jsonb, $3, $4, $5
-         WHERE NOT EXISTS (SELECT 1 FROM $T{basemap_builds} WHERE basemap_id = $1 AND status = 'building')
-         RETURNING id, job_uid`,
-        [basemapId, JSON.stringify(req), req.destination, minZoom, maxZoom],
-    )
-    if (!row) {
-        // Attach the job_uid of the building job (so the api can keep watching a job it lost track of by re-requesting; same shape as the 409 detail of POST /layers).
-        const running = await First<{ job_uid: string }>(
-            `SELECT job_uid FROM $T{basemap_builds} WHERE basemap_id = $1 AND status = 'building' ORDER BY id DESC LIMIT 1`, [basemapId])
-        throw new LayerError("basemap_build_running", 409, `basemap "${basemapId}" is being built`, running ? { job_uid: running.job_uid } : undefined)
-    }
+    const row = await insertBuilding(basemapId, req, req.destination, minZoom, maxZoom)
     if (mode === "async") {
         await EnqueueBasemapBuild({ build_id: row.id, basemap_id: basemapId })
         return { mode: "async", basemap_id: basemapId, job_uid: row.job_uid, status: "building", job_status_url: jobStatusUrl(basemapId, row.job_uid) }
@@ -711,6 +724,11 @@ const activate = async (buildId: string, set: AnyObject): Promise<void> => {
         [buildId, ...keys.map(k => set[k])])
     if (_.isEmpty(done)) { throw new LayerError("basemap_build_superseded", 409, "the build was stopped while it was being written") }
 }
+
+const recordFailure = (buildId: string, err: LayerError): Promise<unknown> => _.swallow(() => Query({
+    text: "UPDATE $T{basemap_builds} SET status = 'error', error_message = $1, updated_at = clock_timestamp() WHERE id = $2 AND status = 'building'",
+    values: [err.message, buildId],
+}))
 
 const runBasemapBuild = async (buildId: string, basemapId: string): Promise<void> => {
     // When the BullMQ lock expires (host sleep, event loop stall), the same job runs again as stalled. If this process is still building it,
@@ -832,10 +850,7 @@ const runBasemapBuild = async (buildId: string, basemapId: string): Promise<void
         console.log("[BASEMAP]", `built ${basemapId}: ${stats.tiles} tiles (${stats.contents} contents, ${stats.bytes} bytes)`)
     } catch (e) {
         const err = await toLayerError(e)
-        await _.swallow(() => Query({
-            text: "UPDATE $T{basemap_builds} SET status = 'error', error_message = $1, updated_at = clock_timestamp() WHERE id = $2 AND status = 'building'",
-            values: [err.message, buildId],
-        }))
+        await recordFailure(buildId, err)
         throw err
     } finally {
         heartbeat.stop()
@@ -843,4 +858,106 @@ const runBasemapBuild = async (buildId: string, basemapId: string): Promise<void
         for (const c of clients) { await RollbackAndRelease(c) }
         if (cleanup) { await _.swallow(() => fsp.unlink(cleanup!)) }
     }
+}
+
+// ------------------------------------------------------------------ Ready-made files
+//
+// SECURITY (basemap packages): the bytes come from outside (a download, or a file an administrator handed over) and are served without authentication on
+// the web UI's origin.
+// - The endpoint needs the key even with TILE_SERVER_AUTH=none (requireApiKey in service/basemaps.ts).
+// - Nothing the caller sends goes into a path: the file is .basemaps/<id>/<row id>.pmtiles, as for a build.
+// - The row becomes active only after CheckBasemapPmtiles passes on the written file. Until then, and after any failure, the previous file is served.
+// When changing: keep the check after the last write and before activate.
+
+const SHA256_RE = /^[0-9a-f]{64}$/
+/** Maximum size of a ready-made file (PREBUILT_BASEMAP_MAX_BYTES in plugin-api) */
+const IMPORT_MAX_BYTES = 2 * 1024 ** 3
+
+/** Validates what the caller says the file is (the X-Basemap-File header: JSON in base64url). */
+export const ParseBasemapFileHeader = (basemapId: string, header: unknown): BasemapPmtilesExpected => {
+    const v = typeof header === "string" ? _.swallow(() => JSON.parse(Buffer.from(header, "base64url").toString("utf8"))) as unknown : null
+    if (!_.isPlainObject(v)) { throw invalid("X-Basemap-File must be a JSON object in base64url") }
+    const o = v as AnyObject
+    onlyKeys(o, ["sha256", "bytes", "tile_count", "min_zoom", "max_zoom", "layers"], "X-Basemap-File")
+    if (!Number.isInteger(o.bytes) || o.bytes < 1 || o.bytes > IMPORT_MAX_BYTES) { throw invalid(`bytes must be 1-${IMPORT_MAX_BYTES}`) }
+    if (!Number.isSafeInteger(o.tile_count) || o.tile_count < 1) { throw invalid("tile_count must be a positive integer") }
+    if (!isZoom(o.min_zoom) || !isZoom(o.max_zoom) || o.min_zoom > o.max_zoom) { throw invalid(`min_zoom and max_zoom must be integers 0-${MAX_ZOOM}`) }
+    if (!Array.isArray(o.layers) || o.layers.length === 0 || o.layers.length > LAYERS_MAX) { throw invalid(`layers must be 1-${LAYERS_MAX} ids`) }
+    const layers = (o.layers as unknown[]).map((l, i) => pickString(l, LAYER_ID_RE, `layers[${i}]`))
+    if (_.uniq(layers).length !== layers.length) { throw invalid("layers: ids must be unique") }
+    return {
+        basemap_id: basemapId, sha256: pickString(o.sha256, SHA256_RE, "sha256"), bytes: o.bytes, tile_count: o.tile_count,
+        min_zoom: o.min_zoom, max_zoom: o.max_zoom, layers,
+    }
+}
+
+/**
+ * Writes the body to a new file, at most `bytes`. The stream is not destroyed on failure (destroying a request closes its socket, and the caller could
+ * not be told the reason).
+ */
+const receiveFile = async (body: Readable, filePath: string, bytes: number): Promise<void> => {
+    const file = await fsp.open(filePath, "wx")
+    try {
+        let received = 0
+        const chunks = body.iterator({ destroyOnReturn: false })
+        for (;;) {
+            const next = await chunks.next().catch((e: Error) => { throw new LayerError("basemap_upload_aborted", 400, `the upload stopped: ${e.message}`) })
+            if (next.done) { break }
+            const chunk = next.value as Buffer
+            received += chunk.length
+            if (received > bytes) {
+                await chunks.return?.()
+                throw new LayerError("basemap_file_invalid", 422, `size: more than the expected ${bytes} bytes`)
+            }
+            await file.appendFile(chunk)
+        }
+    } finally {
+        await file.close()
+    }
+}
+
+/** `PUT /basemaps/:id/file`. Returns the finished row. 409 while the same basemap is being built or received; 422 when the file is not what the header says. */
+export const ImportBasemapFile = async (basemapId: string, header: unknown, body: Readable): Promise<AnyObject> => {
+    if (!BASEMAP_ID_RE.test(basemapId)) { throw new LayerError("not_found", 404) }
+    const expected = ParseBasemapFileHeader(basemapId, header)
+    await markLost(basemapId)
+    // request.layers has the same shape (objects with id) as a build's, so GetBasemapFileInfo reads both.
+    const row = await insertBuilding(basemapId, { ready_made: true, layers: expected.layers.map(id => ({ id })) }, null, expected.min_zoom, expected.max_zoom)
+    const heartbeat = StartHeartbeat("basemap_builds", row.id)
+    let cleanup: string | null = null
+    try {
+        const dir = localDir(basemapId)
+        await fsp.mkdir(dir, { recursive: true })
+        const filePath = path.join(dir, `${row.id}.pmtiles`)
+        await _.swallow(() => fsp.unlink(filePath))
+        cleanup = filePath
+        await receiveFile(body, filePath, expected.bytes)
+        const reason = await CheckBasemapPmtiles(filePath, expected)
+        if (reason) { throw new LayerError("basemap_file_invalid", 422, reason) }
+        await activate(row.id, {
+            tiles_total: expected.tile_count, tiles_done: expected.tile_count, tile_count: expected.tile_count, bytes: expected.bytes,
+            file_path: filePath, tile_url: latestUrl(basemapId),
+        })
+        cleanup = null
+        await prunePrevious(basemapId, row.id)
+        console.log("[BASEMAP]", `received ${basemapId}: ${expected.tile_count} tiles (${expected.bytes} bytes)`)
+        return (await fetchBuild(row.id))!
+    } catch (e) {
+        const err = await toLayerError(e)
+        await recordFailure(row.id, err)
+        throw err
+    } finally {
+        heartbeat.stop()
+        if (cleanup) { await _.swallow(() => fsp.unlink(cleanup!)) }
+    }
+}
+
+/** `GET /basemaps/:id/info`: what the served file is (its sha256 is computed on each call), to describe it when it is copied elsewhere. null if none. */
+export const GetBasemapFileInfo = async (basemapId: string): Promise<Omit<BasemapPmtilesExpected, "basemap_id"> | null> => {
+    const filePath = await GetLatestBasemapFilePath(basemapId)
+    if (!filePath) { return null }
+    const row = await First<{ request: { layers?: { id: string }[] } }>(
+        `SELECT request FROM $T{basemap_builds} WHERE basemap_id = $1 AND id = $2 AND status = 'active'`, [basemapId, path.basename(filePath, ".pmtiles")])
+    if (!row) { return null }
+    return { ...await DescribeBasemapPmtiles(filePath), layers: (row.request.layers ?? []).map(l => l.id) }
 }

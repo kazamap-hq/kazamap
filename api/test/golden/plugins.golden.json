@@ -167,6 +167,12 @@
       "[PLUGINS] plugin \"js\" is disabled: generated basemap \"js_blank\": the id \"js_blank\" of variants is already used",
       "[PLUGINS] plugin \"jt\" is disabled: generated basemap \"jt_blank\": the id \"ja_blank_dark\" of variants is already used",
       "[PLUGINS] plugin \"ju\" is disabled: generatedBasemaps.0.variants: Too small: expected array to have >=1 items",
+      "[PLUGINS] plugin \"jx\" is disabled: generatedBasemaps.0.prebuilt.url: Invalid string: must match pattern /^https:\\/\\/(?:[A-Za-z0-9-]+\\.)+[A-Za-z]{2,}\\/[A-Za-z0-9._~%+\\/-]+\\.json$/",
+      "[PLUGINS] plugin \"jy\" is disabled: generatedBasemaps.0.prebuilt.url: Invalid string: must match pattern /^https:\\/\\/(?:[A-Za-z0-9-]+\\.)+[A-Za-z]{2,}\\/[A-Za-z0-9._~%+\\/-]+\\.json$/",
+      "[PLUGINS] plugin \"kc\" is disabled: generatedBasemaps.0.prebuilt.url: Invalid string: must match pattern /^https:\\/\\/(?:[A-Za-z0-9-]+\\.)+[A-Za-z]{2,}\\/[A-Za-z0-9._~%+\\/-]+\\.json$/",
+      "[PLUGINS] plugin \"jz\" is disabled: generatedBasemaps.0.prebuilt.url: Invalid string: must match pattern /^https:\\/\\/(?:[A-Za-z0-9-]+\\.)+[A-Za-z]{2,}\\/[A-Za-z0-9._~%+\\/-]+\\.json$/",
+      "[PLUGINS] plugin \"ka\" is disabled: generatedBasemaps.0.prebuilt.sha256: Invalid string: must match pattern /^[0-9a-f]{64}$/",
+      "[PLUGINS] plugin \"kb\" is disabled: generatedBasemaps.0.prebuilt.bytes: Invalid input: expected number, received undefined",
       "[PLUGINS] plugin \"jv\" is disabled: basemap \"ja_blank_dark\": the id is used by a generated basemap"
     ]
   },
@@ -540,7 +546,8 @@
   "load_generated_basemaps": {
     "ids": [
       "ja",
-      "jb"
+      "jb",
+      "jw"
     ],
     "failures": [
       {
@@ -618,6 +625,30 @@
       {
         "id": "ju",
         "error": "generatedBasemaps.0.variants: Too small: expected array to have >=1 items"
+      },
+      {
+        "id": "jx",
+        "error": "generatedBasemaps.0.prebuilt.url: Invalid string: must match pattern /^https:\\/\\/(?:[A-Za-z0-9-]+\\.)+[A-Za-z]{2,}\\/[A-Za-z0-9._~%+\\/-]+\\.json$/"
+      },
+      {
+        "id": "jy",
+        "error": "generatedBasemaps.0.prebuilt.url: Invalid string: must match pattern /^https:\\/\\/(?:[A-Za-z0-9-]+\\.)+[A-Za-z]{2,}\\/[A-Za-z0-9._~%+\\/-]+\\.json$/"
+      },
+      {
+        "id": "kc",
+        "error": "generatedBasemaps.0.prebuilt.url: Invalid string: must match pattern /^https:\\/\\/(?:[A-Za-z0-9-]+\\.)+[A-Za-z]{2,}\\/[A-Za-z0-9._~%+\\/-]+\\.json$/"
+      },
+      {
+        "id": "jz",
+        "error": "generatedBasemaps.0.prebuilt.url: Invalid string: must match pattern /^https:\\/\\/(?:[A-Za-z0-9-]+\\.)+[A-Za-z]{2,}\\/[A-Za-z0-9._~%+\\/-]+\\.json$/"
+      },
+      {
+        "id": "ka",
+        "error": "generatedBasemaps.0.prebuilt.sha256: Invalid string: must match pattern /^[0-9a-f]{64}$/"
+      },
+      {
+        "id": "kb",
+        "error": "generatedBasemaps.0.prebuilt.bytes: Invalid input: expected number, received undefined"
       },
       {
         "id": "jv",

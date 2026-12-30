@@ -14,7 +14,7 @@ import {
     MASTER_DATE_RE, MASTER_FILE_RE, MASTER_NAME_RE, type MasterDef, type ScenarioScopeMasterList, type ScenarioScopeReferenceList,
     SCENARIO_SCOPE_DATA_FILE_RE, type ScenarioScopeDataList, type ScenarioScopeValueDef,
     BASEMAP_TONES, type BasemapColors, GENERATED_BASEMAP_ID_RE, GENERATED_LAYER_KINDS, GENERATED_LAYERS_MAX, GENERATED_MAX_ZOOM, GENERATED_STYLE_FILE_RE,
-    GENERATED_VARIANTS_MAX, type GeneratedBasemapDef, type GeneratedLayerDef, MAP_PURPOSES,
+    GENERATED_VARIANTS_MAX, type GeneratedBasemapDef, type GeneratedLayerDef, MAP_PURPOSES, PREBUILT_BASEMAP_MAX_BYTES, PREBUILT_BASEMAP_URL_RE, SHA256_RE,
 } from "../../plugin-api/index"
 
 export * from "../../plugin-api/index"
@@ -415,5 +415,10 @@ export const GeneratedBasemapSchema = z.strictObject({
     attribution: z.string().min(1).max(2000),
     layers: z.array(GeneratedLayerSchema).min(1).max(GENERATED_LAYERS_MAX),
     variants: z.array(z.strictObject(generatedView)).min(1).max(GENERATED_VARIANTS_MAX).optional(),
+    prebuilt: z.strictObject({
+        url: z.string().max(2000).regex(PREBUILT_BASEMAP_URL_RE),
+        sha256: z.string().regex(SHA256_RE),
+        bytes: z.number().int().min(1).max(PREBUILT_BASEMAP_MAX_BYTES),
+    }).optional(),
 })
 sameShape<z.infer<typeof GeneratedBasemapSchema>, GeneratedBasemapDef>(true)

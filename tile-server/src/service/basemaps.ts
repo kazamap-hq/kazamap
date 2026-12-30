@@ -4,12 +4,14 @@ import { ResponseApiError, ResponseData, ResponseJson } from "@src/manager/api_g
 import { HandleResponseServiceDef, ServiceDef } from "@src/router"
 import { AnyObject } from "kazamap-shared/types"
 import { LayerError } from "@src/manager/layer_sql"
-import { CreateBasemapBuild, GetBasemapBuild, GetLatestBasemapFilePath } from "@src/manager/basemap"
+import { CreateBasemapBuild, GetBasemapBuild, GetBasemapFileInfo, GetLatestBasemapFilePath, ImportBasemapFile } from "@src/manager/basemap"
 
 /**
  * Generated basemap builds (manager/basemap.ts):
  * - `POST /basemaps/:id/build` (needs the key, even with TILE_SERVER_AUTH=none: requireApiKey)
  * - `GET /basemaps/:id/jobs/:job_uid` (needs the key)
+ * - `PUT /basemaps/:id/file` receives a ready-made PMTiles as the raw body (needs the key, even with TILE_SERVER_AUTH=none)
+ * - `GET /basemaps/:id/info` size, sha256, zooms and layers of the served file (needs the key)
  * - `GET /basemaps/:id/latest.pmtiles` (no authentication; res.sendFile answers Range requests, as with GET /pmtiles)
  */
 
@@ -52,6 +54,32 @@ const BasemapService = () => {
         }
     }, { requireApiKey: true, enableSubPath: true }]
 
+    /** `PUT /basemaps/:id/file` (params.path = [id]). The body is read from the request itself; what it must be is in the X-Basemap-File header. */
+    const put_file: ServiceDef = [async (params, event) => {
+        const [basemapId, ...rest] = params.path ?? []
+        try {
+            if (!basemapId || rest.length > 0) { throw new LayerError("not_found", 404) }
+            if (event.headers["content-type"] !== "application/vnd.pmtiles") { throw new LayerError("invalid_parameter", 415, "Content-Type must be application/vnd.pmtiles") }
+            return ResponseJson(await ImportBasemapFile(basemapId, event.headers["x-basemap-file"], event))
+        } catch (e) {
+            // Reads and drops the rest, so that the response reaches a caller that is still sending
+            event.resume()
+            return handleError(e)
+        }
+    }, { requireApiKey: true }]
+
+    /** `GET /basemaps/:id/info` (params.path = [id]) */
+    const get_info: ServiceDef = [async (params) => {
+        const [basemapId, ...rest] = params.path ?? []
+        if (!basemapId || rest.length > 0) { return handleError(new LayerError("not_found", 404)) }
+        try {
+            const info = await GetBasemapFileInfo(basemapId)
+            return info ? ResponseJson(info) : handleError(new LayerError("not_found", 404))
+        } catch (e) {
+            return handleError(e)
+        }
+    }, { requireApiKey: true }]
+
     /** `GET /basemaps/:id/latest.pmtiles` */
     const get_index: HandleResponseServiceDef = [async (params) => {
         const res = params.response as Response
@@ -69,7 +97,7 @@ const BasemapService = () => {
         })
     }, { allowGuest: true, enableSubPath: true, handleResponse: true }]
 
-    return { post_build, get_jobs, get_index }
+    return { post_build, get_jobs, put_file, get_info, get_index }
 }
 
 export default BasemapService

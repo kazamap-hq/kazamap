@@ -1,5 +1,7 @@
 import type { useSetupLocale } from "@_src/locales/helper"
 import { MasterOf, ScenarioOf } from "kazamap-shared/plugin/registry"
+import type { AxiosError } from "axios"
+import type { AnyObject } from "kazamap-shared/types"
 import type { GeneratedBuildProgress, GeneratedBuildStage } from "kazamap-shared/types/generated_basemap"
 import { ListSeparator } from "@_locales/punct"
 
@@ -42,6 +44,7 @@ export const stepText = (L: L, locale: string, p: GeneratedBuildProgress): strin
 export const GeneratedStageText = (L: L, locale: string, stage: GeneratedBuildStage | null, p: GeneratedBuildProgress | null): string => {
     // Queued: behind other blank basemaps in the api queue (before preparing source boundaries) or the tile-server queue (tile step)
     if (p?.queued) { return p.queued_after ? L.stages.queued_after.replace("{name}", textOf(p.queued_after, locale) ?? "") : L.stages.queued }
+    if (stage === "import") { return p?.step === "sending" ? L.stages.import_sending : L.stages.import_downloading }
     if (stage === "tiles") {
         return p?.tiles_total ? L.stages.tiles.replace("{done}", (p.tiles_done ?? 0).toLocaleString()).replace("{total}", p.tiles_total.toLocaleString()) : L.stages.tiles_start
     }
@@ -49,6 +52,22 @@ export const GeneratedStageText = (L: L, locale: string, stage: GeneratedBuildSt
         ? L.stages.details.replace("{index}", String(p.index)).replace("{total}", String(p.total)).replace("{scenario}", scenarioName(p.scenario, locale))
             .replace("{step}", stepText(L, locale, p))
         : L.stages.details_start
+}
+
+/** Error of a request as "reason: details", the same form as the error of a job (build.error) */
+export const GeneratedRequestError = (e: unknown): string => {
+    const body = (e as AxiosError<AnyObject>)?.response?.data
+    const reason = body?.reason
+    if (typeof reason !== "string") { return String((e as Error)?.message ?? e) }
+    const message = typeof body?.message === "string" ? body.message : ""
+    return !message || message === reason ? reason : message.startsWith(`${reason}:`) ? message : `${reason}: ${message}`
+}
+
+/** Text of an error ("reason", "reason: details" or "reason (status)"). An unknown reason is shown as it is. */
+export const GeneratedErrorText = (L: L, error: string): string => {
+    const [, reason, detail] = error.match(/^([a-z_]+)(?:: ([\s\S]*)| \(.*\))?$/) ?? []
+    const text = reason ? (L.errors as Record<string, string>)[reason] : undefined
+    return text ? text.replace("{detail}", detail ?? "") : error
 }
 
 /** Duration (seconds -> "1 h 5 min", "12 min 30 s", "20 s") */

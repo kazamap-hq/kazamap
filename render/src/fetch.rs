@@ -26,7 +26,9 @@ impl HttpSource {
         let (tx, rx) = channel::<Job>();
         let rx = Arc::new(Mutex::new(rx));
         // Tiles must always be produced, so no read timeout is set; only a failure to connect gives up early.
-        let agent = ureq::AgentBuilder::new().timeout_connect(std::time::Duration::from_secs(10)).build();
+        // The proxy environment variables are not read: the URLs point to the tile-server.
+        let agent: ureq::Agent =
+            ureq::Agent::config_builder().timeout_connect(Some(std::time::Duration::from_secs(10))).proxy(None).build().into();
         for _ in 0..threads.max(1) {
             let rx = Arc::clone(&rx);
             let agent = agent.clone();
@@ -52,15 +54,16 @@ fn fetch(agent: &ureq::Agent, url: &str) -> Response {
         Ok(res) if res.status() == 204 => Response::no_content(),
         Ok(res) => {
             let mut body = Vec::new();
-            match res.into_reader().read_to_end(&mut body) {
+            match res.into_body().into_reader().read_to_end(&mut body) {
                 Ok(_) => Response::data(body),
                 Err(e) => Response::error(ErrorReason::Connection, e.to_string()),
             }
         }
-        Err(ureq::Error::Status(404, _)) => Response::error(ErrorReason::NotFound, url.to_string()),
-        Err(ureq::Error::Status(code, _)) if code >= 500 => Response::error(ErrorReason::Server, format!("{code} {url}")),
-        Err(ureq::Error::Status(code, _)) => Response::error(ErrorReason::Other, format!("{code} {url}")),
-        Err(e) => Response::error(ErrorReason::Connection, e.to_string()),
+        Err(ureq::Error::StatusCode(404)) => Response::error(ErrorReason::NotFound, url.to_string()),
+        Err(ureq::Error::StatusCode(code)) if code >= 500 => Response::error(ErrorReason::Server, format!("{code} {url}")),
+        Err(ureq::Error::StatusCode(code)) => Response::error(ErrorReason::Other, format!("{code} {url}")),
+        // The error does not name the URL.
+        Err(e) => Response::error(ErrorReason::Connection, format!("{url}: {e}")),
     }
 }
 

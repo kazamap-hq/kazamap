@@ -236,7 +236,7 @@ export const FONT_URL_RE = /^https:\/\/(?:[A-Za-z0-9-]+\.)+[A-Za-z]{2,}(?::[0-9]
 export const FONT_SOURCES_MAX = 16
 /** Directory inside a zip (same characters as a fontstack, up to 4 levels separated by /; cannot become .. or an absolute path, and has no unzip wildcard characters). */
 export const FONT_ZIP_DIR_RE = /^[A-Za-z0-9][A-Za-z0-9 _-]{0,63}(?:\/[A-Za-z0-9][A-Za-z0-9 _-]{0,63}){0,3}$/
-const SHA256_RE = /^[0-9a-f]{64}$/
+export const SHA256_RE = /^[0-9a-f]{64}$/
 
 /** Validates data/fonts.json (the result of JSON.parse). Returns the first reason when invalid, otherwise null. */
 export const CheckFontSources = (raw: unknown): string | null => {
@@ -1812,7 +1812,28 @@ export interface GeneratedBasemapDef {
      * uses, tone, colors and locales are not inherited from the parent.
      */
     variants?: GeneratedBasemapVariant[]
+    /** A ready-made PMTiles of this basemap that an administrator can download instead of building it. Building stays available. */
+    prebuilt?: PrebuiltBasemapDef
 }
+
+/**
+ * Where the ready-made files of a generated basemap are. url points at the description (a BasemapPackage JSON, shared/types/basemap_package.ts), and the PMTiles is
+ * next to it under the name written in the description. The description holds the sha256 of the PMTiles, so the one sha256 here fixes both files.
+ * The files may be older than the pack's masters and layers: they are still installed, and the basemap then has the staleness marker.
+ */
+export interface PrebuiltBasemapDef {
+    /** Description file (PREBUILT_BASEMAP_URL_RE shape: https without a port, a version-pinned URL ending in .json). */
+    url: string
+    /** sha256 of the description file (lowercase hex). */
+    sha256: string
+    /** Size of the PMTiles in bytes (shown before downloading; the description must have the same value). */
+    bytes: number
+}
+
+/** URL of the description of a ready-made basemap (the same rules as FONT_URL_RE, ending in .json). */
+export const PREBUILT_BASEMAP_URL_RE = /^https:\/\/(?:[A-Za-z0-9-]+\.)+[A-Za-z]{2,}\/[A-Za-z0-9._~%+\/-]+\.json$/
+/** Maximum size of a ready-made PMTiles (2 GiB). */
+export const PREBUILT_BASEMAP_MAX_BYTES = 2 * 1024 ** 3
 
 /** One look of a generated basemap (GeneratedBasemapDef.variants). The rules for the style template are the same as the parent's. */
 export type GeneratedBasemapVariant = Pick<GeneratedBasemapDef, "id" | "label" | "uses" | "tone" | "colors" | "locales" | "style">

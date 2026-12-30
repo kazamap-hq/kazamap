@@ -11,22 +11,25 @@ import { ValidConfig as RedisValidConfig } from "kazamap-shared/helpers/redis"
 import { CurrentRegions, GeneratedBasemapEntries, MasterOf, ScenarioOf } from "kazamap-shared/plugin/registry"
 import { CheckGeneratedBasemapStyle, GENERATED_DETAIL_MINZOOM, GENERATED_SOURCE, GeneratedBasemapViews, GeneratedLayerZooms, MasterListLevels, type GeneratedBasemapDef, type LoadedPack } from "kazamap-shared/plugin/types"
 import type {
-    GeneratedBasemapFinish, GeneratedBasemapProgress, GeneratedBasemapState, GeneratedBlockedReason, GeneratedBuildProgress, GeneratedBuildStage, GeneratedStaleReason,
+    GeneratedBasemapFinish, GeneratedBasemapImportRequest, GeneratedBasemapOrigin, GeneratedBasemapProgress, GeneratedBasemapState, GeneratedBlockedReason, GeneratedBuildProgress, GeneratedBuildStage, GeneratedBuiltWith, GeneratedImportStep, GeneratedStaleReason, GetGeneratedBasemapPackageResult,
 } from "kazamap-shared/types/generated_basemap"
 import type { BasemapDefinition, GeneratedBasemapMark } from "kazamap-shared/types/map"
 import type { AppConfig } from "kazamap-shared/types/setup"
+import { ParseBasemapPackage } from "kazamap-shared/helpers/basemap_package"
+import type { BasemapPackage } from "kazamap-shared/types/basemap_package"
+import { BasemapPackageError, DownloadBasemapPackage, ReadBasemapPackage } from "@src/manager/basemap_packages"
 import { NewBullMQConnection } from "@src/manager/bullmq"
 import { PausableWorker } from "@src/manager/pausable_worker"
-import { RecordServerError } from "@src/manager/error_report"
+import { BuildVersion, RecordServerError } from "@src/manager/error_report"
 import { IngestError } from "@src/manager/ingest/error"
-import { IngestTempRoot } from "@src/manager/ingest/store"
+import { GetImportConfig, IngestTempRoot } from "@src/manager/ingest/store"
 import { ClaimUploads, UploadFilename } from "@src/manager/ingest/upload"
 import { AppOrigin } from "@src/manager/public_url"
 import {
     LoadRegionMasterDetails, MasterDaysChanged, RegionMasterDetailError, RegionMasterDetailEstimates, RegionMasterDetailGroups, type RegionMasterDetailProgress,
 } from "@src/manager/region_master_details"
 import { EnsureRegionMasters, MasterToday, PackDataDirs } from "@src/manager/region_masters"
-import { GetTileBasemapBuild, PostTileBasemapBuild, TableLayerError, TileServerConfigured, type TileBasemapBuildRow } from "@src/manager/table_layer"
+import { GetTileBasemapBuild, GetTileBasemapFile, PostTileBasemapBuild, PutTileBasemapFile, TableLayerError, TileServerConfigured, type TileBasemapBuildRow } from "@src/manager/table_layer"
 
 // Blank basemaps built from region masters.
 // - Build: an admin presses build (POST /system/generated_basemaps/:id/build). An api BullMQ job (generated_basemap, one at a time)
@@ -34,6 +37,9 @@ import { GetTileBasemapBuild, PostTileBasemapBuild, TableLayerError, TileServerC
 //   POST /basemaps/:id/build (async) and polls until it finishes.
 // - The record is the system schema table generated_basemaps. It keeps the served version separately from the one being built or the one
 //   that failed, so the previous version keeps being served during a rebuild.
+// - Import (POST /system/generated_basemaps/:id/import): instead of building, the same job puts a ready-made PMTiles in place, downloaded from the place the
+//   pack names or handed over by an administrator (basemap_packages.ts). The recorded inputs are those of the package, so staleness works the same way.
+//   GET /system/generated_basemaps/:id/package describes the served version so that it can be handed over to another kazamap.
 // - Whether it is stale is decided by comparing the inputs recorded at build time (built_with: layer definition, master sha256, version
 //   of each source boundary scenario, date of each layer) with the current ones. It is never rebuilt automatically.
 // - Serving: GET /system/basemaps/:id/style.json puts the built PMTiles URL into the pack template's "kazamap" source; ?locale= switches
@@ -58,22 +64,10 @@ const POLL_MS = 3000
 const POLL_GRACE_MS = 5 * 60_000
 const PROGRESS_MS = 1000
 
-/** The inputs at build time (used to decide staleness). */
-interface BuiltWith {
-    /** sha256 of the layer definition (layers). */
-    definition: string
-    /** Master -> sha256 of the copy and the point in time of its source. */
-    masters: Record<string, { sha256: string, as_of: string | null }>
-    /** Source boundary scenario -> version. */
-    details: Record<string, string>
-    /** Layer -> date (for a layer without asOf, the master's today at build time). */
-    days: Record<string, string>
-}
-
 interface Row {
     basemap_id: string
     tile_url: string | null
-    built_with: BuiltWith | null
+    built_with: GeneratedBuiltWith | null
     tile_count: string | null
     bytes: string | null
     tiles_elapsed_ms: string | null
@@ -89,6 +83,7 @@ interface Row {
     build_finished_at: Date | null
     stale_reasons: GeneratedStaleReason[] | null
     stale_key: string | null
+    origin: GeneratedBasemapOrigin | null
     updated_at: Date
 }
 
@@ -214,7 +209,7 @@ const reviveTileWatch = async (row: Row): Promise<void> => {
     if (!entry) { return }
     const startedAt = row.build_progress?.step_started_at ? Date.parse(row.build_progress.step_started_at) : row.build_started_at?.getTime() ?? Date.now()
     if (build.status === "active") {
-        await recordBuilt(id, build, currentBuiltWith(entry.def, await masterVersions()), startedAt, sameRow("$8"), jobUid)
+        await recordBuilt(id, build, builtHere(entry, currentBuiltWith(entry.def, await masterVersions()), startedAt), sameRow("$10"), jobUid)
         console.log("[GENERATED_BASEMAP]", `recorded the tile build of ${id} that finished while no one was watching`, jobUid)
         return
     }
@@ -236,17 +231,33 @@ const reviveTileWatch = async (row: Row): Promise<void> => {
     }
 }
 
-/** Records the finished tiles (they become the served version and the building columns are cleared). where is the condition of the row to write ($1 = id; extra values start at $8). */
-const recordBuilt = async (id: string, build: TileBasemapBuildRow, builtWith: BuiltWith, startedAt: number, where = "basemap_id = $1", ...extra: unknown[]): Promise<void> => {
+/** Versions of this kazamap and of the pack (origin.generator of what is built here). */
+const generatorOf = (pack: LoadedPack): GeneratedBasemapOrigin["generator"] =>
+    ({ kazamap: BuildVersion().build, pack: { id: pack.manifest.id, version: pack.manifest.version } })
+
+/** What is recorded with finished tiles. elapsedMs is the time the tiles took, used for the estimate of the next build (null for an import: the previous value stays). */
+interface BuiltRecord { builtWith: GeneratedBuiltWith, origin: GeneratedBasemapOrigin, elapsedMs: number | null }
+
+/** The record of tiles built here. */
+const builtHere = (entry: Entry, builtWith: GeneratedBuiltWith, startedAt: number): BuiltRecord =>
+    ({ builtWith, origin: { kind: "built", built_at: new Date().toISOString(), generator: generatorOf(entry.pack) }, elapsedMs: Date.now() - startedAt })
+
+/**
+ * Records the finished tiles (they become the served version and the building columns are cleared). where is the condition of the row to write ($1 = id; extra
+ * values start at $10). Tiles built here are up to date; for an import the staleness is computed at the next read (no stale_key).
+ */
+const recordBuilt = async (id: string, build: TileBasemapBuildRow, { builtWith, origin, elapsedMs }: BuiltRecord, where = "basemap_id = $1", ...extra: unknown[]): Promise<void> => {
+    const fresh = origin.kind === "built"
     await Query({
-        text: `UPDATE $T{generated_basemaps} SET tile_url = $2, built_with = $3::jsonb, tile_count = $4, bytes = $5, tiles_elapsed_ms = $6, built_at = pg_catalog.clock_timestamp(),
-                   stale_reasons = '[]'::jsonb, stale_key = $7,
+        text: `UPDATE $T{generated_basemaps} SET tile_url = $2, built_with = $3::jsonb, tile_count = $4, bytes = $5, tiles_elapsed_ms = COALESCE($6, tiles_elapsed_ms),
+                   built_at = pg_catalog.clock_timestamp(), stale_reasons = $7::jsonb, stale_key = $8, origin = $9::jsonb,
                    build_status = NULL, build_stage = NULL, build_progress = NULL, build_error = NULL, build_force = false, tile_job_uid = NULL, build_started_at = NULL,
                    build_finished_at = pg_catalog.clock_timestamp(), updated_at = pg_catalog.clock_timestamp()
                WHERE ${where}`,
-        values: [id, build.tile_url, JSON.stringify(builtWith), Number(build.tile_count ?? 0), Number(build.bytes ?? 0), Date.now() - startedAt, staleKey(builtWith, builtWith), ...extra],
+        values: [id, build.tile_url, JSON.stringify(builtWith), Number(build.tile_count ?? 0), Number(build.bytes ?? 0), elapsedMs,
+            fresh ? "[]" : null, fresh ? staleKey(builtWith, builtWith) : null, JSON.stringify(origin), ...extra],
     })
-    console.log("[GENERATED_BASEMAP]", `built ${id}: ${build.tile_count} tiles, ${build.bytes} bytes`)
+    console.log("[GENERATED_BASEMAP]", `${fresh ? "built" : "imported"} ${id}: ${build.tile_count} tiles, ${build.bytes} bytes`)
 }
 
 // ------------------------------------------------------------------ inputs and staleness
@@ -258,7 +269,7 @@ const masterVersions = async (): Promise<Map<string, string>> =>
     new Map((await Rows<{ master_id: string, sha256: string }>("SELECT master_id, sha256 FROM $T{region_master_versions}") ?? []).map(r => [r.master_id, r.sha256]))
 
 /** The current inputs (written to built_with when a build finishes; compared when checking staleness). */
-const currentBuiltWith = (def: GeneratedBasemapDef, versions: Map<string, string>): BuiltWith => {
+const currentBuiltWith = (def: GeneratedBasemapDef, versions: Map<string, string>): GeneratedBuiltWith => {
     const masterIds = _.uniq(def.layers.map(l => l.master))
     return {
         definition: sha256(JSON.stringify(def.layers)),
@@ -269,10 +280,11 @@ const currentBuiltWith = (def: GeneratedBasemapDef, versions: Map<string, string
 }
 
 /** Reasons for being stale (empty if up to date). A date change is not stale if the rows that would be chosen are the same. */
-const staleReasons = async (def: GeneratedBasemapDef, built: BuiltWith, now: BuiltWith): Promise<GeneratedStaleReason[]> => {
+const staleReasons = async (def: GeneratedBasemapDef, built: GeneratedBuiltWith, now: GeneratedBuiltWith): Promise<GeneratedStaleReason[]> => {
     const reasons: GeneratedStaleReason[] = []
     if (now.definition !== built.definition) { reasons.push("definition") }
-    if (Object.entries(now.masters).some(([id, m]) => built.masters[id]?.sha256 !== m.sha256)) { reasons.push("master") }
+    // A master that is not loaded ("") cannot be compared; loading it changes stale_key, so it is compared then
+    if (Object.entries(now.masters).some(([id, m]) => m.sha256 !== "" && built.masters[id]?.sha256 !== m.sha256)) { reasons.push("master") }
     if (!_.isEqual(now.details, built.details)) { reasons.push("detail") }
     if (!reasons.includes("definition")) {
         for (const layer of def.layers) {
@@ -287,14 +299,14 @@ const staleReasons = async (def: GeneratedBasemapDef, built: BuiltWith, now: Bui
 }
 
 /** Key of the staleness cache (stale_key): the inputs at build time and the current inputs. */
-const staleKey = (built: BuiltWith, now: BuiltWith) => sha256(JSON.stringify([built, now]))
+const staleKey = (built: GeneratedBuiltWith, now: GeneratedBuiltWith) => sha256(JSON.stringify([built, now]))
 
 /**
  * Reasons for being stale. If the build-time inputs and the current inputs match the cached key (stale_key), the recorded stale_reasons
  * are returned; otherwise they are computed and written back (so the DB comparison only happens when inputs change: pack update,
  * master replacement, or a date change). The write-back only applies while the served version is the same (same built_with).
  */
-const staleOf = async (def: GeneratedBasemapDef, row: Row & { built_with: BuiltWith }, versions: Map<string, string>): Promise<GeneratedStaleReason[]> => {
+const staleOf = async (def: GeneratedBasemapDef, row: Row & { built_with: GeneratedBuiltWith }, versions: Map<string, string>): Promise<GeneratedStaleReason[]> => {
     const now = currentBuiltWith(def, versions)
     const key = staleKey(row.built_with, now)
     if (row.stale_key === key && row.stale_reasons) { return row.stale_reasons }
@@ -307,7 +319,7 @@ const staleOf = async (def: GeneratedBasemapDef, row: Row & { built_with: BuiltW
 }
 
 /** The point in time of the masters at build time (the oldest one). */
-const builtAsOf = (built: BuiltWith | null): string | null => _.min(Object.values(built?.masters ?? {}).flatMap(m => m.as_of ? [m.as_of] : [])) ?? null
+const builtAsOf = (built: GeneratedBuiltWith | null): string | null => _.min(Object.values(built?.masters ?? {}).flatMap(m => m.as_of ? [m.as_of] : [])) ?? null
 
 // ------------------------------------------------------------------ list and status (admin)
 
@@ -341,6 +353,7 @@ export const GeneratedBasemapStates = async (): Promise<GeneratedBasemapState[]>
                 bytes: Number(row.bytes ?? 0),
                 as_of: builtAsOf(row.built_with),
                 stale: await staleOf(def, { ...row, built_with: row.built_with }, versions),
+                origin: row.origin,
             } : null,
             build: row?.build_status && row.build_started_at ? {
                 status: row.build_status,
@@ -356,24 +369,25 @@ export const GeneratedBasemapStates = async (): Promise<GeneratedBasemapState[]>
                 tiles_seconds: row?.tiles_elapsed_ms ? Math.ceil(Number(row.tiles_elapsed_ms) / 1000) : null,
             },
             blocked,
+            prebuilt: def.prebuilt ? { bytes: def.prebuilt.bytes, available: GetImportConfig().scenario_fetch } : null,
         })
     }
     return out
 }
 
 /** Sets the row to building (409 if it is already building). The first half of StartGeneratedBasemapBuild (golden tests call ProcessGeneratedBasemapBuild directly after this). */
-export const ClaimGeneratedBasemapBuild = async (id: string, options: { force?: boolean } = {}): Promise<void> => {
+export const ClaimGeneratedBasemapBuild = async (id: string, options: { force?: boolean, stage?: GeneratedBuildStage } = {}): Promise<void> => {
     if (!entryOf(id)) { throw new GeneratedBasemapError("not_found", 404) }
     if (!TileServerConfigured()) { throw new GeneratedBasemapError("tile_server_unavailable", 503) }
     await markLost()
     const started = await First<{ basemap_id: string }>(
-        `INSERT INTO $T{generated_basemaps} (basemap_id, build_status, build_force, build_started_at)
-         VALUES ($1, 'building', $2, pg_catalog.clock_timestamp())
-         ON CONFLICT (basemap_id) DO UPDATE SET build_status = 'building', build_stage = NULL, build_progress = NULL, build_error = NULL,
+        `INSERT INTO $T{generated_basemaps} (basemap_id, build_status, build_force, build_stage, build_started_at)
+         VALUES ($1, 'building', $2, $3, pg_catalog.clock_timestamp())
+         ON CONFLICT (basemap_id) DO UPDATE SET build_status = 'building', build_stage = EXCLUDED.build_stage, build_progress = NULL, build_error = NULL,
              build_force = EXCLUDED.build_force, tile_job_uid = NULL, build_started_at = pg_catalog.clock_timestamp(), updated_at = pg_catalog.clock_timestamp()
          WHERE $T{generated_basemaps}.build_status IS DISTINCT FROM 'building'
          RETURNING basemap_id`,
-        [id, !!options.force],
+        [id, !!options.force, options.stage ?? null],
     )
     if (!started) { throw new GeneratedBasemapError("building", 409) }
 }
@@ -384,10 +398,11 @@ const badUploadName = (name: string) => path.basename(name) !== name || name.sta
 /**
  * Moves source boundary files uploaded with tus (for closed networks) into a work directory. Only scenarios the basemaps being built use
  * are accepted, and files keep the name they were uploaded with (the original distribution name; uploadedSources matches by name).
- * dir is removed when the job ends.
+ * dir is removed when the job ends. check sees the files (in the order of uploads) before they are moved; if it throws, they stay uploaded.
  */
 export const ClaimScenarioUploads = async (
     uploads: Record<string, string[]>, userUid: string | null, known: Set<string>, rootName = "generated_basemap_uploads",
+    check?: (paths: string[]) => Promise<unknown>,
 ): Promise<{ dir: string, files: Record<string, string[]> }> => {
     const root = path.join(IngestTempRoot(), rootName)
     await mkdir(root, { recursive: true })
@@ -413,7 +428,7 @@ export const ClaimScenarioUploads = async (
             }
             files[scenario] = dests
         }
-        await ClaimUploads(claims, userUid)
+        await ClaimUploads(claims, userUid, check)
         return { dir, files }
     } catch (e) {
         await rm(dir, { recursive: true, force: true })
@@ -430,27 +445,121 @@ export const ClaimScenarioUploads = async (
 export const StartGeneratedBasemapBuild = async (id: string, options: { force?: boolean, uploads?: Record<string, string[]>, userUid?: string | null } = {}): Promise<void> => {
     if (!RedisValidConfig()) { throw new GeneratedBasemapError("queue_unavailable", 503) }
     if (!entryOf(id)) { throw new GeneratedBasemapError("not_found", 404) }
-    // Uploaded files are removed when moved, so 503 and 409, which can be known beforehand, are returned before moving (races are settled by ClaimGeneratedBasemapBuild below).
-    if (options.uploads && !_.isEmpty(options.uploads)) {
-        if (!TileServerConfigured()) { throw new GeneratedBasemapError("tile_server_unavailable", 503) }
-        await markLost()
-        if ((await readRows()).get(id)?.build_status === "building") { throw new GeneratedBasemapError("building", 409) }
-    }
-    const claimed = options.uploads && !_.isEmpty(options.uploads) ? await ClaimScenarioUploads(options.uploads, options.userUid ?? null, new Set(RegionMasterDetailGroups().map(g => g.scenario))) : null
+    const uploads = options.uploads && !_.isEmpty(options.uploads) ? options.uploads : null
+    if (uploads) { await assertCanStart(id) }
+    const claimed = uploads ? await ClaimScenarioUploads(uploads, options.userUid ?? null, new Set(RegionMasterDetailGroups().map(g => g.scenario))) : null
+    await claimAndQueue(id, options, claimed ? { files: claimed.files, upload_dir: claimed.dir } : {})
+}
+
+/** Uploaded files are removed when moved, so 503 and 409, which can be known beforehand, are returned before moving (races are settled by ClaimGeneratedBasemapBuild). */
+const assertCanStart = async (id: string): Promise<void> => {
+    if (!TileServerConfigured()) { throw new GeneratedBasemapError("tile_server_unavailable", 503) }
+    await markLost()
+    if ((await readRows()).get(id)?.build_status === "building") { throw new GeneratedBasemapError("building", 409) }
+}
+
+/** Sets the row to building and queues the job. data.upload_dir is removed if that fails. */
+const claimAndQueue = async (id: string, options: { force?: boolean, stage?: GeneratedBuildStage }, data: Omit<JobData, "basemap_id">): Promise<void> => {
+    const dropUploads = async () => { if (data.upload_dir) { await rm(data.upload_dir, { recursive: true, force: true }) } }
     try {
         await ClaimGeneratedBasemapBuild(id, options)
     } catch (e) {
-        if (claimed) { await rm(claimed.dir, { recursive: true, force: true }) }
+        await dropUploads()
         throw e
     }
     try {
         await StartGeneratedBasemapWorker()
-        await queue().add("build", { basemap_id: id, ...claimed ? { files: claimed.files, upload_dir: claimed.dir } : {} }, { jobId: `${id}-${Date.now()}`, attempts: 1, removeOnComplete: { age: 60 * 60 }, removeOnFail: { age: 24 * 60 * 60 } })
+        await queue().add("build", { basemap_id: id, ...data }, { jobId: `${id}-${Date.now()}`, attempts: 1, removeOnComplete: { age: 60 * 60 }, removeOnFail: { age: 24 * 60 * 60 } })
     } catch (e) {
-        if (claimed) { await rm(claimed.dir, { recursive: true, force: true }) }
+        await dropUploads()
         await failBuild(id, `queue: ${(e as Error)?.message ?? e}`)
         throw e
     }
+}
+
+/** What an import job reads: the pack's ready-made basemap, or the two files handed over (paths in the job's upload_dir). */
+export type GeneratedBasemapImportSource = { type: "prebuilt" } | { type: "files", description: string, pmtiles: string }
+
+/** Validates the body of POST /system/generated_basemaps/:id/import. null when the shape is wrong. */
+export const ParseGeneratedBasemapImport = (v: unknown): GeneratedBasemapImportRequest | null => {
+    if (!_.isPlainObject(v)) { return null }
+    const { source, uploads } = v as { source?: unknown, uploads?: unknown }
+    if (source === "prebuilt") { return uploads === undefined ? { source } : null }
+    if (source !== "files" || !_.isPlainObject(uploads)) { return null }
+    const { description, pmtiles } = uploads as { description?: unknown, pmtiles?: unknown }
+    return typeof description === "string" && typeof pmtiles === "string" ? { source, uploads: { description, pmtiles } } : null
+}
+
+/**
+ * Puts a ready-made basemap in place (POST /system/generated_basemaps/:id/import). 409 while building. Handed-over files are read here as far as the
+ * description, so a wrong pair is answered at once and stays uploaded. Downloads follow import.scenario_fetch.
+ */
+export const StartGeneratedBasemapImport = async (id: string, request: GeneratedBasemapImportRequest, userUid: string | null): Promise<void> => {
+    if (!RedisValidConfig()) { throw new GeneratedBasemapError("queue_unavailable", 503) }
+    const entry = entryOf(id)
+    if (!entry) { throw new GeneratedBasemapError("not_found", 404) }
+    if (request.source === "prebuilt") {
+        assertPrebuilt(entry.def)
+        await claimAndQueue(id, { stage: "import" }, { import: { type: "prebuilt" } })
+        return
+    }
+    await assertCanStart(id)
+    const { description, pmtiles } = request.uploads
+    const claimed = await ClaimScenarioUploads({ description: [description], pmtiles: [pmtiles] }, userUid, new Set(["description", "pmtiles"]), "generated_basemap_uploads",
+        async ([descriptionPath, pmtilesPath]) => {
+            await ReadBasemapPackage(descriptionPath, entry.def, pmtilesPath).catch(e => { throw importError(e) })
+        })
+    await claimAndQueue(id, { stage: "import" }, { import: { type: "files", description: claimed.files.description[0], pmtiles: claimed.files.pmtiles[0] }, upload_dir: claimed.dir })
+}
+
+/** Most blank basemaps one setup prepares. */
+const SETUP_GENERATED_MAX = 20
+
+/** Reads generated_basemaps of POST /setup (SetupGeneratedBasemap[]). Items of another shape are dropped, and an id counts once. */
+export const ReadSetupGeneratedBasemaps = (v: unknown): { id: string, prebuilt: boolean }[] =>
+    _.uniqBy((Array.isArray(v) ? v as unknown[] : []).flatMap(item => {
+        if (typeof item === "string") { return [{ id: item, prebuilt: false }] }
+        const { id, source } = (_.isPlainObject(item) ? item : {}) as { id?: unknown, source?: unknown }
+        return typeof id === "string" && source === "prebuilt" ? [{ id, prebuilt: true }] : []
+    }), "id").slice(0, SETUP_GENERATED_MAX)
+
+/** The pack's ready-made basemap, if it has one and downloads are allowed. */
+const assertPrebuilt = (def: GeneratedBasemapDef): NonNullable<GeneratedBasemapDef["prebuilt"]> => {
+    if (!def.prebuilt) { throw new GeneratedBasemapError("no_prebuilt", 404) }
+    if (!GetImportConfig().scenario_fetch) { throw new GeneratedBasemapError("scenario_fetch_disabled", 403) }
+    return def.prebuilt
+}
+
+/** Failures of reading or fetching a package, with their reason. Anything else is returned as it is. */
+const importError = (e: unknown): unknown =>
+    e instanceof BasemapPackageError ? new GeneratedBasemapError("invalid_package", 422, `invalid_package: ${e.message}`)
+        : e instanceof IngestError ? new GeneratedBasemapError(e.reason, 502, `${e.reason}: ${e.message}`)
+            : e
+
+/**
+ * The description of the served version (GET /system/generated_basemaps/:id/package). For an imported one, built_at and generator stay those of the kazamap
+ * that built it. 409 if the tile-server serves something other than what is recorded here (a build finished in between).
+ */
+export const GeneratedBasemapPackage = async (id: string): Promise<GetGeneratedBasemapPackageResult> => {
+    const entry = entryOf(id)
+    if (!entry) { throw new GeneratedBasemapError("not_found", 404) }
+    const row = (await readRows()).get(id)
+    if (!row?.tile_url || !row.built_with || !row.built_at) { throw new GeneratedBasemapError("not_built", 404) }
+    const file = await GetTileBasemapFile(id)
+    if (!file) { throw new GeneratedBasemapError("not_built", 404) }
+    if (file.bytes !== Number(row.bytes) || file.tile_count !== Number(row.tile_count)) { throw new GeneratedBasemapError("basemap_changed", 409) }
+    const pkg: BasemapPackage = {
+        format: "kazamap-basemap", version: 1, basemap_id: id, file: `${id}.pmtiles`,
+        sha256: file.sha256, bytes: file.bytes, tile_count: file.tile_count, min_zoom: file.min_zoom, max_zoom: file.max_zoom, layers: file.layers,
+        built_with: row.built_with,
+        built_at: row.origin?.built_at ?? row.built_at.toISOString(),
+        attribution: entry.def.attribution,
+        generator: row.origin?.generator ?? generatorOf(entry.pack),
+    }
+    // Checked with the reader's own rules, so a description that no kazamap would accept is never handed out.
+    const parsed = ParseBasemapPackage(JSON.stringify(pkg))
+    if (!parsed.package) { throw new GeneratedBasemapError("package_unavailable", 409, `package_unavailable: ${parsed.error}`) }
+    return { package: parsed.package, url: pmtilesUrl(row.tile_url) }
 }
 
 /**
@@ -608,15 +717,12 @@ const fetchDetails = async (id: string, row: Row, signal: AbortSignal, files?: R
 }
 
 /**
- * The body of a job: finishes a building row or sets it to error. Does not throw.
+ * Runs the body of a job on a building row, with a heartbeat, and sets the row to error if it fails. Does not throw.
  * It runs under the DB generation it started with: no connection is borrowed while files are downloaded or tile-server is polled, so a switch of the
  * DB connection does not wait for it, and the job must not go on to write into the new DB. The row is left as it is (markLost: a row in the
  * tile stage is watched again, any other becomes error).
  */
-export const ProcessGeneratedBasemapBuild = (id: string, signal: AbortSignal, files?: Record<string, string[]>): Promise<void> =>
-    RunInDbGeneration(() => processBuild(id, signal, files))
-
-const processBuild = async (id: string, signal: AbortSignal, files?: Record<string, string[]>): Promise<void> => {
+const runJob = (id: string, f: (entry: Entry, row: Row) => Promise<void>): Promise<void> => RunInDbGeneration(async () => {
     const heartbeat = setInterval(() => {
         void Query({ text: "UPDATE $T{generated_basemaps} SET updated_at = pg_catalog.clock_timestamp() WHERE basemap_id = $1 AND build_status = 'building'", values: [id] })
             .catch(e => console.warn("[GENERATED_BASEMAP]", "heartbeat failed", id, (e as Error)?.message))
@@ -628,69 +734,7 @@ const processBuild = async (id: string, signal: AbortSignal, files?: Record<stri
         if (!entry) { throw new GeneratedBasemapError("not_found", 404) }
         const row = (await readRows()).get(id)
         if (row?.build_status !== "building") { return }
-        // If the api restarts during a build (dev watch, replacement), BullMQ runs the same job again. If the tile build requested from
-        // tile-server is still running, keep watching that job instead of requesting again (which would be a 409; jp_blank once stopped
-        // with basemap_build_running this way).
-        // A build that finished while nobody was watching is also recorded without requesting again (a job requeued by reviveTileWatch).
-        const resumed = row.build_stage === "tiles" && row.tile_job_uid
-            ? await GetTileBasemapBuild(id, row.tile_job_uid).then(b => b?.status === "building" || b?.status === "active" ? row.tile_job_uid : null)
-            : null
-        if (!resumed) { await oneAtATime(id, signal, () => fetchDetails(id, row, signal, files)) }
-        // Master and source boundary versions at the time tiles are requested (when resuming, the earlier request time is unknown, so the time the build finished is used).
-        let builtAtStart = resumed ? null : currentBuiltWith(entry.def, await masterVersions())
-        const startedAt = resumed && row.build_progress?.step_started_at ? Date.parse(row.build_progress.step_started_at) : Date.now()
-        let tilesStartedAt = new Date(startedAt).toISOString()
-        let jobUid = resumed
-        if (jobUid) {
-            console.log("[GENERATED_BASEMAP]", `resumed watching the tile build of ${id}`, jobUid)
-        } else {
-            const posted = await PostTileBasemapBuild(id, GeneratedBasemapRequest(entry.def, entry.pack))
-            if ("running_job_uid" in posted) {
-                // The previous request's tile build is still running in tile-server (for example the api lost track and set error, then requested again).
-                // Keep watching that job instead of requesting again. The versions at request time are unknown, so, as when resuming above,
-                // the versions at the time the build finished are recorded.
-                jobUid = posted.running_job_uid
-                builtAtStart = null
-                console.log("[GENERATED_BASEMAP]", `adopted the running tile build of ${id}`, jobUid)
-            } else if ("job_uid" in posted) {
-                jobUid = posted.job_uid
-            } else {
-                throw new GeneratedBasemapError(TILE_REJECTED[posted.reason ?? ""] ?? "tile_server_error", 502, `${posted.reason ?? "tile-server"} (${posted.status})`)
-            }
-            await setProgress(id, "tiles", { tiles_done: 0, tiles_total: 0, step_started_at: tilesStartedAt }, jobUid)
-        }
-        const samples: TileSample[] = []
-        let lastPolledAt = Date.now()
-        for (;;) {
-            await new Promise(resolve => setTimeout(resolve, POLL_MS))
-            signal.throwIfAborted()
-            let build: Awaited<ReturnType<typeof GetTileBasemapBuild>>
-            try {
-                build = await GetTileBasemapBuild(id, jobUid)
-                lastPolledAt = Date.now()
-            } catch (e) {
-                const transient = e instanceof TableLayerError && (e.reason === "tile_server_unavailable" || e.reason === "tile_server_error")
-                if (!transient || Date.now() - lastPolledAt >= POLL_GRACE_MS) { throw e }
-                console.warn("[GENERATED_BASEMAP]", `could not read the tile build of ${id} (retrying)`, e.reason)
-                continue
-            }
-            if (!build) { throw new GeneratedBasemapError("tile_build_lost", 502) }
-            if (build.status === "building" && build.queued) {
-                // Waiting behind another basemap in tile-server (builds run one at a time). The step's elapsed time is counted from when the build starts.
-                tilesStartedAt = new Date().toISOString()
-                await setProgress(id, "tiles", { tiles_done: 0, tiles_total: 0, step_started_at: tilesStartedAt, queued: true, ...aheadLabel(build.queued_after) })
-                continue
-            }
-            if (build.status === "building") {
-                const done = Number(build.tiles_done ?? 0), total = Number(build.tiles_total ?? 0)
-                const eta = TilesEtaSeconds(samples, { at: Date.now(), done }, total)
-                await setProgress(id, "tiles", { tiles_done: done, tiles_total: total, step_started_at: tilesStartedAt, ...eta !== null ? { eta_seconds: eta } : {} })
-                continue
-            }
-            if (build.status === "error") { throw new GeneratedBasemapError("tile_build_failed", 502, `tile_build_failed: ${build.error_message ?? ""}`) }
-            await recordBuilt(id, build, builtAtStart ?? currentBuiltWith(entry.def, await masterVersions()), startedAt)
-            return
-        }
+        await f(entry, row)
     } catch (e) {
         if (IsDbSwitchedError(e)) {
             console.warn("[GENERATED_BASEMAP]", `stopped ${id}: the database connection was changed`)
@@ -705,7 +749,121 @@ const processBuild = async (id: string, signal: AbortSignal, files?: Record<stri
         const n = (watching.get(id) ?? 1) - 1
         if (n > 0) { watching.set(id, n) } else { watching.delete(id) }
     }
-}
+})
+
+/** The body of a build job: finishes a building row or sets it to error. Does not throw. */
+export const ProcessGeneratedBasemapBuild = (id: string, signal: AbortSignal, files?: Record<string, string[]>): Promise<void> => runJob(id, async (entry, row) => {
+    // If the api restarts during a build (dev watch, replacement), BullMQ runs the same job again. If the tile build requested from
+    // tile-server is still running, keep watching that job instead of requesting again (which would be a 409; jp_blank once stopped
+    // with basemap_build_running this way).
+    // A build that finished while nobody was watching is also recorded without requesting again (a job requeued by reviveTileWatch).
+    const resumed = row.build_stage === "tiles" && row.tile_job_uid
+        ? await GetTileBasemapBuild(id, row.tile_job_uid).then(b => b?.status === "building" || b?.status === "active" ? row.tile_job_uid : null)
+        : null
+    if (!resumed) { await oneAtATime(id, signal, () => fetchDetails(id, row, signal, files)) }
+    // Master and source boundary versions at the time tiles are requested (when resuming, the earlier request time is unknown, so the time the build finished is used).
+    let builtAtStart = resumed ? null : currentBuiltWith(entry.def, await masterVersions())
+    const startedAt = resumed && row.build_progress?.step_started_at ? Date.parse(row.build_progress.step_started_at) : Date.now()
+    let tilesStartedAt = new Date(startedAt).toISOString()
+    let jobUid = resumed
+    if (jobUid) {
+        console.log("[GENERATED_BASEMAP]", `resumed watching the tile build of ${id}`, jobUid)
+    } else {
+        const posted = await PostTileBasemapBuild(id, GeneratedBasemapRequest(entry.def, entry.pack))
+        if ("running_job_uid" in posted) {
+            // The previous request's tile build is still running in tile-server (for example the api lost track and set error, then requested again).
+            // Keep watching that job instead of requesting again. The versions at request time are unknown, so, as when resuming above,
+            // the versions at the time the build finished are recorded.
+            jobUid = posted.running_job_uid
+            builtAtStart = null
+            console.log("[GENERATED_BASEMAP]", `adopted the running tile build of ${id}`, jobUid)
+        } else if ("job_uid" in posted) {
+            jobUid = posted.job_uid
+        } else {
+            throw new GeneratedBasemapError(TILE_REJECTED[posted.reason ?? ""] ?? "tile_server_error", 502, `${posted.reason ?? "tile-server"} (${posted.status})`)
+        }
+        await setProgress(id, "tiles", { tiles_done: 0, tiles_total: 0, step_started_at: tilesStartedAt }, jobUid)
+    }
+    const samples: TileSample[] = []
+    let lastPolledAt = Date.now()
+    for (;;) {
+        await new Promise(resolve => setTimeout(resolve, POLL_MS))
+        signal.throwIfAborted()
+        let build: Awaited<ReturnType<typeof GetTileBasemapBuild>>
+        try {
+            build = await GetTileBasemapBuild(id, jobUid)
+            lastPolledAt = Date.now()
+        } catch (e) {
+            const transient = e instanceof TableLayerError && (e.reason === "tile_server_unavailable" || e.reason === "tile_server_error")
+            if (!transient || Date.now() - lastPolledAt >= POLL_GRACE_MS) { throw e }
+            console.warn("[GENERATED_BASEMAP]", `could not read the tile build of ${id} (retrying)`, e.reason)
+            continue
+        }
+        if (!build) { throw new GeneratedBasemapError("tile_build_lost", 502) }
+        if (build.status === "building" && build.queued) {
+            // Waiting behind another basemap in tile-server (builds run one at a time). The step's elapsed time is counted from when the build starts.
+            tilesStartedAt = new Date().toISOString()
+            await setProgress(id, "tiles", { tiles_done: 0, tiles_total: 0, step_started_at: tilesStartedAt, queued: true, ...aheadLabel(build.queued_after) })
+            continue
+        }
+        if (build.status === "building") {
+            const done = Number(build.tiles_done ?? 0), total = Number(build.tiles_total ?? 0)
+            const eta = TilesEtaSeconds(samples, { at: Date.now(), done }, total)
+            await setProgress(id, "tiles", { tiles_done: done, tiles_total: total, step_started_at: tilesStartedAt, ...eta !== null ? { eta_seconds: eta } : {} })
+            continue
+        }
+        if (build.status === "error") { throw new GeneratedBasemapError("tile_build_failed", 502, `tile_build_failed: ${build.error_message ?? ""}`) }
+        await recordBuilt(id, build, builtHere(entry, builtAtStart ?? currentBuiltWith(entry.def, await masterVersions()), startedAt))
+        return
+    }
+})
+
+/** The body of an import job: puts a ready-made basemap in place, or sets the row to error (the previous version keeps being served). Does not throw. */
+export const ProcessGeneratedBasemapImport = (id: string, signal: AbortSignal, source: GeneratedBasemapImportSource): Promise<void> => runJob(id, async ({ def }) => {
+    const stepStartedAt = new Map<GeneratedImportStep, string>()
+    const report = (step: GeneratedImportStep, ratio?: number) => {
+        if (!stepStartedAt.has(step)) { stepStartedAt.set(step, new Date().toISOString()) }
+        return setProgress(id, "import", { step, ...ratio !== undefined ? { ratio } : {}, step_started_at: stepStartedAt.get(step) })
+    }
+    // One job per basemap runs at a time, so the directory is named after the basemap; what a stopped api left behind is removed first.
+    const dir = path.join(IngestTempRoot(), "generated_basemap_downloads", id)
+    try {
+        let ready: { package: BasemapPackage, pmtiles: string }
+        if (source.type === "prebuilt") {
+            const prebuilt = assertPrebuilt(def)
+            await rm(dir, { recursive: true, force: true })
+            await mkdir(dir, { recursive: true })
+            await report("downloading")
+            let lastAt = 0
+            ready = await DownloadBasemapPackage(def, prebuilt, dir, {
+                signal,
+                progress: ratio => {
+                    if (Date.now() - lastAt < PROGRESS_MS) { return }
+                    lastAt = Date.now()
+                    void report("downloading", ratio).catch(() => undefined)
+                },
+            })
+        } else {
+            ready = { package: await ReadBasemapPackage(source.description, def, source.pmtiles), pmtiles: source.pmtiles }
+        }
+        signal.throwIfAborted()
+        await report("sending")
+        const pkg = ready.package
+        const sent = await PutTileBasemapFile(id, _.pick(pkg, ["sha256", "bytes", "tile_count", "min_zoom", "max_zoom", "layers"]), ready.pmtiles, signal)
+        if (!("job_uid" in sent)) {
+            throw sent.reason === "basemap_file_invalid" ? new BasemapPackageError(sent.message ?? "the file was not accepted")
+                : new GeneratedBasemapError(TILE_REJECTED[sent.reason ?? ""] ?? "tile_server_error", 502, `${sent.reason ?? "tile-server"} (${sent.status})`)
+        }
+        await recordBuilt(id, sent, {
+            builtWith: pkg.built_with, elapsedMs: null,
+            origin: { kind: source.type === "prebuilt" ? "prebuilt" : "file", built_at: pkg.built_at, generator: pkg.generator },
+        })
+    } catch (e) {
+        throw importError(e)
+    } finally {
+        if (source.type === "prebuilt") { await rm(dir, { recursive: true, force: true }) }
+    }
+})
 
 // ------------------------------------------------------------------ queue (separate from imports and exports; one at a time)
 
@@ -737,7 +895,10 @@ const oneAtATime = async (id: string, signal: AbortSignal, f: () => Promise<void
 }
 
 /** upload_dir is the directory the passed files were moved to (removed when the job ends). */
-interface JobData { basemap_id: string, files?: Record<string, string[]>, upload_dir?: string }
+interface JobData { basemap_id: string, files?: Record<string, string[]>, import?: GeneratedBasemapImportSource, upload_dir?: string }
+
+/** Ids of the basemaps being imported by this process. */
+const importing = new Set<string>()
 
 let connection: IORedis | undefined
 let jobQueue: Queue<JobData> | undefined
@@ -758,9 +919,15 @@ export const StartGeneratedBasemapWorker = async (): Promise<boolean> => {
     if (worker) { return true }
     queue()
     worker = new PausableWorker<JobData>(GENERATED_BASEMAP_QUEUE_NAME, async (job: Job<JobData>, _token, signal) => {
+        const { basemap_id: id, import: source, files } = job.data
+        // An import still running in this process was handed out again as stalled: a second one would remove the files the first is reading.
+        if (source && importing.has(id)) { return }
+        if (source) { importing.add(id) }
+        const abort = signal ?? new AbortController().signal
         try {
-            await ProcessGeneratedBasemapBuild(job.data.basemap_id, signal ?? new AbortController().signal, job.data.files)
+            await (source ? ProcessGeneratedBasemapImport(id, abort, source) : ProcessGeneratedBasemapBuild(id, abort, files))
         } finally {
+            if (source) { importing.delete(id) }
             if (job.data.upload_dir) { await rm(job.data.upload_dir, { recursive: true, force: true }) }
         }
     }, {
