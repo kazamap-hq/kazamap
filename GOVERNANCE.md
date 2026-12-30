@@ -1,6 +1,89 @@
-# kazamap の運営 / Governance
+# Governance / kazamap の運営
 
-[English follows Japanese.](#english)
+[日本語は下にあります。](#japanese)
+
+## Who decides
+
+kazamap is run under a BDFL model: decisions are concentrated, participation (issues and discussion) is open.
+
+| Role | Person |
+|---|---|
+| Maintainer (final decisions) | Tasuku Kazama ([@tasukaz](https://github.com/tasukaz)) |
+
+If co-maintainers are added, this table will be updated and announced in the release notes.
+
+## How to take part: issues only
+
+We do not accept pull requests from outside contributors ([CONTRIBUTING.md](CONTRIBUTING.md)). kazamap runs on top of your database. As long as outside code is accepted, attacks that build trust over time and then slip in weakened code (as in the xz incident) cannot be ruled out structurally. We remove that path entirely: only the maintainers, and agents started by the maintainers, write code.
+
+Bug reports, feature requests and design feedback are all welcome as issues. Reporters are credited in the release notes.
+
+## Forks are welcome
+
+Not accepting pull requests closes the path for code coming *in*; it does not stop anyone from changing kazamap.
+
+A fork and a merged pull request differ in who is responsible for the code. A fork is your own copy, run at your own responsibility. A merged pull request becomes part of the official release, which people run on top of their databases because they trust kazamap; the maintainer carries that responsibility, so the maintainer writes and chooses what goes into it. "Anyone may copy and change it" and "the official release is curated" are compatible.
+
+- **Fork it and modify, extend, embed or sell it as you like.** No permission or notice is needed beyond the terms of the [Apache License 2.0](LICENSE).
+- You do not have to send your changes back. If you would like something upstreamed, describe the change in an issue and the maintainer will decide whether to implement it.
+- Please keep the name distinct, so that a fork is not mistaken for an official kazamap release (see "Name and trademarks").
+
+## How decisions are made
+
+- The design that users need to know, including the reasons behind it, is explained in the guides ([docs/guide/](docs/guide/)).
+- Major changes (configuration format, APIs, licensing, this document) are proposed in an issue before they are decided.
+- Decisions are made in public, not through private arrangements.
+
+## Response targets
+
+| Item | Target |
+|---|---|
+| AI summary and suggested labels on new issues | When the issue is opened |
+| Triage by the maintainer | Weekly |
+| Issues we decide not to address | Closed with a reason |
+| Vulnerability reports | Acknowledged within 7 days ([SECURITY.md](SECURITY.md)) |
+
+With a small team these targets may slip; we will say so in the issue when they do.
+
+## Our commitments
+
+### We will not move to a source-available license
+
+kazamap is licensed under the [Apache License 2.0](LICENSE).
+
+- **Future releases will always be published under an OSI-approved open source license.** We will not switch to source-available licenses such as SSPL, BSL or RSAL.
+- Licenses of releases already published cannot be revoked; every release remains usable under its own license.
+- If a license change ever becomes necessary, we will propose it in an issue at least 90 days in advance and explain why.
+
+Because we do not accept outside code, copyright in kazamap is concentrated with the maintainer, which technically makes a unilateral license change possible. That is exactly why this commitment is written down. This section will never be changed to weaken it.
+
+### No lock-in
+
+- **Self-hosting is first-class.** Every feature works without a hosted service.
+- **Nothing is sent out by default.** Error reports and the like are sent only if an administrator opts in during setup.
+- **No automatic updates.** New releases are announced on [GitHub Releases](https://github.com/kazamap-hq/kazamap/releases); watch the repository with Custom → Releases to be notified. Administrators decide whether to upgrade.
+- Releases that contain security fixes say so in the release notes, and are also announced through a GitHub Security Advisory and on X ([@kazamap_hq](https://x.com/kazamap_hq)).
+- Your data stays in your database, in a form other tools can read.
+
+### Watching our dependencies' licenses
+
+We keep an inventory of the licenses of everything we bundle or pull by default. If a dependency moves away from open source, we replace it with an OSI-licensed alternative (in 2026 we replaced Redis with Valkey for this reason).
+
+## Name and trademarks
+
+Use of the "kazamap" name and logo is described in [TRADEMARKS.md](TRADEMARKS.md). The code is free to use under Apache 2.0, but please do not use the name in a way that suggests an official release.
+
+## If the maintainer can no longer continue
+
+We will announce it in an issue and the release notes and archive the repository. The code is Apache 2.0, so anyone can fork it and carry on; if someone takes over the name, we will announce that too.
+
+## Changes to this document
+
+Changes to this document are proposed in an issue beforehand and listed in the release notes.
+
+---
+
+<a id="japanese"></a>
 
 この文書は、kazamap を誰がどう決めているか、利用者に何を約束するかを書いたものです。
 
@@ -85,86 +168,3 @@ kazamap は [Apache License 2.0](LICENSE) で公開しています。
 ## この文書の変更
 
 この文書を変えるときは、事前に issue で案を出し、変更をリリースノートに載せます。
-
----
-
-<a id="english"></a>
-
-## Who decides
-
-kazamap is run under a BDFL model: decisions are concentrated, participation (issues and discussion) is open.
-
-| Role | Person |
-|---|---|
-| Maintainer (final decisions) | Tasuku Kazama ([@tasukaz](https://github.com/tasukaz)) |
-
-If co-maintainers are added, this table will be updated and announced in the release notes.
-
-## How to take part: issues only
-
-We do not accept pull requests from outside contributors ([CONTRIBUTING.md](CONTRIBUTING.md)). kazamap runs on top of your database. As long as outside code is accepted, attacks that build trust over time and then slip in weakened code (as in the xz incident) cannot be ruled out structurally. We remove that path entirely: only the maintainers, and agents started by the maintainers, write code.
-
-Bug reports, feature requests and design feedback are all welcome as issues. Reporters are credited in the release notes.
-
-## Forks are welcome
-
-Not accepting pull requests closes the path for code coming *in*; it does not stop anyone from changing kazamap.
-
-A fork and a merged pull request differ in who is responsible for the code. A fork is your own copy, run at your own responsibility. A merged pull request becomes part of the official release, which people run on top of their databases because they trust kazamap; the maintainer carries that responsibility, so the maintainer writes and chooses what goes into it. "Anyone may copy and change it" and "the official release is curated" are compatible.
-
-- **Fork it and modify, extend, embed or sell it as you like.** No permission or notice is needed beyond the terms of the [Apache License 2.0](LICENSE).
-- You do not have to send your changes back. If you would like something upstreamed, describe the change in an issue and the maintainer will decide whether to implement it.
-- Please keep the name distinct, so that a fork is not mistaken for an official kazamap release (see "Name and trademarks").
-
-## How decisions are made
-
-- The design that users need to know, including the reasons behind it, is explained in the guides ([docs/guide/](docs/guide/)).
-- Major changes (configuration format, APIs, licensing, this document) are proposed in an issue before they are decided.
-- Decisions are made in public, not through private arrangements.
-
-## Response targets
-
-| Item | Target |
-|---|---|
-| AI summary and suggested labels on new issues | When the issue is opened |
-| Triage by the maintainer | Weekly |
-| Issues we decide not to address | Closed with a reason |
-| Vulnerability reports | Acknowledged within 7 days ([SECURITY.md](SECURITY.md)) |
-
-With a small team these targets may slip; we will say so in the issue when they do.
-
-## Our commitments
-
-### We will not move to a source-available license
-
-kazamap is licensed under the [Apache License 2.0](LICENSE).
-
-- **Future releases will always be published under an OSI-approved open source license.** We will not switch to source-available licenses such as SSPL, BSL or RSAL.
-- Licenses of releases already published cannot be revoked; every release remains usable under its own license.
-- If a license change ever becomes necessary, we will propose it in an issue at least 90 days in advance and explain why.
-
-Because we do not accept outside code, copyright in kazamap is concentrated with the maintainer, which technically makes a unilateral license change possible. That is exactly why this commitment is written down. This section will never be changed to weaken it.
-
-### No lock-in
-
-- **Self-hosting is first-class.** Every feature works without a hosted service.
-- **Nothing is sent out by default.** Error reports and the like are sent only if an administrator opts in during setup.
-- **No automatic updates.** New releases are announced on [GitHub Releases](https://github.com/kazamap-hq/kazamap/releases); watch the repository with Custom → Releases to be notified. Administrators decide whether to upgrade.
-- Releases that contain security fixes say so in the release notes, and are also announced through a GitHub Security Advisory and on X ([@kazamap_hq](https://x.com/kazamap_hq)).
-- Your data stays in your database, in a form other tools can read.
-
-### Watching our dependencies' licenses
-
-We keep an inventory of the licenses of everything we bundle or pull by default. If a dependency moves away from open source, we replace it with an OSI-licensed alternative (in 2026 we replaced Redis with Valkey for this reason).
-
-## Name and trademarks
-
-Use of the "kazamap" name and logo is described in [TRADEMARKS.md](TRADEMARKS.md). The code is free to use under Apache 2.0, but please do not use the name in a way that suggests an official release.
-
-## If the maintainer can no longer continue
-
-We will announce it in an issue and the release notes and archive the repository. The code is Apache 2.0, so anyone can fork it and carry on; if someone takes over the name, we will announce that too.
-
-## Changes to this document
-
-Changes to this document are proposed in an issue beforehand and listed in the release notes.

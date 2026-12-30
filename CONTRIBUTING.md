@@ -1,6 +1,35 @@
-# kazamap への参加 / Contributing
+# Contributing / kazamap への参加
 
-[English follows Japanese.](#english)
+[日本語は下にあります。](#japanese)
+
+## We do not accept pull requests
+
+kazamap is "open source, not open contribution" (the same model as SQLite). **Pull requests from outside contributors are closed regardless of their content**, including typo fixes. This keeps third-party code out of software that runs on top of your database, and keeps copyright and licensing (Apache 2.0) simple.
+
+## Please open an issue instead
+
+Bug reports, feature requests and documentation fixes are all welcome as issues. The maintainers (and agents started by the maintainers) do the implementation.
+
+Before you write a request or an opinion on the design, [the design on one page](docs/design-overview.md) helps you write it in a form that fits kazamap. If an AI writes the issue for you, give it that page.
+
+For bug reports, please include the version, what you did and what happened, steps to reproduce, your setup (bundled or existing DB, RDS or not, authentication type, regional packs) and any error codes or logs.
+
+Do **not** include passwords, API keys, connection strings, tokens, real user data or personal information. Report **vulnerabilities** through [SECURITY.md](SECURITY.md), not in issues.
+
+How issues are handled:
+
+- The maintainers read each issue and decide whether and how to act on it.
+- Accepted issues are implemented by the maintainers or by agents they start.
+- Issues we decide not to address are closed with a reason.
+- Reporters are credited in the release notes of the release that addresses their issue.
+
+By opening an issue, you agree that its contents (including code snippets) may be incorporated into kazamap under the [Apache License 2.0](LICENSE). If you paste someone else's code, please state its source and license.
+
+Regional plugin packs live in separate repositories, and **those repositories do accept pull requests** (see the `CONTRIBUTING.md` of each pack). See [docs/plugins/](docs/plugins/) for how to build a pack.
+
+---
+
+<a id="japanese"></a>
 
 ## プルリクエストは受け付けていません
 
@@ -49,32 +78,3 @@ issue に書いたコード片・設定・文章は、kazamap に取り込まれ
 ## 質問・相談
 
 使い方の質問や、設計についての相談も issue で受け付けます（Discussions を開いたら、そちらに移します）。
-
----
-
-<a id="english"></a>
-
-## We do not accept pull requests
-
-kazamap is "open source, not open contribution" (the same model as SQLite). **Pull requests from outside contributors are closed regardless of their content**, including typo fixes. This keeps third-party code out of software that runs on top of your database, and keeps copyright and licensing (Apache 2.0) simple.
-
-## Please open an issue instead
-
-Bug reports, feature requests and documentation fixes are all welcome as issues. The maintainers (and agents started by the maintainers) do the implementation.
-
-Before you write a request or an opinion on the design, [the design on one page](docs/design-overview.md) helps you write it in a form that fits kazamap. If an AI writes the issue for you, give it that page.
-
-For bug reports, please include the version, what you did and what happened, steps to reproduce, your setup (bundled or existing DB, RDS or not, authentication type, regional packs) and any error codes or logs.
-
-Do **not** include passwords, API keys, connection strings, tokens, real user data or personal information. Report **vulnerabilities** through [SECURITY.md](SECURITY.md), not in issues.
-
-How issues are handled:
-
-- The maintainers read each issue and decide whether and how to act on it.
-- Accepted issues are implemented by the maintainers or by agents they start.
-- Issues we decide not to address are closed with a reason.
-- Reporters are credited in the release notes of the release that addresses their issue.
-
-By opening an issue, you agree that its contents (including code snippets) may be incorporated into kazamap under the [Apache License 2.0](LICENSE). If you paste someone else's code, please state its source and license.
-
-Regional plugin packs live in separate repositories, and **those repositories do accept pull requests** (see the `CONTRIBUTING.md` of each pack). See [docs/plugins/](docs/plugins/) for how to build a pack.
