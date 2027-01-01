@@ -46,7 +46,7 @@ jobs:
           # SECURITY (pack review): only a SHA is accepted. A branch name would look as if the PR author could choose another core version
           printf '%s' "$REF" | grep -Eq '^[0-9a-f]{40}$' || { echo "::error::kazamap-ref must be a 40-character SHA"; exit 1; }
 
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: ${{ inputs.kazamap-repository }}
           ref: ${{ inputs.kazamap-ref }}
@@ -55,7 +55,7 @@ jobs:
 
       # The version of the PR (on push, that version). --base uses the target branch, so fetch the full history
       # (a shallow clone cannot read the base and gives L4)
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           path: pack
@@ -77,7 +77,7 @@ jobs:
           mv pack "kazamap/plugins/$id"
           printf 'id=%s\n' "$id" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
 
@@ -118,7 +118,7 @@ jobs:
           exit $status
 
       # Upload the artifact even if the check fails (the gate sees that it failed and reports failure)
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always() && steps.pack.outputs.id != ''
         with:
           name: pack-judge
@@ -148,20 +148,20 @@ jobs:
       KAZAMAP_CONTRACT_PG_URL: postgres://kazamap:kazamap@localhost:5432/postgres
       PACK_ID: ${{ needs.judge.outputs.pack-id }}
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: ${{ inputs.kazamap-repository }}
           ref: ${{ inputs.kazamap-ref }}
           path: kazamap
           persist-credentials: false
 
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           path: kazamap/plugins/${{ needs.judge.outputs.pack-id }}
           persist-credentials: false
 
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
 
