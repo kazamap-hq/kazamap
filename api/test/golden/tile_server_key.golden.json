@@ -1,0 +1,117 @@
+{
+  "no key file": {
+    "before": "none",
+    "created": false,
+    "after": "none",
+    "files": null,
+    "mode": null
+  },
+  "env set": {
+    "before": "env",
+    "created": false,
+    "after": "env",
+    "files": [],
+    "mode": null
+  },
+  "first start": {
+    "before": "none",
+    "created": true,
+    "after": "random",
+    "files": [
+      "api.key"
+    ],
+    "mode": "600"
+  },
+  "second start": {
+    "before": "random",
+    "created": false,
+    "after": "random",
+    "files": [
+      "api.key"
+    ],
+    "mode": "600",
+    "kept": true
+  },
+  "empty file": {
+    "before": "none",
+    "created": true,
+    "after": "random",
+    "files": [
+      "api.key"
+    ],
+    "mode": "600"
+  },
+  "directory not writable": {
+    "before": "none",
+    "created": "throws EACCES",
+    "after": "none",
+    "files": [],
+    "mode": null
+  },
+  "the created key is weak": false,
+  "several at once": {
+    "created_by": 1,
+    "keys": 1,
+    "shape": "random",
+    "files": [
+      "api.key"
+    ]
+  },
+  "tile-server, POST /setup": {
+    "without a key": {
+      "key": "random",
+      "the key in the file": 422,
+      "the env key": 401,
+      "no key": 401,
+      "an empty key": 401,
+      "undefined as text": 401,
+      "logs_creation": true,
+      "logs_key": false,
+      "warns_no_key": false
+    },
+    "without a key, TILE_SERVER_AUTH=none": {
+      "key": "random",
+      "the key in the file": 422,
+      "the env key": 401,
+      "no key": 401,
+      "an empty key": 401,
+      "undefined as text": 401,
+      "logs_creation": true,
+      "logs_key": false,
+      "warns_no_key": false
+    },
+    "env set, with a file": {
+      "key": "random",
+      "the key in the file": 401,
+      "the env key": 422,
+      "no key": 401,
+      "an empty key": 401,
+      "undefined as text": 401,
+      "logs_creation": false,
+      "logs_key": false,
+      "warns_no_key": false
+    },
+    "serve-only": {
+      "key": "none",
+      "the key in the file": null,
+      "the env key": 404,
+      "no key": 404,
+      "an empty key": 404,
+      "undefined as text": 404,
+      "logs_creation": false,
+      "logs_key": false,
+      "warns_no_key": false
+    },
+    "without a key, directory not writable": {
+      "key": "none",
+      "the key in the file": null,
+      "the env key": 401,
+      "no key": 401,
+      "an empty key": 401,
+      "undefined as text": 401,
+      "logs_creation": false,
+      "logs_key": false,
+      "warns_no_key": true
+    }
+  }
+}

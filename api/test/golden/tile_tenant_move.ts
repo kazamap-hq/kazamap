@@ -121,6 +121,8 @@ const normalize = (text: string): string[] => ports(text.replace(/\x1b\[[0-9;]*m
     .replace(/[0-9a-f]{16}…/g, "<sha256>…")
     .replace(/\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z/g, "<time>")
     .replace(new RegExp(`(?<![\\w/.-])${SU_USER}(?![\\w/.-])`, "g"), "<su>")
+    // The size includes the certificate in ssl.ca, which differs between OpenSSL and LibreSSL
+    .replace(/would be \d+ bytes/g, "would be <bytes> bytes")
     // Drop the hint that changes with the Node version ("; if the root CA is installed locally, ...").
     .replace(/; if the root CA [^)]*\)/g, ")")
     .split("\n").map(l => l.trimEnd()).filter(l => l.trim())

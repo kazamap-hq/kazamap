@@ -1,6 +1,7 @@
 import { timingSafeEqual } from "node:crypto"
 import { Request, Response, NextFunction } from "express"
 import _ from "ansuko"
+import { TileServerApiKey } from "kazamap-shared/helpers/tile_server_key"
 import { AUTH_MODES, KeyDigest, MatchesTenantKey, TenantAuth } from "@src/manager/servers"
 import { TenantRequest } from "./tenant"
 
@@ -36,25 +37,23 @@ export const BearerOf = (req: Request): string | null => {
 }
 
 /**
- * Whether the bearer matches the key in the env (an empty key matches nothing). Trimmed like the API does (the API sends trimmed values),
+ * Whether the bearer matches the key (an empty key matches nothing). Keys are trimmed like the API does (the API sends trimmed values),
  * so trailing whitespace in .env does not cause a mismatch.
  */
-const matchesEnvKey = (envName: string, bearer: string | null): boolean => {
-    const key = _.trim(process.env[envName])
-    return Boolean(key && bearer !== null && timingSafeEqual(KeyDigest(bearer), KeyDigest(key)))
-}
+const matchesKey = (key: string | undefined, bearer: string): boolean =>
+    Boolean(key && timingSafeEqual(KeyDigest(bearer), KeyDigest(key)))
 
 /**
- * Whether the bearer matches the admin key (TILE_SERVER_API_KEY). In serve-only mode there are no management endpoints,
+ * Whether the bearer matches the admin key (TILE_SERVER_API_KEY, or the key file when it is empty). In serve-only mode there are no management endpoints,
  * so it only unlocks the status details.
  */
-export const MatchesAdminKey = (bearer: string | null): boolean => matchesEnvKey("TILE_SERVER_API_KEY", bearer)
+export const MatchesAdminKey = (bearer: string | null): boolean => bearer !== null && matchesKey(TileServerApiKey(), bearer)
 
 /**
  * Whether the bearer matches the monitoring token (TILE_SERVER_STATUS_TOKEN). It only shows the status details and has no effect
  * on management endpoints or layers, so a leaked token cannot touch layers.
  */
-export const MatchesStatusToken = (bearer: string | null): boolean => matchesEnvKey("TILE_SERVER_STATUS_TOKEN", bearer)
+export const MatchesStatusToken = (bearer: string | null): boolean => bearer !== null && matchesKey(_.trim(process.env.TILE_SERVER_STATUS_TOKEN), bearer)
 
 /**
  * Bearer authentication with a single shared secret, `TILE_SERVER_API_KEY`.

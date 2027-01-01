@@ -31,7 +31,7 @@ In the top box, decide the following, then click "Start with defaults".
 | Countries and regions | The countries and regions whose public data and regional features you use. Pre-selected from your browser's language. You can choose more than one |
 | Map (basemaps and fonts) | The basemaps and the label fonts. Open it to change them |
 | Error reports | Whether errors can be sent to the kazamap developers. You cannot start until you choose |
-| Blank administrative map | Shown only when one can be built for the chosen countries and regions. Building it takes from tens of minutes to hours |
+| Blank administrative map | Shown only when there is one for the chosen countries and regions. When a ready-made one exists, downloading it is selected from the start. Building it on this server instead takes from tens of minutes to hours. You can also add it later ([System settings](system-settings.md) §8.2) |
 | Town and street search | Shown only when available for the chosen countries and regions. Lets the map search find towns and street addresses ([Searching for a place on the map](map-search.md)) |
 | Other fonts | Adds fonts (a zip of pbf files) for the text on maps, for example for Chinese (Simplified / Traditional) or Korean glyphs. Choosing a zip starts uploading it to the server right away. You cannot click "Start with defaults" until the upload finishes ([Adding fonts](fonts.md)) |
 
@@ -87,7 +87,7 @@ When it finishes, "Some values need to be saved" appears (the bundled DB's passw
 
 If config secrets were encrypted, where the key is stored is shown too. Back up the key separately from the config.
 
-If you chose the blank map or town and street search, their build progress is shown too. You can move on without waiting; they keep building in the background. If you added fonts, any fonts that could not be added are listed too (you can add them again under "Fonts" in System settings).
+If you chose the blank map or town and street search, their progress is shown too. You can move on without waiting; they continue in the background. If you added fonts, any fonts that could not be added are listed too (you can add them again under "Fonts" in System settings).
 
 ### 5.2 If it fails
 

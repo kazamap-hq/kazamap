@@ -38,6 +38,7 @@ import { RowsFilter, RowsKeyKind, TABLE_LAYER_KEY_PROPERTY, TABLE_OVERVIEW_SETTI
 import { KazaLayer, NormalizeLayer, RepresentativeColor, ValidateLayers } from "kazamap-shared/style"
 import { IsLayerDrawable } from "kazamap-shared/style/export"
 import _ from "ansuko"
+import { TileServerApiKey } from "kazamap-shared/helpers/tile_server_key"
 import { Readable } from "node:stream"
 import { pipeline } from "node:stream/promises"
 import pg from "pg"
@@ -969,7 +970,7 @@ let overviewBackfillRun = 0
  * SECURITY (authorization): the owner's event carries only userInfo.user (uid, role, pgRole), which is all prepareSource uses (it is not an HTTP request).
  */
 export const BackfillSavedLayerOverviews = async (): Promise<void> => {
-    if (!_.trim(process.env.TILE_SERVER_INTERNAL_URL) || !_.trim(process.env.TILE_SERVER_API_KEY) || !ValidConfig()) { return }
+    if (!_.trim(process.env.TILE_SERVER_INTERNAL_URL) || !TileServerApiKey() || !ValidConfig()) { return }
     const mine = ++overviewBackfillRun
     const rows = await _.swallow(() => Rows<LayerRow>(
         `SELECT uid, name, source_kind, created_user_uid, table_uid, table_structure_hash, query, search_path, pg_role, geom_column, style, color, properties, tags,

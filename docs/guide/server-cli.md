@@ -48,7 +48,7 @@ When the status changes, the api writes one `[STATUS]` line to its log.
 
 ## 3. Looking at and cleaning the queues
 
-The api has four queues: `ingest` (imports), `data_export` (data exports), `generated_basemap` (building blank basemaps) and `geocode_places` (building the place and address data for map search).
+The api has four queues: `ingest` (imports), `data_export` (data exports), `generated_basemap` (building, downloading and adding blank basemaps) and `geocode_places` (building the place and address data for map search).
 
 ```bash
 # Counts

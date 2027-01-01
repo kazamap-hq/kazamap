@@ -10,10 +10,12 @@ wizard in the browser and decide them there (nothing to enter for the bundled se
 When the wizard finishes, api also calls tile-server's `POST /setup`, so tile-server is initialized at the same time.
 
 ```bash
-cp .env.example .env   # set TILE_SERVER_API_KEY (everything else is optional)
 docker compose up --build
 # → open http://localhost:8080 and finish the wizard
 ```
+
+No `.env` is needed. To change ports or other options, copy `.env.example` to `.env` and edit it.
+The key between api and tile-server (`TILE_SERVER_API_KEY`) is created on the first start, in the `tile_api_key` volume; a value in `.env` always wins over it.
 
 The entry point (steps up to the build) is [`installation/README.md`](../installation/README.md). To choose ports, BYO, whether to run render and the tuning options and get a `.env` and `docker-compose.override.yml`, use the compose page [`installation/customize/quick-compose.html`](../installation/customize/quick-compose.html) (the same page is on the website at `/start/compose/`).
 
@@ -137,7 +139,7 @@ Only tile-server can bootstrap itself from env: pass `DATABASE_URL` and it gener
 | webui (standard) | http://localhost:8080 | nginx. Proxies `/api/` and `/tiles/` |
 | webui (development) | http://localhost:5174 | vite dev server (HMR) |
 | api | http://localhost:3000 | |
-| tile-server | http://localhost:3030 | Admin endpoints use Bearer auth with `TILE_SERVER_API_KEY` |
+| tile-server | http://localhost:3030 | Admin endpoints use Bearer auth with `TILE_SERVER_API_KEY`, or with the created key when it is empty (`docker compose exec tile cat /var/lib/kazamap-tile-api-key/api.key`) |
 | db (bundled PostGIS) | localhost:5433 | Change with `BUILTIN_DB_PORT`. By default only on the host's 127.0.0.1 (`BUILTIN_DB_BIND_ADDRESS`) |
 | redis-app | development only, localhost:6380 | For api (the image is Valkey) |
 | redis-tile | development only, localhost:6381 | For tile-server only (the image is Valkey) |
@@ -169,7 +171,7 @@ tile-server has its own compose file and can start without the kazamap stack
 
 ```bash
 cd ../tile-server
-cp .env.example .env   # set DATABASE_URL / TILE_SERVER_API_KEY
+cp .env.example .env   # set DATABASE_URL
 docker compose up --build
 ```
 

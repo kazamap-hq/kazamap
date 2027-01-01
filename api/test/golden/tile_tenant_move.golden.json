@@ -264,7 +264,7 @@
     "10a exceeds 4 KB": {
       "code": 1,
       "error": [
-        "[tenant move] the new value of SSM parameter /golden/tm/tenants/10-m would be 5689 bytes, over the 4096 bytes of a Standard parameter; nothing changed. Move some tenants to other parameters (TILE_SERVER_SERVERS_SSM ending with /)"
+        "[tenant move] the new value of SSM parameter /golden/tm/tenants/10-m would be <bytes> bytes, over the 4096 bytes of a Standard parameter; nothing changed. Move some tenants to other parameters (TILE_SERVER_SERVERS_SSM ending with /)"
       ],
       "nothing written": true,
       "destination unchanged": true

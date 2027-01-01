@@ -1,7 +1,7 @@
 import clc from "cli-color"
 import _ from "ansuko"
 import { AllowsKeylessStrict, AllowsWeakKey, First, GetSqlMode, GetSystemSchemaName, IsDbSwitchedError, RenderClient, RenderConnectionUser, RollbackAndRelease, Rows } from "kazamap-shared/helpers/db"
-import { IsWeakTileServerApiKey } from "kazamap-shared/helpers/tile_server_key"
+import { IsWeakTileServerApiKey, TileServerApiKey } from "kazamap-shared/helpers/tile_server_key"
 import { TileSystemSchemaTooLong, WarnSystemSchemaAcl } from "kazamap-shared/helpers/schema_acl"
 import { WarnRenderUser, WarnRoleLogins } from "kazamap-shared/helpers/role_check"
 import { CacheSchemaName, FallBackFromRender, IgnoresPgRole, KeylessStrictError, PgErrorCode, ResetRenderFallback, RestoreRenderLogin, RoleModeError, WarnPostgisSchemaAcl, WeakKeyStrictError } from "./layer_sql"
@@ -256,7 +256,7 @@ export const WarnDbSetup = async (): Promise<void> => {
             // tenants store api_key_sha256, and a hash cannot tell whether the key is weak.
             const weakKeyError = WeakKeyStrictError()
             if (weakKeyError) { console.error("[CONFIG]", clc.red(`${weakKeyError}. Layers and tiles respond 503 until it is fixed.`)) }
-            else if (GetSqlMode() === "strict" && AuthMode() === "key" && !IsServeMode() && AllowsWeakKey() && IsWeakTileServerApiKey(process.env.TILE_SERVER_API_KEY)) {
+            else if (GetSqlMode() === "strict" && AuthMode() === "key" && !IsServeMode() && AllowsWeakKey() && IsWeakTileServerApiKey(TileServerApiKey())) {
                 console.warn("[SECURITY]", clc.yellow(`${ConfigLabel()} allow_weak_key: true: strict mode with a weak TILE_SERVER_API_KEY (shorter than 32 characters, or the example value). `
                     + "Anyone who guesses it becomes the tile-server admin and can choose a layer's DB role; use a long random value (openssl rand -hex 32)."))
             }

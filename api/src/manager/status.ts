@@ -3,6 +3,7 @@ import { Request, Response } from "express"
 import { Queue } from "bullmq"
 import type IORedis from "ioredis"
 import _ from "ansuko"
+import { TileServerApiKey } from "kazamap-shared/helpers/tile_server_key"
 import clc from "cli-color"
 import { GetClient, GetSystemPrefix, GetSystemSchemaName, ValidConfig as DBValidConfig } from "kazamap-shared/helpers/db"
 import { Client as RedisClient, ValidConfig as RedisValidConfig } from "kazamap-shared/helpers/redis"
@@ -254,7 +255,7 @@ export const ReadApiQueueCounts = async (): Promise<Record<string, QueueReport> 
 const checkTileServer = async (): Promise<TileServerReport | null> => {
     const url = _.trim(process.env.TILE_SERVER_INTERNAL_URL)
     if (!url) { return null }
-    const key = _.trim(process.env.TILE_SERVER_API_KEY)
+    const key = TileServerApiKey()
     const started = Date.now()
     try {
         const res = await fetch(`${url.replace(/\/+$/, "")}/status`, {

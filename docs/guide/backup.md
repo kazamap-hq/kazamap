@@ -25,6 +25,7 @@ Also keep these two files from `stack/`, if you have them: `.env` and `docker-co
 These need no backup:
 
 - `ingest_temp`: temporary files of imports
+- `tile_api_key`: the key between the api and the tile-server, when `TILE_SERVER_API_KEY` is not in `.env`. If it is lost, the tile-server creates a new one on its next start
 - Redis (Valkey): people have to sign in again, and jobs that were waiting are gone. Scheduled imports are registered again from the database when the api starts
 - Tiles written to S3 or another destination: they are not in the volumes. Protect them at the destination
 

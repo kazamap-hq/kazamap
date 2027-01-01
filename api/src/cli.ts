@@ -3,6 +3,7 @@ import "ansuko/plugins/prototype"
 import { parseArgs } from "node:util"
 import { createInterface } from "node:readline/promises"
 import _ from "ansuko"
+import { TileServerApiKey } from "kazamap-shared/helpers/tile_server_key"
 import clc from "cli-color"
 import { Close as DBClose, First, ValidConfig as DBValidConfig } from "kazamap-shared/helpers/db"
 import { Close as RedisClose, ValidConfig as RedisValidConfig } from "kazamap-shared/helpers/redis"
@@ -514,7 +515,7 @@ const userResetPassword = async (args: string[]): Promise<number> => {
 const rasterStylesResend = async (args: string[]): Promise<number> => {
     const { values } = parseArgs({ args, options: { ...yesOption, layer: { type: "string", multiple: true }, map: { type: "string", multiple: true } }, strict: true })
     requireDb()
-    if (!_.trim(process.env.TILE_SERVER_INTERNAL_URL) || !_.trim(process.env.TILE_SERVER_API_KEY)) {
+    if (!_.trim(process.env.TILE_SERVER_INTERNAL_URL) || !TileServerApiKey()) {
         fail("TILE_SERVER_INTERNAL_URL and TILE_SERVER_API_KEY are needed to reach the tile-server")
     }
     const uids = values.layer?.map(u => u.trim()).filter(Boolean) ?? []

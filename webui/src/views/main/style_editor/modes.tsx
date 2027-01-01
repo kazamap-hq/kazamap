@@ -434,7 +434,8 @@ const ClassifyFormBody = ({ ramp, saved, kind, def, value, interpolated, onApply
                         label={L.palette}
                         value={palette.id}
                         onChange={e => update({ palette: e.target.value })}
-                        sx={{ ...fieldSx, flex: 1 }}
+                        // The sample is lower than a line of text, so it is centered in the field (otherwise it sits at the top and overlaps the label)
+                        sx={{ ...fieldSx, flex: 1, "& .MuiSelect-select": { display: "flex", alignItems: "center" } }}
                         slotProps={{ select: { renderValue: id => <PaletteSwatch palette={paletteById(id as string)} reverse={form.reverse} /> } }}
                     >
                         {palettes.map(p => (
