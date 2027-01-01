@@ -18,6 +18,7 @@
 // - Even with a matching CA (--ca), a certificate that does not name the IP and has no --servername stops (the certificate's name is used only when the self-signed certificate itself is trusted).
 // - With a matching fingerprint, the certificate CN becomes servername and the PEM is written directly into ca. tenant list is ok over TLS.
 // - Moving to a destination that can be verified with the current ssl.ca does not ask.
+// - A certificate that names the IP is verified against the IP: no servername is needed or written. One that names another IP is refused.
 // - When servers.yaml is an SSM hierarchy (a fake SSM is pointed to with AWS_ENDPOINT_URL_SSM, so nothing reaches AWS):
 // - If the value after writing exceeds the tier limit (standard 4 KB), it stops before preparing.
 // - After preparing, the version is read again just before writing, and nothing is written if it changed from the version read.
@@ -38,6 +39,7 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import * as yaml from "js-yaml"
 import pg from "pg"
+import { VerifyPgTls } from "../../../tile-server/src/manager/pg_tls"
 import { compareGolden, SUPERUSER_URL } from "./common"
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
@@ -119,6 +121,8 @@ const normalize = (text: string): string[] => ports(text.replace(/\x1b\[[0-9;]*m
     .replace(/[0-9a-f]{16}…/g, "<sha256>…")
     .replace(/\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z/g, "<time>")
     .replace(new RegExp(`(?<![\\w/.-])${SU_USER}(?![\\w/.-])`, "g"), "<su>")
+    // The size includes the certificate in ssl.ca, which differs between OpenSSL and LibreSSL
+    .replace(/would be \d+ bytes/g, "would be <bytes> bytes")
     // Drop the hint that changes with the Node version ("; if the root CA is installed locally, ...").
     .replace(/; if the root CA [^)]*\)/g, ")")
     .split("\n").map(l => l.trimEnd()).filter(l => l.trim())
@@ -247,13 +251,16 @@ const run = async () => {
     const certDir = path.join(tmp, "certs")
     mkdirSync(certDir)
     const CN = "golden-pg.local"
-    const makeCert = (name: string, cn: string) => {
+    const makeCert = (name: string, cn: string, san?: string) => {
         execFileSync("openssl", ["req", "-x509", "-newkey", "rsa:2048", "-nodes", "-days", "1", "-subj", `/CN=${cn}`,
+            ...(san ? ["-addext", `subjectAltName=${san}`] : []),
             "-keyout", path.join(certDir, `${name}.key`), "-out", path.join(certDir, `${name}.pem`)], { stdio: "ignore" })
         return { key: readFileSync(path.join(certDir, `${name}.key`)), cert: readFileSync(path.join(certDir, `${name}.pem`), "utf-8"), path: path.join(certDir, `${name}.pem`) }
     }
     const server = makeCert("server", CN)
     const other = makeCert("other", "golden-other.local")
+    // The certificate the relay presents
+    let presented = server
     const fingerprint = new X509Certificate(server.cert).fingerprint256
     let tlsSessions = 0
     const sockets = new Set<Socket>()
@@ -264,7 +271,7 @@ const run = async () => {
         sock.once("data", (head: Buffer) => {
             if (head.length !== 8 || head.readInt32BE(4) !== 80877103) { sock.destroy(); return }
             sock.write("S")
-            const secure = new TLSSocket(sock, { isServer: true, key: server.key, cert: server.cert })
+            const secure = new TLSSocket(sock, { isServer: true, key: presented.key, cert: presented.cert })
             secure.on("error", () => {})
             secure.once("secure", () => {
                 tlsSessions++
@@ -417,6 +424,24 @@ const run = async () => {
         } finally {
             extraEnv = {}
             await new Promise(resolve => ssm.close(resolve))
+        }
+
+        // 11 The certificate names the IP (subjectAltName). The current ssl.servername is dropped, because the IP itself is checked.
+        const toB = ["tenant", "move", "city-m", "--database", DB_B, "--system-role", ROLES.owner2.name, "--su-user", SU_USER, "--yes", "--no-reload", "--allow-missing-select"]
+        presented = makeCert("other-ip", CN, "IP:127.0.0.2")
+        const otherIp = await VerifyPgTls("127.0.0.1", relayPort, { ca: presented.cert })
+        presented = makeCert("ip", CN, "IP:127.0.0.1")
+        const byIp = await cli(...toB, "--ca", presented.path)
+        const { ca: ipCa, ...ipSsl } = dbOf().ssl as { ca?: string }
+        out["11 certificate that names the IP"] = {
+            "names another IP (no servername)": otherIp,
+            "names the IP": {
+                code: byIp.code,
+                "output": byIp.stdout.filter(l => /TLS verified/.test(l) || l.startsWith("[tenant move] done")),
+                "error": byIp.stderr,
+                "written ssl": { ...ipSsl, ca: ipCa === presented.cert ? "(as in ip.pem)" : ipCa },
+                "tenant list": (await cli("tenant", "list")).stdout,
+            },
         }
     } finally {
         for (const s of sockets) { s.destroy() }

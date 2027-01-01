@@ -264,7 +264,7 @@
     "10a exceeds 4 KB": {
       "code": 1,
       "error": [
-        "[tenant move] the new value of SSM parameter /golden/tm/tenants/10-m would be 5689 bytes, over the 4096 bytes of a Standard parameter; nothing changed. Move some tenants to other parameters (TILE_SERVER_SERVERS_SSM ending with /)"
+        "[tenant move] the new value of SSM parameter /golden/tm/tenants/10-m would be <bytes> bytes, over the 4096 bytes of a Standard parameter; nothing changed. Move some tenants to other parameters (TILE_SERVER_SERVERS_SSM ending with /)"
       ],
       "nothing written": true,
       "destination unchanged": true
@@ -340,6 +340,33 @@
         "[tenant move] SSM parameter /golden/tm/tenants/10-m is now version 8, not 7: someone else wrote it at the same time. Compare versions 7..8 (aws ssm get-parameter-history --name '/golden/tm/tenants/10-m' --with-decryption), fix the value, then run kazamap-tile reload"
       ],
       "reload not run": true
+    }
+  },
+  "11 certificate that names the IP": {
+    "names another IP (no servername)": "Hostname/IP does not match certificate's altnames: IP: 127.0.0.1 is not in the cert's list: 127.0.0.2",
+    "names the IP": {
+      "code": 0,
+      "output": [
+        "[tenant move] TLS verified (--ca)",
+        "[tenant move] done servers.yaml now points city-m to <relay>/golden_tm_b (previous file saved as servers.yaml.bak)"
+      ],
+      "error": [
+        "[Setup] render_select: not granted (missing in this DB): golden_tm_data.extra"
+      ],
+      "written ssl": {
+        "ca": "(as in ip.pem)"
+      },
+      "tenant list": [
+        "OK city-m (/v1/city-m/)",
+        "   target <relay>/golden_tm_b (schema golden_tm_tile), auth=none, role_mode=switch",
+        "   version ok",
+        "   render user ok",
+        "NG city-n (/v1/city-n/)",
+        "   target <host>:<port>/golden_tm_a (schema golden_tm_n), auth=none, role_mode=switch",
+        "   version uninitialized (system v0, DB none, tile-server <latest>)",
+        "   to run: kazamap-tile tenant setup city-n [--su-user <admin user>]",
+        "   render user none (user SQL runs as the connection user / pg_role)"
+      ]
     }
   },
   "08 no password printed": 0,

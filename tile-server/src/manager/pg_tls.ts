@@ -85,6 +85,7 @@ export interface PgSslOptions { ca?: string, servername?: string, cert?: string,
  * Whether a connection verified the same way as pg succeeds with these ssl settings.
  * SECURITY (TLS): never falls back to rejectUnauthorized: false.
  * As in pg (lib/connection.js), when host is a name the servername is host; ssl.servername only applies when connecting by IP.
+ * When connecting by IP without ssl.servername, the certificate must name that IP.
  * Returns null on success, otherwise the reason.
  */
 export const VerifyPgTls = async (host: string, port: number, ssl: PgSslOptions, timeoutMs = DEFAULT_TIMEOUT_MS): Promise<string | null> => {
@@ -103,6 +104,8 @@ export const VerifyPgTls = async (host: string, port: number, ssl: PgSslOptions,
         const secure = await handshake(socket, {
             ...(ssl.ca ? { ca: ssl.ca } : {}), ...(ssl.cert ? { cert: ssl.cert } : {}), ...(ssl.key ? { key: ssl.key } : {}),
             rejectUnauthorized: true,
+            // The name checked is servername, then host. Without host, Node.js checks "localhost" when connecting by IP
+            host,
             ...(isIP(host) === 0 ? { servername: host } : ssl.servername ? { servername: ssl.servername } : {}),
         }, timeoutMs)
         secure.destroy()
