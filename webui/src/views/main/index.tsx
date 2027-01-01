@@ -629,7 +629,10 @@ const MainContent = () => {
     }, [editing, mapSection, previewShown, previewNonce, hideAuthoring, mapStrip, narrow, narrowMap, splitWidth, authoringMinWidth, groupRef, previewRef, authoringRef])
         // Collapsed widths (0, for the map or the left) are not remembered (whether to show is previewWanted).
         // A pair whose total exceeds 100% because both minimum widths (320px) do not fit on a narrow screen is not remembered either (it would return to 50:50 on reload and the ratio chosen on a wide screen would be lost)
+        // Only what the user did with the separator (pointer, keyboard, double click) is remembered. The library also reports the pairs it adjusts by itself
+        // (the minimum / maximum widths change with the section) and the ones applied by the effect above, and those would replace the width the user chose
     const onMainLayoutChanged = useCallback((layout: Layout, meta: LayoutChangedMeta) => {
+        if (!meta.isUserInteraction) { return }
         if (!editingRef.current && layout.preview > 0 && layout.authoring > 0 && layout.authoring + layout.preview <= 100.5) {
             if (mapSectionRef.current) {
                 savedMapLayout.current = layout
