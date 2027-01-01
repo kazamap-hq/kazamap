@@ -158,16 +158,27 @@ More countries and regions become available when you install region packs.
 
 - **Basemaps**: Choose the basemaps users can pick. For each basemap you can also choose which screens (viewing, import, shape editing) it is used on, and the first basemap of each screen
 - **Added definitions**: Add basemaps from your own tiles
-- **Blank basemaps from region masters**: Build basemaps from administrative boundaries. When built, they appear in the list of basemaps. To keep one out of the list, clear "Show in the basemap list" (applied when you save). While one is being rebuilt, the previous one is used
+- **Blank basemaps from region masters**: Basemaps with only administrative boundaries and place names. Download a ready-made one or build it in this kazamap (below). When it is ready, it appears in the list of basemaps. To keep one out of the list, clear "Show in the basemap list" (applied when you save). While one is being replaced, the previous one is used
 - **Fonts**: Choose the fonts of the text on maps
 
-Where the boundary files cannot be downloaded automatically (closed networks), "Build from files" lets you download the files on another machine and add them. Instead of the files split by value, you can also add a single file with everything (for example a whole-country file, when the publisher has one). That file is read at once, so 12 GiB or more of memory for the kazamap api is recommended. With less memory, a warning appears before building, and reading may stop partway. The files split by value work with less memory.
+**Use a ready-made one** (shown first when the region pack has one):
+
+- **Download (about ...)**: Downloads the finished map. It takes as long as the download, and needs neither the boundary data nor a build
+- **Add from files**: Adds a finished map from its two files, the description (`.json`) and the map (`.pmtiles`). Use it where kazamap cannot download by itself (closed networks): download the two files on another machine with the "Get the files" link in the dialog, and choose both. Files exported from another kazamap work too. kazamap checks that the files are not damaged, but not who made them, so use only files from someone you trust
+
+**Build it here**: Builds the map from the boundary data on this server. It takes from tens of minutes to hours. Use it when there is no ready-made one, or when you want newer boundaries than the ready-made one has.
+
+Where the boundary files cannot be downloaded automatically (closed networks), "Build from boundary files" lets you build from boundary files you downloaded on another machine. Instead of the files split by value, you can also add a single file with everything (for example a whole-country file, when the publisher has one). That file is read at once, so 12 GiB or more of memory for the kazamap api is recommended. With less memory, a warning appears before building, and reading may stop partway. The files split by value work with less memory.
+
+**Export** saves the map in use as the same two files, to add to another kazamap. When you give them to someone, include the attribution shown there.
+
+A map marked "Out of date" was made before the areas or the region pack changed. It is used as it is until you download a newer one or rebuild it. A ready-made map can also be marked when it was made before the areas changed; "Build it here" makes one with the current areas.
 
 ### 8.3 Search box: towns and blocks
 
 Lets the map search box find places down to towns by name (kazamap imports public data and keeps it inside). For details, see the guide "Searching for a place on the map".
 
-While a blank basemap (§8.2) or the towns and blocks are being built, "Jobs" appears at the top right of the screen for administrators. It shows the progress, and the finished and failed ones until you click "Clear". "Open system settings" opens the section of the job.
+While a blank basemap (§8.2) is being downloaded, added or built, or the towns and blocks are being built, "Jobs" appears at the top right of the screen for administrators. It shows the progress, and the finished and failed ones until you click "Clear". "Open system settings" opens the section of the job.
 
 ### 8.4 URL of map image tiles
 

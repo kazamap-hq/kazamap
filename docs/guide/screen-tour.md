@@ -84,7 +84,7 @@ On the right are the following. Some appear only when they can be used or have s
 | Item | Shown when | Click it to |
 |---|---|---|
 | :icon-chat: Chat with AI | The in-app AI can be used | Open a chat with AI on the right. Ask it to find tables, write SQL, draft imports and more ([The in-app AI](ai-chat.md)) |
-| :icon-jobs: Jobs | You are an admin and server work (building blank maps, towns and so on) is running, or finished work is still listed | See the progress and results. "Open system settings" opens the related setting |
+| :icon-jobs: Jobs | You are an admin and server work (preparing blank maps, towns and so on) is running, or finished work is still listed | See the progress and results. "Open system settings" opens the related setting |
 | :icon-exports: Exports | Exports are waiting, running or ready to download | Download the exported files |
 | Role | You can use two or more roles (always in strict mode) | Switch the role used for the database |
 | Language | Always | Switch the language of the screens |

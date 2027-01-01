@@ -157,7 +157,7 @@ Choose the basemap with the grid button in the column of buttons at the top righ
 
 The basemap you choose on the map screen goes into that map (the map shows "● Unsaved", and it stays when you save).
 
-A yellow dot on the basemap button means a blank basemap built from region data of an older year. It can be used as it is until the administrator rebuilds it.
+A yellow dot on the basemap button means a blank basemap built from region data of an older year. It can be used as it is until the administrator rebuilds it or downloads a newer one.
 
 ### 5.2 Legend
 
