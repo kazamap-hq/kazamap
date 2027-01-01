@@ -38,12 +38,17 @@ const styles = {
         // In a wrapping layout the row height grows to the contents (the whole list) and the right map gets the same height, so its center ends up out of sight. Cap it at the frame height and scroll inside the list
         maxHeight: "100%",
         gap: "8px",
+        boxSizing: "border-box",
+        // Same inset as the dialog title
+        paddingLeft: "24px",
     },
     list: {
         flex: 1,
         overflowY: "auto",
         minHeight: 0,
         padding: 0,
+        // Cancel the padding of the rows (16px), so that their text lines up with the title and the filter
+        marginLeft: "-16px",
     },
     right: {
         position: "relative",
@@ -190,9 +195,9 @@ export const MapSearchTree = ({ onClose, onPick }: { onClose: () => void, onPick
                                 {n.has_children && <Icon.Forward fontSize="small" />}
                             </ListItemButton>
                         ))}
-                        {!pending && rows.length === 0 && !list.isError && <Typography variant="body2" sx={{ color: "text.secondary", p: 1 }}>{parent && !debounced ? L.town_hint : L.empty}</Typography>}
-                        {list.isError && <Typography variant="body2" sx={{ color: "error.main", p: 1 }}>{L.failed}</Typography>}
-                        {rows.length >= TREE_LIMIT && <Typography variant="caption" sx={{ color: "text.secondary", p: 1, display: "block" }}>{L.truncated.replace("{count}", String(TREE_LIMIT))}</Typography>}
+                        {!pending && rows.length === 0 && !list.isError && <Typography variant="body2" sx={{ color: "text.secondary", px: 2, py: 1 }}>{parent && !debounced ? L.town_hint : L.empty}</Typography>}
+                        {list.isError && <Typography variant="body2" sx={{ color: "error.main", px: 2, py: 1 }}>{L.failed}</Typography>}
+                        {rows.length >= TREE_LIMIT && <Typography variant="caption" sx={{ color: "text.secondary", px: 2, py: 1, display: "block" }}>{L.truncated.replace("{count}", String(TREE_LIMIT))}</Typography>}
                     </List>
                 </Box>
                 <Box style={styles.right}>
